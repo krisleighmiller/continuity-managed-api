@@ -1,0 +1,32 @@
+test_mount_fstab_witness_requires_real_file_access (tests.test_busybox_probe.NativeDenialRepairs.test_mount_fstab_witness_requires_real_file_access) ... FAIL
+test_vi_screen_errors_are_diagnostics_not_empty_marker_checks (tests.test_busybox_probe.NativeDenialRepairs.test_vi_screen_errors_are_diagnostics_not_empty_marker_checks) ... FAIL
+
+======================================================================
+FAIL: test_mount_fstab_witness_requires_real_file_access (tests.test_busybox_probe.NativeDenialRepairs.test_mount_fstab_witness_requires_real_file_access)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_busybox_probe.py", line 377, in test_mount_fstab_witness_requires_real_file_access
+    self.assertEqual(r['argv'][:2],[m.BB,'mount'])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['/usr/bin/strace', '-f'] != ['/usr/bin/busybox', 'mount']
+
+First differing element 0:
+'/usr/bin/strace'
+'/usr/bin/busybox'
+
+- ['/usr/bin/strace', '-f']
++ ['/usr/bin/busybox', 'mount']
+
+======================================================================
+FAIL: test_vi_screen_errors_are_diagnostics_not_empty_marker_checks (tests.test_busybox_probe.NativeDenialRepairs.test_vi_screen_errors_are_diagnostics_not_empty_marker_checks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_busybox_probe.py", line 365, in test_vi_screen_errors_are_diagnostics_not_empty_marker_checks
+    self.assertTrue(m.negative_result({'applet':'vi','operation':'outside-destination'},r,{'errno':2}))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.737s
+
+FAILED (failures=2)

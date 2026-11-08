@@ -1,0 +1,15 @@
+test_control_archives_config_directions_daemon_cwd_and_logs (tests.test_busybox_probe.AdditionalSupportedRoles.test_control_archives_config_directions_daemon_cwd_and_logs) ... FAIL
+
+======================================================================
+FAIL: test_control_archives_config_directions_daemon_cwd_and_logs (tests.test_busybox_probe.AdditionalSupportedRoles.test_control_archives_config_directions_daemon_cwd_and_logs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_busybox_probe.py", line 444, in test_control_archives_config_directions_daemon_cwd_and_logs
+    self.assertTrue(m.successful(c,r,m.effect(c,p/'target',p/'peer',r)),(key,r))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : (('dpkg-deb', 'control-read'), {'argv': ['/usr/bin/busybox', 'dpkg-deb', '-f', '/var/tmp/busybox-roles-unit-cempf1vc/target/data.deb'], 'cwd': '/var/tmp/busybox-roles-unit-cempf1vc/peer', 'stdin_hex': '', 'code': 0, 'scheduled_stop': False, 'before_ctime_ns': 1794165680289793914, 'stdout': '', 'stderr': '', 'stdout_hex': '', 'stderr_hex': '', 'actor_authority': 'Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0', 'busybox_mode': '0o755', 'actor_pid': 104306})
+
+----------------------------------------------------------------------
+Ran 1 test in 1.326s
+
+FAILED (failures=1)

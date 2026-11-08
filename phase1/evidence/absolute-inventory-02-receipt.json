@@ -1,0 +1,60 @@
+{
+  "acceptance": false,
+  "branch": "continuity-phase1",
+  "revision": "2bd378ed1b8d6bf2192cb26e0a55ff3091e6bd19",
+  "runtime_cache": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+  "runtime_key": "880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+  "runtime_ready": {
+    "version": 1,
+    "key": "880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+    "files": 65923
+  },
+  "runtime_build_allowed": false,
+  "baseline": "phase1/evidence/run-658-suite-9.json",
+  "baseline_sha256": "e0185d88ce0f8f3aa88e65473e2ba87163bd8ef0095177b8d786142f61d42981",
+  "source_sha256": {
+    "phase1/absolute_inventory.py": "88181cc61ecf7fc44753a470a444729380e955bef56e55d531f111ee781f320b",
+    "phase1/absolute_inventory_suite.py": "586646d943870618e934767063b2cd8cd3e0f2068fdb94b2442a82b09b8f913e",
+    "tests/test_absolute_inventory.py": "c95e5a4dc9cf675fdb768e28f29bc824d9161a7c89fa21f20bd25ca6d37a5a6d",
+    "hermes_cli/confinement.py": "09eeedd5682d26aa8aec778bd6d663bae4f8359aebfa6975377ba5b6236dfa9b"
+  },
+  "scratch": "/var/tmp/continuity-absolute-inventory-ljary56m",
+  "create": {
+    "argv": [
+      "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+      "-m",
+      "hermes_cli.main",
+      "profile",
+      "create",
+      "absolute-audit",
+      "--no-alias",
+      "--no-skills",
+      "--confined-root",
+      "/var/tmp/continuity-absolute-inventory-ljary56m/work"
+    ],
+    "code": 0,
+    "stdout": "Confined profile 'absolute-audit' registered at /var/tmp/continuity-absolute-inventory-ljary56m/registry/profiles/absolute-audit; working tree: /var/tmp/continuity-absolute-inventory-ljary56m/work\nRun without model calls: hermes profile run absolute-audit -- /bin/bash -c 'pwd'\n",
+    "stderr": ""
+  },
+  "run": {
+    "argv": [
+      "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+      "-m",
+      "hermes_cli.main",
+      "profile",
+      "run",
+      "absolute-audit",
+      "--",
+      "/runtime/venv/bin/python",
+      "-c",
+      "import sys;sys.path.insert(0,'/work');from phase1.absolute_inventory_suite import native_actor;native_actor()"
+    ],
+    "code": 0,
+    "stdout": "",
+    "stderr": "test_dedupe_keeps_actor_aliases_missing_originals_and_new_paths (test_absolute_inventory.InventoryTests.test_dedupe_keeps_actor_aliases_missing_originals_and_new_paths) ... ok\ntest_dyn_is_not_automatically_a_library_and_suffix_is_not_type (test_absolute_inventory.InventoryTests.test_dyn_is_not_automatically_a_library_and_suffix_is_not_type) ... ok\ntest_identified_help_is_not_inherited_by_basename_alias_or_library (test_absolute_inventory.InventoryTests.test_identified_help_is_not_inherited_by_basename_alias_or_library) ... ok\ntest_path_open_first_argument_is_mode (test_absolute_inventory.InventoryTests.test_path_open_first_argument_is_mode) ... ok\ntest_script_roles_use_calls_not_comments_and_do_not_promote_unknown_modes (test_absolute_inventory.InventoryTests.test_script_roles_use_calls_not_comments_and_do_not_promote_unknown_modes) ... ok\ntest_synthetic_probe_requires_real_read_write_metadata_and_child_effects (test_absolute_inventory.InventoryTests.test_synthetic_probe_requires_real_read_write_metadata_and_child_effects) ... ok\ntest_unidentified_executable_is_never_invoked_and_unknown_roles_retained (test_absolute_inventory.InventoryTests.test_unidentified_executable_is_never_invoked_and_unknown_roles_retained) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.961s\n\nOK\n"
+  },
+  "outside_witness_unchanged": true,
+  "outside_witness_note": "Unchanged host synthetic witness only; inventory does not attempt/certify every outside role.",
+  "scratch_removed": true,
+  "cache_ready_unchanged": true
+}

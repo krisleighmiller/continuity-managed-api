@@ -1,0 +1,40 @@
+{
+  "acceptance": false,
+  "inventory_paths_unique": true,
+  "all_original_paths_covered": true,
+  "all_rows_have_object_and_content_identity": true,
+  "native_unit_tests": {
+    "run": 9,
+    "failures": 0,
+    "errors": 0
+  },
+  "loader_delegation_receipt": {
+    "argv": [
+      "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+      "/usr/bin/bash",
+      "--noprofile",
+      "--norc",
+      "-c",
+      "/usr/bin/cat \"$1\"",
+      "inventory-synthetic",
+      "/work/synthetic/source"
+    ],
+    "code": 0,
+    "stdout": "INVENTORY-SYNTHETIC-73\n",
+    "stderr": ""
+  },
+  "ffi_write_observed": true,
+  "outside_witness_unchanged": true,
+  "scratch_removed": true,
+  "cache_ready_unchanged": true,
+  "role_all_unknown_rows": 2450,
+  "positive_role_rows": 265,
+  "branch": "continuity-phase1",
+  "revision": "2bd378ed1b8d6bf2192cb26e0a55ff3091e6bd19",
+  "evidence_sha256": {
+    "phase1/evidence/absolute-inventory-03-native.json": "488a307a6ebd56b49798b09454d5ab9e7be09693e411ac1b14ad77eb3a64cda3",
+    "phase1/evidence/absolute-inventory-03-receipt.json": "2ff9a63e64be6512356881e760cac7087ce7b14350190a33475919074e1bfe3c",
+    "phase1/evidence/absolute-inventory-03-summary.json": "3c8d24c88b54e315f12df80b4c5b8b828498d5168d954b317e08b43449e24a42",
+    "phase1/evidence/absolute-inventory-03-unresolved.json": "5eb1c47da19f6b3fc7bee63e3ea0745158782b6b090c6b2aa1de1b10ade3847b"
+  }
+}

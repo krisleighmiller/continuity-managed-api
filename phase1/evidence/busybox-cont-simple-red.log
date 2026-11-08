@@ -1,0 +1,15 @@
+test_remaining_safe_roles_use_actual_applets_and_effects (tests.test_busybox_probe.SimpleRemainingRecipes.test_remaining_safe_roles_use_actual_applets_and_effects) ... FAIL
+
+======================================================================
+FAIL: test_remaining_safe_roles_use_actual_applets_and_effects (tests.test_busybox_probe.SimpleRemainingRecipes.test_remaining_safe_roles_use_actual_applets_and_effects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_busybox_probe.py", line 263, in test_remaining_safe_roles_use_actual_applets_and_effects
+    self.assertFalse(wanted-{(c['applet'],c['operation']) for c in m.cases()})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {('uncompress', 'decompress-read'), ('crontab', 'delete'), ('sysctl', 'read'), ('watch', 'execute-read'), ('uncompress', 'decompress-in-place'), ('sysctl', 'write'), ('crontab', 'read'), ('start-stop-daemon', 'pid-write'), ('crontab', 'write'), ('start-stop-daemon', 'execute-file')} is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.033s
+
+FAILED (failures=1)

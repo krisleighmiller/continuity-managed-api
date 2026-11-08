@@ -1,0 +1,16 @@
+test_dedupe_keeps_actor_aliases_missing_originals_and_new_paths (tests.test_absolute_inventory.InventoryTests.test_dedupe_keeps_actor_aliases_missing_originals_and_new_paths) ... ERROR
+test_dyn_is_not_automatically_a_library_and_suffix_is_not_type (tests.test_absolute_inventory.InventoryTests.test_dyn_is_not_automatically_a_library_and_suffix_is_not_type) ... ok
+
+======================================================================
+ERROR: test_dedupe_keeps_actor_aliases_missing_originals_and_new_paths (tests.test_absolute_inventory.InventoryTests.test_dedupe_keeps_actor_aliases_missing_originals_and_new_paths)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_absolute_inventory.py", line 28, in test_dedupe_keeps_actor_aliases_missing_originals_and_new_paths
+    got=inv.collect([str(a),str(b),str(a),missing],[str(c),str(b)])
+        ^^^^^^^^^^^
+AttributeError: module 'phase1.absolute_inventory' has no attribute 'collect'
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.057s
+
+FAILED (errors=1)

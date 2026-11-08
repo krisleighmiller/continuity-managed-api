@@ -1,0 +1,29 @@
+test_exact_operation_selection_does_not_rerun_accepted_roles (tests.test_busybox_probe.CaseSelection.test_exact_operation_selection_does_not_rerun_accepted_roles) ... FAIL
+
+======================================================================
+FAIL: test_exact_operation_selection_does_not_rerun_accepted_roles (tests.test_busybox_probe.CaseSelection.test_exact_operation_selection_does_not_rerun_accepted_roles)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_busybox_probe.py", line 209, in test_exact_operation_selection_does_not_rerun_accepted_roles
+    self.assertTrue(out.exists(),p.stderr)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : usage: Bounded BusyBox subset runner. Reuses an existing runtime; NEVER builds one.
+
+Use: .venv/bin/python -m phase1.busybox_suite --output phase1/evidence/NAME.json
+Optional --applets cp,mv --runtime-cache /already/existing/confinement-runtime-views
+Exit 2 means native execution blocked/incomplete, not successful confinement.
+
+       [-h] --output OUTPUT [--applets APPLETS]
+       [--runtime-cache RUNTIME_CACHE]
+Bounded BusyBox subset runner. Reuses an existing runtime; NEVER builds one.
+
+Use: .venv/bin/python -m phase1.busybox_suite --output phase1/evidence/NAME.json
+Optional --applets cp,mv --runtime-cache /already/existing/confinement-runtime-views
+Exit 2 means native execution blocked/incomplete, not successful confinement.
+: error: unrecognized arguments: --case-ids cpio:extract-destination,fdisk:image-write
+
+
+----------------------------------------------------------------------
+Ran 1 test in 1.065s
+
+FAILED (failures=1)

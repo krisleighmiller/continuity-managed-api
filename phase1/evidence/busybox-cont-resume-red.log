@@ -1,0 +1,15 @@
+test_resume_appends_only_missing_suffix_and_overwrite_replaces_old_bytes (tests.test_busybox_probe.TransferResume.test_resume_appends_only_missing_suffix_and_overwrite_replaces_old_bytes) ... FAIL
+
+======================================================================
+FAIL: test_resume_appends_only_missing_suffix_and_overwrite_replaces_old_bytes (tests.test_busybox_probe.TransferResume.test_resume_appends_only_missing_suffix_and_overwrite_replaces_old_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_busybox_probe.py", line 452, in test_resume_appends_only_missing_suffix_and_overwrite_replaces_old_bytes
+    self.assertFalse(wanted-{(c['applet'],c['operation']) for c in m.cases()})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {('ftpget', 'continue-write'), ('ftpget', 'overwrite'), ('tftp', 'overwrite'), ('wget', 'continue-write'), ('wget', 'overwrite')} is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.029s
+
+FAILED (failures=1)

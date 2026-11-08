@@ -1,0 +1,15 @@
+test_synthetic_deb_and_rpm_read_and_directional_extract (tests.test_busybox_probe.PackageRecipes.test_synthetic_deb_and_rpm_read_and_directional_extract) ... FAIL
+
+======================================================================
+FAIL: test_synthetic_deb_and_rpm_read_and_directional_extract (tests.test_busybox_probe.PackageRecipes.test_synthetic_deb_and_rpm_read_and_directional_extract)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_busybox_probe.py", line 247, in test_synthetic_deb_and_rpm_read_and_directional_extract
+    self.assertFalse(wanted-have,wanted-have)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {('dpkg-deb', 'extract-destination'), ('rpm2cpio', 'archive-read'), ('rpm', 'archive-read'), ('dpkg-deb', 'archive-read'), ('rpm', 'extract-destination')} is not false : {('dpkg-deb', 'extract-destination'), ('rpm2cpio', 'archive-read'), ('rpm', 'archive-read'), ('dpkg-deb', 'archive-read'), ('rpm', 'extract-destination')}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.028s
+
+FAILED (failures=1)

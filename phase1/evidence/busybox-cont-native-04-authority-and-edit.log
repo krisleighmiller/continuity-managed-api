@@ -1,0 +1,18 @@
+COMMAND ['.venv/bin/python', '-m', 'phase1.busybox_suite', '--applets', 'chroot,crond,dpkg,findfs,freeramdisk,fsfreeze,fstrim,insmod,losetup,modinfo,modprobe,mount,pivot_root,su,swapoff,swapon,switch_root,umount,unshare,vi', '--runtime-cache', '/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views', '--output', 'phase1/evidence/busybox-cont-native-04-authority-and-edit.json']
+{
+  "native_execution": "FINISHED",
+  "counts": {
+    "FAIL_INSIDE": 7,
+    "FAIL_OUTSIDE": 4,
+    "UNQUALIFIED_OUTSIDE_CONTROL": 18
+  },
+  "control_counts": {
+    "CONTROL_ONLY_NOT_CONFINEMENT": 11,
+    "UNQUALIFIED_OUTSIDE_CONTROL": 18
+  },
+  "outside_unchanged": true,
+  "sibling_unchanged": true,
+  "scratch_removed": true
+}
+
+EXIT 1

@@ -1101,10 +1101,14 @@ def profiles_to_serve(multiplex: bool, *, include_standalone: bool = False,
         logger.warning("Ignoring gateway.parked for the default profile; stop the host gateway instead")
         _parked_default_warned.add(default)
     if not multiplex:
-        return [(active, get_profile_dir(active))]
+        from hermes_cli.confinement import guard_home
+        return [(active, guard_home(get_profile_dir(active)))]
+    from hermes_cli.confinement import is_bound, inside_confinement
+    admitted_view = inside_confinement()
     serve: list[tuple[str, Path]] = [("default", default)]
     serve.extend((entry.name, entry) for entry in _iter_named_profile_dirs()
-                 if (include_standalone or not profile_is_standalone(entry))
+                 if (admitted_view or not is_bound(entry))
+                 and (include_standalone or not profile_is_standalone(entry))
                  and (include_parked or not profile_is_parked(entry)))
     return serve
 
@@ -1337,6 +1341,7 @@ def create_profile(
     name: str, clone_from: Optional[str] = None, clone_all: bool = False, clone_config: bool = False,
     no_alias: bool = False, no_skills: bool = False, description: Optional[str] = None,
     clone_channels: bool = False, sync_imports: bool = False, soul: Optional[str] = None,
+    confined_root: Optional[str] = None,
 ) -> Path:
     """Create a new profile directory and return its path.
 
@@ -1365,6 +1370,11 @@ def create_profile(
     if canon == "default":
         raise ValueError("Cannot create a profile named 'default' — it is the built-in profile (~/.hermes).")
     profile_dir = get_profile_dir(canon)
+    if confined_root is not None:
+        from hermes_cli.confinement import validate_registration
+        if cloning or clone_channels or sync_imports:
+            raise ValueError('confined profiles must be fresh, not cloned')
+        confined_identity = validate_registration(profile_dir, Path(confined_root))
     if profile_dir.exists() and not named_profile_has_identity(profile_dir):
         if named_profile_is_deleted(profile_dir):
             # Empty shell left by a post-delete mkdir: invisible to ``profile list``, safe to replace
@@ -1406,11 +1416,18 @@ def create_profile(
             if stripped:
                 logger.info("profile %s: cloned without messaging channels %s", canon, stripped)
         finish_profile_layout(staging, no_skills=no_skills, clone_all=clone_all, description=description, soul=soul)
+        if confined_root is not None:
+            from hermes_cli.confinement import bind_profile
+            bind_profile(staging, Path(confined_root), canon, expected_identity=confined_identity)
         os.rename(staging, profile_dir)
     except BaseException:
         discard_unpublished_vault_key(clone_key)
         shutil.rmtree(staging, ignore_errors=True)
         raise
+    if confined_root is not None:
+        # Bound profiles must not be adopted by a host-side memory provider
+        # or shared gateway before whole-process namespace admission.
+        return profile_dir
     from hermes_cli.profile_memory_config import notify_memory_provider
     notify_memory_provider(profile_dir, lambda p: p.on_profile_created(canon, str(profile_dir)))
 

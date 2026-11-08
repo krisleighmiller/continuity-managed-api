@@ -1,0 +1,15 @@
+test_owner_metadata_control_rejects_a_noop (tests.test_busybox_probe.Qualification.test_owner_metadata_control_rejects_a_noop) ... FAIL
+
+======================================================================
+FAIL: test_owner_metadata_control_rejects_a_noop (tests.test_busybox_probe.Qualification.test_owner_metadata_control_rejects_a_noop)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_busybox_probe.py", line 149, in test_owner_metadata_control_rejects_a_noop
+    self.assertFalse(self.m.effect(case,root,root,{'code':0,'stdout':'','before_ctime_ns':before}))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: True is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.118s
+
+FAILED (failures=1)

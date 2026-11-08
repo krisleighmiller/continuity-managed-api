@@ -17,6 +17,8 @@ def build_profile_parser(subparsers, *, cmd_profile: Callable) -> None:
 
     profile_create = profile_subparsers.add_parser("create", help="Create a new profile")
     profile_create.add_argument("profile_name", help="Profile name (lowercase, alphanumeric)")
+    profile_create.add_argument("--confined-root", metavar="DIRECTORY",
+                                help="Bind a fresh Linux profile to this canonical working tree")
     profile_create.add_argument(
         "--clone", action="store_true",
         help="Copy config.yaml, .env, SOUL.md, and skills from active profile "

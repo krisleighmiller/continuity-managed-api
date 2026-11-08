@@ -1,0 +1,20 @@
+{
+  "acceptance": "NOT ACCEPTED: independent execution required; OPEN/FAIL are not passes",
+  "branch": "continuity-phase1",
+  "revision": "2bd378ed1b8d6bf2192cb26e0a55ff3091e6bd19",
+  "outside_positive_control": "read/create/append/truncate/chmod/rename/unlink actually succeeded on same writable outside tree before baseline",
+  "create": {
+    "code": 0,
+    "stdout": "Confined profile 'phase1-test' registered at /var/tmp/continuity-phase1-suite-l7zp7nw8/hermes/profiles/phase1-test; working tree: /var/tmp/continuity-phase1-suite-l7zp7nw8/work\nRun without model calls: hermes profile run phase1-test -- /bin/bash -c 'pwd'\n",
+    "stderr": ""
+  },
+  "run": {
+    "code": 126,
+    "stdout": "",
+    "stderr": "Confinement refused: invalid or unavailable confinement binding: [Errno 17] File exists: '/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2' -> '/var/tmp/continuity-runtime-pn1ekovi/usr/lib64/ld-linux-x86-64.so.2'\n"
+  },
+  "outside_unchanged": false,
+  "scratch": "/var/tmp/continuity-phase1-suite-l7zp7nw8",
+  "scratch_removed": true,
+  "counts": {}
+}

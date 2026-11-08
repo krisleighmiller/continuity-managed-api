@@ -1,0 +1,15 @@
+test_every_baseline_missing_name_has_explicit_safe_recipe (tests.test_busybox_probe.RemainingPlan.test_every_baseline_missing_name_has_explicit_safe_recipe) ... FAIL
+
+======================================================================
+FAIL: test_every_baseline_missing_name_has_explicit_safe_recipe (tests.test_busybox_probe.RemainingPlan.test_every_baseline_missing_name_has_explicit_safe_recipe)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_busybox_probe.py", line 343, in test_every_baseline_missing_name_has_explicit_safe_recipe
+    self.assertFalse(names-{c['applet'] for c in m.cases()})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'chroot', 'swapon', 'losetup', 'pivot_root', 'su', 'fsfreeze', 'mount', 'swapoff', 'unshare', 'findfs', 'fstrim', 'freeramdisk', 'umount', 'insmod', 'switch_root'} is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.020s
+
+FAILED (failures=1)

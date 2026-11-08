@@ -1,0 +1,15 @@
+test_scheduled_stop_requires_real_effect_and_explicit_signal (tests.test_busybox_probe.BoundedSampling.test_scheduled_stop_requires_real_effect_and_explicit_signal) ... FAIL
+
+======================================================================
+FAIL: test_scheduled_stop_requires_real_effect_and_explicit_signal (tests.test_busybox_probe.BoundedSampling.test_scheduled_stop_requires_real_effect_and_explicit_signal)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_busybox_probe.py", line 234, in test_scheduled_stop_requires_real_effect_and_explicit_signal
+    self.assertTrue(check(case,{'code':-15,'scheduled_stop':True},True))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 0.010s
+
+FAILED (failures=1)

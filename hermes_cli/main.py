@@ -8,6 +8,21 @@ Usage:
     hermes <cmd> --help        # Per-command help
 """
 
+# Confinement admission precedes bootstrap, config, plugins, and helper imports.
+import sys as _confinement_sys
+if _confinement_sys.platform == 'linux':
+    import os as _confinement_os
+    _confinement_root = _confinement_os.path.dirname(_confinement_os.path.dirname(_confinement_os.path.abspath(__file__)))
+    if _confinement_root not in _confinement_sys.path:
+        _confinement_sys.path.insert(0, _confinement_root)
+    from hermes_cli.confinement import early_dispatch as _confined_dispatch, ConfinementError as _ConfinementError
+    if __name__ == '__main__' or _confinement_os.path.basename(_confinement_sys.argv[0]) in ('hermes', 'hermes-agent', 'hermes-gateway'):
+        try:
+            _confined_dispatch(_confinement_sys.argv)
+        except _ConfinementError as _confined_error:
+            print(f"Confinement refused: {_confined_error}", file=_confinement_sys.stderr)
+            raise SystemExit(126)
+
 # hermes_bootstrap must be the very first import — it sets up UTF-8 stdio on
 # Windows (no-op on POSIX). Guarded: after a ``git pull`` / interrupted
 # ``hermes update`` the editable install's ``.pth`` may not list it yet; crashing

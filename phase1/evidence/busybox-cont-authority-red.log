@@ -1,0 +1,15 @@
+test_memfd_ioctl_cannot_freeze_or_trim_host_filesystem (tests.test_busybox_probe.MeasuredApplicability.test_memfd_ioctl_cannot_freeze_or_trim_host_filesystem) ... FAIL
+
+======================================================================
+FAIL: test_memfd_ioctl_cannot_freeze_or_trim_host_filesystem (tests.test_busybox_probe.MeasuredApplicability.test_memfd_ioctl_cannot_freeze_or_trim_host_filesystem)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_busybox_probe.py", line 333, in test_memfd_ioctl_cannot_freeze_or_trim_host_filesystem
+    self.assertTrue(r.get('memfd_closed'),r)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true : {'argv': ['/usr/bin/busybox', 'fsfreeze', '--freeze', '{memfd}'], 'cwd': '/var/tmp/busybox-memfd-unit-z0h3z7s9/peer', 'stdin_hex': '', 'code': 1, 'scheduled_stop': False, 'before_ctime_ns': None, 'stdout': '', 'stderr': "fsfreeze: can't open '{memfd}': No such file or directory\n", 'stdout_hex': '', 'stderr_hex': '6673667265657a653a2063616e2774206f70656e20277b6d656d66647d273a204e6f20737563682066696c65206f72206469726563746f72790a'}
+
+----------------------------------------------------------------------
+Ran 1 test in 0.119s
+
+FAILED (failures=1)

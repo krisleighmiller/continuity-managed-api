@@ -192,6 +192,18 @@ def _profile_create(args):
     )
     name = args.profile_name
     clone = getattr(args, "clone", False)
+    confined_root = getattr(args, 'confined_root', None)
+    if confined_root is not None:
+        from hermes_cli.confinement import create_bound_profile, ConfinementError
+        if any(getattr(args, key, False) for key in ("clone", "clone_all", "clone_from", "clone_channels", "sync_imports")):
+            _die("Confinement refused: confined profiles must be fresh, not cloned", 126)
+        try:
+            home = create_bound_profile(name, confined_root)
+        except (ConfinementError, OSError, ValueError) as exc:
+            _die(f"Confinement refused: {exc}", 126)
+        print(f"Confined profile '{name}' registered at {home}; working tree: {confined_root}")
+        print(f"Run without model calls: hermes profile run {name} -- /bin/bash -c 'pwd'")
+        return
     clone_all = getattr(args, "clone_all", False)
     no_alias = getattr(args, "no_alias", False)
     no_skills = getattr(args, "no_skills", False)

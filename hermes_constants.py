@@ -195,7 +195,8 @@ def get_hermes_home() -> Path:
     """Hermes home: context-local override → ``HERMES_HOME`` env var → platform default."""
     override = get_hermes_home_override()
     if override:
-        return _expand_hermes_home(override)
+        from hermes_cli.confinement import guard_home
+        return guard_home(_expand_hermes_home(override))
     if not os.environ.get("HERMES_HOME", "").strip():
         _warn_profile_fallback_once()
     return get_process_hermes_home()
@@ -249,7 +250,8 @@ def get_process_hermes_home() -> Path:
     :func:`get_routing_process_hermes_home` instead (#119242).
     """
     val = os.environ.get("HERMES_HOME", "").strip()
-    return _expand_hermes_home(val) if val else _get_platform_default_hermes_home()
+    from hermes_cli.confinement import guard_home
+    return guard_home(_expand_hermes_home(val) if val else _get_platform_default_hermes_home())
 
 
 # Host-pinned identity of the profile this process serves as its own (None: follow HERMES_HOME).

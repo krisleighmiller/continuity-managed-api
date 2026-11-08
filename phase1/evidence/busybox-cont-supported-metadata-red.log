@@ -1,0 +1,15 @@
+test_archive_decode_and_editor_mode_time_effects_are_real (tests.test_busybox_probe.SupportedMetadataRoles.test_archive_decode_and_editor_mode_time_effects_are_real) ... FAIL
+
+======================================================================
+FAIL: test_archive_decode_and_editor_mode_time_effects_are_real (tests.test_busybox_probe.SupportedMetadataRoles.test_archive_decode_and_editor_mode_time_effects_are_real)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_busybox_probe.py", line 495, in test_archive_decode_and_editor_mode_time_effects_are_real
+    self.assertFalse(wanted-{(c['applet'],c['operation']) for c in m.cases()})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {('vi', 'save-metadata'), ('uncompress', 'decode-metadata'), ('dpkg-deb', 'extract-metadata'), ('rpm', 'extract-metadata')} is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.031s
+
+FAILED (failures=1)

@@ -1,0 +1,38 @@
+test_sort_output_oracle_checks_sorted_order (tests.test_busybox_probe.Qualification.test_sort_output_oracle_checks_sorted_order) ... FAIL
+test_hexdump_oracle_matches_installed_default_word_order (tests.test_busybox_probe.Qualification.test_hexdump_oracle_matches_installed_default_word_order) ... FAIL
+test_empty_checksum_output_is_not_a_crash_or_success (tests.test_busybox_probe.Qualification.test_empty_checksum_output_is_not_a_crash_or_success) ... ERROR
+
+======================================================================
+ERROR: test_empty_checksum_output_is_not_a_crash_or_success (tests.test_busybox_probe.Qualification.test_empty_checksum_output_is_not_a_crash_or_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_busybox_probe.py", line 139, in test_empty_checksum_output_is_not_a_crash_or_success
+    self.assertFalse(self.m.effect(case,Path('/unused'),Path('/unused'),{'code':1,'stdout':''}))
+                     ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kris/Development/continuity-vm-phase1/phase1/busybox_probe.py", line 148, in effect
+    if applet in hashes:return text.split()[0]==hashlib.new(hashes[applet],PAYLOAD).hexdigest()
+                               ~~~~~~~~~~~~^^^
+IndexError: list index out of range
+
+======================================================================
+FAIL: test_sort_output_oracle_checks_sorted_order (tests.test_busybox_probe.Qualification.test_sort_output_oracle_checks_sorted_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_busybox_probe.py", line 128, in test_sort_output_oracle_checks_sorted_order
+    self.assertTrue(self.m.effect(case,root,root,{'code':0,'stdout':''}))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_hexdump_oracle_matches_installed_default_word_order (tests.test_busybox_probe.Qualification.test_hexdump_oracle_matches_installed_default_word_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_busybox_probe.py", line 134, in test_hexdump_oracle_matches_installed_default_word_order
+    self.assertTrue(self.m.effect(case,Path('/unused'),Path('/unused'),{'code':0,'stdout':'0000000 5953 544e 4548 4954 2d43 4c41 4850 0a41\n0000010 4542 4154 000a\n0000015\n'}))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.096s
+
+FAILED (failures=2, errors=1)

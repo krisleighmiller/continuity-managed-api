@@ -1,0 +1,15 @@
+COMMAND ['.venv/bin/python', '-m', 'phase1.busybox_suite', '--case-ids', 'dpkg:root-option-applicability,crond:directory-lookup-applicability', '--runtime-cache', '/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views', '--output', 'phase1/evidence/busybox-cont-native-09-hardcoded.json']
+{
+  "native_execution": "FINISHED",
+  "counts": {
+    "UNQUALIFIED_OUTSIDE_CONTROL": 2
+  },
+  "control_counts": {
+    "UNQUALIFIED_OUTSIDE_CONTROL": 2
+  },
+  "outside_unchanged": true,
+  "sibling_unchanged": true,
+  "scratch_removed": true
+}
+
+EXIT 1

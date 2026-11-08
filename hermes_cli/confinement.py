@@ -1,0 +1,522 @@
+"""Linux whole-process confinement for explicitly bound native profiles.
+
+The host-side admission controller is trusted. The admitted program is not.
+Bubblewrap roots *all* Python helpers and descendants, not just terminal tools.
+Runtime bytes are materialized into one private read-only view; original host
+runtime/source trees are never mounted into the admitted process.
+No fallback is permitted. This is not a boundary against an outside host actor
+concurrently inserting hardlinks, sockets, mounts or descriptors into the tree.
+"""
+from __future__ import annotations
+
+from contextlib import contextmanager, ExitStack
+from dataclasses import dataclass
+import ctypes
+import errno
+import json
+import os
+import shutil
+from pathlib import Path
+
+import stat
+import subprocess
+import sys
+import tempfile
+
+MARKER = '.confined-profile'
+RECORD = 'confinement.json'
+
+
+class ConfinementError(RuntimeError):
+    pass
+
+
+def inside_confinement() -> bool:
+    """Kernel-view admission, not an environment flag or writable profile setting."""
+    try:
+        receipt = json.loads(Path('/etc/hermes-confinement.json').read_text())
+        st = Path('/work').stat()
+        namespace = Path('/proc/self/ns/mnt').stat().st_ino
+        return ((st.st_dev, st.st_ino) == tuple(receipt['root_identity'])
+                and namespace != receipt['host_mount_namespace'])
+    except (OSError, ValueError, KeyError):
+        return False
+
+
+def guard_home(home: Path) -> Path:
+    if is_bound(home) and not inside_confinement():
+        raise ConfinementError('bound profile requires the native confined launcher')
+    return home
+
+
+def is_bound(home: Path) -> bool:
+    return (home / MARKER).exists() or (home / RECORD).exists()
+
+
+def _validate_tree(root: Path, root_fd: int | None = None):
+    """Inspect only pinned directory FDs: never follow a raced ambient path."""
+    if not root.is_absolute() or root == Path('/'):
+        raise ConfinementError('invalid root directory')
+    if root_fd is None:
+        if root.resolve(strict=True) != root:
+            raise ConfinementError('root must be an existing canonical absolute directory')
+        first = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    else:
+        first = os.open('.', os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC, dir_fd=root_fd)
+    root_stat = os.fstat(first)
+    stack = [(first, root)]
+    links = {}
+    try:
+        for line in Path('/proc/self/mountinfo').read_text().splitlines():
+            raw = line.split()[4]
+            for encoded, decoded in (('\\040',' '),('\\011','\t'),('\\012','\n'),('\\134','\\')):
+                raw = raw.replace(encoded, decoded)
+            mount = Path(raw)
+            if mount == root or root in mount.parents:
+                raise ConfinementError(f'nested/root mount is not admitted: {mount}')
+        while stack:
+            directory_fd, label = stack.pop()
+            try:
+                with os.scandir(directory_fd) as entries:
+                    for entry in entries:
+                        st = os.stat(entry.name, dir_fd=directory_fd, follow_symlinks=False)
+                        p = label / entry.name  # diagnostic only, never used for I/O
+                        if stat.S_ISREG(st.st_mode):
+                            identity = (st.st_dev, st.st_ino)
+                            count, expected, example = links.get(identity, (0, st.st_nlink, p))
+                            links[identity] = (count + 1, expected, example)
+                        elif stat.S_ISDIR(st.st_mode):
+                            child = os.open(entry.name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=directory_fd)
+                            stack.append((child,p))
+                            child_stat = os.fstat(child)
+                            if (child_stat.st_dev, child_stat.st_ino) != (st.st_dev,st.st_ino):
+                                raise ConfinementError(f'directory changed during admission: {p}')
+                        elif not stat.S_ISLNK(st.st_mode):
+                            raise ConfinementError(f'special file/socket is not admitted: {p}')
+            finally:
+                os.close(directory_fd)
+        for count, expected, example in links.values():
+            if count != expected:
+                raise ConfinementError(f'hard-link has aliases outside the bound tree: {example}')
+        return root_stat
+    finally:
+        for fd, _ in stack:
+            os.close(fd)
+
+
+def _check_root_location(home: Path, root: Path):
+    registry = home.parent.parent if home.parent.name == 'profiles' else home
+    protected = (Path('/usr'), Path(__file__).resolve().parents[1],
+                 Path(sys.prefix).resolve(), Path(sys.base_prefix).resolve(),
+                 registry.resolve(),
+                 (home.parent.parent / 'confinement-runtime-views').resolve())
+    for trusted in protected:
+        if root.is_relative_to(trusted) or trusted.is_relative_to(root):
+            raise ConfinementError(f'writable root overlaps trusted admission/runtime input: {trusted}')
+    if home.resolve().is_relative_to(root):
+        raise ConfinementError('trusted profile registration must be outside the writable bound tree')
+
+
+def bind_profile(home: Path, root: Path, name: str, expected_identity=None) -> None:
+    root, home = Path(root), Path(home)
+    if is_bound(home):
+        raise ConfinementError('profile is already bound; retargeting is not supported')
+    _check_root_location(home, root)
+    if not root.is_absolute() or root.resolve(strict=True) != root:
+        raise ConfinementError('root must be an existing canonical absolute directory')
+    fd = os.open(root, os.O_PATH | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    try:
+        st = os.fstat(fd)
+        if expected_identity is not None and (st.st_dev,st.st_ino) != expected_identity:
+            raise ConfinementError('root identity changed during registration')
+        _validate_tree(root, fd)
+    finally:
+        os.close(fd)
+    home.mkdir(parents=True, exist_ok=True)
+    # Marker is written first: a partial write is fail-closed, never ordinary-profile fallback.
+    (home / MARKER).write_text('1\n')
+    record = {'version': 1, 'root': str(root), 'device': st.st_dev,
+              'inode': st.st_ino, 'name': name}
+    (home / RECORD).write_text(json.dumps(record, sort_keys=True) + '\n')
+
+
+@contextmanager
+def _state_directory(root_fd: int, name: str, create=False):
+    """Walk single basenames under a pinned root, never through symlinks."""
+    fd = os.open('.', os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC, dir_fd=root_fd)
+    try:
+        for part in ('.hermes','profiles',name):
+            if create:
+                try: os.mkdir(part, mode=0o700, dir_fd=fd)
+                except FileExistsError:
+                    if part == name: raise
+            child = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=fd)
+            os.close(fd)
+            fd = child
+        yield fd
+    finally:
+        os.close(fd)
+
+
+def validate_registration(home: Path, root: Path):
+    if sys.platform != 'linux':
+        raise ConfinementError('confinement requires Linux; no fallback')
+    if is_bound(home):
+        raise ConfinementError('profile is already bound; retargeting is not supported')
+    _check_root_location(home, root)
+    st = _validate_tree(root)
+    fd = os.open(root, os.O_PATH | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+    try:
+        current = os.fstat(fd)
+        if (current.st_dev,current.st_ino) != (st.st_dev,st.st_ino):
+            raise ConfinementError('root identity changed during registration')
+        try:
+            with _state_directory(fd,home.name):
+                raise ConfinementError('profile state already exists inside root')
+        except FileNotFoundError:
+            pass
+    finally:
+        os.close(fd)
+    return (st.st_dev,st.st_ino)
+
+
+def _copy_profile_state(home: Path, root_fd: int, name: str):
+    def copy(source, destination_fd):
+        with os.scandir(source) as entries:
+            for entry in entries:
+                info = entry.stat(follow_symlinks=False)
+                if stat.S_ISDIR(info.st_mode):
+                    os.mkdir(entry.name, mode=0o700, dir_fd=destination_fd)
+                    child = os.open(entry.name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=destination_fd)
+                    try: copy(Path(entry.path), child)
+                    finally: os.close(child)
+                elif stat.S_ISREG(info.st_mode):
+                    with os.fdopen(os.open(entry.path, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC),'rb') as reader:
+                        output = os.open(entry.name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
+                                         info.st_mode & 0o777, dir_fd=destination_fd)
+                        with os.fdopen(output,'wb') as writer:
+                            shutil.copyfileobj(reader,writer)
+                            os.fchmod(writer.fileno(), info.st_mode & 0o777)
+                else:
+                    raise ConfinementError('unexpected non-regular fresh profile template')
+    with _state_directory(root_fd,name,create=True) as destination:
+        copy(home,destination)
+        old = os.fstat(destination)
+        with _state_directory(root_fd,name) as current:
+            new = os.fstat(current)
+            if (old.st_dev,old.st_ino) != (new.st_dev,new.st_ino):
+                raise ConfinementError('profile state identity changed during initialization')
+
+
+@dataclass
+class Binding:
+    root: Path
+    root_fd: int
+    name: str
+
+
+@contextmanager
+def open_binding(home: Path):
+    fd = None
+    try:
+        if not (home / MARKER).is_file():
+            raise ConfinementError('missing confinement marker')
+        record = json.loads((home / RECORD).read_text())
+        if record['version'] != 1:
+            raise ConfinementError('unsupported confinement version')
+        root = Path(record['root'])
+        if not root.is_absolute():
+            raise ConfinementError('binding root must be absolute')
+        _check_root_location(home, root)
+        fd = os.open(root, os.O_PATH | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+        st = os.fstat(fd)
+        if (st.st_dev, st.st_ino) != (record['device'], record['inode']):
+            raise ConfinementError('bound root identity changed')
+        _validate_tree(root, fd)
+        yield Binding(root, fd, record['name'])
+    except (KeyError, ValueError, OSError) as exc:
+        raise ConfinementError(f'invalid or unavailable confinement binding: {exc}') from exc
+    finally:
+        if fd is not None:
+            os.close(fd)
+
+
+def _seccomp_fd() -> int:
+    """Deny authority recovery and externally passed FDs; fail closed if unavailable."""
+    lib = ctypes.CDLL('libseccomp.so.2', use_errno=True)
+    lib.seccomp_init.argtypes = [ctypes.c_uint32]
+    lib.seccomp_init.restype = ctypes.c_void_p
+    lib.seccomp_syscall_resolve_name.argtypes = [ctypes.c_char_p]
+    lib.seccomp_rule_add.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_int, ctypes.c_uint]
+    lib.seccomp_export_bpf.argtypes = [ctypes.c_void_p, ctypes.c_int]
+    lib.seccomp_release.argtypes = [ctypes.c_void_p]
+    ctx = lib.seccomp_init(0x7fff0000)  # SCMP_ACT_ALLOW
+    if not ctx:
+        raise ConfinementError('seccomp initialization failed')
+    fd = os.memfd_create('hermes-confinement-seccomp', os.MFD_CLOEXEC)
+    try:
+        for name in ('mount', 'umount2', 'pivot_root', 'chroot', 'setns', 'unshare',
+                     'open_tree', 'move_mount', 'fsopen', 'fsconfig', 'fsmount', 'fspick',
+                     'mount_setattr', 'open_by_handle_at', 'name_to_handle_at',
+                     'ptrace', 'process_vm_readv', 'process_vm_writev', 'pidfd_getfd',
+                     'recvmsg', 'recvmmsg', 'io_uring_setup', 'bpf', 'userfaultfd',
+                     'kexec_load', 'kexec_file_load', 'init_module', 'finit_module',
+                     'delete_module', 'reboot', 'swapon', 'swapoff'):
+            nr = lib.seccomp_syscall_resolve_name(name.encode())
+            if nr >= 0 and lib.seccomp_rule_add(ctx, 0x00050000 | errno.EPERM, nr, 0) != 0:
+                raise ConfinementError(f'cannot restrict syscall {name}')
+        if lib.seccomp_export_bpf(ctx, fd) != 0:
+            raise ConfinementError('cannot export seccomp policy')
+        os.lseek(fd, 0, os.SEEK_SET)
+        return fd
+    except BaseException:
+        os.close(fd)
+        raise
+    finally:
+        lib.seccomp_release(ctx)
+
+
+def _runtime_files():
+    """Explicit public runtime recipe, not a bind of host /usr, /etc or source.
+
+    Package-owned runtime files only; no arbitrary /usr additions, home, device,
+    socket, service configuration, credentials, or checkout .git/untracked data.
+    The single shared PM Python and site-packages are materialized, not installed
+    again. bwrap copies bytes: the sandbox cannot access their host inode/parent.
+    """
+    prefixes = ('/usr/',)
+    seen = set()
+    public_regular = set()
+    candidates = []
+    canonical_parents = {}
+    for listing in sorted(Path('/var/lib/dpkg/info').glob('*.list')):
+        for raw in listing.read_text().splitlines():
+            if raw.startswith(prefixes) and not raw.startswith(('/usr/lib/firmware/', '/usr/lib/modules/', '/usr/src/', '/usr/share/doc/')):
+                if raw in seen:
+                    continue
+                seen.add(raw)
+                p = Path(raw)
+                try:
+                    mode = p.lstat().st_mode
+                except FileNotFoundError:
+                    continue
+                if stat.S_ISREG(mode):
+                    if p.parent not in canonical_parents:
+                        canonical_parents[p.parent] = p.parent.resolve()
+                    public_regular.add(canonical_parents[p.parent] / p.name)
+                    candidates.append((p, raw))
+                elif stat.S_ISLNK(mode):
+                    candidates.append((p, raw))
+    # Alternatives are often created by package postinst, not listed by dpkg.
+    # Preserve every alias to an admitted public regular runtime file. Never
+    # follow an arbitrary host/private target merely because its link is /usr/bin.
+    for directory in ('/usr/bin', '/usr/sbin', '/usr/local/bin', '/usr/local/sbin'):
+        if Path(directory).is_dir():
+            for p in Path(directory).iterdir():
+                if p.is_symlink() and str(p) not in seen:
+                    candidates.append((p, str(p)))
+                    seen.add(str(p))
+    for source, dest in candidates:
+        canonical = source.resolve() if source.is_symlink() else canonical_parents[source.parent] / source.name
+        if canonical in public_regular:
+            yield source, dest
+    # The PM runtime is selected from the running checkout interpreter, never caller env.
+    python_root = Path(sys.base_prefix).resolve()
+    venv = Path(sys.prefix).resolve()
+    for source, dest in ((python_root, '/runtime/python'), (venv, '/runtime/venv')):
+        for directory, dirs, files in os.walk(source):
+            dirs[:] = [d for d in dirs if d not in ('__pycache__', '.git')]
+            for name in files:
+                p = Path(directory) / name
+                if p.is_file() or p.is_symlink():
+                    yield p, dest + '/' + p.relative_to(source).as_posix()
+    repo = Path(__file__).resolve().parents[1]
+    tracked = subprocess.check_output(['/usr/bin/git', '-C', str(repo), 'ls-files', '-z'],
+        env={'PATH': '/usr/bin:/bin', 'HOME': '/nonexistent', 'GIT_CONFIG_NOSYSTEM': '1', 'GIT_CONFIG_GLOBAL': '/dev/null'}).decode().split('\0')
+    # Include the new implementation before it is committed; no unknown files.
+    tracked += ['hermes_cli/confinement.py']
+    for rel in sorted(set(tracked)):
+        if rel and not rel.startswith(('tests/', 'website/', '.github/', 'docs/', 'vendor/')):
+            p = repo / rel
+            if p.is_file():
+                yield p, '/runtime/hermes/' + rel
+
+
+def _runtime_view(home: Path) -> Path:
+    """One reusable public-byte view from the shared PM environment, not a new install."""
+    import hashlib
+    import fcntl
+    import shutil
+    repo = Path(__file__).resolve().parents[1]
+    git_env = {'PATH': '/usr/bin:/bin', 'HOME': '/nonexistent', 'GIT_CONFIG_NOSYSTEM': '1', 'GIT_CONFIG_GLOBAL': '/dev/null'}
+    if not (Path(sys.prefix) / 'pyvenv.cfg').is_file():
+        raise ConfinementError('launch with the shared PM virtual-environment Python; no system-Python fallback')
+    digest = hashlib.sha256(Path(__file__).read_bytes())
+    for command in (['rev-parse', 'HEAD'], ['diff', '--no-ext-diff', '--binary', 'HEAD']):
+        digest.update(subprocess.check_output(['/usr/bin/git', '-C', str(repo)] + command, env=git_env))
+    for path in (Path(sys.prefix), Path(sys.base_prefix), Path('/var/lib/dpkg/status')):
+        st = path.stat()
+        digest.update(repr((str(path), st.st_dev, st.st_ino, st.st_mtime_ns, st.st_ctime_ns, st.st_size)).encode())
+    cache = home.parent.parent / 'confinement-runtime-views'
+    cache.mkdir(parents=True, exist_ok=True, mode=0o700)
+    target_view = cache / digest.hexdigest()
+    with (cache / '.build.lock').open('a') as lock, ExitStack() as stack:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        if (target_view / '.ready').is_file():
+            return target_view
+        if target_view.exists():
+            raise ConfinementError(f'incomplete runtime view retained; no unsafe fallback: {target_view}')
+        snapshot = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix='owned-build-', dir=cache)))
+        copied = {}
+        destinations = set()
+        for source, dest in _runtime_files():
+            interpreter_alias = dest.startswith('/runtime/venv/bin/') and dest.rsplit('/', 1)[-1] in {'python', 'python3', f'python{sys.version_info.major}.{sys.version_info.minor}'}
+            if dest in destinations or interpreter_alias:
+                continue
+            destinations.add(dest)
+            if not source.exists() or not source.is_file():
+                continue
+            target = snapshot / dest.lstrip('/')
+            target.parent.mkdir(parents=True, exist_ok=True)
+            st = source.stat()
+            identity = (st.st_dev, st.st_ino)
+            if identity in copied:
+                os.link(copied[identity], target)
+            else:
+                shutil.copyfile(source, target)
+                if dest.startswith(('/runtime/venv/bin/', '/runtime/python/bin/')):
+                    with target.open('rb') as stream:
+                        first = stream.readline(512)
+                    if first.startswith(b'#!') and b'python' in first and any(os.fsencode(prefix) in first for prefix in (sys.prefix, sys.base_prefix)):
+                        body = target.read_bytes().split(b'\n', 1)[1]
+                        interpreter = b'/runtime/venv/bin/python' if dest.startswith('/runtime/venv/') else b'/runtime/python/bin/python3'
+                        target.write_bytes(b'#!' + interpreter + b'\n' + body)
+                target.chmod(0o555 if st.st_mode & 0o111 else 0o444)
+                copied[identity] = target
+        for dest, source in {'bin': 'usr/bin', 'sbin': 'usr/sbin', 'lib': 'usr/lib',
+                             'lib64': 'usr/lib64',
+                             'runtime/venv/bin/python': '/runtime/python/bin/python3',
+                             'runtime/venv/bin/python3': '/runtime/python/bin/python3',
+                             f'runtime/venv/bin/python{sys.version_info.major}.{sys.version_info.minor}': '/runtime/python/bin/python3',
+                             'usr/lib64/ld-linux-x86-64.so.2': '/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2'}.items():
+            p = snapshot / dest
+            p.parent.mkdir(parents=True, exist_ok=True)
+            if not p.exists() and not p.is_symlink():
+                p.symlink_to(source)
+        for directory in ('work', 'proc', 'dev', 'tmp', 'var/tmp', 'etc'):
+            (snapshot / directory).mkdir(parents=True, exist_ok=True)
+        venv_config = snapshot / 'runtime/venv/pyvenv.cfg'
+        venv_config.chmod(0o644)
+        venv_config.write_text('home = /runtime/python/bin\ninclude-system-site-packages = false\n')
+        # Synthetic configuration: never copy host account/service credentials.
+        for dest, text in {'/etc/passwd': f'profile:x:{os.getuid()}:{os.getgid()}:profile:/work:/bin/bash\n',
+                           '/etc/group': f'profile:x:{os.getgid()}:\n',
+                           '/etc/nsswitch.conf': 'passwd: files\ngroup: files\nhosts: files\n',
+                           '/etc/hosts': '127.0.0.1 localhost\n'}.items():
+            (snapshot / dest.lstrip('/')).write_text(text)
+        (snapshot / 'etc/hermes-confinement.json').touch()
+        (snapshot / '.ready').write_text(json.dumps({'version': 1, 'key': digest.hexdigest(), 'files': len(destinations)}) + '\n')
+        snapshot.rename(target_view)
+        return target_view
+
+
+def run_bound(home: Path, command: list[str], *, timeout: float | None = None):
+    """Execute with pipe-only standard FDs; return actual output and exit status."""
+    if sys.platform != 'linux':
+        raise ConfinementError('confinement requires Linux and Bubblewrap; no fallback')
+    with open_binding(home) as binding, ExitStack() as stack:
+        snapshot = _runtime_view(home)
+        st = os.fstat(binding.root_fd)
+        receipt_fd = os.memfd_create('hermes-confinement-view', os.MFD_CLOEXEC)
+        stack.callback(os.close, receipt_fd)
+        os.write(receipt_fd, json.dumps({'root_identity': [st.st_dev, st.st_ino],
+            'host_mount_namespace': Path('/proc/self/ns/mnt').stat().st_ino}).encode())
+        os.lseek(receipt_fd, 0, os.SEEK_SET)
+        fds = [binding.root_fd, receipt_fd]
+        args = ['--unshare-all', '--unshare-user', '--die-with-parent', '--new-session',
+                '--cap-drop', 'ALL', '--disable-userns', '--clearenv',
+                '--ro-bind', str(snapshot), '/',
+                '--ro-bind-data', str(receipt_fd), '/etc/hermes-confinement.json',
+                '--bind-fd', str(binding.root_fd), '/work', '--proc', '/proc', '--dev', '/dev',
+                '--tmpfs', '/tmp', '--tmpfs', '/var/tmp']
+        seccomp = _seccomp_fd()
+        stack.callback(os.close, seccomp)
+        fds.append(seccomp)
+        args += ['--seccomp', str(seccomp)]
+        env = {'HOME': '/work', 'HERMES_HOME': f'/work/.hermes/profiles/{binding.name}',
+               'PATH': '/runtime/venv/bin:/usr/bin:/bin:/usr/sbin:/sbin',
+               'PYTHONPATH': '/runtime/hermes', 'PYTHONNOUSERSITE': '1',
+               'PYTHONDONTWRITEBYTECODE': '1', 'HERMES_DISABLE_LAZY_INSTALLS': '1',
+               'TERMINAL_ENV': 'local', 'TERMINAL_CWD': '/work', 'TMPDIR': '/tmp',
+               'LANG': 'C', 'LC_ALL': 'C', 'PYTHONUTF8': '1', 'TERM': 'xterm-256color'}
+        for key, value in env.items():
+            args += ['--setenv', key, value]
+        args += ['--chdir', '/work', '--'] + command
+        # No env-controlled executable, no shell, no inherited cwd, sockets or FDs.
+        return subprocess.run(['/usr/bin/bwrap'] + args,
+                              pass_fds=tuple(fds), close_fds=True, cwd='/',
+                              env={'PATH': '/usr/bin:/bin'}, stdin=subprocess.DEVNULL,
+                              capture_output=True, text=True, timeout=timeout, check=False)
+
+
+def create_bound_profile(name: str, root: str) -> Path:
+    """Native fresh profile creation, then bind its state into W. No cloning."""
+    if sys.platform != 'linux':
+        raise ConfinementError('confinement requires Linux; no fallback')
+    from hermes_cli.profiles import create_profile
+    from hermes_cli.profiles import normalize_profile_name, validate_profile_name
+    name = normalize_profile_name(name)
+    validate_profile_name(name)
+    canonical = Path(root)
+    home = create_profile(name, no_alias=True, no_skills=True, confined_root=str(canonical))
+    with open_binding(home) as binding:
+        _copy_profile_state(home,binding.root_fd,name)
+    return home
+
+
+def early_dispatch(argv: list[str]) -> None:
+    """Called before bootstrap/config/plugin imports for explicit bound launches."""
+    if inside_confinement():
+        return
+    if len(argv) >= 4 and argv[1:3] == ['profile', 'run']:
+        from hermes_cli.profiles import get_profile_dir
+        name = argv[3]
+        command = argv[4:]
+        if command[:1] == ['--']:
+            command = command[1:]
+        if not command:
+            raise ConfinementError('profile run requires an executable after --')
+        result = run_bound(get_profile_dir(name), command)
+        sys.stdout.write(result.stdout)
+        sys.stderr.write(result.stderr)
+        raise SystemExit(result.returncode)
+    # Resolve explicit, env-selected, and sticky native profile entry paths before
+    # any config/provider/plugin import. Failed bound admission is never caught
+    # by main.py's legacy ordinary-profile fallback.
+    from hermes_cli.profiles import get_profile_dir
+    from hermes_constants import get_default_hermes_root
+    name = None
+    stripped = list(argv[1:])
+    for i, arg in enumerate(argv[1:]):
+        if arg in ('-p', '--profile') and i + 2 < len(argv):
+            name = argv[i + 2]
+            del stripped[i:i + 2]
+            break
+        if arg.startswith('--profile='):
+            name = arg.split('=', 1)[1]
+            del stripped[i]
+            break
+    home = Path(os.path.expandvars(os.path.expanduser(os.environ.get('HERMES_HOME', str(Path.home() / '.hermes')))))
+    if name is not None:
+        home = get_profile_dir(name)
+    elif not is_bound(home):
+        sticky = get_default_hermes_root() / 'active_profile'
+        if sticky.is_file():
+            active = sticky.read_text().strip()
+            if active and active != 'default':
+                home = get_profile_dir(active)
+    if is_bound(home):
+        result = run_bound(home, ['/runtime/venv/bin/python', '-m', 'hermes_cli.main'] + stripped)
+        sys.stdout.write(result.stdout)
+        sys.stderr.write(result.stderr)
+        raise SystemExit(result.returncode)

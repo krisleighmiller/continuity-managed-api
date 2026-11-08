@@ -1,0 +1,18 @@
+test_dyn_is_not_automatically_a_library_and_suffix_is_not_type (tests.test_absolute_inventory.InventoryTests.test_dyn_is_not_automatically_a_library_and_suffix_is_not_type) ... FAIL
+
+======================================================================
+FAIL: test_dyn_is_not_automatically_a_library_and_suffix_is_not_type (tests.test_absolute_inventory.InventoryTests.test_dyn_is_not_automatically_a_library_and_suffix_is_not_type)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_absolute_inventory.py", line 16, in test_dyn_is_not_automatically_a_library_and_suffix_is_not_type
+    got=inv.inspect_path(str(p));self.assertEqual(got['classification'],expected)
+                                 ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'unknown' != 'elf-command-candidate'
+- unknown
++ elf-command-candidate
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.038s
+
+FAILED (failures=1)

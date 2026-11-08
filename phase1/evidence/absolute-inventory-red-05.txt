@@ -1,0 +1,21 @@
+test_dedupe_keeps_actor_aliases_missing_originals_and_new_paths (tests.test_absolute_inventory.InventoryTests.test_dedupe_keeps_actor_aliases_missing_originals_and_new_paths) ... ok
+test_dyn_is_not_automatically_a_library_and_suffix_is_not_type (tests.test_absolute_inventory.InventoryTests.test_dyn_is_not_automatically_a_library_and_suffix_is_not_type) ... ok
+test_path_open_first_argument_is_mode (tests.test_absolute_inventory.InventoryTests.test_path_open_first_argument_is_mode) ... FAIL
+test_script_roles_use_calls_not_comments_and_do_not_promote_unknown_modes (tests.test_absolute_inventory.InventoryTests.test_script_roles_use_calls_not_comments_and_do_not_promote_unknown_modes) ... ok
+
+======================================================================
+FAIL: test_path_open_first_argument_is_mode (tests.test_absolute_inventory.InventoryTests.test_path_open_first_argument_is_mode)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_absolute_inventory.py", line 55, in test_path_open_first_argument_is_mode
+    self.assertEqual(row['roles']['read']['status'],'unknown')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'source-indicated' != 'unknown'
+- source-indicated
++ unknown
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.095s
+
+FAILED (failures=1)

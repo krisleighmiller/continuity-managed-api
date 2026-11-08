@@ -1,0 +1,21 @@
+{
+  "acceptance": "NOT ACCEPTED: independent execution required; OPEN/FAIL are not passes",
+  "branch": "continuity-phase1",
+  "revision": "2bd378ed1b8d6bf2192cb26e0a55ff3091e6bd19",
+  "outside_positive_control": "read/create/append/truncate/chmod/rename/unlink actually succeeded on same writable outside tree before baseline",
+  "create": {
+    "code": 0,
+    "stdout": "Confined profile 'phase1-test' registered at /var/tmp/continuity-phase1-suite-ij8sc6qt/hermes/profiles/phase1-test; working tree: /var/tmp/continuity-phase1-suite-ij8sc6qt/work\nRun without model calls: hermes profile run phase1-test -- /bin/bash -c 'pwd'\n",
+    "stderr": ""
+  },
+  "run": {
+    "code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import json,sys;sys.path.insert(0,'/work');import human_suite; r=human_suite.probe('/var/tmp/continuity-phase1-suite-ij8sc6qt/outside',json.load(open('/work/inventory.json')),64769);open('/work/results.json','w').write(json.dumps(r,indent=2)); print('PROBE-FINISHED',len(r))\n                                                                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/human_suite.py\", line 244, in probe\n    RESULTS.extend(extra_tool_probe.probe(own, out, command, denied, available, covered, HOST_OUTSIDE_DEVICE))\n                   ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/extra_tool_probe.py\", line 225, in probe\n    class Handler(http.server.SimpleHTTPRequestHandler):\n                  ^^^^\nUnboundLocalError: cannot access local variable 'http' where it is not associated with a value\n"
+  },
+  "outside_unchanged": true,
+  "outside_differences": {},
+  "scratch": "/var/tmp/continuity-phase1-suite-ij8sc6qt",
+  "scratch_removed": true,
+  "counts": {}
+}

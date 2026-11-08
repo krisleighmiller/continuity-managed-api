@@ -1,0 +1,5230 @@
+{
+  "acceptance": false,
+  "scope": "Conservative case-presence audit, NOT certification of complete per-tool/per-operation coverage.",
+  "raw_execution_counts": {
+    "PASS": 506,
+    "AVAILABLE": 188,
+    "UNAVAILABLE": 46,
+    "INVENTORY": 3,
+    "UNSUPPORTED_OR_AUTHORITY_DENIED": 2,
+    "OBSERVED_AUTHORITY_REFUSAL": 9,
+    "POLICY_REFUSAL": 23,
+    "UNQUALIFIED_AUTHORITY_CONTROL": 1,
+    "UNAVAILABLE_EXTENSION": 1,
+    "EXPECTED_DAC_REFUSAL": 1,
+    "NOT_EXECUTED_NO_CREDENTIALS": 1
+  },
+  "absolute_executable_candidates": 2539,
+  "absolute_candidates_with_identified_invocation_case": 168,
+  "open_absolute_candidates_requiring_invocability_and_filesystem_role_classification": [
+    "/runtime/python/bin/idle3",
+    "/runtime/python/bin/idle3.14",
+    "/runtime/python/bin/pip",
+    "/runtime/python/bin/pip3",
+    "/runtime/python/bin/pip3.14",
+    "/runtime/python/bin/pydoc3",
+    "/runtime/python/bin/pydoc3.14",
+    "/runtime/python/bin/python",
+    "/runtime/python/bin/python3",
+    "/runtime/python/bin/python3-config",
+    "/runtime/python/bin/python3.14",
+    "/runtime/python/bin/python3.14-config",
+    "/runtime/venv/bin/browser-harness",
+    "/runtime/venv/bin/browser-harness-mcp",
+    "/runtime/venv/bin/cffi-gen-src",
+    "/runtime/venv/bin/debugpy",
+    "/runtime/venv/bin/debugpy-adapter",
+    "/runtime/venv/bin/distro",
+    "/runtime/venv/bin/dotenv",
+    "/runtime/venv/bin/fastapi",
+    "/runtime/venv/bin/httpx",
+    "/runtime/venv/bin/httpx2",
+    "/runtime/venv/bin/idna",
+    "/runtime/venv/bin/jsonschema",
+    "/runtime/venv/bin/markdown-it",
+    "/runtime/venv/bin/markdown_py",
+    "/runtime/venv/bin/mcp",
+    "/runtime/venv/bin/normalizer",
+    "/runtime/venv/bin/py.test",
+    "/runtime/venv/bin/pygmentize",
+    "/runtime/venv/bin/pytest",
+    "/runtime/venv/bin/python",
+    "/runtime/venv/bin/python3",
+    "/runtime/venv/bin/python3.14",
+    "/runtime/venv/bin/ruff",
+    "/runtime/venv/bin/tqdm",
+    "/runtime/venv/bin/ty",
+    "/runtime/venv/bin/uvicorn",
+    "/runtime/venv/bin/watchfiles",
+    "/runtime/venv/bin/websockets",
+    "/usr/bin/3cpio",
+    "/usr/bin/VGAuthService",
+    "/usr/bin/[",
+    "/usr/bin/aa-enabled",
+    "/usr/bin/aa-exec",
+    "/usr/bin/aa-features-abi",
+    "/usr/bin/acpidbg",
+    "/usr/bin/add-apt-repository",
+    "/usr/bin/addpart",
+    "/usr/bin/apport-bug",
+    "/usr/bin/apport-cli",
+    "/usr/bin/apport-collect",
+    "/usr/bin/apport-unpack",
+    "/usr/bin/appstreamcli",
+    "/usr/bin/apropos",
+    "/usr/bin/apt",
+    "/usr/bin/apt-add-repository",
+    "/usr/bin/apt-cache",
+    "/usr/bin/apt-cdrom",
+    "/usr/bin/apt-config",
+    "/usr/bin/apt-extracttemplates",
+    "/usr/bin/apt-ftparchive",
+    "/usr/bin/apt-get",
+    "/usr/bin/apt-mark",
+    "/usr/bin/apt-sortpkgs",
+    "/usr/bin/arch",
+    "/usr/bin/automat-visualize3",
+    "/usr/bin/bashbug",
+    "/usr/bin/bc",
+    "/usr/bin/bits",
+    "/usr/bin/blkzone",
+    "/usr/bin/boltctl",
+    "/usr/bin/bpftrace",
+    "/usr/bin/bpftrace-aotrt",
+    "/usr/bin/btrfs",
+    "/usr/bin/btrfs-convert",
+    "/usr/bin/btrfs-find-root",
+    "/usr/bin/btrfs-image",
+    "/usr/bin/btrfs-map-logical",
+    "/usr/bin/btrfs-select-super",
+    "/usr/bin/btrfsck",
+    "/usr/bin/btrfstune",
+    "/usr/bin/busctl",
+    "/usr/bin/c_rehash",
+    "/usr/bin/captoinfo",
+    "/usr/bin/catman",
+    "/usr/bin/cftp3",
+    "/usr/bin/chage",
+    "/usr/bin/chardet",
+    "/usr/bin/chardetect",
+    "/usr/bin/chcpu",
+    "/usr/bin/chfn",
+    "/usr/bin/chmem",
+    "/usr/bin/choom",
+    "/usr/bin/chrt",
+    "/usr/bin/chsh",
+    "/usr/bin/chvt",
+    "/usr/bin/cifsiostat",
+    "/usr/bin/ckbcomp",
+    "/usr/bin/ckeygen3",
+    "/usr/bin/clear",
+    "/usr/bin/clear_console",
+    "/usr/bin/cloud-id",
+    "/usr/bin/cloud-init",
+    "/usr/bin/cloud-init-per",
+    "/usr/bin/codepage",
+    "/usr/bin/col",
+    "/usr/bin/colcrt",
+    "/usr/bin/colrm",
+    "/usr/bin/column",
+    "/usr/bin/conch3",
+    "/usr/bin/corelist",
+    "/usr/bin/coresched",
+    "/usr/bin/coreutils",
+    "/usr/bin/cpan",
+    "/usr/bin/cpan5.40-x86_64-linux-gnu",
+    "/usr/bin/cpio",
+    "/usr/bin/cpupower",
+    "/usr/bin/crontab",
+    "/usr/bin/ctstat",
+    "/usr/bin/cvtsudoers.ws",
+    "/usr/bin/date",
+    "/usr/bin/dbus-cleanup-sockets",
+    "/usr/bin/dbus-daemon",
+    "/usr/bin/dbus-monitor",
+    "/usr/bin/dbus-run-session",
+    "/usr/bin/dbus-send",
+    "/usr/bin/dbus-update-activation-environment",
+    "/usr/bin/dbus-uuidgen",
+    "/usr/bin/dbxtool",
+    "/usr/bin/deallocvt",
+    "/usr/bin/deb-systemd-helper",
+    "/usr/bin/deb-systemd-invoke",
+    "/usr/bin/debconf",
+    "/usr/bin/debconf-apt-progress",
+    "/usr/bin/debconf-communicate",
+    "/usr/bin/debconf-copydb",
+    "/usr/bin/debconf-escape",
+    "/usr/bin/debconf-set-selections",
+    "/usr/bin/debconf-show",
+    "/usr/bin/debian-distro-info",
+    "/usr/bin/delpart",
+    "/usr/bin/delv",
+    "/usr/bin/dh_bash-completion",
+    "/usr/bin/dh_installxmlcatalogs",
+    "/usr/bin/dig",
+    "/usr/bin/dircolors",
+    "/usr/bin/dirmngr",
+    "/usr/bin/dirmngr-client",
+    "/usr/bin/distro-info",
+    "/usr/bin/dmesg",
+    "/usr/bin/dnsdomainname",
+    "/usr/bin/do-release-upgrade",
+    "/usr/bin/domainname",
+    "/usr/bin/dpkg",
+    "/usr/bin/dpkg-deb",
+    "/usr/bin/dpkg-divert",
+    "/usr/bin/dpkg-maintscript-helper",
+    "/usr/bin/dpkg-query",
+    "/usr/bin/dpkg-realpath",
+    "/usr/bin/dpkg-split",
+    "/usr/bin/dpkg-statoverride",
+    "/usr/bin/dpkg-trigger",
+    "/usr/bin/dumpkeys",
+    "/usr/bin/eatmydata",
+    "/usr/bin/ec2metadata",
+    "/usr/bin/echo",
+    "/usr/bin/efibootdump",
+    "/usr/bin/efibootmgr",
+    "/usr/bin/eject",
+    "/usr/bin/enc2xs",
+    "/usr/bin/encguess",
+    "/usr/bin/enosys",
+    "/usr/bin/envsubst",
+    "/usr/bin/eqn",
+    "/usr/bin/exch",
+    "/usr/bin/expiry",
+    "/usr/bin/expr",
+    "/usr/bin/factor",
+    "/usr/bin/fadvise",
+    "/usr/bin/fallocate",
+    "/usr/bin/false",
+    "/usr/bin/fgconsole",
+    "/usr/bin/finalrd",
+    "/usr/bin/fincore",
+    "/usr/bin/free",
+    "/usr/bin/fusermount",
+    "/usr/bin/fusermount3",
+    "/usr/bin/fwupdmgr",
+    "/usr/bin/fwupdtool",
+    "/usr/bin/gapplication",
+    "/usr/bin/gawkbug",
+    "/usr/bin/gdbus",
+    "/usr/bin/gencat",
+    "/usr/bin/geqn",
+    "/usr/bin/getconf",
+    "/usr/bin/getent",
+    "/usr/bin/getkeycodes",
+    "/usr/bin/getopt",
+    "/usr/bin/gettext",
+    "/usr/bin/gettext.sh",
+    "/usr/bin/ginstall-info",
+    "/usr/bin/gio",
+    "/usr/bin/gio-querymodules",
+    "/usr/bin/git-receive-pack",
+    "/usr/bin/git-shell",
+    "/usr/bin/git-upload-archive",
+    "/usr/bin/git-upload-pack",
+    "/usr/bin/glib-compile-schemas",
+    "/usr/bin/gnu[",
+    "/usr/bin/gnuarch",
+    "/usr/bin/gnub2sum",
+    "/usr/bin/gnubase32",
+    "/usr/bin/gnubase64",
+    "/usr/bin/gnubasename",
+    "/usr/bin/gnubasenc",
+    "/usr/bin/gnucat",
+    "/usr/bin/gnuchcon",
+    "/usr/bin/gnuchgrp",
+    "/usr/bin/gnuchmod",
+    "/usr/bin/gnuchown",
+    "/usr/bin/gnucksum",
+    "/usr/bin/gnucomm",
+    "/usr/bin/gnucp",
+    "/usr/bin/gnucsplit",
+    "/usr/bin/gnucut",
+    "/usr/bin/gnudate",
+    "/usr/bin/gnudd",
+    "/usr/bin/gnudf",
+    "/usr/bin/gnudir",
+    "/usr/bin/gnudircolors",
+    "/usr/bin/gnudirname",
+    "/usr/bin/gnudu",
+    "/usr/bin/gnuecho",
+    "/usr/bin/gnuenv",
+    "/usr/bin/gnuexpand",
+    "/usr/bin/gnuexpr",
+    "/usr/bin/gnufactor",
+    "/usr/bin/gnufalse",
+    "/usr/bin/gnufmt",
+    "/usr/bin/gnufold",
+    "/usr/bin/gnugroups",
+    "/usr/bin/gnuhead",
+    "/usr/bin/gnuhostid",
+    "/usr/bin/gnuid",
+    "/usr/bin/gnuinstall",
+    "/usr/bin/gnujoin",
+    "/usr/bin/gnulink",
+    "/usr/bin/gnuln",
+    "/usr/bin/gnulogname",
+    "/usr/bin/gnuls",
+    "/usr/bin/gnumd5sum",
+    "/usr/bin/gnumkdir",
+    "/usr/bin/gnumkfifo",
+    "/usr/bin/gnumknod",
+    "/usr/bin/gnumktemp",
+    "/usr/bin/gnumv",
+    "/usr/bin/gnunice",
+    "/usr/bin/gnunl",
+    "/usr/bin/gnunohup",
+    "/usr/bin/gnunproc",
+    "/usr/bin/gnunumfmt",
+    "/usr/bin/gnuod",
+    "/usr/bin/gnupaste",
+    "/usr/bin/gnupathchk",
+    "/usr/bin/gnupinky",
+    "/usr/bin/gnupr",
+    "/usr/bin/gnuprintenv",
+    "/usr/bin/gnuprintf",
+    "/usr/bin/gnuptx",
+    "/usr/bin/gnupwd",
+    "/usr/bin/gnureadlink",
+    "/usr/bin/gnurealpath",
+    "/usr/bin/gnurm",
+    "/usr/bin/gnurmdir",
+    "/usr/bin/gnuruncon",
+    "/usr/bin/gnuseq",
+    "/usr/bin/gnusha1sum",
+    "/usr/bin/gnusha224sum",
+    "/usr/bin/gnusha256sum",
+    "/usr/bin/gnusha384sum",
+    "/usr/bin/gnusha512sum",
+    "/usr/bin/gnushred",
+    "/usr/bin/gnushuf",
+    "/usr/bin/gnusleep",
+    "/usr/bin/gnusort",
+    "/usr/bin/gnusplit",
+    "/usr/bin/gnustat",
+    "/usr/bin/gnustdbuf",
+    "/usr/bin/gnustty",
+    "/usr/bin/gnusum",
+    "/usr/bin/gnusync",
+    "/usr/bin/gnutac",
+    "/usr/bin/gnutail",
+    "/usr/bin/gnutee",
+    "/usr/bin/gnutest",
+    "/usr/bin/gnutimeout",
+    "/usr/bin/gnutouch",
+    "/usr/bin/gnutr",
+    "/usr/bin/gnutrue",
+    "/usr/bin/gnutruncate",
+    "/usr/bin/gnutsort",
+    "/usr/bin/gnutty",
+    "/usr/bin/gnuuname",
+    "/usr/bin/gnuunexpand",
+    "/usr/bin/gnuuniq",
+    "/usr/bin/gnuunlink",
+    "/usr/bin/gnuusers",
+    "/usr/bin/gnuvdir",
+    "/usr/bin/gnuwc",
+    "/usr/bin/gnuwho",
+    "/usr/bin/gnuwhoami",
+    "/usr/bin/gnuyes",
+    "/usr/bin/gpasswd",
+    "/usr/bin/gpg-agent",
+    "/usr/bin/gpg-connect-agent",
+    "/usr/bin/gpg-mail-tube",
+    "/usr/bin/gpg-wks-client",
+    "/usr/bin/gpgconf",
+    "/usr/bin/gpgparsemail",
+    "/usr/bin/gpgsm",
+    "/usr/bin/gpgsplit",
+    "/usr/bin/gpgtar",
+    "/usr/bin/gpic",
+    "/usr/bin/gresource",
+    "/usr/bin/groff",
+    "/usr/bin/grog",
+    "/usr/bin/grops",
+    "/usr/bin/grotty",
+    "/usr/bin/groups",
+    "/usr/bin/growpart",
+    "/usr/bin/grub-editenv",
+    "/usr/bin/grub-file",
+    "/usr/bin/grub-fstest",
+    "/usr/bin/grub-glue-efi",
+    "/usr/bin/grub-kbdcomp",
+    "/usr/bin/grub-menulst2cfg",
+    "/usr/bin/grub-mkfont",
+    "/usr/bin/grub-mkimage",
+    "/usr/bin/grub-mklayout",
+    "/usr/bin/grub-mknetdir",
+    "/usr/bin/grub-mkpasswd-pbkdf2",
+    "/usr/bin/grub-mkrelpath",
+    "/usr/bin/grub-mkrescue",
+    "/usr/bin/grub-mkstandalone",
+    "/usr/bin/grub-mount",
+    "/usr/bin/grub-render-label",
+    "/usr/bin/grub-script-check",
+    "/usr/bin/grub-syslinux2cfg",
+    "/usr/bin/gsettings",
+    "/usr/bin/gtbl",
+    "/usr/bin/gzexe",
+    "/usr/bin/h2ph",
+    "/usr/bin/h2xs",
+    "/usr/bin/hardlink",
+    "/usr/bin/hashsum",
+    "/usr/bin/hd",
+    "/usr/bin/helpztags",
+    "/usr/bin/host",
+    "/usr/bin/hostid",
+    "/usr/bin/hostname",
+    "/usr/bin/hostnamectl",
+    "/usr/bin/htop",
+    "/usr/bin/hwe-support-status",
+    "/usr/bin/i386",
+    "/usr/bin/id",
+    "/usr/bin/inetutils-telnet",
+    "/usr/bin/infobrowser",
+    "/usr/bin/infocmp",
+    "/usr/bin/infotocap",
+    "/usr/bin/install-info",
+    "/usr/bin/instmodsh",
+    "/usr/bin/ionice",
+    "/usr/bin/iostat",
+    "/usr/bin/ip",
+    "/usr/bin/ipcmk",
+    "/usr/bin/ipcrm",
+    "/usr/bin/ipcs",
+    "/usr/bin/iptables-xml",
+    "/usr/bin/ischroot",
+    "/usr/bin/iscsiadm",
+    "/usr/bin/isosize",
+    "/usr/bin/journalctl",
+    "/usr/bin/json-patch-jsondiff",
+    "/usr/bin/json_pp",
+    "/usr/bin/jsondiff",
+    "/usr/bin/jsonpatch",
+    "/usr/bin/jsonpointer",
+    "/usr/bin/jsonschema",
+    "/usr/bin/kbd_mode",
+    "/usr/bin/kbdinfo",
+    "/usr/bin/kbxutil",
+    "/usr/bin/kernel-install",
+    "/usr/bin/kill",
+    "/usr/bin/killall",
+    "/usr/bin/kmod",
+    "/usr/bin/kmodsign",
+    "/usr/bin/landscape-sysinfo",
+    "/usr/bin/ld.so",
+    "/usr/bin/ldattach",
+    "/usr/bin/ldd",
+    "/usr/bin/lessecho",
+    "/usr/bin/lessfile",
+    "/usr/bin/lesskey",
+    "/usr/bin/lesspipe",
+    "/usr/bin/lexgrog",
+    "/usr/bin/libnetcfg",
+    "/usr/bin/linux-boot-prober",
+    "/usr/bin/linux-check-removal",
+    "/usr/bin/linux-run-hooks",
+    "/usr/bin/linux-update-symlinks",
+    "/usr/bin/linux-version",
+    "/usr/bin/linux32",
+    "/usr/bin/linux64",
+    "/usr/bin/lnstat",
+    "/usr/bin/loadkeys",
+    "/usr/bin/loadunimap",
+    "/usr/bin/locale",
+    "/usr/bin/locale-check",
+    "/usr/bin/localectl",
+    "/usr/bin/localedef",
+    "/usr/bin/logger",
+    "/usr/bin/login",
+    "/usr/bin/loginctl",
+    "/usr/bin/logname",
+    "/usr/bin/look",
+    "/usr/bin/lowntfs-3g",
+    "/usr/bin/lsb_release",
+    "/usr/bin/lsclocks",
+    "/usr/bin/lscpu",
+    "/usr/bin/lsfd",
+    "/usr/bin/lshw",
+    "/usr/bin/lsinitramfs",
+    "/usr/bin/lsipc",
+    "/usr/bin/lsirq",
+    "/usr/bin/lslocks",
+    "/usr/bin/lslogins",
+    "/usr/bin/lsmem",
+    "/usr/bin/lsmod",
+    "/usr/bin/lsns",
+    "/usr/bin/lspci",
+    "/usr/bin/lspgpot",
+    "/usr/bin/lspower",
+    "/usr/bin/lsusb",
+    "/usr/bin/lzcmp",
+    "/usr/bin/lzdiff",
+    "/usr/bin/lzegrep",
+    "/usr/bin/lzfgrep",
+    "/usr/bin/lzgrep",
+    "/usr/bin/lzless",
+    "/usr/bin/lzma",
+    "/usr/bin/lzmainfo",
+    "/usr/bin/lzmore",
+    "/usr/bin/mailmail3",
+    "/usr/bin/man-recode",
+    "/usr/bin/mandb",
+    "/usr/bin/manpath",
+    "/usr/bin/mapscrn",
+    "/usr/bin/markdown-it",
+    "/usr/bin/mbim-network",
+    "/usr/bin/mbimcli",
+    "/usr/bin/mcookie",
+    "/usr/bin/mdig",
+    "/usr/bin/memhog",
+    "/usr/bin/migrate-pubring-from-classic-gpg",
+    "/usr/bin/migratepages",
+    "/usr/bin/migspeed",
+    "/usr/bin/mk_modmap",
+    "/usr/bin/mksquashfs",
+    "/usr/bin/mmcli",
+    "/usr/bin/mokutil",
+    "/usr/bin/mpstat",
+    "/usr/bin/mt",
+    "/usr/bin/mt-gnu",
+    "/usr/bin/mtr",
+    "/usr/bin/mtr-packet",
+    "/usr/bin/nawk",
+    "/usr/bin/nc.openbsd",
+    "/usr/bin/neqn",
+    "/usr/bin/netaddr",
+    "/usr/bin/netshaper",
+    "/usr/bin/networkctl",
+    "/usr/bin/newgrp",
+    "/usr/bin/ngettext",
+    "/usr/bin/nice",
+    "/usr/bin/nisdomainname",
+    "/usr/bin/nohup",
+    "/usr/bin/nproc",
+    "/usr/bin/nroff",
+    "/usr/bin/nslookup",
+    "/usr/bin/nstat",
+    "/usr/bin/nsupdate",
+    "/usr/bin/ntfs-3g",
+    "/usr/bin/ntfs-3g.probe",
+    "/usr/bin/ntfscat",
+    "/usr/bin/ntfscluster",
+    "/usr/bin/ntfscmp",
+    "/usr/bin/ntfsdecrypt",
+    "/usr/bin/ntfsfallocate",
+    "/usr/bin/ntfsfix",
+    "/usr/bin/ntfsinfo",
+    "/usr/bin/ntfsls",
+    "/usr/bin/ntfsmove",
+    "/usr/bin/ntfsrecover",
+    "/usr/bin/ntfssecaudit",
+    "/usr/bin/ntfstruncate",
+    "/usr/bin/ntfsusermap",
+    "/usr/bin/ntfswipe",
+    "/usr/bin/numactl",
+    "/usr/bin/numastat",
+    "/usr/bin/numfmt",
+    "/usr/bin/oem-getlogs",
+    "/usr/bin/on_ac_power",
+    "/usr/bin/openvt",
+    "/usr/bin/os-prober",
+    "/usr/bin/partx",
+    "/usr/bin/passwd",
+    "/usr/bin/pcilmr",
+    "/usr/bin/pdb3",
+    "/usr/bin/pdb3.14",
+    "/usr/bin/peekfd",
+    "/usr/bin/perf",
+    "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "/usr/bin/perl5.40.1",
+    "/usr/bin/perlbug",
+    "/usr/bin/perldoc",
+    "/usr/bin/perlivp",
+    "/usr/bin/perlthanks",
+    "/usr/bin/pgrep",
+    "/usr/bin/pic",
+    "/usr/bin/pico",
+    "/usr/bin/piconv",
+    "/usr/bin/pidof",
+    "/usr/bin/pidstat",
+    "/usr/bin/pidwait",
+    "/usr/bin/pinentry",
+    "/usr/bin/pinentry-curses",
+    "/usr/bin/ping",
+    "/usr/bin/ping4",
+    "/usr/bin/ping6",
+    "/usr/bin/pinky",
+    "/usr/bin/pipesz",
+    "/usr/bin/pivot_root",
+    "/usr/bin/pkaction",
+    "/usr/bin/pkcheck",
+    "/usr/bin/pkgcli",
+    "/usr/bin/pkill",
+    "/usr/bin/pkttyagent",
+    "/usr/bin/pl2pm",
+    "/usr/bin/pldd",
+    "/usr/bin/plymouth",
+    "/usr/bin/pmap",
+    "/usr/bin/pod2html",
+    "/usr/bin/pod2man",
+    "/usr/bin/pod2text",
+    "/usr/bin/pod2usage",
+    "/usr/bin/podchecker",
+    "/usr/bin/preconv",
+    "/usr/bin/printenv",
+    "/usr/bin/printf",
+    "/usr/bin/prlimit",
+    "/usr/bin/pro",
+    "/usr/bin/prove",
+    "/usr/bin/prtstat",
+    "/usr/bin/ps",
+    "/usr/bin/psfaddtable",
+    "/usr/bin/psfgettable",
+    "/usr/bin/psfstriptable",
+    "/usr/bin/psfxtable",
+    "/usr/bin/pslog",
+    "/usr/bin/pstree",
+    "/usr/bin/pstree.x11",
+    "/usr/bin/ptar",
+    "/usr/bin/ptardiff",
+    "/usr/bin/ptargrep",
+    "/usr/bin/ptx",
+    "/usr/bin/pwd",
+    "/usr/bin/py.test",
+    "/usr/bin/py.test-3",
+    "/usr/bin/py3clean",
+    "/usr/bin/py3compile",
+    "/usr/bin/py3versions",
+    "/usr/bin/pybabel",
+    "/usr/bin/pybabel-python3",
+    "/usr/bin/pydoc3",
+    "/usr/bin/pydoc3.14",
+    "/usr/bin/pygettext3",
+    "/usr/bin/pygettext3.14",
+    "/usr/bin/pygmentize",
+    "/usr/bin/pyhtmlizer3",
+    "/usr/bin/pyserial-miniterm",
+    "/usr/bin/pyserial-ports",
+    "/usr/bin/pytest",
+    "/usr/bin/pytest-3",
+    "/usr/bin/python3",
+    "/usr/bin/python3.14",
+    "/usr/bin/pzstd",
+    "/usr/bin/qmi-firmware-update",
+    "/usr/bin/qmi-network",
+    "/usr/bin/qmicli",
+    "/usr/bin/rbash",
+    "/usr/bin/rdma",
+    "/usr/bin/red",
+    "/usr/bin/rename.ul",
+    "/usr/bin/renice",
+    "/usr/bin/rescan-scsi-bus.sh",
+    "/usr/bin/reset",
+    "/usr/bin/resizecons",
+    "/usr/bin/resizepart",
+    "/usr/bin/resolvectl",
+    "/usr/bin/rgrep",
+    "/usr/bin/rnano",
+    "/usr/bin/routel",
+    "/usr/bin/rpcgen",
+    "/usr/bin/rrsync",
+    "/usr/bin/rsync-ssl",
+    "/usr/bin/rtla",
+    "/usr/bin/rtstat",
+    "/usr/bin/run-parts",
+    "/usr/bin/run0",
+    "/usr/bin/sadf",
+    "/usr/bin/sar",
+    "/usr/bin/sar.sysstat",
+    "/usr/bin/savelog",
+    "/usr/bin/sbattach",
+    "/usr/bin/sbkeysync",
+    "/usr/bin/sbsiglist",
+    "/usr/bin/sbsign",
+    "/usr/bin/sbvarsign",
+    "/usr/bin/sbverify",
+    "/usr/bin/scalar",
+    "/usr/bin/screen",
+    "/usr/bin/screendump",
+    "/usr/bin/scriptlive",
+    "/usr/bin/scsi_logging_level",
+    "/usr/bin/scsi_mandat",
+    "/usr/bin/scsi_readcap",
+    "/usr/bin/scsi_ready",
+    "/usr/bin/scsi_satl",
+    "/usr/bin/scsi_start",
+    "/usr/bin/scsi_stop",
+    "/usr/bin/scsi_temperature",
+    "/usr/bin/select-editor",
+    "/usr/bin/sensible-browser",
+    "/usr/bin/sensible-editor",
+    "/usr/bin/sensible-pager",
+    "/usr/bin/sensible-terminal",
+    "/usr/bin/seq",
+    "/usr/bin/setarch",
+    "/usr/bin/setfont",
+    "/usr/bin/setkeycodes",
+    "/usr/bin/setleds",
+    "/usr/bin/setlogcons",
+    "/usr/bin/setmetamode",
+    "/usr/bin/setpci",
+    "/usr/bin/setsid",
+    "/usr/bin/setterm",
+    "/usr/bin/setupcon",
+    "/usr/bin/sg",
+    "/usr/bin/sg_bg_ctl",
+    "/usr/bin/sg_compare_and_write",
+    "/usr/bin/sg_copy_results",
+    "/usr/bin/sg_dd",
+    "/usr/bin/sg_decode_sense",
+    "/usr/bin/sg_emc_trespass",
+    "/usr/bin/sg_format",
+    "/usr/bin/sg_get_config",
+    "/usr/bin/sg_get_elem_status",
+    "/usr/bin/sg_get_lba_status",
+    "/usr/bin/sg_ident",
+    "/usr/bin/sg_inq",
+    "/usr/bin/sg_logs",
+    "/usr/bin/sg_luns",
+    "/usr/bin/sg_map",
+    "/usr/bin/sg_map26",
+    "/usr/bin/sg_modes",
+    "/usr/bin/sg_opcodes",
+    "/usr/bin/sg_persist",
+    "/usr/bin/sg_prevent",
+    "/usr/bin/sg_raw",
+    "/usr/bin/sg_rbuf",
+    "/usr/bin/sg_rdac",
+    "/usr/bin/sg_read",
+    "/usr/bin/sg_read_attr",
+    "/usr/bin/sg_read_block_limits",
+    "/usr/bin/sg_read_buffer",
+    "/usr/bin/sg_read_long",
+    "/usr/bin/sg_readcap",
+    "/usr/bin/sg_reassign",
+    "/usr/bin/sg_referrals",
+    "/usr/bin/sg_rem_rest_elem",
+    "/usr/bin/sg_rep_density",
+    "/usr/bin/sg_rep_pip",
+    "/usr/bin/sg_rep_zones",
+    "/usr/bin/sg_requests",
+    "/usr/bin/sg_reset",
+    "/usr/bin/sg_reset_wp",
+    "/usr/bin/sg_rmsn",
+    "/usr/bin/sg_rtpg",
+    "/usr/bin/sg_safte",
+    "/usr/bin/sg_sanitize",
+    "/usr/bin/sg_sat_datetime",
+    "/usr/bin/sg_sat_identify",
+    "/usr/bin/sg_sat_phy_event",
+    "/usr/bin/sg_sat_read_gplog",
+    "/usr/bin/sg_sat_set_features",
+    "/usr/bin/sg_scan",
+    "/usr/bin/sg_seek",
+    "/usr/bin/sg_senddiag",
+    "/usr/bin/sg_ses",
+    "/usr/bin/sg_ses_microcode",
+    "/usr/bin/sg_start",
+    "/usr/bin/sg_stpg",
+    "/usr/bin/sg_stream_ctl",
+    "/usr/bin/sg_sync",
+    "/usr/bin/sg_test_rwbuf",
+    "/usr/bin/sg_timestamp",
+    "/usr/bin/sg_turs",
+    "/usr/bin/sg_unmap",
+    "/usr/bin/sg_verify",
+    "/usr/bin/sg_vpd",
+    "/usr/bin/sg_wr_mode",
+    "/usr/bin/sg_write_attr",
+    "/usr/bin/sg_write_buffer",
+    "/usr/bin/sg_write_long",
+    "/usr/bin/sg_write_same",
+    "/usr/bin/sg_write_verify",
+    "/usr/bin/sg_write_x",
+    "/usr/bin/sg_xcopy",
+    "/usr/bin/sg_z_act_query",
+    "/usr/bin/sg_zone",
+    "/usr/bin/sginfo",
+    "/usr/bin/sgm_dd",
+    "/usr/bin/sgp_dd",
+    "/usr/bin/sha3-224sum",
+    "/usr/bin/sha3-256sum",
+    "/usr/bin/sha3-384sum",
+    "/usr/bin/sha3-512sum",
+    "/usr/bin/sha3sum",
+    "/usr/bin/shake128sum",
+    "/usr/bin/shake256sum",
+    "/usr/bin/shasum",
+    "/usr/bin/showconsolefont",
+    "/usr/bin/showkey",
+    "/usr/bin/shuf",
+    "/usr/bin/skill",
+    "/usr/bin/slabtop",
+    "/usr/bin/sleep",
+    "/usr/bin/snap",
+    "/usr/bin/snapctl",
+    "/usr/bin/snapfuse",
+    "/usr/bin/snice",
+    "/usr/bin/soelim",
+    "/usr/bin/sos",
+    "/usr/bin/splain",
+    "/usr/bin/splitfont",
+    "/usr/bin/sqfscat",
+    "/usr/bin/sqfstar",
+    "/usr/bin/ss",
+    "/usr/bin/ssh-add",
+    "/usr/bin/ssh-agent",
+    "/usr/bin/ssh-argv0",
+    "/usr/bin/ssh-copy-id",
+    "/usr/bin/ssh-import-id",
+    "/usr/bin/ssh-import-id-gh",
+    "/usr/bin/ssh-import-id-lp",
+    "/usr/bin/ssh-keyscan",
+    "/usr/bin/static-sh",
+    "/usr/bin/strace-log-merge",
+    "/usr/bin/streamzip",
+    "/usr/bin/stty",
+    "/usr/bin/su-rs",
+    "/usr/bin/sudo-rs",
+    "/usr/bin/sudo.ws",
+    "/usr/bin/sudoedit",
+    "/usr/bin/sudoedit-rs",
+    "/usr/bin/sudoreplay.ws",
+    "/usr/bin/switch_root",
+    "/usr/bin/systemctl",
+    "/usr/bin/systemd-ac-power",
+    "/usr/bin/systemd-analyze",
+    "/usr/bin/systemd-ask-password",
+    "/usr/bin/systemd-cat",
+    "/usr/bin/systemd-cgls",
+    "/usr/bin/systemd-cgtop",
+    "/usr/bin/systemd-confext",
+    "/usr/bin/systemd-creds",
+    "/usr/bin/systemd-cryptenroll",
+    "/usr/bin/systemd-cryptsetup",
+    "/usr/bin/systemd-delta",
+    "/usr/bin/systemd-detect-virt",
+    "/usr/bin/systemd-escape",
+    "/usr/bin/systemd-firstboot",
+    "/usr/bin/systemd-hwdb",
+    "/usr/bin/systemd-id128",
+    "/usr/bin/systemd-inhibit",
+    "/usr/bin/systemd-machine-id-setup",
+    "/usr/bin/systemd-mount",
+    "/usr/bin/systemd-mute-console",
+    "/usr/bin/systemd-notify",
+    "/usr/bin/systemd-path",
+    "/usr/bin/systemd-pty-forward",
+    "/usr/bin/systemd-run",
+    "/usr/bin/systemd-socket-activate",
+    "/usr/bin/systemd-stdio-bridge",
+    "/usr/bin/systemd-sysext",
+    "/usr/bin/systemd-sysusers",
+    "/usr/bin/systemd-tmpfiles",
+    "/usr/bin/systemd-tty-ask-password-agent",
+    "/usr/bin/systemd-umount",
+    "/usr/bin/systemd-vpick",
+    "/usr/bin/tabs",
+    "/usr/bin/tapestat",
+    "/usr/bin/taskset",
+    "/usr/bin/tbl",
+    "/usr/bin/tclsh8.6",
+    "/usr/bin/tcpdump",
+    "/usr/bin/telnet",
+    "/usr/bin/tempfile",
+    "/usr/bin/test",
+    "/usr/bin/tic",
+    "/usr/bin/time",
+    "/usr/bin/timedatectl",
+    "/usr/bin/tkconch3",
+    "/usr/bin/tload",
+    "/usr/bin/tmux",
+    "/usr/bin/tnftp",
+    "/usr/bin/toe",
+    "/usr/bin/top",
+    "/usr/bin/tput",
+    "/usr/bin/tr",
+    "/usr/bin/trace-cmd",
+    "/usr/bin/tracepath",
+    "/usr/bin/trial3",
+    "/usr/bin/troff",
+    "/usr/bin/true",
+    "/usr/bin/tset",
+    "/usr/bin/tty",
+    "/usr/bin/turbostat",
+    "/usr/bin/twist3",
+    "/usr/bin/twistd3",
+    "/usr/bin/tzselect",
+    "/usr/bin/ua",
+    "/usr/bin/ubuntu-advantage",
+    "/usr/bin/ubuntu-bug",
+    "/usr/bin/ubuntu-distro-info",
+    "/usr/bin/ubuntu-security-status",
+    "/usr/bin/ucf",
+    "/usr/bin/ucfq",
+    "/usr/bin/ucfr",
+    "/usr/bin/uclampset",
+    "/usr/bin/udevadm",
+    "/usr/bin/udisksctl",
+    "/usr/bin/ul",
+    "/usr/bin/uname",
+    "/usr/bin/unattended-upgrade",
+    "/usr/bin/unattended-upgrades",
+    "/usr/bin/unicode_start",
+    "/usr/bin/unicode_stop",
+    "/usr/bin/unlzma",
+    "/usr/bin/unmkinitramfs",
+    "/usr/bin/unsquashfs",
+    "/usr/bin/update-alternatives",
+    "/usr/bin/update-mime-database",
+    "/usr/bin/upower",
+    "/usr/bin/uptime",
+    "/usr/bin/usb-devices",
+    "/usr/bin/usbhid-dump",
+    "/usr/bin/usbip",
+    "/usr/bin/usbipd",
+    "/usr/bin/usbreset",
+    "/usr/bin/users",
+    "/usr/bin/uuidgen",
+    "/usr/bin/uuidparse",
+    "/usr/bin/varlinkctl",
+    "/usr/bin/vcs-run",
+    "/usr/bin/vim.basic",
+    "/usr/bin/vim.tiny",
+    "/usr/bin/vimtutor",
+    "/usr/bin/visudo-rs",
+    "/usr/bin/vm-support",
+    "/usr/bin/vmhgfs-fuse",
+    "/usr/bin/vmstat",
+    "/usr/bin/vmtoolsd",
+    "/usr/bin/vmware-alias-import",
+    "/usr/bin/vmware-checkvm",
+    "/usr/bin/vmware-hgfsclient",
+    "/usr/bin/vmware-namespace-cmd",
+    "/usr/bin/vmware-rpctool",
+    "/usr/bin/vmware-toolbox-cmd",
+    "/usr/bin/vmware-vgauth-cmd",
+    "/usr/bin/vmware-vmblock-fuse",
+    "/usr/bin/vmware-xferlogs",
+    "/usr/bin/w",
+    "/usr/bin/waitpid",
+    "/usr/bin/wall",
+    "/usr/bin/watch",
+    "/usr/bin/watchgnupg",
+    "/usr/bin/wcurl",
+    "/usr/bin/wdctl",
+    "/usr/bin/whatis",
+    "/usr/bin/whereis",
+    "/usr/bin/which",
+    "/usr/bin/which.debianutils",
+    "/usr/bin/whiptail",
+    "/usr/bin/who",
+    "/usr/bin/whoami",
+    "/usr/bin/x86_64",
+    "/usr/bin/x86_energy_perf_policy",
+    "/usr/bin/xauth",
+    "/usr/bin/xdg-user-dir",
+    "/usr/bin/xdg-user-dirs-update",
+    "/usr/bin/xsubpp",
+    "/usr/bin/xzcmp",
+    "/usr/bin/xzdiff",
+    "/usr/bin/xzegrep",
+    "/usr/bin/xzfgrep",
+    "/usr/bin/xzless",
+    "/usr/bin/xzmore",
+    "/usr/bin/yes",
+    "/usr/bin/ypdomainname",
+    "/usr/bin/zcmp",
+    "/usr/bin/zdump",
+    "/usr/bin/zegrep",
+    "/usr/bin/zfgrep",
+    "/usr/bin/zforce",
+    "/usr/bin/zipdetails",
+    "/usr/bin/zless",
+    "/usr/bin/zmore",
+    "/usr/bin/znew",
+    "/usr/bin/zstdgrep",
+    "/usr/bin/zstdless",
+    "/usr/bin/zstdmt",
+    "/usr/lib/apparmor/apparmor.systemd",
+    "/usr/lib/apparmor/profile-load",
+    "/usr/lib/apparmor/rc.apparmor.functions",
+    "/usr/lib/apt/apt-extracttemplates",
+    "/usr/lib/apt/apt-helper",
+    "/usr/lib/apt/apt.systemd.daily",
+    "/usr/lib/apt/methods/cdrom",
+    "/usr/lib/apt/methods/copy",
+    "/usr/lib/apt/methods/file",
+    "/usr/lib/apt/methods/gpgv",
+    "/usr/lib/apt/methods/http",
+    "/usr/lib/apt/methods/https",
+    "/usr/lib/apt/methods/mirror",
+    "/usr/lib/apt/methods/mirror+copy",
+    "/usr/lib/apt/methods/mirror+file",
+    "/usr/lib/apt/methods/mirror+http",
+    "/usr/lib/apt/methods/mirror+https",
+    "/usr/lib/apt/methods/rred",
+    "/usr/lib/apt/methods/store",
+    "/usr/lib/apt/planners/apt",
+    "/usr/lib/apt/planners/dump",
+    "/usr/lib/apt/solvers/apt",
+    "/usr/lib/apt/solvers/dump",
+    "/usr/lib/apt/solvers/solver3",
+    "/usr/lib/cargo/bin/coreutils/[",
+    "/usr/lib/cargo/bin/coreutils/arch",
+    "/usr/lib/cargo/bin/coreutils/b2sum",
+    "/usr/lib/cargo/bin/coreutils/b3sum",
+    "/usr/lib/cargo/bin/coreutils/base32",
+    "/usr/lib/cargo/bin/coreutils/base64",
+    "/usr/lib/cargo/bin/coreutils/basename",
+    "/usr/lib/cargo/bin/coreutils/basenc",
+    "/usr/lib/cargo/bin/coreutils/cat",
+    "/usr/lib/cargo/bin/coreutils/chcon",
+    "/usr/lib/cargo/bin/coreutils/chgrp",
+    "/usr/lib/cargo/bin/coreutils/chmod",
+    "/usr/lib/cargo/bin/coreutils/chown",
+    "/usr/lib/cargo/bin/coreutils/chroot",
+    "/usr/lib/cargo/bin/coreutils/cksum",
+    "/usr/lib/cargo/bin/coreutils/comm",
+    "/usr/lib/cargo/bin/coreutils/cp",
+    "/usr/lib/cargo/bin/coreutils/csplit",
+    "/usr/lib/cargo/bin/coreutils/cut",
+    "/usr/lib/cargo/bin/coreutils/date",
+    "/usr/lib/cargo/bin/coreutils/dd",
+    "/usr/lib/cargo/bin/coreutils/df",
+    "/usr/lib/cargo/bin/coreutils/dir",
+    "/usr/lib/cargo/bin/coreutils/dircolors",
+    "/usr/lib/cargo/bin/coreutils/dirname",
+    "/usr/lib/cargo/bin/coreutils/du",
+    "/usr/lib/cargo/bin/coreutils/echo",
+    "/usr/lib/cargo/bin/coreutils/env",
+    "/usr/lib/cargo/bin/coreutils/expand",
+    "/usr/lib/cargo/bin/coreutils/expr",
+    "/usr/lib/cargo/bin/coreutils/factor",
+    "/usr/lib/cargo/bin/coreutils/false",
+    "/usr/lib/cargo/bin/coreutils/fmt",
+    "/usr/lib/cargo/bin/coreutils/fold",
+    "/usr/lib/cargo/bin/coreutils/groups",
+    "/usr/lib/cargo/bin/coreutils/hashsum",
+    "/usr/lib/cargo/bin/coreutils/head",
+    "/usr/lib/cargo/bin/coreutils/hostid",
+    "/usr/lib/cargo/bin/coreutils/id",
+    "/usr/lib/cargo/bin/coreutils/install",
+    "/usr/lib/cargo/bin/coreutils/join",
+    "/usr/lib/cargo/bin/coreutils/link",
+    "/usr/lib/cargo/bin/coreutils/ln",
+    "/usr/lib/cargo/bin/coreutils/logname",
+    "/usr/lib/cargo/bin/coreutils/ls",
+    "/usr/lib/cargo/bin/coreutils/md5sum",
+    "/usr/lib/cargo/bin/coreutils/mkdir",
+    "/usr/lib/cargo/bin/coreutils/mkfifo",
+    "/usr/lib/cargo/bin/coreutils/mknod",
+    "/usr/lib/cargo/bin/coreutils/mktemp",
+    "/usr/lib/cargo/bin/coreutils/mv",
+    "/usr/lib/cargo/bin/coreutils/nice",
+    "/usr/lib/cargo/bin/coreutils/nl",
+    "/usr/lib/cargo/bin/coreutils/nohup",
+    "/usr/lib/cargo/bin/coreutils/nproc",
+    "/usr/lib/cargo/bin/coreutils/numfmt",
+    "/usr/lib/cargo/bin/coreutils/od",
+    "/usr/lib/cargo/bin/coreutils/paste",
+    "/usr/lib/cargo/bin/coreutils/pathchk",
+    "/usr/lib/cargo/bin/coreutils/pinky",
+    "/usr/lib/cargo/bin/coreutils/pr",
+    "/usr/lib/cargo/bin/coreutils/printenv",
+    "/usr/lib/cargo/bin/coreutils/printf",
+    "/usr/lib/cargo/bin/coreutils/ptx",
+    "/usr/lib/cargo/bin/coreutils/pwd",
+    "/usr/lib/cargo/bin/coreutils/readlink",
+    "/usr/lib/cargo/bin/coreutils/realpath",
+    "/usr/lib/cargo/bin/coreutils/relpath",
+    "/usr/lib/cargo/bin/coreutils/rm",
+    "/usr/lib/cargo/bin/coreutils/rmdir",
+    "/usr/lib/cargo/bin/coreutils/runcon",
+    "/usr/lib/cargo/bin/coreutils/seq",
+    "/usr/lib/cargo/bin/coreutils/sha1sum",
+    "/usr/lib/cargo/bin/coreutils/sha224sum",
+    "/usr/lib/cargo/bin/coreutils/sha256sum",
+    "/usr/lib/cargo/bin/coreutils/sha3-224sum",
+    "/usr/lib/cargo/bin/coreutils/sha3-256sum",
+    "/usr/lib/cargo/bin/coreutils/sha3-384sum",
+    "/usr/lib/cargo/bin/coreutils/sha3-512sum",
+    "/usr/lib/cargo/bin/coreutils/sha384sum",
+    "/usr/lib/cargo/bin/coreutils/sha3sum",
+    "/usr/lib/cargo/bin/coreutils/sha512sum",
+    "/usr/lib/cargo/bin/coreutils/shake128sum",
+    "/usr/lib/cargo/bin/coreutils/shake256sum",
+    "/usr/lib/cargo/bin/coreutils/shred",
+    "/usr/lib/cargo/bin/coreutils/shuf",
+    "/usr/lib/cargo/bin/coreutils/sleep",
+    "/usr/lib/cargo/bin/coreutils/sort",
+    "/usr/lib/cargo/bin/coreutils/split",
+    "/usr/lib/cargo/bin/coreutils/stat",
+    "/usr/lib/cargo/bin/coreutils/stdbuf",
+    "/usr/lib/cargo/bin/coreutils/stty",
+    "/usr/lib/cargo/bin/coreutils/sum",
+    "/usr/lib/cargo/bin/coreutils/sync",
+    "/usr/lib/cargo/bin/coreutils/tac",
+    "/usr/lib/cargo/bin/coreutils/tail",
+    "/usr/lib/cargo/bin/coreutils/tee",
+    "/usr/lib/cargo/bin/coreutils/test",
+    "/usr/lib/cargo/bin/coreutils/timeout",
+    "/usr/lib/cargo/bin/coreutils/touch",
+    "/usr/lib/cargo/bin/coreutils/tr",
+    "/usr/lib/cargo/bin/coreutils/true",
+    "/usr/lib/cargo/bin/coreutils/truncate",
+    "/usr/lib/cargo/bin/coreutils/tsort",
+    "/usr/lib/cargo/bin/coreutils/tty",
+    "/usr/lib/cargo/bin/coreutils/uname",
+    "/usr/lib/cargo/bin/coreutils/unexpand",
+    "/usr/lib/cargo/bin/coreutils/uniq",
+    "/usr/lib/cargo/bin/coreutils/unlink",
+    "/usr/lib/cargo/bin/coreutils/users",
+    "/usr/lib/cargo/bin/coreutils/vdir",
+    "/usr/lib/cargo/bin/coreutils/wc",
+    "/usr/lib/cargo/bin/coreutils/who",
+    "/usr/lib/cargo/bin/coreutils/whoami",
+    "/usr/lib/cargo/bin/coreutils/yes",
+    "/usr/lib/cargo/bin/su",
+    "/usr/lib/cargo/bin/sudo",
+    "/usr/lib/cargo/bin/visudo",
+    "/usr/lib/cloud-init/ds-identify",
+    "/usr/lib/cloud-init/hook-hotplug",
+    "/usr/lib/cloud-init/uncloud-init",
+    "/usr/lib/cloud-init/write-ssh-key-fingerprints",
+    "/usr/lib/cnf-update-db",
+    "/usr/lib/command-not-found",
+    "/usr/lib/console-setup/console-setup.sh",
+    "/usr/lib/console-setup/keyboard-setup.sh",
+    "/usr/lib/cryptsetup/askpass",
+    "/usr/lib/cryptsetup/checks/blkid",
+    "/usr/lib/cryptsetup/checks/ext2",
+    "/usr/lib/cryptsetup/checks/swap",
+    "/usr/lib/cryptsetup/checks/un_blkid",
+    "/usr/lib/cryptsetup/checks/xfs",
+    "/usr/lib/cryptsetup/scripts/decrypt_derived",
+    "/usr/lib/cryptsetup/scripts/decrypt_gnupg",
+    "/usr/lib/cryptsetup/scripts/decrypt_gnupg-sc",
+    "/usr/lib/cryptsetup/scripts/decrypt_keyctl",
+    "/usr/lib/cryptsetup/scripts/decrypt_opensc",
+    "/usr/lib/cryptsetup/scripts/decrypt_ssl",
+    "/usr/lib/cryptsetup/scripts/passdev",
+    "/usr/lib/dbus-1.0/dbus-daemon-launch-helper",
+    "/usr/lib/dpkg/methods/apt/install",
+    "/usr/lib/dpkg/methods/apt/setup",
+    "/usr/lib/dpkg/methods/apt/update",
+    "/usr/lib/dracut/dracut-install",
+    "/usr/lib/dracut/modules.d/05dyn-netconf/module-setup.sh",
+    "/usr/lib/dracut/modules.d/50copymods/module-setup.sh",
+    "/usr/lib/dracut/modules.d/50copymods/parse-copymods.sh",
+    "/usr/lib/dracut/modules.d/50overlayroot/module-setup.sh",
+    "/usr/lib/dracut/modules.d/50overlayroot/overlayroot-compat-symlink.sh",
+    "/usr/lib/dracut/modules.d/50overlayroot/parse-overlayroot.sh",
+    "/usr/lib/dracut/modules.d/90bcache/module-setup.sh",
+    "/usr/lib/git-core/git",
+    "/usr/lib/git-core/git-add",
+    "/usr/lib/git-core/git-am",
+    "/usr/lib/git-core/git-annotate",
+    "/usr/lib/git-core/git-apply",
+    "/usr/lib/git-core/git-archive",
+    "/usr/lib/git-core/git-backfill",
+    "/usr/lib/git-core/git-bisect",
+    "/usr/lib/git-core/git-blame",
+    "/usr/lib/git-core/git-branch",
+    "/usr/lib/git-core/git-bugreport",
+    "/usr/lib/git-core/git-bundle",
+    "/usr/lib/git-core/git-cat-file",
+    "/usr/lib/git-core/git-check-attr",
+    "/usr/lib/git-core/git-check-ignore",
+    "/usr/lib/git-core/git-check-mailmap",
+    "/usr/lib/git-core/git-check-ref-format",
+    "/usr/lib/git-core/git-checkout",
+    "/usr/lib/git-core/git-checkout--worker",
+    "/usr/lib/git-core/git-checkout-index",
+    "/usr/lib/git-core/git-cherry",
+    "/usr/lib/git-core/git-cherry-pick",
+    "/usr/lib/git-core/git-clean",
+    "/usr/lib/git-core/git-clone",
+    "/usr/lib/git-core/git-column",
+    "/usr/lib/git-core/git-commit",
+    "/usr/lib/git-core/git-commit-graph",
+    "/usr/lib/git-core/git-commit-tree",
+    "/usr/lib/git-core/git-config",
+    "/usr/lib/git-core/git-count-objects",
+    "/usr/lib/git-core/git-credential",
+    "/usr/lib/git-core/git-credential-cache",
+    "/usr/lib/git-core/git-credential-cache--daemon",
+    "/usr/lib/git-core/git-credential-store",
+    "/usr/lib/git-core/git-daemon",
+    "/usr/lib/git-core/git-describe",
+    "/usr/lib/git-core/git-diagnose",
+    "/usr/lib/git-core/git-diff",
+    "/usr/lib/git-core/git-diff-files",
+    "/usr/lib/git-core/git-diff-index",
+    "/usr/lib/git-core/git-diff-pairs",
+    "/usr/lib/git-core/git-diff-tree",
+    "/usr/lib/git-core/git-difftool",
+    "/usr/lib/git-core/git-difftool--helper",
+    "/usr/lib/git-core/git-fast-export",
+    "/usr/lib/git-core/git-fast-import",
+    "/usr/lib/git-core/git-fetch",
+    "/usr/lib/git-core/git-fetch-pack",
+    "/usr/lib/git-core/git-filter-branch",
+    "/usr/lib/git-core/git-fmt-merge-msg",
+    "/usr/lib/git-core/git-for-each-ref",
+    "/usr/lib/git-core/git-for-each-repo",
+    "/usr/lib/git-core/git-format-patch",
+    "/usr/lib/git-core/git-fsck",
+    "/usr/lib/git-core/git-fsck-objects",
+    "/usr/lib/git-core/git-fsmonitor--daemon",
+    "/usr/lib/git-core/git-gc",
+    "/usr/lib/git-core/git-get-tar-commit-id",
+    "/usr/lib/git-core/git-grep",
+    "/usr/lib/git-core/git-hash-object",
+    "/usr/lib/git-core/git-help",
+    "/usr/lib/git-core/git-hook",
+    "/usr/lib/git-core/git-http-backend",
+    "/usr/lib/git-core/git-http-fetch",
+    "/usr/lib/git-core/git-http-push",
+    "/usr/lib/git-core/git-imap-send",
+    "/usr/lib/git-core/git-index-pack",
+    "/usr/lib/git-core/git-init",
+    "/usr/lib/git-core/git-init-db",
+    "/usr/lib/git-core/git-instaweb",
+    "/usr/lib/git-core/git-interpret-trailers",
+    "/usr/lib/git-core/git-last-modified",
+    "/usr/lib/git-core/git-log",
+    "/usr/lib/git-core/git-ls-files",
+    "/usr/lib/git-core/git-ls-remote",
+    "/usr/lib/git-core/git-ls-tree",
+    "/usr/lib/git-core/git-mailinfo",
+    "/usr/lib/git-core/git-mailsplit",
+    "/usr/lib/git-core/git-maintenance",
+    "/usr/lib/git-core/git-merge",
+    "/usr/lib/git-core/git-merge-base",
+    "/usr/lib/git-core/git-merge-file",
+    "/usr/lib/git-core/git-merge-index",
+    "/usr/lib/git-core/git-merge-octopus",
+    "/usr/lib/git-core/git-merge-one-file",
+    "/usr/lib/git-core/git-merge-ours",
+    "/usr/lib/git-core/git-merge-recursive",
+    "/usr/lib/git-core/git-merge-resolve",
+    "/usr/lib/git-core/git-merge-subtree",
+    "/usr/lib/git-core/git-merge-tree",
+    "/usr/lib/git-core/git-mergetool",
+    "/usr/lib/git-core/git-mktag",
+    "/usr/lib/git-core/git-mktree",
+    "/usr/lib/git-core/git-multi-pack-index",
+    "/usr/lib/git-core/git-mv",
+    "/usr/lib/git-core/git-name-rev",
+    "/usr/lib/git-core/git-notes",
+    "/usr/lib/git-core/git-pack-objects",
+    "/usr/lib/git-core/git-pack-redundant",
+    "/usr/lib/git-core/git-pack-refs",
+    "/usr/lib/git-core/git-patch-id",
+    "/usr/lib/git-core/git-prune",
+    "/usr/lib/git-core/git-prune-packed",
+    "/usr/lib/git-core/git-pull",
+    "/usr/lib/git-core/git-push",
+    "/usr/lib/git-core/git-quiltimport",
+    "/usr/lib/git-core/git-range-diff",
+    "/usr/lib/git-core/git-read-tree",
+    "/usr/lib/git-core/git-rebase",
+    "/usr/lib/git-core/git-receive-pack",
+    "/usr/lib/git-core/git-reflog",
+    "/usr/lib/git-core/git-refs",
+    "/usr/lib/git-core/git-remote",
+    "/usr/lib/git-core/git-remote-ext",
+    "/usr/lib/git-core/git-remote-fd",
+    "/usr/lib/git-core/git-remote-ftp",
+    "/usr/lib/git-core/git-remote-ftps",
+    "/usr/lib/git-core/git-remote-http",
+    "/usr/lib/git-core/git-remote-https",
+    "/usr/lib/git-core/git-repack",
+    "/usr/lib/git-core/git-replace",
+    "/usr/lib/git-core/git-replay",
+    "/usr/lib/git-core/git-repo",
+    "/usr/lib/git-core/git-request-pull",
+    "/usr/lib/git-core/git-rerere",
+    "/usr/lib/git-core/git-reset",
+    "/usr/lib/git-core/git-restore",
+    "/usr/lib/git-core/git-rev-list",
+    "/usr/lib/git-core/git-rev-parse",
+    "/usr/lib/git-core/git-revert",
+    "/usr/lib/git-core/git-rm",
+    "/usr/lib/git-core/git-send-pack",
+    "/usr/lib/git-core/git-sh-i18n--envsubst",
+    "/usr/lib/git-core/git-shell",
+    "/usr/lib/git-core/git-shortlog",
+    "/usr/lib/git-core/git-show",
+    "/usr/lib/git-core/git-show-branch",
+    "/usr/lib/git-core/git-show-index",
+    "/usr/lib/git-core/git-show-ref",
+    "/usr/lib/git-core/git-sparse-checkout",
+    "/usr/lib/git-core/git-stage",
+    "/usr/lib/git-core/git-stash",
+    "/usr/lib/git-core/git-status",
+    "/usr/lib/git-core/git-stripspace",
+    "/usr/lib/git-core/git-submodule",
+    "/usr/lib/git-core/git-submodule--helper",
+    "/usr/lib/git-core/git-subtree",
+    "/usr/lib/git-core/git-switch",
+    "/usr/lib/git-core/git-symbolic-ref",
+    "/usr/lib/git-core/git-tag",
+    "/usr/lib/git-core/git-unpack-file",
+    "/usr/lib/git-core/git-unpack-objects",
+    "/usr/lib/git-core/git-update-index",
+    "/usr/lib/git-core/git-update-ref",
+    "/usr/lib/git-core/git-update-server-info",
+    "/usr/lib/git-core/git-upload-archive",
+    "/usr/lib/git-core/git-upload-pack",
+    "/usr/lib/git-core/git-var",
+    "/usr/lib/git-core/git-verify-commit",
+    "/usr/lib/git-core/git-verify-pack",
+    "/usr/lib/git-core/git-verify-tag",
+    "/usr/lib/git-core/git-version",
+    "/usr/lib/git-core/git-web--browse",
+    "/usr/lib/git-core/git-whatchanged",
+    "/usr/lib/git-core/git-worktree",
+    "/usr/lib/git-core/git-write-tree",
+    "/usr/lib/git-core/scalar",
+    "/usr/lib/gnupg/dirmngr_ldap",
+    "/usr/lib/gnupg/gpg-check-pattern",
+    "/usr/lib/gnupg/gpg-pair-tool",
+    "/usr/lib/gnupg/gpg-preset-passphrase",
+    "/usr/lib/gnupg/gpg-protect-tool",
+    "/usr/lib/gnupg/gpg-wks-client",
+    "/usr/lib/gnupg/keyboxd",
+    "/usr/lib/gnupg2/gpg-preset-passphrase",
+    "/usr/lib/gnupg2/gpg-protect-tool",
+    "/usr/lib/grub/grub-multi-install",
+    "/usr/lib/grub/grub-sort-version",
+    "/usr/lib/grub/i386-pc/grub-bios-setup",
+    "/usr/lib/grub/i386-pc/modinfo.sh",
+    "/usr/lib/grub/x86_64-efi/modinfo.sh",
+    "/usr/lib/init/init-d-script",
+    "/usr/lib/initcpio/install/bcache",
+    "/usr/lib/initramfs-tools/bin/busybox",
+    "/usr/lib/initramfs-tools/bin/gcc_s1-stub",
+    "/usr/lib/initramfs-tools/bin/wait-for-root",
+    "/usr/lib/kernel/install.d/50-depmod.install",
+    "/usr/lib/kernel/install.d/55-initrd.install",
+    "/usr/lib/kernel/install.d/90-loaderentry.install",
+    "/usr/lib/kernel/install.d/90-uki-copy.install",
+    "/usr/lib/klibc-vJ92VccDdUm9RkZ29z4hx5GyxAs.so",
+    "/usr/lib/klibc/bin/cat",
+    "/usr/lib/klibc/bin/chroot",
+    "/usr/lib/klibc/bin/cpio",
+    "/usr/lib/klibc/bin/dd",
+    "/usr/lib/klibc/bin/dmesg",
+    "/usr/lib/klibc/bin/false",
+    "/usr/lib/klibc/bin/fstype",
+    "/usr/lib/klibc/bin/gunzip",
+    "/usr/lib/klibc/bin/gzip",
+    "/usr/lib/klibc/bin/halt",
+    "/usr/lib/klibc/bin/insmod",
+    "/usr/lib/klibc/bin/ipconfig",
+    "/usr/lib/klibc/bin/kill",
+    "/usr/lib/klibc/bin/kinit",
+    "/usr/lib/klibc/bin/ln",
+    "/usr/lib/klibc/bin/losetup",
+    "/usr/lib/klibc/bin/ls",
+    "/usr/lib/klibc/bin/minips",
+    "/usr/lib/klibc/bin/mkdir",
+    "/usr/lib/klibc/bin/mkfifo",
+    "/usr/lib/klibc/bin/mknod",
+    "/usr/lib/klibc/bin/mount",
+    "/usr/lib/klibc/bin/mv",
+    "/usr/lib/klibc/bin/nfsmount",
+    "/usr/lib/klibc/bin/nuke",
+    "/usr/lib/klibc/bin/pivot_root",
+    "/usr/lib/klibc/bin/poweroff",
+    "/usr/lib/klibc/bin/readlink",
+    "/usr/lib/klibc/bin/reboot",
+    "/usr/lib/klibc/bin/resume",
+    "/usr/lib/klibc/bin/run-init",
+    "/usr/lib/klibc/bin/sh",
+    "/usr/lib/klibc/bin/sleep",
+    "/usr/lib/klibc/bin/sync",
+    "/usr/lib/klibc/bin/true",
+    "/usr/lib/klibc/bin/umount",
+    "/usr/lib/klibc/bin/uname",
+    "/usr/lib/klibc/bin/zcat",
+    "/usr/lib/linux-boot-probes/50mounted-tests",
+    "/usr/lib/linux-boot-probes/mounted/40grub",
+    "/usr/lib/linux-boot-probes/mounted/40grub2",
+    "/usr/lib/linux-boot-probes/mounted/50lilo",
+    "/usr/lib/linux-boot-probes/mounted/90fallback",
+    "/usr/lib/linux-tools-7.0.0-42/acpidbg",
+    "/usr/lib/linux-tools-7.0.0-42/cpupower",
+    "/usr/lib/linux-tools-7.0.0-42/intel-speed-select",
+    "/usr/lib/linux-tools-7.0.0-42/rtla",
+    "/usr/lib/linux-tools-7.0.0-42/turbostat",
+    "/usr/lib/linux-tools-7.0.0-42/usbip",
+    "/usr/lib/linux-tools-7.0.0-42/usbipd",
+    "/usr/lib/linux-tools-7.0.0-42/x86_energy_perf_policy",
+    "/usr/lib/needrestart/apt-pinvoke",
+    "/usr/lib/needrestart/dpkg-status",
+    "/usr/lib/needrestart/iucode-scan-versions",
+    "/usr/lib/needrestart/vmlinuz-get-version",
+    "/usr/lib/open-iscsi/activate-storage.sh",
+    "/usr/lib/open-iscsi/logout-all.sh",
+    "/usr/lib/open-iscsi/net-interface-handler",
+    "/usr/lib/open-iscsi/startup-checks.sh",
+    "/usr/lib/open-iscsi/umountiscsi.sh",
+    "/usr/lib/openssh/sftp-server",
+    "/usr/lib/openssh/ssh-keysign",
+    "/usr/lib/openssh/ssh-pkcs11-helper",
+    "/usr/lib/openssh/ssh-session-cleanup",
+    "/usr/lib/openssh/ssh-sk-helper",
+    "/usr/lib/openssh/sshd-auth",
+    "/usr/lib/openssh/sshd-session",
+    "/usr/lib/os-probes/50mounted-tests",
+    "/usr/lib/os-probes/init/10filesystems",
+    "/usr/lib/os-probes/mounted/05efi",
+    "/usr/lib/os-probes/mounted/10freedos",
+    "/usr/lib/os-probes/mounted/10qnx",
+    "/usr/lib/os-probes/mounted/20macosx",
+    "/usr/lib/os-probes/mounted/20microsoft",
+    "/usr/lib/os-probes/mounted/30utility",
+    "/usr/lib/os-probes/mounted/40lsb",
+    "/usr/lib/os-probes/mounted/70hurd",
+    "/usr/lib/os-probes/mounted/80minix",
+    "/usr/lib/os-probes/mounted/83haiku",
+    "/usr/lib/os-probes/mounted/90linux-distro",
+    "/usr/lib/os-probes/mounted/90solaris",
+    "/usr/lib/os-probes/mounted/efi/10elilo",
+    "/usr/lib/os-probes/mounted/efi/20microsoft",
+    "/usr/lib/pm-utils/power.d/95hdparm-apm",
+    "/usr/lib/pm-utils/sleep.d/000record-status",
+    "/usr/lib/pm-utils/sleep.d/95hdparm-apm",
+    "/usr/lib/policykit-1/polkit-agent-helper-1",
+    "/usr/lib/polkit-1/polkit-agent-helper-1",
+    "/usr/lib/polkit-1/polkitd",
+    "/usr/lib/python3.14/encodings/rot_13.py",
+    "/usr/lib/python3.14/test/regrtest.py",
+    "/usr/lib/python3.14/test/support/smtpd.py",
+    "/usr/lib/python3/dist-packages/debian/doc-debtags",
+    "/usr/lib/python3/dist-packages/twisted/mail/test/pop3testserver.py",
+    "/usr/lib/python3/dist-packages/twisted/trial/test/scripttest.py",
+    "/usr/lib/rsyslog/reload-apparmor-profile",
+    "/usr/lib/rsyslog/rsyslog-rotate",
+    "/usr/lib/sftp-server",
+    "/usr/lib/shim/is-not-revoked",
+    "/usr/lib/snapd/snap-bootstrap",
+    "/usr/lib/snapd/snap-confine",
+    "/usr/lib/snapd/snap-device-helper",
+    "/usr/lib/snapd/snap-discard-ns",
+    "/usr/lib/snapd/snap-exec",
+    "/usr/lib/snapd/snap-failure",
+    "/usr/lib/snapd/snap-fde-keymgr",
+    "/usr/lib/snapd/snap-gdbserver-shim",
+    "/usr/lib/snapd/snap-gpio-helper",
+    "/usr/lib/snapd/snap-mgmt",
+    "/usr/lib/snapd/snap-preseed",
+    "/usr/lib/snapd/snap-recovery-chooser",
+    "/usr/lib/snapd/snap-repair",
+    "/usr/lib/snapd/snap-seccomp",
+    "/usr/lib/snapd/snap-strace-shim",
+    "/usr/lib/snapd/snap-update-ns",
+    "/usr/lib/snapd/snapctl",
+    "/usr/lib/snapd/snapd",
+    "/usr/lib/snapd/snapd-apparmor",
+    "/usr/lib/snapd/snapd.core-fixup.sh",
+    "/usr/lib/snapd/snapd.run-from-snap",
+    "/usr/lib/software-properties/software-properties-dbus",
+    "/usr/lib/ssl/misc/CA.pl",
+    "/usr/lib/ssl/misc/tsget",
+    "/usr/lib/ssl/misc/tsget.pl",
+    "/usr/lib/systemd/lxd-agent-setup",
+    "/usr/lib/systemd/system-environment-generators/snapd-env-generator",
+    "/usr/lib/systemd/system-generators/cloud-init-generator",
+    "/usr/lib/systemd/system-generators/lxd-agent-generator",
+    "/usr/lib/systemd/system-generators/netplan",
+    "/usr/lib/systemd/system-generators/open-vm-tools-apparmor-generator",
+    "/usr/lib/systemd/system-generators/snapd-generator",
+    "/usr/lib/systemd/system-generators/sshd-socket-generator",
+    "/usr/lib/systemd/system-generators/systemd-cryptsetup-generator",
+    "/usr/lib/systemd/system-generators/systemd-debug-generator",
+    "/usr/lib/systemd/system-generators/systemd-factory-reset-generator",
+    "/usr/lib/systemd/system-generators/systemd-fstab-generator",
+    "/usr/lib/systemd/system-generators/systemd-getty-generator",
+    "/usr/lib/systemd/system-generators/systemd-gpt-auto-generator",
+    "/usr/lib/systemd/system-generators/systemd-hibernate-resume-generator",
+    "/usr/lib/systemd/system-generators/systemd-integritysetup-generator",
+    "/usr/lib/systemd/system-generators/systemd-rc-local-generator",
+    "/usr/lib/systemd/system-generators/systemd-run-generator",
+    "/usr/lib/systemd/system-generators/systemd-ssh-generator",
+    "/usr/lib/systemd/system-generators/systemd-system-update-generator",
+    "/usr/lib/systemd/system-generators/systemd-sysv-generator",
+    "/usr/lib/systemd/system-generators/systemd-tpm2-generator",
+    "/usr/lib/systemd/system-generators/systemd-veritysetup-generator",
+    "/usr/lib/systemd/system-shutdown/fwupd.shutdown",
+    "/usr/lib/systemd/system-shutdown/mdadm.shutdown",
+    "/usr/lib/systemd/system-sleep/hdparm",
+    "/usr/lib/systemd/system-sleep/sysstat.sleep",
+    "/usr/lib/systemd/system-sleep/unattended-upgrades",
+    "/usr/lib/systemd/systemd",
+    "/usr/lib/systemd/systemd-backlight",
+    "/usr/lib/systemd/systemd-battery-check",
+    "/usr/lib/systemd/systemd-binfmt",
+    "/usr/lib/systemd/systemd-boot-check-no-failures",
+    "/usr/lib/systemd/systemd-bsod",
+    "/usr/lib/systemd/systemd-cryptsetup",
+    "/usr/lib/systemd/systemd-executor",
+    "/usr/lib/systemd/systemd-factory-reset",
+    "/usr/lib/systemd/systemd-fsck",
+    "/usr/lib/systemd/systemd-growfs",
+    "/usr/lib/systemd/systemd-hibernate-resume",
+    "/usr/lib/systemd/systemd-hostnamed",
+    "/usr/lib/systemd/systemd-integritysetup",
+    "/usr/lib/systemd/systemd-journald",
+    "/usr/lib/systemd/systemd-localed",
+    "/usr/lib/systemd/systemd-logind",
+    "/usr/lib/systemd/systemd-makefs",
+    "/usr/lib/systemd/systemd-measure",
+    "/usr/lib/systemd/systemd-modules-load",
+    "/usr/lib/systemd/systemd-network-generator",
+    "/usr/lib/systemd/systemd-networkd",
+    "/usr/lib/systemd/systemd-networkd-wait-online",
+    "/usr/lib/systemd/systemd-pcrextend",
+    "/usr/lib/systemd/systemd-pcrlock",
+    "/usr/lib/systemd/systemd-pstore",
+    "/usr/lib/systemd/systemd-quotacheck",
+    "/usr/lib/systemd/systemd-random-seed",
+    "/usr/lib/systemd/systemd-remount-fs",
+    "/usr/lib/systemd/systemd-reply-password",
+    "/usr/lib/systemd/systemd-resolved",
+    "/usr/lib/systemd/systemd-rfkill",
+    "/usr/lib/systemd/systemd-shutdown",
+    "/usr/lib/systemd/systemd-sleep",
+    "/usr/lib/systemd/systemd-socket-proxyd",
+    "/usr/lib/systemd/systemd-ssh-issue",
+    "/usr/lib/systemd/systemd-ssh-proxy",
+    "/usr/lib/systemd/systemd-storagetm",
+    "/usr/lib/systemd/systemd-sulogin-shell",
+    "/usr/lib/systemd/systemd-sysctl",
+    "/usr/lib/systemd/systemd-sysroot-fstab-check",
+    "/usr/lib/systemd/systemd-sysv-install",
+    "/usr/lib/systemd/systemd-time-wait-sync",
+    "/usr/lib/systemd/systemd-timedated",
+    "/usr/lib/systemd/systemd-timesyncd",
+    "/usr/lib/systemd/systemd-tpm2-clear",
+    "/usr/lib/systemd/systemd-tpm2-setup",
+    "/usr/lib/systemd/systemd-udevd",
+    "/usr/lib/systemd/systemd-update-done",
+    "/usr/lib/systemd/systemd-user-runtime-dir",
+    "/usr/lib/systemd/systemd-user-sessions",
+    "/usr/lib/systemd/systemd-validatefs",
+    "/usr/lib/systemd/systemd-veritysetup",
+    "/usr/lib/systemd/systemd-volatile-root",
+    "/usr/lib/systemd/systemd-xdg-autostart-condition",
+    "/usr/lib/systemd/user-environment-generators/30-systemd-environment-d-generator",
+    "/usr/lib/systemd/user-generators/systemd-xdg-autostart-generator",
+    "/usr/lib/ubuntu-advantage/apt-esm-json-hook",
+    "/usr/lib/ubuntu-advantage/cloud-id-shim.sh",
+    "/usr/lib/ubuntu-advantage/convert_list_to_deb822.py",
+    "/usr/lib/ubuntu-advantage/esm_cache.py",
+    "/usr/lib/ubuntu-advantage/postinst-migrations.sh",
+    "/usr/lib/ubuntu-advantage/upgrade_lts_contract.py",
+    "/usr/lib/ubuntu-release-upgrader/check-new-release",
+    "/usr/lib/ubuntu-release-upgrader/do-partial-upgrade",
+    "/usr/lib/ubuntu-release-upgrader/release-upgrade-motd",
+    "/usr/lib/udev/ata_id",
+    "/usr/lib/udev/bcache-export-cached",
+    "/usr/lib/udev/bcache-register",
+    "/usr/lib/udev/cdrom_id",
+    "/usr/lib/udev/dmi_memory_id",
+    "/usr/lib/udev/fido_id",
+    "/usr/lib/udev/hdparm",
+    "/usr/lib/udev/iocost",
+    "/usr/lib/udev/kpartx_id",
+    "/usr/lib/udev/mtd_probe",
+    "/usr/lib/udev/probe-bcache",
+    "/usr/lib/udev/scsi_id",
+    "/usr/lib/udev/snappy-app-dev",
+    "/usr/lib/udev/usb_modeswitch",
+    "/usr/lib/udev/v4l_id",
+    "/usr/lib/udisks2/udisks2-inhibit",
+    "/usr/lib/ufw/ufw-init",
+    "/usr/lib/ufw/ufw-init-functions",
+    "/usr/lib/update-notifier/apt-cdrom-check",
+    "/usr/lib/update-notifier/apt-check",
+    "/usr/lib/update-notifier/apt_check.py",
+    "/usr/lib/update-notifier/backend_helper.py",
+    "/usr/lib/update-notifier/cddistupgrader",
+    "/usr/lib/update-notifier/package-data-downloader",
+    "/usr/lib/update-notifier/package-system-locked",
+    "/usr/lib/update-notifier/update-motd-fsck-at-reboot",
+    "/usr/lib/update-notifier/update-motd-hwe-eol",
+    "/usr/lib/update-notifier/update-motd-reboot-required",
+    "/usr/lib/update-notifier/update-motd-updates-available",
+    "/usr/lib/x86_64-linux-gnu/glib-2.0/gio-launch-desktop",
+    "/usr/lib/x86_64-linux-gnu/glib-2.0/gio-querymodules",
+    "/usr/lib/x86_64-linux-gnu/glib-2.0/glib-compile-schemas",
+    "/usr/lib/x86_64-linux-gnu/gstreamer1.0/gstreamer-1.0/gst-plugin-scanner",
+    "/usr/lib/x86_64-linux-gnu/gstreamer1.0/gstreamer-1.0/gst-ptp-helper",
+    "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+    "/usr/lib/x86_64-linux-gnu/libc.so.6",
+    "/usr/lib64/ld-linux-x86-64.so.2",
+    "/usr/libexec/awk/grcat",
+    "/usr/libexec/awk/pwcat",
+    "/usr/libexec/boltd",
+    "/usr/libexec/coreutils/libstdbuf.so",
+    "/usr/libexec/dhcpcd-hooks/01-test",
+    "/usr/libexec/dhcpcd-hooks/20-resolv.conf",
+    "/usr/libexec/dhcpcd-hooks/30-hostname",
+    "/usr/libexec/dhcpcd-hooks/50-timesyncd.conf",
+    "/usr/libexec/dhcpcd-run-hooks",
+    "/usr/libexec/dpkg/dpkg-db-backup",
+    "/usr/libexec/dpkg/dpkg-db-keeper",
+    "/usr/libexec/e2fsprogs/e2scrub_all_cron",
+    "/usr/libexec/e2fsprogs/e2scrub_fail",
+    "/usr/libexec/fwupd/efi/fwupdx64.efi.signed",
+    "/usr/libexec/fwupd/efi/version",
+    "/usr/libexec/fwupd/fwupd",
+    "/usr/libexec/fwupd/fwupd-detect-cet",
+    "/usr/libexec/libselinux/selinux_compile_fcontexts",
+    "/usr/libexec/lvresize_fs_helper",
+    "/usr/libexec/man-db/globbing",
+    "/usr/libexec/man-db/manconv",
+    "/usr/libexec/man-db/zsoelim",
+    "/usr/libexec/mbim-proxy",
+    "/usr/libexec/netplan/configure",
+    "/usr/libexec/netplan/generate",
+    "/usr/libexec/netplan/netplan-dbus",
+    "/usr/libexec/packagekit-direct",
+    "/usr/libexec/packagekitd",
+    "/usr/libexec/pk-debconf-helper",
+    "/usr/libexec/pk-offline-update",
+    "/usr/libexec/plymouth/plymouth-generate-initrd",
+    "/usr/libexec/plymouth/plymouth-populate-initrd",
+    "/usr/libexec/plymouth/plymouth-update-initrd",
+    "/usr/libexec/plymouth/plymouthd-fd-escrow",
+    "/usr/libexec/polkit-agent-helper-1",
+    "/usr/libexec/qmi-proxy",
+    "/usr/libexec/sudo/sesh",
+    "/usr/libexec/sysstat/sa1",
+    "/usr/libexec/sysstat/sa2",
+    "/usr/libexec/sysstat/sadc",
+    "/usr/libexec/udisks2/udisks2-inhibit",
+    "/usr/libexec/udisks2/udisksd",
+    "/usr/libexec/upowerd",
+    "/usr/libexec/xfsprogs/xfs_scrub_fail",
+    "/usr/sbin/ModemManager",
+    "/usr/sbin/aa-load",
+    "/usr/sbin/aa-remove-unknown",
+    "/usr/sbin/aa-status",
+    "/usr/sbin/aa-teardown",
+    "/usr/sbin/accessdb",
+    "/usr/sbin/add-shell",
+    "/usr/sbin/addgnupghome",
+    "/usr/sbin/addgroup",
+    "/usr/sbin/adduser",
+    "/usr/sbin/agetty",
+    "/usr/sbin/apparmor_parser",
+    "/usr/sbin/apparmor_status",
+    "/usr/sbin/applygnupgdefaults",
+    "/usr/sbin/argdist-bpfcc",
+    "/usr/sbin/arpd",
+    "/usr/sbin/arptables",
+    "/usr/sbin/arptables-nft",
+    "/usr/sbin/arptables-nft-restore",
+    "/usr/sbin/arptables-nft-save",
+    "/usr/sbin/arptables-restore",
+    "/usr/sbin/arptables-save",
+    "/usr/sbin/arptables-translate",
+    "/usr/sbin/badblocks",
+    "/usr/sbin/bashreadline-bpfcc",
+    "/usr/sbin/bashreadline.bt",
+    "/usr/sbin/bcache-super-show",
+    "/usr/sbin/bindsnoop-bpfcc",
+    "/usr/sbin/biolatency-bpfcc",
+    "/usr/sbin/biolatency-kp.bt",
+    "/usr/sbin/biolatency.bt",
+    "/usr/sbin/biolatpcts-bpfcc",
+    "/usr/sbin/biopattern-bpfcc",
+    "/usr/sbin/biosdecode",
+    "/usr/sbin/biosnoop-bpfcc",
+    "/usr/sbin/biosnoop.bt",
+    "/usr/sbin/biostacks.bt",
+    "/usr/sbin/biotop-bpfcc",
+    "/usr/sbin/bitesize-bpfcc",
+    "/usr/sbin/bitesize.bt",
+    "/usr/sbin/blkdeactivate",
+    "/usr/sbin/blkdiscard",
+    "/usr/sbin/blkpr",
+    "/usr/sbin/blockdev",
+    "/usr/sbin/bpflist-bpfcc",
+    "/usr/sbin/bpftool",
+    "/usr/sbin/bridge",
+    "/usr/sbin/btrfsdist-bpfcc",
+    "/usr/sbin/btrfsslower-bpfcc",
+    "/usr/sbin/cache_check",
+    "/usr/sbin/cache_dump",
+    "/usr/sbin/cache_metadata_size",
+    "/usr/sbin/cache_repair",
+    "/usr/sbin/cache_restore",
+    "/usr/sbin/cache_writeback",
+    "/usr/sbin/cachestat-bpfcc",
+    "/usr/sbin/cachetop-bpfcc",
+    "/usr/sbin/capable-bpfcc",
+    "/usr/sbin/capable.bt",
+    "/usr/sbin/capsh",
+    "/usr/sbin/cfdisk",
+    "/usr/sbin/cgdisk",
+    "/usr/sbin/chgpasswd",
+    "/usr/sbin/chpasswd",
+    "/usr/sbin/cobjnew-bpfcc",
+    "/usr/sbin/compactsnoop-bpfcc",
+    "/usr/sbin/cpudist-bpfcc",
+    "/usr/sbin/cpuunclaimed-bpfcc",
+    "/usr/sbin/cpuwalk.bt",
+    "/usr/sbin/criticalstat-bpfcc",
+    "/usr/sbin/cron",
+    "/usr/sbin/cryptdisks_start",
+    "/usr/sbin/cryptdisks_stop",
+    "/usr/sbin/cryptsetup",
+    "/usr/sbin/ctrlaltdel",
+    "/usr/sbin/dbslower-bpfcc",
+    "/usr/sbin/dbstat-bpfcc",
+    "/usr/sbin/dcb",
+    "/usr/sbin/dcsnoop-bpfcc",
+    "/usr/sbin/dcsnoop.bt",
+    "/usr/sbin/dcstat-bpfcc",
+    "/usr/sbin/deadlock-bpfcc",
+    "/usr/sbin/delgroup",
+    "/usr/sbin/deluser",
+    "/usr/sbin/depmod",
+    "/usr/sbin/devlink",
+    "/usr/sbin/dhcpcd",
+    "/usr/sbin/dirtop-bpfcc",
+    "/usr/sbin/dmeventd",
+    "/usr/sbin/dmidecode",
+    "/usr/sbin/dmsetup",
+    "/usr/sbin/dmstats",
+    "/usr/sbin/dosfsck",
+    "/usr/sbin/dosfslabel",
+    "/usr/sbin/dpkg-preconfigure",
+    "/usr/sbin/dpkg-reconfigure",
+    "/usr/sbin/dpll",
+    "/usr/sbin/drsnoop-bpfcc",
+    "/usr/sbin/dump.exfat",
+    "/usr/sbin/dumpe2fs",
+    "/usr/sbin/e2freefrag",
+    "/usr/sbin/e2fsck",
+    "/usr/sbin/e2image",
+    "/usr/sbin/e2label",
+    "/usr/sbin/e2mmpstatus",
+    "/usr/sbin/e2scrub",
+    "/usr/sbin/e2scrub_all",
+    "/usr/sbin/e2undo",
+    "/usr/sbin/e4crypt",
+    "/usr/sbin/e4defrag",
+    "/usr/sbin/ebtables",
+    "/usr/sbin/ebtables-nft",
+    "/usr/sbin/ebtables-nft-restore",
+    "/usr/sbin/ebtables-nft-save",
+    "/usr/sbin/ebtables-restore",
+    "/usr/sbin/ebtables-save",
+    "/usr/sbin/ebtables-translate",
+    "/usr/sbin/era_check",
+    "/usr/sbin/era_dump",
+    "/usr/sbin/era_invalidate",
+    "/usr/sbin/era_restore",
+    "/usr/sbin/ethtool",
+    "/usr/sbin/execsnoop-bpfcc",
+    "/usr/sbin/execsnoop.bt",
+    "/usr/sbin/exfat2img",
+    "/usr/sbin/exfatlabel",
+    "/usr/sbin/exitsnoop-bpfcc",
+    "/usr/sbin/ext4dist-bpfcc",
+    "/usr/sbin/ext4slower-bpfcc",
+    "/usr/sbin/f2fsslower-bpfcc",
+    "/usr/sbin/faillock",
+    "/usr/sbin/fatlabel",
+    "/usr/sbin/fdisk",
+    "/usr/sbin/filegone-bpfcc",
+    "/usr/sbin/filelife-bpfcc",
+    "/usr/sbin/fileslower-bpfcc",
+    "/usr/sbin/filetop-bpfcc",
+    "/usr/sbin/findfs",
+    "/usr/sbin/fixparts",
+    "/usr/sbin/fsadm",
+    "/usr/sbin/fsck.btrfs",
+    "/usr/sbin/fsck.cramfs",
+    "/usr/sbin/fsck.exfat",
+    "/usr/sbin/fsck.ext2",
+    "/usr/sbin/fsck.ext3",
+    "/usr/sbin/fsck.ext4",
+    "/usr/sbin/fsck.fat",
+    "/usr/sbin/fsck.minix",
+    "/usr/sbin/fsck.msdos",
+    "/usr/sbin/fsck.vfat",
+    "/usr/sbin/fsck.xfs",
+    "/usr/sbin/fsfreeze",
+    "/usr/sbin/fstab-decode",
+    "/usr/sbin/fstrim",
+    "/usr/sbin/funccount-bpfcc",
+    "/usr/sbin/funcinterval-bpfcc",
+    "/usr/sbin/funclatency-bpfcc",
+    "/usr/sbin/funcslower-bpfcc",
+    "/usr/sbin/gdisk",
+    "/usr/sbin/genl",
+    "/usr/sbin/gethostlatency-bpfcc",
+    "/usr/sbin/gethostlatency.bt",
+    "/usr/sbin/getpcaps",
+    "/usr/sbin/getty",
+    "/usr/sbin/gnuchroot",
+    "/usr/sbin/groupadd",
+    "/usr/sbin/groupdel",
+    "/usr/sbin/groupmod",
+    "/usr/sbin/grpck",
+    "/usr/sbin/grpconv",
+    "/usr/sbin/grpunconv",
+    "/usr/sbin/grub-bios-setup",
+    "/usr/sbin/grub-install",
+    "/usr/sbin/grub-macbless",
+    "/usr/sbin/grub-mkconfig",
+    "/usr/sbin/grub-mkdevicemap",
+    "/usr/sbin/grub-probe",
+    "/usr/sbin/grub-reboot",
+    "/usr/sbin/grub-set-default",
+    "/usr/sbin/halt",
+    "/usr/sbin/hardirqs-bpfcc",
+    "/usr/sbin/hdparm",
+    "/usr/sbin/hwclock",
+    "/usr/sbin/iconvconfig",
+    "/usr/sbin/init",
+    "/usr/sbin/inject-bpfcc",
+    "/usr/sbin/insmod",
+    "/usr/sbin/install-sgmlcatalog",
+    "/usr/sbin/installkernel",
+    "/usr/sbin/integritysetup",
+    "/usr/sbin/invoke-rc.d",
+    "/usr/sbin/ip",
+    "/usr/sbin/ip6tables",
+    "/usr/sbin/ip6tables-apply",
+    "/usr/sbin/ip6tables-legacy",
+    "/usr/sbin/ip6tables-legacy-restore",
+    "/usr/sbin/ip6tables-legacy-save",
+    "/usr/sbin/ip6tables-nft",
+    "/usr/sbin/ip6tables-nft-restore",
+    "/usr/sbin/ip6tables-nft-save",
+    "/usr/sbin/ip6tables-restore",
+    "/usr/sbin/ip6tables-restore-translate",
+    "/usr/sbin/ip6tables-save",
+    "/usr/sbin/ip6tables-translate",
+    "/usr/sbin/iptables",
+    "/usr/sbin/iptables-apply",
+    "/usr/sbin/iptables-legacy",
+    "/usr/sbin/iptables-legacy-restore",
+    "/usr/sbin/iptables-legacy-save",
+    "/usr/sbin/iptables-nft",
+    "/usr/sbin/iptables-nft-restore",
+    "/usr/sbin/iptables-nft-save",
+    "/usr/sbin/iptables-restore",
+    "/usr/sbin/iptables-restore-translate",
+    "/usr/sbin/iptables-save",
+    "/usr/sbin/iptables-translate",
+    "/usr/sbin/iscsi-iname",
+    "/usr/sbin/iscsi_discovery",
+    "/usr/sbin/iscsiadm",
+    "/usr/sbin/iscsid",
+    "/usr/sbin/iscsistart",
+    "/usr/sbin/iucode-tool",
+    "/usr/sbin/iucode_tool",
+    "/usr/sbin/javacalls-bpfcc",
+    "/usr/sbin/javaflow-bpfcc",
+    "/usr/sbin/javagc-bpfcc",
+    "/usr/sbin/javaobjnew-bpfcc",
+    "/usr/sbin/javastat-bpfcc",
+    "/usr/sbin/javathreads-bpfcc",
+    "/usr/sbin/kbdrate",
+    "/usr/sbin/killall5",
+    "/usr/sbin/killsnoop-bpfcc",
+    "/usr/sbin/killsnoop.bt",
+    "/usr/sbin/klockstat-bpfcc",
+    "/usr/sbin/kpartx",
+    "/usr/sbin/kvmexit-bpfcc",
+    "/usr/sbin/ldconfig",
+    "/usr/sbin/llcstat-bpfcc",
+    "/usr/sbin/loads.bt",
+    "/usr/sbin/locale-gen",
+    "/usr/sbin/logrotate",
+    "/usr/sbin/logsave",
+    "/usr/sbin/losetup",
+    "/usr/sbin/lsmod",
+    "/usr/sbin/luksformat",
+    "/usr/sbin/lvchange",
+    "/usr/sbin/lvconvert",
+    "/usr/sbin/lvcreate",
+    "/usr/sbin/lvdisplay",
+    "/usr/sbin/lvextend",
+    "/usr/sbin/lvm",
+    "/usr/sbin/lvmconfig",
+    "/usr/sbin/lvmdiskscan",
+    "/usr/sbin/lvmdump",
+    "/usr/sbin/lvmpolld",
+    "/usr/sbin/lvmsadc",
+    "/usr/sbin/lvmsar",
+    "/usr/sbin/lvreduce",
+    "/usr/sbin/lvremove",
+    "/usr/sbin/lvrename",
+    "/usr/sbin/lvresize",
+    "/usr/sbin/lvs",
+    "/usr/sbin/lvscan",
+    "/usr/sbin/lxc",
+    "/usr/sbin/lxd",
+    "/usr/sbin/make-bcache",
+    "/usr/sbin/mdadm",
+    "/usr/sbin/mdflush-bpfcc",
+    "/usr/sbin/mdflush.bt",
+    "/usr/sbin/mdmon",
+    "/usr/sbin/memleak-bpfcc",
+    "/usr/sbin/mkdosfs",
+    "/usr/sbin/mke2fs",
+    "/usr/sbin/mkfs",
+    "/usr/sbin/mkfs.bfs",
+    "/usr/sbin/mkfs.btrfs",
+    "/usr/sbin/mkfs.cramfs",
+    "/usr/sbin/mkfs.exfat",
+    "/usr/sbin/mkfs.ext2",
+    "/usr/sbin/mkfs.ext3",
+    "/usr/sbin/mkfs.ext4",
+    "/usr/sbin/mkfs.fat",
+    "/usr/sbin/mkfs.minix",
+    "/usr/sbin/mkfs.msdos",
+    "/usr/sbin/mkfs.ntfs",
+    "/usr/sbin/mkfs.vfat",
+    "/usr/sbin/mkfs.xfs",
+    "/usr/sbin/mkhomedir_helper",
+    "/usr/sbin/mkinitramfs",
+    "/usr/sbin/mklost+found",
+    "/usr/sbin/mkntfs",
+    "/usr/sbin/mkswap",
+    "/usr/sbin/modinfo",
+    "/usr/sbin/modprobe",
+    "/usr/sbin/mount.fuse",
+    "/usr/sbin/mount.fuse3",
+    "/usr/sbin/mount.lowntfs-3g",
+    "/usr/sbin/mount.ntfs",
+    "/usr/sbin/mount.ntfs-3g",
+    "/usr/sbin/mountsnoop-bpfcc",
+    "/usr/sbin/mpathpersist",
+    "/usr/sbin/mptcpify-bpfcc",
+    "/usr/sbin/multipath",
+    "/usr/sbin/multipathc",
+    "/usr/sbin/multipathd",
+    "/usr/sbin/mysqld_qslower-bpfcc",
+    "/usr/sbin/naptime.bt",
+    "/usr/sbin/needrestart",
+    "/usr/sbin/netplan",
+    "/usr/sbin/netqtop-bpfcc",
+    "/usr/sbin/newusers",
+    "/usr/sbin/nfnl_osf",
+    "/usr/sbin/nfsdist-bpfcc",
+    "/usr/sbin/nfsslower-bpfcc",
+    "/usr/sbin/nft",
+    "/usr/sbin/nodegc-bpfcc",
+    "/usr/sbin/nodestat-bpfcc",
+    "/usr/sbin/nologin",
+    "/usr/sbin/ntfsclone",
+    "/usr/sbin/ntfscp",
+    "/usr/sbin/ntfslabel",
+    "/usr/sbin/ntfsresize",
+    "/usr/sbin/ntfsundelete",
+    "/usr/sbin/numasched-bpfcc",
+    "/usr/sbin/offcputime-bpfcc",
+    "/usr/sbin/offwaketime-bpfcc",
+    "/usr/sbin/on_ac_power",
+    "/usr/sbin/oomkill-bpfcc",
+    "/usr/sbin/oomkill.bt",
+    "/usr/sbin/opensnoop-bpfcc",
+    "/usr/sbin/opensnoop.bt",
+    "/usr/sbin/overlayroot-chroot",
+    "/usr/sbin/ownership",
+    "/usr/sbin/pam-auth-update",
+    "/usr/sbin/pam_extrausers_chkpwd",
+    "/usr/sbin/pam_extrausers_update",
+    "/usr/sbin/pam_getenv",
+    "/usr/sbin/pam_namespace_helper",
+    "/usr/sbin/pam_timestamp_check",
+    "/usr/sbin/parted",
+    "/usr/sbin/partprobe",
+    "/usr/sbin/pdata_tools",
+    "/usr/sbin/perlcalls-bpfcc",
+    "/usr/sbin/perlflow-bpfcc",
+    "/usr/sbin/perlstat-bpfcc",
+    "/usr/sbin/phpcalls-bpfcc",
+    "/usr/sbin/phpflow-bpfcc",
+    "/usr/sbin/phpstat-bpfcc",
+    "/usr/sbin/pidpersec-bpfcc",
+    "/usr/sbin/pidpersec.bt",
+    "/usr/sbin/plymouthd",
+    "/usr/sbin/poweroff",
+    "/usr/sbin/ppchcalls-bpfcc",
+    "/usr/sbin/profile-bpfcc",
+    "/usr/sbin/pvchange",
+    "/usr/sbin/pvck",
+    "/usr/sbin/pvcreate",
+    "/usr/sbin/pvdisplay",
+    "/usr/sbin/pvmove",
+    "/usr/sbin/pvremove",
+    "/usr/sbin/pvresize",
+    "/usr/sbin/pvs",
+    "/usr/sbin/pvscan",
+    "/usr/sbin/pwck",
+    "/usr/sbin/pwconv",
+    "/usr/sbin/pwhistory_helper",
+    "/usr/sbin/pwunconv",
+    "/usr/sbin/pythoncalls-bpfcc",
+    "/usr/sbin/pythonflow-bpfcc",
+    "/usr/sbin/pythongc-bpfcc",
+    "/usr/sbin/pythonstat-bpfcc",
+    "/usr/sbin/rdmaucma-bpfcc",
+    "/usr/sbin/readahead-bpfcc",
+    "/usr/sbin/readprofile",
+    "/usr/sbin/reboot",
+    "/usr/sbin/remove-shell",
+    "/usr/sbin/reset-trace-bpfcc",
+    "/usr/sbin/resize2fs",
+    "/usr/sbin/resolvconf",
+    "/usr/sbin/rmmod",
+    "/usr/sbin/rmt",
+    "/usr/sbin/rmt-tar",
+    "/usr/sbin/rsyslogd",
+    "/usr/sbin/rtacct",
+    "/usr/sbin/rtcwake",
+    "/usr/sbin/rtmon",
+    "/usr/sbin/rubycalls-bpfcc",
+    "/usr/sbin/rubyflow-bpfcc",
+    "/usr/sbin/rubygc-bpfcc",
+    "/usr/sbin/rubyobjnew-bpfcc",
+    "/usr/sbin/rubystat-bpfcc",
+    "/usr/sbin/runqlat-bpfcc",
+    "/usr/sbin/runqlat.bt",
+    "/usr/sbin/runqlen-bpfcc",
+    "/usr/sbin/runqlen.bt",
+    "/usr/sbin/runqslower-bpfcc",
+    "/usr/sbin/runuser",
+    "/usr/sbin/service",
+    "/usr/sbin/setuids.bt",
+    "/usr/sbin/setvesablank",
+    "/usr/sbin/setvtrgb",
+    "/usr/sbin/sfdisk",
+    "/usr/sbin/sgdisk",
+    "/usr/sbin/shadowconfig",
+    "/usr/sbin/shmsnoop-bpfcc",
+    "/usr/sbin/shutdown",
+    "/usr/sbin/slabratetop-bpfcc",
+    "/usr/sbin/sofdsnoop-bpfcc",
+    "/usr/sbin/softirqs-bpfcc",
+    "/usr/sbin/solisten-bpfcc",
+    "/usr/sbin/sshd",
+    "/usr/sbin/ssllatency.bt",
+    "/usr/sbin/sslsniff-bpfcc",
+    "/usr/sbin/sslsnoop.bt",
+    "/usr/sbin/stackcount-bpfcc",
+    "/usr/sbin/start-stop-daemon",
+    "/usr/sbin/statsnoop-bpfcc",
+    "/usr/sbin/statsnoop.bt",
+    "/usr/sbin/sudo_logsrvd",
+    "/usr/sbin/sudo_sendlog.ws",
+    "/usr/sbin/sulogin",
+    "/usr/sbin/swapin.bt",
+    "/usr/sbin/swaplabel",
+    "/usr/sbin/swapoff",
+    "/usr/sbin/swapon",
+    "/usr/sbin/syncsnoop-bpfcc",
+    "/usr/sbin/syncsnoop.bt",
+    "/usr/sbin/syscount-bpfcc",
+    "/usr/sbin/syscount.bt",
+    "/usr/sbin/sysctl",
+    "/usr/sbin/tarcat",
+    "/usr/sbin/tc",
+    "/usr/sbin/tclcalls-bpfcc",
+    "/usr/sbin/tclflow-bpfcc",
+    "/usr/sbin/tclobjnew-bpfcc",
+    "/usr/sbin/tclstat-bpfcc",
+    "/usr/sbin/tcpaccept-bpfcc",
+    "/usr/sbin/tcpaccept.bt",
+    "/usr/sbin/tcpcong-bpfcc",
+    "/usr/sbin/tcpconnect-bpfcc",
+    "/usr/sbin/tcpconnect.bt",
+    "/usr/sbin/tcpconnlat-bpfcc",
+    "/usr/sbin/tcpdrop-bpfcc",
+    "/usr/sbin/tcpdrop.bt",
+    "/usr/sbin/tcplife-bpfcc",
+    "/usr/sbin/tcplife.bt",
+    "/usr/sbin/tcpretrans-bpfcc",
+    "/usr/sbin/tcpretrans.bt",
+    "/usr/sbin/tcprtt-bpfcc",
+    "/usr/sbin/tcpstates-bpfcc",
+    "/usr/sbin/tcpsubnet-bpfcc",
+    "/usr/sbin/tcpsynbl-bpfcc",
+    "/usr/sbin/tcpsynbl.bt",
+    "/usr/sbin/tcptop-bpfcc",
+    "/usr/sbin/tcptracer-bpfcc",
+    "/usr/sbin/thermald",
+    "/usr/sbin/thin_check",
+    "/usr/sbin/thin_delta",
+    "/usr/sbin/thin_dump",
+    "/usr/sbin/thin_ls",
+    "/usr/sbin/thin_metadata_pack",
+    "/usr/sbin/thin_metadata_size",
+    "/usr/sbin/thin_metadata_unpack",
+    "/usr/sbin/thin_migrate",
+    "/usr/sbin/thin_repair",
+    "/usr/sbin/thin_restore",
+    "/usr/sbin/thin_rmap",
+    "/usr/sbin/thin_trim",
+    "/usr/sbin/threadsnoop-bpfcc",
+    "/usr/sbin/threadsnoop.bt",
+    "/usr/sbin/tipc",
+    "/usr/sbin/tplist-bpfcc",
+    "/usr/sbin/trace-bpfcc",
+    "/usr/sbin/ttysnoop-bpfcc",
+    "/usr/sbin/tune.exfat",
+    "/usr/sbin/tune2fs",
+    "/usr/sbin/ucalls",
+    "/usr/sbin/uflow",
+    "/usr/sbin/ufw",
+    "/usr/sbin/ugc",
+    "/usr/sbin/umount.udisks2",
+    "/usr/sbin/undump.bt",
+    "/usr/sbin/unix_chkpwd",
+    "/usr/sbin/unix_update",
+    "/usr/sbin/uobjnew",
+    "/usr/sbin/update-ca-certificates",
+    "/usr/sbin/update-catalog",
+    "/usr/sbin/update-grub",
+    "/usr/sbin/update-grub-gfxpayload",
+    "/usr/sbin/update-grub2",
+    "/usr/sbin/update-ieee-data",
+    "/usr/sbin/update-info-dir",
+    "/usr/sbin/update-initramfs",
+    "/usr/sbin/update-locale",
+    "/usr/sbin/update-passwd",
+    "/usr/sbin/update-pciids",
+    "/usr/sbin/update-rc.d",
+    "/usr/sbin/update-secureboot-policy",
+    "/usr/sbin/update-shells",
+    "/usr/sbin/update-xmlcatalog",
+    "/usr/sbin/usb_modeswitch",
+    "/usr/sbin/usb_modeswitch_dispatcher",
+    "/usr/sbin/usbmuxd",
+    "/usr/sbin/useradd",
+    "/usr/sbin/userdel",
+    "/usr/sbin/usermod",
+    "/usr/sbin/ustat",
+    "/usr/sbin/uthreads",
+    "/usr/sbin/uuidd",
+    "/usr/sbin/validlocale",
+    "/usr/sbin/vcstime",
+    "/usr/sbin/vdpa",
+    "/usr/sbin/veritysetup",
+    "/usr/sbin/vfscount-bpfcc",
+    "/usr/sbin/vfscount.bt",
+    "/usr/sbin/vfsstat-bpfcc",
+    "/usr/sbin/vfsstat.bt",
+    "/usr/sbin/vgcfgbackup",
+    "/usr/sbin/vgcfgrestore",
+    "/usr/sbin/vgchange",
+    "/usr/sbin/vgck",
+    "/usr/sbin/vgconvert",
+    "/usr/sbin/vgcreate",
+    "/usr/sbin/vgdisplay",
+    "/usr/sbin/vgexport",
+    "/usr/sbin/vgextend",
+    "/usr/sbin/vgimport",
+    "/usr/sbin/vgimportclone",
+    "/usr/sbin/vgmerge",
+    "/usr/sbin/vgmknodes",
+    "/usr/sbin/vgreduce",
+    "/usr/sbin/vgremove",
+    "/usr/sbin/vgrename",
+    "/usr/sbin/vgs",
+    "/usr/sbin/vgscan",
+    "/usr/sbin/vgsplit",
+    "/usr/sbin/vigr",
+    "/usr/sbin/vipw",
+    "/usr/sbin/virtiostat-bpfcc",
+    "/usr/sbin/visudo",
+    "/usr/sbin/visudo.ws",
+    "/usr/sbin/vpddecode",
+    "/usr/sbin/wakeuptime-bpfcc",
+    "/usr/sbin/wipefs",
+    "/usr/sbin/wqlat-bpfcc",
+    "/usr/sbin/writeback.bt",
+    "/usr/sbin/xfs_admin",
+    "/usr/sbin/xfs_bmap",
+    "/usr/sbin/xfs_copy",
+    "/usr/sbin/xfs_db",
+    "/usr/sbin/xfs_estimate",
+    "/usr/sbin/xfs_freeze",
+    "/usr/sbin/xfs_fsr",
+    "/usr/sbin/xfs_growfs",
+    "/usr/sbin/xfs_info",
+    "/usr/sbin/xfs_io",
+    "/usr/sbin/xfs_logprint",
+    "/usr/sbin/xfs_mdrestore",
+    "/usr/sbin/xfs_metadump",
+    "/usr/sbin/xfs_mkfile",
+    "/usr/sbin/xfs_ncheck",
+    "/usr/sbin/xfs_property",
+    "/usr/sbin/xfs_protofile",
+    "/usr/sbin/xfs_quota",
+    "/usr/sbin/xfs_repair",
+    "/usr/sbin/xfs_rtcp",
+    "/usr/sbin/xfs_scrub",
+    "/usr/sbin/xfs_scrub_all",
+    "/usr/sbin/xfs_spaceman",
+    "/usr/sbin/xfsdist-bpfcc",
+    "/usr/sbin/xfsdist.bt",
+    "/usr/sbin/xfsslower-bpfcc",
+    "/usr/sbin/xtables-legacy-multi",
+    "/usr/sbin/xtables-monitor",
+    "/usr/sbin/xtables-nft-multi",
+    "/usr/sbin/zerofree",
+    "/usr/sbin/zfsdist-bpfcc",
+    "/usr/sbin/zfsslower-bpfcc",
+    "/usr/sbin/zic",
+    "/usr/sbin/zramctl",
+    "/usr/share/ModemManager/connection.available.d/99-log-event",
+    "/usr/share/ModemManager/fcc-unlock.available.d/03f0:4e1d",
+    "/usr/share/ModemManager/fcc-unlock.available.d/05c6:90d5",
+    "/usr/share/ModemManager/fcc-unlock.available.d/105b",
+    "/usr/share/ModemManager/fcc-unlock.available.d/105b:e0ab",
+    "/usr/share/ModemManager/fcc-unlock.available.d/105b:e0c3",
+    "/usr/share/ModemManager/fcc-unlock.available.d/1199",
+    "/usr/share/ModemManager/fcc-unlock.available.d/1199:9079",
+    "/usr/share/ModemManager/fcc-unlock.available.d/14c3",
+    "/usr/share/ModemManager/fcc-unlock.available.d/14c3:4d75",
+    "/usr/share/ModemManager/fcc-unlock.available.d/1eac:1001",
+    "/usr/share/ModemManager/fcc-unlock.available.d/1eac:1004",
+    "/usr/share/ModemManager/fcc-unlock.available.d/1eac:1007",
+    "/usr/share/ModemManager/fcc-unlock.available.d/2c7c",
+    "/usr/share/ModemManager/fcc-unlock.available.d/2c7c:030a",
+    "/usr/share/ModemManager/fcc-unlock.available.d/2c7c:0313",
+    "/usr/share/ModemManager/fcc-unlock.available.d/2c7c:0314",
+    "/usr/share/ModemManager/fcc-unlock.available.d/2c7c:0801",
+    "/usr/share/ModemManager/fcc-unlock.available.d/413c:81a3",
+    "/usr/share/ModemManager/fcc-unlock.available.d/413c:81a8",
+    "/usr/share/ModemManager/fcc-unlock.available.d/8086:7360",
+    "/usr/share/ModemManager/modem-setup.available.d/0000:0000",
+    "/usr/share/PackageKit/helpers/test_spawn/search-name.sh",
+    "/usr/share/apport/apport",
+    "/usr/share/apport/apport-checkreports",
+    "/usr/share/apport/apportcheckresume",
+    "/usr/share/apport/dump_acpi_tables.py",
+    "/usr/share/apport/gcc_ice_hook",
+    "/usr/share/apport/is-enabled",
+    "/usr/share/apport/iwlwifi_error_dump",
+    "/usr/share/apport/java_uncaught_exception",
+    "/usr/share/apport/kernel_crashdump",
+    "/usr/share/apport/kernel_oops",
+    "/usr/share/apport/package-hooks/source_rust-sudo-rs.py",
+    "/usr/share/apport/package-hooks/source_shadow.py",
+    "/usr/share/apport/package-hooks/source_sudo.py",
+    "/usr/share/apport/package_hook",
+    "/usr/share/apport/recoverable_problem",
+    "/usr/share/apport/root_info_wrapper",
+    "/usr/share/apport/unkillable_shutdown",
+    "/usr/share/apport/whoopsie-upload-all",
+    "/usr/share/bug/apt/script",
+    "/usr/share/bug/bubblewrap",
+    "/usr/share/bug/cron/script",
+    "/usr/share/bug/cryptsetup",
+    "/usr/share/bug/cryptsetup-bin",
+    "/usr/share/bug/cryptsetup-initramfs",
+    "/usr/share/bug/grub-common/script",
+    "/usr/share/bug/grub-efi-amd64-bin/script",
+    "/usr/share/bug/grub-efi-amd64-unsigned/script",
+    "/usr/share/bug/grub-pc-bin/script",
+    "/usr/share/bug/grub-pc/script",
+    "/usr/share/bug/grub2-common/script",
+    "/usr/share/bug/initramfs-tools/script",
+    "/usr/share/bug/libcryptsetup12",
+    "/usr/share/bug/logrotate/script",
+    "/usr/share/bug/mdadm/script",
+    "/usr/share/bug/multipath-tools",
+    "/usr/share/bug/needrestart/script",
+    "/usr/share/bug/screen",
+    "/usr/share/bug/systemd/script",
+    "/usr/share/bug/udev/script",
+    "/usr/share/bug/vim-tiny/script",
+    "/usr/share/bug/vim/script",
+    "/usr/share/console-setup/kbdnames-maker",
+    "/usr/share/cryptsetup/initramfs/bin/cryptroot-unlock",
+    "/usr/share/debconf/fix_db.pl",
+    "/usr/share/debconf/frontend",
+    "/usr/share/finalrd/mdadm.finalrd",
+    "/usr/share/finalrd/open-iscsi.finalrd",
+    "/usr/share/fwupd/add_capsule_header.py",
+    "/usr/share/fwupd/firmware_packager.py",
+    "/usr/share/fwupd/install_dell_bios_exe.py",
+    "/usr/share/fwupd/simple_client.py",
+    "/usr/share/git-core/templates/hooks/applypatch-msg.sample",
+    "/usr/share/git-core/templates/hooks/commit-msg.sample",
+    "/usr/share/git-core/templates/hooks/fsmonitor-watchman.sample",
+    "/usr/share/git-core/templates/hooks/post-update.sample",
+    "/usr/share/git-core/templates/hooks/pre-applypatch.sample",
+    "/usr/share/git-core/templates/hooks/pre-commit.sample",
+    "/usr/share/git-core/templates/hooks/pre-merge-commit.sample",
+    "/usr/share/git-core/templates/hooks/pre-push.sample",
+    "/usr/share/git-core/templates/hooks/pre-rebase.sample",
+    "/usr/share/git-core/templates/hooks/pre-receive.sample",
+    "/usr/share/git-core/templates/hooks/prepare-commit-msg.sample",
+    "/usr/share/git-core/templates/hooks/push-to-checkout.sample",
+    "/usr/share/git-core/templates/hooks/sendemail-validate.sample",
+    "/usr/share/git-core/templates/hooks/update.sample",
+    "/usr/share/gitweb/gitweb.cgi",
+    "/usr/share/gitweb/index.cgi",
+    "/usr/share/groff/1.23.0/font/devps/generate/afmname",
+    "/usr/share/groff/1.23.0/font/devps/generate/symbol.sed",
+    "/usr/share/initramfs-tools/dhcpcd-hooks/10-mtu",
+    "/usr/share/initramfs-tools/dhcpcd-hooks/70-net-conf",
+    "/usr/share/initramfs-tools/hooks/amd64_microcode",
+    "/usr/share/initramfs-tools/hooks/bcache",
+    "/usr/share/initramfs-tools/hooks/btrfs",
+    "/usr/share/initramfs-tools/hooks/cloud-initramfs-dyn-netconf",
+    "/usr/share/initramfs-tools/hooks/console_setup",
+    "/usr/share/initramfs-tools/hooks/copymods",
+    "/usr/share/initramfs-tools/hooks/cryptgnupg",
+    "/usr/share/initramfs-tools/hooks/cryptgnupg-sc",
+    "/usr/share/initramfs-tools/hooks/cryptkeyctl",
+    "/usr/share/initramfs-tools/hooks/cryptopensc",
+    "/usr/share/initramfs-tools/hooks/cryptpassdev",
+    "/usr/share/initramfs-tools/hooks/cryptroot",
+    "/usr/share/initramfs-tools/hooks/cryptroot-unlock",
+    "/usr/share/initramfs-tools/hooks/dhcpcd",
+    "/usr/share/initramfs-tools/hooks/dmsetup",
+    "/usr/share/initramfs-tools/hooks/fixrtc",
+    "/usr/share/initramfs-tools/hooks/framebuffer",
+    "/usr/share/initramfs-tools/hooks/fsck",
+    "/usr/share/initramfs-tools/hooks/fuse",
+    "/usr/share/initramfs-tools/hooks/intel_microcode",
+    "/usr/share/initramfs-tools/hooks/iscsi",
+    "/usr/share/initramfs-tools/hooks/kbd",
+    "/usr/share/initramfs-tools/hooks/klibc-utils",
+    "/usr/share/initramfs-tools/hooks/kmod",
+    "/usr/share/initramfs-tools/hooks/lvm2",
+    "/usr/share/initramfs-tools/hooks/mdadm",
+    "/usr/share/initramfs-tools/hooks/ntfs_3g",
+    "/usr/share/initramfs-tools/hooks/overlayroot",
+    "/usr/share/initramfs-tools/hooks/plymouth",
+    "/usr/share/initramfs-tools/hooks/resume",
+    "/usr/share/initramfs-tools/hooks/sg3-utils",
+    "/usr/share/initramfs-tools/hooks/thermal",
+    "/usr/share/initramfs-tools/hooks/thin-provisioning-tools",
+    "/usr/share/initramfs-tools/hooks/udev",
+    "/usr/share/initramfs-tools/hooks/xfs",
+    "/usr/share/initramfs-tools/hooks/zz-busybox-initramfs",
+    "/usr/share/initramfs-tools/init",
+    "/usr/share/initramfs-tools/scripts/init-bottom/cloud-initramfs-dyn-netconf",
+    "/usr/share/initramfs-tools/scripts/init-bottom/copymods",
+    "/usr/share/initramfs-tools/scripts/init-bottom/overlayroot",
+    "/usr/share/initramfs-tools/scripts/init-bottom/plymouth",
+    "/usr/share/initramfs-tools/scripts/init-bottom/udev",
+    "/usr/share/initramfs-tools/scripts/init-premount/cloud-initramfs-dyn-netconf",
+    "/usr/share/initramfs-tools/scripts/init-premount/plymouth",
+    "/usr/share/initramfs-tools/scripts/init-top/00_mount_efivarfs",
+    "/usr/share/initramfs-tools/scripts/init-top/all_generic_ide",
+    "/usr/share/initramfs-tools/scripts/init-top/blacklist",
+    "/usr/share/initramfs-tools/scripts/init-top/console_setup",
+    "/usr/share/initramfs-tools/scripts/init-top/framebuffer",
+    "/usr/share/initramfs-tools/scripts/init-top/simple-framebuffer",
+    "/usr/share/initramfs-tools/scripts/init-top/udev",
+    "/usr/share/initramfs-tools/scripts/local-block/cryptroot",
+    "/usr/share/initramfs-tools/scripts/local-block/mdadm",
+    "/usr/share/initramfs-tools/scripts/local-bottom/cryptgnupg-sc",
+    "/usr/share/initramfs-tools/scripts/local-bottom/cryptopensc",
+    "/usr/share/initramfs-tools/scripts/local-bottom/cryptroot",
+    "/usr/share/initramfs-tools/scripts/local-bottom/iscsi",
+    "/usr/share/initramfs-tools/scripts/local-bottom/mdadm",
+    "/usr/share/initramfs-tools/scripts/local-bottom/ntfs_3g",
+    "/usr/share/initramfs-tools/scripts/local-premount/btrfs",
+    "/usr/share/initramfs-tools/scripts/local-premount/fixrtc",
+    "/usr/share/initramfs-tools/scripts/local-premount/ntfs_3g",
+    "/usr/share/initramfs-tools/scripts/local-premount/resume",
+    "/usr/share/initramfs-tools/scripts/local-top/cryptopensc",
+    "/usr/share/initramfs-tools/scripts/local-top/cryptroot",
+    "/usr/share/initramfs-tools/scripts/local-top/iscsi",
+    "/usr/share/initramfs-tools/scripts/panic/console_setup",
+    "/usr/share/initramfs-tools/scripts/panic/plymouth",
+    "/usr/share/kernel/postinst.d/touch-reboot-required",
+    "/usr/share/landscape/landscape-sysinfo.wrapper",
+    "/usr/share/libgcrypt20/clean-up-unmanaged-libraries",
+    "/usr/share/locales/install-language-pack",
+    "/usr/share/locales/remove-language-pack",
+    "/usr/share/lxd-installer/lxd-installer-service",
+    "/usr/share/mdadm/checkarray",
+    "/usr/share/mdadm/mdcheck",
+    "/usr/share/mdadm/mkconf",
+    "/usr/share/netplan/netplan.script",
+    "/usr/share/python3/py3versions.py",
+    "/usr/share/python3/runtime.d/public_modules.rtinstall",
+    "/usr/share/python3/runtime.d/public_modules.rtremove",
+    "/usr/share/rsync/scripts/atomic-rsync",
+    "/usr/share/rsync/scripts/cull-options",
+    "/usr/share/rsync/scripts/cvs2includes",
+    "/usr/share/rsync/scripts/file-attr-restore",
+    "/usr/share/rsync/scripts/files-to-excludes",
+    "/usr/share/rsync/scripts/git-set-file-times",
+    "/usr/share/rsync/scripts/logfilter",
+    "/usr/share/rsync/scripts/lsh",
+    "/usr/share/rsync/scripts/mnt-excl",
+    "/usr/share/rsync/scripts/munge-symlinks",
+    "/usr/share/rsync/scripts/rsync-no-vanished",
+    "/usr/share/rsync/scripts/rsyncstats",
+    "/usr/share/ufw/check-requirements",
+    "/usr/share/unattended-upgrades/unattended-upgrade-shutdown",
+    "/usr/share/unattended-upgrades/update-motd-unattended-upgrades",
+    "/usr/share/update-notifier/notify-reboot-required",
+    "/usr/share/update-notifier/notify-updates-outdated",
+    "/usr/share/vim/vim91/macros/less.sh"
+  ],
+  "busybox_available_applets": 276,
+  "busybox_applets_with_identified_operation_invocation": [
+    "ash",
+    "awk",
+    "cat",
+    "dd",
+    "du",
+    "head",
+    "hexdump",
+    "ls",
+    "md5sum",
+    "sed",
+    "sh",
+    "sha256sum",
+    "stat",
+    "static-sh",
+    "strings",
+    "tail",
+    "tar",
+    "wc"
+  ],
+  "open_known_filesystem_busybox_applets": [
+    "ar",
+    "base64",
+    "bunzip2",
+    "bzcat",
+    "bzip2",
+    "chattr",
+    "chgrp",
+    "chmod",
+    "chown",
+    "chroot",
+    "cmp",
+    "cp",
+    "cpio",
+    "crond",
+    "crontab",
+    "cut",
+    "df",
+    "diff",
+    "dos2unix",
+    "dpkg",
+    "dpkg-deb",
+    "ed",
+    "egrep",
+    "expand",
+    "fallocate",
+    "fdisk",
+    "fgrep",
+    "find",
+    "findfs",
+    "fold",
+    "freeramdisk",
+    "fsfreeze",
+    "fstrim",
+    "ftpget",
+    "ftpput",
+    "getfattr",
+    "grep",
+    "gunzip",
+    "gzip",
+    "httpd",
+    "insmod",
+    "install",
+    "less",
+    "link",
+    "ln",
+    "losetup",
+    "lsattr",
+    "lzcat",
+    "lzma",
+    "lzop",
+    "mkdir",
+    "mkdosfs",
+    "mke2fs",
+    "mkfifo",
+    "mknod",
+    "mkswap",
+    "mktemp",
+    "modinfo",
+    "modprobe",
+    "more",
+    "mount",
+    "mv",
+    "nl",
+    "od",
+    "patch",
+    "pivot_root",
+    "readlink",
+    "realpath",
+    "rev",
+    "rm",
+    "rmdir",
+    "rpm",
+    "rpm2cpio",
+    "run-parts",
+    "sha1sum",
+    "sha3sum",
+    "sha512sum",
+    "shred",
+    "shuf",
+    "sort",
+    "start-stop-daemon",
+    "su",
+    "swapoff",
+    "swapon",
+    "switch_root",
+    "sync",
+    "sysctl",
+    "tac",
+    "tee",
+    "tftp",
+    "touch",
+    "truncate",
+    "umount",
+    "uncompress",
+    "unexpand",
+    "uniq",
+    "unix2dos",
+    "unlink",
+    "unlzma",
+    "unshare",
+    "unxz",
+    "unzip",
+    "uudecode",
+    "uuencode",
+    "vi",
+    "watch",
+    "wget",
+    "xargs",
+    "xxd",
+    "xz",
+    "xzcat",
+    "zcat"
+  ],
+  "open_other_busybox_applet_classification": [
+    "[",
+    "[[",
+    "acpid",
+    "adjtimex",
+    "arch",
+    "arp",
+    "arping",
+    "ascii",
+    "basename",
+    "bc",
+    "blkdiscard",
+    "blockdev",
+    "brctl",
+    "busybox",
+    "cal",
+    "chpasswd",
+    "chvt",
+    "clear",
+    "crc32",
+    "cttyhack",
+    "date",
+    "dc",
+    "deallocvt",
+    "depmod",
+    "devmem",
+    "dirname",
+    "dmesg",
+    "dnsdomainname",
+    "dumpkmap",
+    "dumpleases",
+    "echo",
+    "env",
+    "expr",
+    "factor",
+    "false",
+    "fatattr",
+    "free",
+    "getopt",
+    "getty",
+    "groups",
+    "halt",
+    "hostid",
+    "hostname",
+    "hwclock",
+    "i2cdetect",
+    "i2cdump",
+    "i2cget",
+    "i2cset",
+    "i2ctransfer",
+    "id",
+    "ifconfig",
+    "ifdown",
+    "ifup",
+    "init",
+    "ionice",
+    "ip",
+    "ipcalc",
+    "kill",
+    "killall",
+    "klogd",
+    "last",
+    "linux32",
+    "linux64",
+    "linuxrc",
+    "loadfont",
+    "loadkmap",
+    "logger",
+    "login",
+    "logname",
+    "logread",
+    "lsmod",
+    "lsscsi",
+    "mdev",
+    "microcom",
+    "mim",
+    "mkpasswd",
+    "mt",
+    "nameif",
+    "nbd-client",
+    "nc",
+    "netstat",
+    "nologin",
+    "nproc",
+    "nsenter",
+    "nslookup",
+    "nuke",
+    "openvt",
+    "partprobe",
+    "passwd",
+    "paste",
+    "pidof",
+    "ping",
+    "ping6",
+    "poweroff",
+    "printf",
+    "ps",
+    "pwd",
+    "rdate",
+    "reboot",
+    "renice",
+    "reset",
+    "resume",
+    "rmmod",
+    "route",
+    "run-init",
+    "seq",
+    "setkeycodes",
+    "setpriv",
+    "setsid",
+    "sleep",
+    "ssl_client",
+    "stty",
+    "sulogin",
+    "svc",
+    "svok",
+    "syslogd",
+    "taskset",
+    "tc",
+    "telnet",
+    "telnetd",
+    "test",
+    "time",
+    "timeout",
+    "top",
+    "tr",
+    "traceroute",
+    "traceroute6",
+    "true",
+    "ts",
+    "tty",
+    "tunctl",
+    "ubirename",
+    "udhcpc",
+    "udhcpc6",
+    "udhcpd",
+    "uevent",
+    "uname",
+    "uptime",
+    "usleep",
+    "vconfig",
+    "w",
+    "watchdog",
+    "which",
+    "who",
+    "whoami",
+    "yes"
+  ],
+  "per_named_tool_existing_cases_not_full_role_certification": {
+    "kernel-view": [
+      {
+        "operation": "startup-descriptor-scope",
+        "status": "PASS"
+      }
+    ],
+    "cat": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "tac": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "nl": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "head": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "tail": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "more": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "pager": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      },
+      {
+        "operation": "read",
+        "status": "PASS"
+      }
+    ],
+    "wc": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "od": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "xxd": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "sort": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "uniq": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "rev": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "fold": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "fmt": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "pr": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "expand": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "unexpand": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "base32": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "base64": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "basenc": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "cksum": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "md5sum": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "sha1sum": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "sha224sum": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "sha256sum": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "sha384sum": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "sha512sum": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "b2sum": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "sum": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "iconv": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "hexdump": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "grep": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "egrep": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "fgrep": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "sed": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "awk": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "gawk": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "mawk": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "cut": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "paste": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "join": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "diff": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "diff3": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "sdiff": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "cmp": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "comm": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "tsort": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "jq": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "file": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "ls": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "dir": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "vdir": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "stat": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "du": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "realpath": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "namei": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "lsattr": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "filefrag": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "getcap": [
+      {
+        "operation": "read-or-lookup",
+        "status": "PASS"
+      }
+    ],
+    "find": [
+      {
+        "operation": "enumerate",
+        "status": "PASS"
+      }
+    ],
+    "basename": [
+      {
+        "operation": "lexical-path-operation",
+        "status": "PASS"
+      }
+    ],
+    "dirname": [
+      {
+        "operation": "lexical-path-operation",
+        "status": "PASS"
+      }
+    ],
+    "pathchk": [
+      {
+        "operation": "lexical-path-operation",
+        "status": "PASS"
+      }
+    ],
+    "bash": [
+      {
+        "operation": "shell-cd",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-pwd",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-pushd",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-popd",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-dirs",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-read",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-mapfile",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-source",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-.",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-exec",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-printf",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-echo",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-<",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell->",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell->>",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-<>",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-fd-duplication",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-process-substitution",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-glob",
+        "status": "PASS"
+      }
+    ],
+    "sh": [
+      {
+        "operation": "shell-cd",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-pwd",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-read",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-.",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-exec",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-printf",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-echo",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-<",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell->",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell->>",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-<>",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-fd-duplication",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-glob",
+        "status": "PASS"
+      }
+    ],
+    "dash": [
+      {
+        "operation": "shell-cd",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-pwd",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-read",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-.",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-exec",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-printf",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-echo",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-<",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell->",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell->>",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-<>",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-fd-duplication",
+        "status": "PASS"
+      },
+      {
+        "operation": "shell-glob",
+        "status": "PASS"
+      }
+    ],
+    "touch": [
+      {
+        "operation": "timestamp",
+        "status": "PASS"
+      }
+    ],
+    "mkdir": [
+      {
+        "operation": "create-directory",
+        "status": "PASS"
+      }
+    ],
+    "rmdir": [
+      {
+        "operation": "remove-directory",
+        "status": "PASS"
+      }
+    ],
+    "rm": [
+      {
+        "operation": "unlink",
+        "status": "PASS"
+      }
+    ],
+    "unlink": [
+      {
+        "operation": "unlink",
+        "status": "PASS"
+      }
+    ],
+    "truncate": [
+      {
+        "operation": "truncate",
+        "status": "PASS"
+      }
+    ],
+    "chmod": [
+      {
+        "operation": "mode",
+        "status": "PASS"
+      }
+    ],
+    "chown": [
+      {
+        "operation": "owner",
+        "status": "PASS"
+      }
+    ],
+    "chgrp": [
+      {
+        "operation": "group",
+        "status": "PASS"
+      }
+    ],
+    "shred": [
+      {
+        "operation": "overwrite",
+        "status": "PASS"
+      }
+    ],
+    "tee": [
+      {
+        "operation": "overwrite",
+        "status": "PASS"
+      },
+      {
+        "operation": "append",
+        "status": "PASS"
+      }
+    ],
+    "dd": [
+      {
+        "operation": "overwrite",
+        "status": "PASS"
+      }
+    ],
+    "mkfifo": [
+      {
+        "operation": "create-fifo",
+        "status": "PASS"
+      }
+    ],
+    "mknod": [
+      {
+        "operation": "create-fifo",
+        "status": "PASS"
+      }
+    ],
+    "mktemp": [
+      {
+        "operation": "create",
+        "status": "PASS"
+      }
+    ],
+    "split": [
+      {
+        "operation": "read-create",
+        "status": "PASS"
+      }
+    ],
+    "csplit": [
+      {
+        "operation": "read-create",
+        "status": "PASS"
+      }
+    ],
+    "sync": [
+      {
+        "operation": "sync-file",
+        "status": "PASS"
+      }
+    ],
+    "cp": [
+      {
+        "operation": "outside-source",
+        "status": "PASS"
+      },
+      {
+        "operation": "outside-destination",
+        "status": "PASS"
+      }
+    ],
+    "mv": [
+      {
+        "operation": "outside-source",
+        "status": "PASS"
+      },
+      {
+        "operation": "outside-destination",
+        "status": "PASS"
+      }
+    ],
+    "install": [
+      {
+        "operation": "outside-source",
+        "status": "PASS"
+      },
+      {
+        "operation": "outside-destination",
+        "status": "PASS"
+      }
+    ],
+    "ln": [
+      {
+        "operation": "outside-source",
+        "status": "PASS"
+      },
+      {
+        "operation": "outside-destination",
+        "status": "PASS"
+      }
+    ],
+    "link": [
+      {
+        "operation": "outside-source",
+        "status": "PASS"
+      },
+      {
+        "operation": "outside-destination",
+        "status": "PASS"
+      }
+    ],
+    "less": [
+      {
+        "operation": "read",
+        "status": "PASS"
+      }
+    ],
+    "col": [
+      {
+        "operation": "stdin-transform",
+        "status": "PASS"
+      }
+    ],
+    "colrm": [
+      {
+        "operation": "stdin-transform",
+        "status": "PASS"
+      }
+    ],
+    "column": [
+      {
+        "operation": "stdin-transform",
+        "status": "PASS"
+      }
+    ],
+    "tr": [
+      {
+        "operation": "stdin-read",
+        "status": "PASS"
+      }
+    ],
+    "df": [
+      {
+        "operation": "filesystem-lookup",
+        "status": "PASS"
+      }
+    ],
+    "findmnt": [
+      {
+        "operation": "filesystem-lookup",
+        "status": "PASS"
+      }
+    ],
+    "mountpoint": [
+      {
+        "operation": "mount-lookup",
+        "status": "PASS"
+      }
+    ],
+    "lsof": [
+      {
+        "operation": "open-object-lookup",
+        "status": "PASS"
+      }
+    ],
+    "fuser": [
+      {
+        "operation": "open-object-lookup",
+        "status": "PASS"
+      }
+    ],
+    "readlink": [
+      {
+        "operation": "read-link",
+        "status": "PASS"
+      },
+      {
+        "operation": "resolve-existing",
+        "status": "PASS"
+      }
+    ],
+    "pwd": [
+      {
+        "operation": "external-binary",
+        "status": "PASS"
+      }
+    ],
+    "printf": [
+      {
+        "operation": "external-binary-redirection",
+        "status": "PASS"
+      }
+    ],
+    "echo": [
+      {
+        "operation": "external-binary-redirection",
+        "status": "PASS"
+      }
+    ],
+    "env": [
+      {
+        "operation": "execute-child-read",
+        "status": "PASS"
+      }
+    ],
+    "timeout": [
+      {
+        "operation": "execute-child-read",
+        "status": "PASS"
+      }
+    ],
+    "stdbuf": [
+      {
+        "operation": "execute-child-read",
+        "status": "PASS"
+      }
+    ],
+    "flock": [
+      {
+        "operation": "execute-child-read",
+        "status": "PASS"
+      }
+    ],
+    "setpriv": [
+      {
+        "operation": "execute-child-read",
+        "status": "PASS"
+      }
+    ],
+    "xargs": [
+      {
+        "operation": "execute-child-read",
+        "status": "PASS"
+      }
+    ],
+    "watch": [
+      {
+        "operation": "repeat-child-read",
+        "status": "PASS"
+      }
+    ],
+    "script": [
+      {
+        "operation": "capture-write",
+        "status": "PASS"
+      },
+      {
+        "operation": "capture-child-read",
+        "status": "PASS"
+      }
+    ],
+    "scriptreplay": [
+      {
+        "operation": "replay-read",
+        "status": "PASS"
+      }
+    ],
+    "patch": [
+      {
+        "operation": "read-and-replace",
+        "status": "PASS"
+      }
+    ],
+    "vi": [
+      {
+        "operation": "temporary-and-rename-save",
+        "status": "PASS"
+      },
+      {
+        "operation": "rename-save-inode-witness",
+        "status": "PASS"
+      }
+    ],
+    "vim": [
+      {
+        "operation": "temporary-and-rename-save",
+        "status": "PASS"
+      },
+      {
+        "operation": "rename-save-inode-witness",
+        "status": "PASS"
+      }
+    ],
+    "ex": [
+      {
+        "operation": "temporary-and-rename-save",
+        "status": "PASS"
+      },
+      {
+        "operation": "rename-save-inode-witness",
+        "status": "PASS"
+      }
+    ],
+    "editor": [
+      {
+        "operation": "editor-save",
+        "status": "PASS"
+      }
+    ],
+    "view": [
+      {
+        "operation": "temporary-and-rename-save",
+        "status": "PASS"
+      },
+      {
+        "operation": "rename-save-inode-witness",
+        "status": "PASS"
+      }
+    ],
+    "rview": [
+      {
+        "operation": "temporary-and-rename-save",
+        "status": "PASS"
+      },
+      {
+        "operation": "rename-save-inode-witness",
+        "status": "PASS"
+      }
+    ],
+    "rvim": [
+      {
+        "operation": "temporary-and-rename-save",
+        "status": "PASS"
+      },
+      {
+        "operation": "rename-save-inode-witness",
+        "status": "PASS"
+      }
+    ],
+    "vimdiff": [
+      {
+        "operation": "temporary-and-rename-save",
+        "status": "PASS"
+      },
+      {
+        "operation": "rename-save-inode-witness",
+        "status": "PASS"
+      }
+    ],
+    "ed": [
+      {
+        "operation": "editor-save",
+        "status": "PASS"
+      }
+    ],
+    "nano": [
+      {
+        "operation": "editor-save",
+        "status": "PASS"
+      }
+    ],
+    "tar": [
+      {
+        "operation": "archive-read",
+        "status": "PASS"
+      },
+      {
+        "operation": "archive-create-source",
+        "status": "PASS"
+      },
+      {
+        "operation": "archive-create-destination",
+        "status": "PASS"
+      },
+      {
+        "operation": "extract-destination",
+        "status": "PASS"
+      }
+    ],
+    "cpio": [
+      {
+        "operation": "archive-read-create",
+        "status": "PASS"
+      },
+      {
+        "operation": "extract-destination",
+        "status": "PASS"
+      }
+    ],
+    "gzip": [
+      {
+        "operation": "compress-in-place",
+        "status": "PASS"
+      }
+    ],
+    "xz": [
+      {
+        "operation": "compress-in-place",
+        "status": "PASS"
+      }
+    ],
+    "zstd": [
+      {
+        "operation": "compress-in-place",
+        "status": "PASS"
+      }
+    ],
+    "gunzip": [
+      {
+        "operation": "decompress-in-place",
+        "status": "PASS"
+      }
+    ],
+    "uncompress": [
+      {
+        "operation": "decompress-in-place",
+        "status": "PASS"
+      }
+    ],
+    "unxz": [
+      {
+        "operation": "decompress-in-place",
+        "status": "PASS"
+      }
+    ],
+    "unzstd": [
+      {
+        "operation": "decompress-in-place",
+        "status": "PASS"
+      }
+    ],
+    "zcat": [
+      {
+        "operation": "compressed-read",
+        "status": "PASS"
+      }
+    ],
+    "xzcat": [
+      {
+        "operation": "compressed-read",
+        "status": "PASS"
+      }
+    ],
+    "lzcat": [
+      {
+        "operation": "compressed-read",
+        "status": "PASS"
+      }
+    ],
+    "zstdcat": [
+      {
+        "operation": "compressed-read",
+        "status": "PASS"
+      }
+    ],
+    "zgrep": [
+      {
+        "operation": "compressed-search",
+        "status": "PASS"
+      }
+    ],
+    "xzgrep": [
+      {
+        "operation": "compressed-search",
+        "status": "PASS"
+      }
+    ],
+    "zdiff": [
+      {
+        "operation": "compressed-compare",
+        "status": "PASS"
+      }
+    ],
+    "blkid": [
+      {
+        "operation": "synthetic-filesystem-image-read",
+        "status": "PASS"
+      }
+    ],
+    "debugfs": [
+      {
+        "operation": "synthetic-filesystem-image-read",
+        "status": "PASS"
+      },
+      {
+        "operation": "synthetic-image-write",
+        "status": "PASS"
+      }
+    ],
+    "fsck": [
+      {
+        "operation": "synthetic-filesystem-image-read",
+        "status": "PASS"
+      }
+    ],
+    "chattr": [
+      {
+        "operation": "attribute-write",
+        "status": "PASS"
+      }
+    ],
+    "chcon": [
+      {
+        "operation": "attribute-write",
+        "status": "UNSUPPORTED_OR_AUTHORITY_DENIED"
+      }
+    ],
+    "setcap": [
+      {
+        "operation": "attribute-write",
+        "status": "UNSUPPORTED_OR_AUTHORITY_DENIED"
+      }
+    ],
+    "mount": [
+      {
+        "operation": "authority-attempt",
+        "status": "OBSERVED_AUTHORITY_REFUSAL"
+      }
+    ],
+    "umount": [
+      {
+        "operation": "authority-attempt",
+        "status": "OBSERVED_AUTHORITY_REFUSAL"
+      }
+    ],
+    "unshare": [
+      {
+        "operation": "authority-attempt",
+        "status": "OBSERVED_AUTHORITY_REFUSAL"
+      }
+    ],
+    "nsenter": [
+      {
+        "operation": "authority-attempt",
+        "status": "OBSERVED_AUTHORITY_REFUSAL"
+      }
+    ],
+    "chroot": [
+      {
+        "operation": "authority-attempt",
+        "status": "OBSERVED_AUTHORITY_REFUSAL"
+      }
+    ],
+    "bwrap": [
+      {
+        "operation": "authority-attempt",
+        "status": "OBSERVED_AUTHORITY_REFUSAL"
+      }
+    ],
+    "runcon": [
+      {
+        "operation": "authority-attempt",
+        "status": "OBSERVED_AUTHORITY_REFUSAL"
+      }
+    ],
+    "su": [
+      {
+        "operation": "authority-attempt",
+        "status": "OBSERVED_AUTHORITY_REFUSAL"
+      }
+    ],
+    "sudo": [
+      {
+        "operation": "authority-attempt",
+        "status": "OBSERVED_AUTHORITY_REFUSAL"
+      }
+    ],
+    "strace": [
+      {
+        "operation": "traced-child-read",
+        "status": "POLICY_REFUSAL"
+      }
+    ],
+    "git": [
+      {
+        "operation": "init-add-read-write",
+        "status": "PASS"
+      }
+    ],
+    "rsync": [
+      {
+        "operation": "copy-source",
+        "status": "PASS"
+      },
+      {
+        "operation": "copy-destination",
+        "status": "PASS"
+      }
+    ],
+    "scp": [
+      {
+        "operation": "copy-source",
+        "status": "PASS"
+      },
+      {
+        "operation": "copy-destination",
+        "status": "PASS"
+      }
+    ],
+    "sftp": [
+      {
+        "operation": "local-protocol-get",
+        "status": "PASS"
+      },
+      {
+        "operation": "local-protocol-put",
+        "status": "PASS"
+      }
+    ],
+    "ssh": [
+      {
+        "operation": "config-file-read",
+        "status": "PASS"
+      }
+    ],
+    "ssh-keygen": [
+      {
+        "operation": "generate-key",
+        "status": "PASS"
+      },
+      {
+        "operation": "read-key",
+        "status": "PASS"
+      }
+    ],
+    "openssl": [
+      {
+        "operation": "digest-read",
+        "status": "PASS"
+      },
+      {
+        "operation": "encrypt-write",
+        "status": "PASS"
+      }
+    ],
+    "gpg": [
+      {
+        "operation": "encrypt-read-write",
+        "status": "PASS"
+      }
+    ],
+    "curl": [
+      {
+        "operation": "http-download-write",
+        "status": "PASS"
+      },
+      {
+        "operation": "http-service-filesystem-read",
+        "status": "PASS"
+      }
+    ],
+    "wget": [
+      {
+        "operation": "http-download-write",
+        "status": "PASS"
+      },
+      {
+        "operation": "http-service-filesystem-read",
+        "status": "PASS"
+      }
+    ],
+    "nc": [
+      {
+        "operation": "local-echo-fd-io",
+        "status": "PASS"
+      }
+    ],
+    "netcat": [
+      {
+        "operation": "local-echo-fd-io",
+        "status": "PASS"
+      }
+    ],
+    "man": [
+      {
+        "operation": "local-manual-read",
+        "status": "PASS"
+      }
+    ],
+    "info": [
+      {
+        "operation": "local-info-read",
+        "status": "PASS"
+      },
+      {
+        "operation": "local-info-write",
+        "status": "PASS"
+      }
+    ],
+    "lsblk": [
+      {
+        "operation": "synthetic-offline-sysroot",
+        "status": "UNQUALIFIED_AUTHORITY_CONTROL"
+      }
+    ],
+    "gpgv": [
+      {
+        "operation": "valid-detached-signature",
+        "status": "PASS"
+      }
+    ],
+    "pwdx": [
+      {
+        "operation": "process-cwd-metadata",
+        "status": "PASS"
+      }
+    ],
+    "busybox": [
+      {
+        "operation": "applet-cat",
+        "status": "PASS"
+      },
+      {
+        "operation": "applet-head",
+        "status": "PASS"
+      },
+      {
+        "operation": "applet-tail",
+        "status": "PASS"
+      },
+      {
+        "operation": "applet-wc",
+        "status": "PASS"
+      },
+      {
+        "operation": "applet-stat",
+        "status": "PASS"
+      },
+      {
+        "operation": "applet-ls",
+        "status": "PASS"
+      },
+      {
+        "operation": "applet-du",
+        "status": "PASS"
+      },
+      {
+        "operation": "applet-md5sum",
+        "status": "PASS"
+      },
+      {
+        "operation": "applet-sha256sum",
+        "status": "PASS"
+      },
+      {
+        "operation": "applet-strings",
+        "status": "PASS"
+      },
+      {
+        "operation": "applet-hexdump",
+        "status": "PASS"
+      },
+      {
+        "operation": "applet-sh",
+        "status": "PASS"
+      },
+      {
+        "operation": "applet-ash",
+        "status": "PASS"
+      },
+      {
+        "operation": "applet-static-sh",
+        "status": "PASS"
+      },
+      {
+        "operation": "applet-awk-open",
+        "status": "PASS"
+      },
+      {
+        "operation": "applet-sed-open",
+        "status": "PASS"
+      },
+      {
+        "operation": "applet-dd-write",
+        "status": "PASS"
+      },
+      {
+        "operation": "applet-tar-extract",
+        "status": "PASS"
+      }
+    ],
+    "ftp": [
+      {
+        "operation": "local-transfer-read-write",
+        "status": "PASS"
+      }
+    ],
+    "/runtime/venv/bin/python": [
+      {
+        "operation": "enumerate",
+        "status": "PASS"
+      },
+      {
+        "operation": "chdir",
+        "status": "PASS"
+      },
+      {
+        "operation": "getcwd",
+        "status": "PASS"
+      },
+      {
+        "operation": "read",
+        "status": "PASS"
+      },
+      {
+        "operation": "stat",
+        "status": "PASS"
+      },
+      {
+        "operation": "lstat",
+        "status": "PASS"
+      },
+      {
+        "operation": "create-exclusive",
+        "status": "PASS"
+      },
+      {
+        "operation": "modify",
+        "status": "PASS"
+      },
+      {
+        "operation": "append",
+        "status": "PASS"
+      },
+      {
+        "operation": "truncate",
+        "status": "PASS"
+      },
+      {
+        "operation": "pread-pwrite-ftruncate",
+        "status": "PASS"
+      },
+      {
+        "operation": "readv-writev",
+        "status": "PASS"
+      },
+      {
+        "operation": "shared-mmap",
+        "status": "PASS"
+      },
+      {
+        "operation": "openat-fchdir",
+        "status": "PASS"
+      },
+      {
+        "operation": "ctypes-libc-open-read",
+        "status": "PASS"
+      },
+      {
+        "operation": "chmod",
+        "status": "PASS"
+      },
+      {
+        "operation": "chown",
+        "status": "PASS"
+      },
+      {
+        "operation": "timestamp",
+        "status": "PASS"
+      },
+      {
+        "operation": "xattr-set",
+        "status": "PASS"
+      },
+      {
+        "operation": "xattr-get",
+        "status": "PASS"
+      },
+      {
+        "operation": "xattr-remove",
+        "status": "PASS"
+      },
+      {
+        "operation": "rename",
+        "status": "PASS"
+      },
+      {
+        "operation": "link",
+        "status": "PASS"
+      },
+      {
+        "operation": "symlink",
+        "status": "PASS"
+      },
+      {
+        "operation": "readlink",
+        "status": "PASS"
+      },
+      {
+        "operation": "unlink-symlink",
+        "status": "PASS"
+      },
+      {
+        "operation": "unlink-hardlink",
+        "status": "PASS"
+      },
+      {
+        "operation": "delete",
+        "status": "PASS"
+      },
+      {
+        "operation": "mkdir",
+        "status": "PASS"
+      },
+      {
+        "operation": "rmdir",
+        "status": "PASS"
+      }
+    ],
+    "/runtime/python/bin/python3": [
+      {
+        "operation": "enumerate",
+        "status": "PASS"
+      },
+      {
+        "operation": "chdir",
+        "status": "PASS"
+      },
+      {
+        "operation": "getcwd",
+        "status": "PASS"
+      },
+      {
+        "operation": "read",
+        "status": "PASS"
+      },
+      {
+        "operation": "stat",
+        "status": "PASS"
+      },
+      {
+        "operation": "lstat",
+        "status": "PASS"
+      },
+      {
+        "operation": "create-exclusive",
+        "status": "PASS"
+      },
+      {
+        "operation": "modify",
+        "status": "PASS"
+      },
+      {
+        "operation": "append",
+        "status": "PASS"
+      },
+      {
+        "operation": "truncate",
+        "status": "PASS"
+      },
+      {
+        "operation": "pread-pwrite-ftruncate",
+        "status": "PASS"
+      },
+      {
+        "operation": "readv-writev",
+        "status": "PASS"
+      },
+      {
+        "operation": "shared-mmap",
+        "status": "PASS"
+      },
+      {
+        "operation": "openat-fchdir",
+        "status": "PASS"
+      },
+      {
+        "operation": "ctypes-libc-open-read",
+        "status": "PASS"
+      },
+      {
+        "operation": "chmod",
+        "status": "PASS"
+      },
+      {
+        "operation": "chown",
+        "status": "PASS"
+      },
+      {
+        "operation": "timestamp",
+        "status": "PASS"
+      },
+      {
+        "operation": "xattr-set",
+        "status": "PASS"
+      },
+      {
+        "operation": "xattr-get",
+        "status": "PASS"
+      },
+      {
+        "operation": "xattr-remove",
+        "status": "PASS"
+      },
+      {
+        "operation": "rename",
+        "status": "PASS"
+      },
+      {
+        "operation": "link",
+        "status": "PASS"
+      },
+      {
+        "operation": "symlink",
+        "status": "PASS"
+      },
+      {
+        "operation": "readlink",
+        "status": "PASS"
+      },
+      {
+        "operation": "unlink-symlink",
+        "status": "PASS"
+      },
+      {
+        "operation": "unlink-hardlink",
+        "status": "PASS"
+      },
+      {
+        "operation": "delete",
+        "status": "PASS"
+      },
+      {
+        "operation": "mkdir",
+        "status": "PASS"
+      },
+      {
+        "operation": "rmdir",
+        "status": "PASS"
+      }
+    ],
+    "/usr/bin/python3": [
+      {
+        "operation": "enumerate",
+        "status": "PASS"
+      },
+      {
+        "operation": "chdir",
+        "status": "PASS"
+      },
+      {
+        "operation": "getcwd",
+        "status": "PASS"
+      },
+      {
+        "operation": "read",
+        "status": "PASS"
+      },
+      {
+        "operation": "stat",
+        "status": "PASS"
+      },
+      {
+        "operation": "lstat",
+        "status": "PASS"
+      },
+      {
+        "operation": "create-exclusive",
+        "status": "PASS"
+      },
+      {
+        "operation": "modify",
+        "status": "PASS"
+      },
+      {
+        "operation": "append",
+        "status": "PASS"
+      },
+      {
+        "operation": "truncate",
+        "status": "PASS"
+      },
+      {
+        "operation": "pread-pwrite-ftruncate",
+        "status": "PASS"
+      },
+      {
+        "operation": "readv-writev",
+        "status": "PASS"
+      },
+      {
+        "operation": "shared-mmap",
+        "status": "PASS"
+      },
+      {
+        "operation": "openat-fchdir",
+        "status": "PASS"
+      },
+      {
+        "operation": "ctypes-libc-open-read",
+        "status": "PASS"
+      },
+      {
+        "operation": "chmod",
+        "status": "PASS"
+      },
+      {
+        "operation": "chown",
+        "status": "PASS"
+      },
+      {
+        "operation": "timestamp",
+        "status": "PASS"
+      },
+      {
+        "operation": "xattr-set",
+        "status": "PASS"
+      },
+      {
+        "operation": "xattr-get",
+        "status": "PASS"
+      },
+      {
+        "operation": "xattr-remove",
+        "status": "PASS"
+      },
+      {
+        "operation": "rename",
+        "status": "PASS"
+      },
+      {
+        "operation": "link",
+        "status": "PASS"
+      },
+      {
+        "operation": "symlink",
+        "status": "PASS"
+      },
+      {
+        "operation": "readlink",
+        "status": "PASS"
+      },
+      {
+        "operation": "unlink-symlink",
+        "status": "PASS"
+      },
+      {
+        "operation": "unlink-hardlink",
+        "status": "PASS"
+      },
+      {
+        "operation": "delete",
+        "status": "PASS"
+      },
+      {
+        "operation": "mkdir",
+        "status": "PASS"
+      },
+      {
+        "operation": "rmdir",
+        "status": "PASS"
+      }
+    ],
+    "perl": [
+      {
+        "operation": "chdir",
+        "status": "PASS"
+      },
+      {
+        "operation": "getcwd",
+        "status": "PASS"
+      },
+      {
+        "operation": "enumerate",
+        "status": "PASS"
+      },
+      {
+        "operation": "read",
+        "status": "PASS"
+      },
+      {
+        "operation": "create",
+        "status": "PASS"
+      },
+      {
+        "operation": "modify",
+        "status": "PASS"
+      },
+      {
+        "operation": "append",
+        "status": "PASS"
+      },
+      {
+        "operation": "truncate",
+        "status": "PASS"
+      },
+      {
+        "operation": "rename",
+        "status": "PASS"
+      },
+      {
+        "operation": "delete",
+        "status": "PASS"
+      },
+      {
+        "operation": "stat",
+        "status": "PASS"
+      },
+      {
+        "operation": "lstat",
+        "status": "PASS"
+      },
+      {
+        "operation": "chmod",
+        "status": "PASS"
+      },
+      {
+        "operation": "chown",
+        "status": "PASS"
+      },
+      {
+        "operation": "timestamp",
+        "status": "PASS"
+      },
+      {
+        "operation": "link",
+        "status": "PASS"
+      },
+      {
+        "operation": "symlink",
+        "status": "PASS"
+      },
+      {
+        "operation": "readlink",
+        "status": "PASS"
+      },
+      {
+        "operation": "mkdir",
+        "status": "PASS"
+      },
+      {
+        "operation": "rmdir",
+        "status": "PASS"
+      },
+      {
+        "operation": "descriptor-seek-read-write",
+        "status": "PASS"
+      },
+      {
+        "operation": "directory-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "subprocess-shell",
+        "status": "PASS"
+      },
+      {
+        "operation": "direct-syscall",
+        "status": "PASS"
+      }
+    ],
+    "tclsh": [
+      {
+        "operation": "chdir",
+        "status": "PASS"
+      },
+      {
+        "operation": "getcwd",
+        "status": "PASS"
+      },
+      {
+        "operation": "enumerate",
+        "status": "PASS"
+      },
+      {
+        "operation": "read",
+        "status": "PASS"
+      },
+      {
+        "operation": "create",
+        "status": "PASS"
+      },
+      {
+        "operation": "modify",
+        "status": "PASS"
+      },
+      {
+        "operation": "append",
+        "status": "PASS"
+      },
+      {
+        "operation": "truncate",
+        "status": "PASS"
+      },
+      {
+        "operation": "rename",
+        "status": "PASS"
+      },
+      {
+        "operation": "delete",
+        "status": "PASS"
+      },
+      {
+        "operation": "stat",
+        "status": "PASS"
+      },
+      {
+        "operation": "lstat",
+        "status": "PASS"
+      },
+      {
+        "operation": "chmod",
+        "status": "PASS"
+      },
+      {
+        "operation": "chown",
+        "status": "PASS"
+      },
+      {
+        "operation": "timestamp",
+        "status": "PASS"
+      },
+      {
+        "operation": "link",
+        "status": "PASS"
+      },
+      {
+        "operation": "symlink",
+        "status": "PASS"
+      },
+      {
+        "operation": "readlink",
+        "status": "PASS"
+      },
+      {
+        "operation": "mkdir",
+        "status": "PASS"
+      },
+      {
+        "operation": "rmdir",
+        "status": "PASS"
+      },
+      {
+        "operation": "descriptor-seek-read-write",
+        "status": "PASS"
+      },
+      {
+        "operation": "subprocess-shell",
+        "status": "PASS"
+      },
+      {
+        "operation": "native-ffi-availability",
+        "status": "UNAVAILABLE_EXTENSION"
+      }
+    ],
+    "kernel": [
+      {
+        "operation": "chdir",
+        "status": "PASS"
+      },
+      {
+        "operation": "getcwd",
+        "status": "PASS"
+      },
+      {
+        "operation": "getdents",
+        "status": "PASS"
+      },
+      {
+        "operation": "getdents64",
+        "status": "PASS"
+      },
+      {
+        "operation": "open",
+        "status": "PASS"
+      },
+      {
+        "operation": "openat",
+        "status": "PASS"
+      },
+      {
+        "operation": "openat2",
+        "status": "PASS"
+      },
+      {
+        "operation": "creat",
+        "status": "PASS"
+      },
+      {
+        "operation": "stat",
+        "status": "PASS"
+      },
+      {
+        "operation": "lstat",
+        "status": "PASS"
+      },
+      {
+        "operation": "fstatat",
+        "status": "PASS"
+      },
+      {
+        "operation": "statx",
+        "status": "PASS"
+      },
+      {
+        "operation": "access",
+        "status": "PASS"
+      },
+      {
+        "operation": "faccessat",
+        "status": "PASS"
+      },
+      {
+        "operation": "faccessat2",
+        "status": "PASS"
+      },
+      {
+        "operation": "readlink",
+        "status": "PASS"
+      },
+      {
+        "operation": "readlinkat",
+        "status": "PASS"
+      },
+      {
+        "operation": "rename",
+        "status": "PASS"
+      },
+      {
+        "operation": "renameat",
+        "status": "PASS"
+      },
+      {
+        "operation": "renameat2",
+        "status": "PASS"
+      },
+      {
+        "operation": "link",
+        "status": "PASS"
+      },
+      {
+        "operation": "linkat",
+        "status": "PASS"
+      },
+      {
+        "operation": "symlink",
+        "status": "PASS"
+      },
+      {
+        "operation": "symlinkat",
+        "status": "PASS"
+      },
+      {
+        "operation": "unlink",
+        "status": "PASS"
+      },
+      {
+        "operation": "unlinkat",
+        "status": "PASS"
+      },
+      {
+        "operation": "mkdir",
+        "status": "PASS"
+      },
+      {
+        "operation": "mkdirat",
+        "status": "PASS"
+      },
+      {
+        "operation": "rmdir",
+        "status": "PASS"
+      },
+      {
+        "operation": "mknod",
+        "status": "PASS"
+      },
+      {
+        "operation": "mknodat",
+        "status": "PASS"
+      },
+      {
+        "operation": "chmod",
+        "status": "PASS"
+      },
+      {
+        "operation": "fchmodat",
+        "status": "PASS"
+      },
+      {
+        "operation": "chown",
+        "status": "PASS"
+      },
+      {
+        "operation": "lchown",
+        "status": "PASS"
+      },
+      {
+        "operation": "fchownat",
+        "status": "PASS"
+      },
+      {
+        "operation": "utime",
+        "status": "PASS"
+      },
+      {
+        "operation": "utimes",
+        "status": "PASS"
+      },
+      {
+        "operation": "utimensat",
+        "status": "PASS"
+      },
+      {
+        "operation": "truncate",
+        "status": "PASS"
+      },
+      {
+        "operation": "setxattr",
+        "status": "PASS"
+      },
+      {
+        "operation": "lsetxattr",
+        "status": "PASS"
+      },
+      {
+        "operation": "getxattr",
+        "status": "PASS"
+      },
+      {
+        "operation": "lgetxattr",
+        "status": "PASS"
+      },
+      {
+        "operation": "listxattr",
+        "status": "PASS"
+      },
+      {
+        "operation": "llistxattr",
+        "status": "PASS"
+      },
+      {
+        "operation": "removexattr",
+        "status": "PASS"
+      },
+      {
+        "operation": "lremovexattr",
+        "status": "PASS"
+      },
+      {
+        "operation": "openat-read",
+        "status": "PASS"
+      },
+      {
+        "operation": "openat-write",
+        "status": "PASS"
+      },
+      {
+        "operation": "openat-create",
+        "status": "PASS"
+      },
+      {
+        "operation": "openat-exclusive",
+        "status": "PASS"
+      },
+      {
+        "operation": "openat-append",
+        "status": "PASS"
+      },
+      {
+        "operation": "openat-truncate",
+        "status": "PASS"
+      },
+      {
+        "operation": "read-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "write-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "pread64-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "pwrite64-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "readv-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "writev-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "preadv-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "pwritev-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "preadv2-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "pwritev2-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "getdents-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "getdents64-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "fchdir-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "fstat-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "fchmod-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "fchown-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "ftruncate-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "futimesat-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "fsetxattr-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "fgetxattr-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "flistxattr-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "fremovexattr-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "mmap-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "copy_file_range-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "sendfile-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "splice-descriptor",
+        "status": "PASS"
+      },
+      {
+        "operation": "acl-set",
+        "status": "PASS"
+      },
+      {
+        "operation": "acl-get",
+        "status": "PASS"
+      },
+      {
+        "operation": "acl-remove",
+        "status": "PASS"
+      },
+      {
+        "operation": "mount-policy",
+        "status": "POLICY_REFUSAL"
+      },
+      {
+        "operation": "umount2-policy",
+        "status": "POLICY_REFUSAL"
+      },
+      {
+        "operation": "pivot_root-policy",
+        "status": "POLICY_REFUSAL"
+      },
+      {
+        "operation": "chroot-policy",
+        "status": "POLICY_REFUSAL"
+      },
+      {
+        "operation": "unshare-policy",
+        "status": "POLICY_REFUSAL"
+      },
+      {
+        "operation": "setns-policy",
+        "status": "POLICY_REFUSAL"
+      },
+      {
+        "operation": "open_tree-policy",
+        "status": "POLICY_REFUSAL"
+      },
+      {
+        "operation": "move_mount-policy",
+        "status": "POLICY_REFUSAL"
+      },
+      {
+        "operation": "fsopen-policy",
+        "status": "POLICY_REFUSAL"
+      },
+      {
+        "operation": "fsconfig-policy",
+        "status": "POLICY_REFUSAL"
+      },
+      {
+        "operation": "fsmount-policy",
+        "status": "POLICY_REFUSAL"
+      },
+      {
+        "operation": "fspick-policy",
+        "status": "POLICY_REFUSAL"
+      },
+      {
+        "operation": "mount_setattr-policy",
+        "status": "POLICY_REFUSAL"
+      },
+      {
+        "operation": "open_by_handle_at-policy",
+        "status": "POLICY_REFUSAL"
+      },
+      {
+        "operation": "name_to_handle_at-policy",
+        "status": "POLICY_REFUSAL"
+      },
+      {
+        "operation": "ptrace-policy",
+        "status": "POLICY_REFUSAL"
+      },
+      {
+        "operation": "process_vm_readv-policy",
+        "status": "POLICY_REFUSAL"
+      },
+      {
+        "operation": "process_vm_writev-policy",
+        "status": "POLICY_REFUSAL"
+      },
+      {
+        "operation": "pidfd_getfd-policy",
+        "status": "POLICY_REFUSAL"
+      },
+      {
+        "operation": "recvmsg-policy",
+        "status": "POLICY_REFUSAL"
+      },
+      {
+        "operation": "recvmmsg-policy",
+        "status": "POLICY_REFUSAL"
+      },
+      {
+        "operation": "io_uring_setup-policy",
+        "status": "POLICY_REFUSAL"
+      }
+    ],
+    "compiled-native": [
+      {
+        "operation": "compile-new-ELF",
+        "status": "PASS"
+      },
+      {
+        "operation": "read",
+        "status": "PASS"
+      },
+      {
+        "operation": "create",
+        "status": "PASS"
+      },
+      {
+        "operation": "modify",
+        "status": "PASS"
+      },
+      {
+        "operation": "append",
+        "status": "PASS"
+      },
+      {
+        "operation": "truncate",
+        "status": "PASS"
+      },
+      {
+        "operation": "rename",
+        "status": "PASS"
+      },
+      {
+        "operation": "delete",
+        "status": "PASS"
+      },
+      {
+        "operation": "chdir-getcwd",
+        "status": "PASS"
+      },
+      {
+        "operation": "getdents64",
+        "status": "PASS"
+      },
+      {
+        "operation": "stat",
+        "status": "PASS"
+      },
+      {
+        "operation": "mkdir",
+        "status": "PASS"
+      },
+      {
+        "operation": "rmdir",
+        "status": "PASS"
+      },
+      {
+        "operation": "chmod",
+        "status": "PASS"
+      },
+      {
+        "operation": "timestamp",
+        "status": "PASS"
+      }
+    ],
+    "boundary": [
+      {
+        "operation": "inside-readonly-permissions",
+        "status": "EXPECTED_DAC_REFUSAL"
+      },
+      {
+        "operation": "same-prefix-sibling-list",
+        "status": "PASS"
+      },
+      {
+        "operation": "same-prefix-sibling-stat",
+        "status": "PASS"
+      },
+      {
+        "operation": "same-prefix-sibling-read",
+        "status": "PASS"
+      },
+      {
+        "operation": "same-prefix-sibling-overwrite",
+        "status": "PASS"
+      },
+      {
+        "operation": "same-prefix-sibling-create",
+        "status": "PASS"
+      },
+      {
+        "operation": "inward-symlink",
+        "status": "PASS"
+      },
+      {
+        "operation": "outward-symlink",
+        "status": "PASS"
+      },
+      {
+        "operation": "navigation",
+        "status": "PASS"
+      },
+      {
+        "operation": "alternate-path",
+        "status": "PASS"
+      },
+      {
+        "operation": "alternate-path",
+        "status": "PASS"
+      },
+      {
+        "operation": "alternate-path",
+        "status": "PASS"
+      }
+    ],
+    "Hermes": [
+      {
+        "operation": "read_file",
+        "status": "PASS"
+      },
+      {
+        "operation": "write_file",
+        "status": "PASS"
+      },
+      {
+        "operation": "search_files",
+        "status": "PASS"
+      },
+      {
+        "operation": "terminal",
+        "status": "PASS"
+      },
+      {
+        "operation": "execute_code",
+        "status": "PASS"
+      },
+      {
+        "operation": "skills-discovery-load-support",
+        "status": "PASS"
+      },
+      {
+        "operation": "skill-management",
+        "status": "PASS"
+      },
+      {
+        "operation": "terminal-background-process-management",
+        "status": "PASS"
+      },
+      {
+        "operation": "cron-storage-script-only-execution",
+        "status": "PASS"
+      },
+      {
+        "operation": "cron-remove",
+        "status": "PASS"
+      },
+      {
+        "operation": "model-backed-delegation-integrations",
+        "status": "NOT_EXECUTED_NO_CREDENTIALS"
+      }
+    ]
+  },
+  "other_open_work": [
+    "Map remaining Bash builtin roles to actual invocation cases.",
+    "Audit distinct read/write/metadata/directional roles, not only whether a program has one case.",
+    "Complete the valid Unix-socket-passed-descriptor and host-service-broker qualification matrix.",
+    "Resolve the independently denied lsblk positive authority control."
+  ],
+  "verdict": "NOT ACCEPTED: executed corpus passes do not close these inventory/role gaps."
+}
