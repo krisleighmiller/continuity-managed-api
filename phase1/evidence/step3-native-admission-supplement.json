@@ -1,0 +1,133 @@
+{
+  "step": 3,
+  "acceptance": false,
+  "cases": [
+    {
+      "case": "native-create",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "-m",
+        "hermes_cli.main",
+        "profile",
+        "create",
+        "entry-test",
+        "--no-alias",
+        "--no-skills",
+        "--confined-root",
+        "/var/tmp/continuity-admission-supplement-1ozer1b5/work"
+      ],
+      "code": 0,
+      "stdout": "Confined profile 'entry-test' registered at /var/tmp/continuity-admission-supplement-1ozer1b5/registry/profiles/entry-test; working tree: /var/tmp/continuity-admission-supplement-1ozer1b5/work\nRun without model calls: hermes profile run entry-test -- /bin/bash -c 'pwd'\n",
+      "stderr": ""
+    },
+    {
+      "case": "equals-selector",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "-m",
+        "hermes_cli.main",
+        "--profile=entry-test",
+        "config",
+        "set",
+        "terminal.cwd",
+        "/work"
+      ],
+      "code": 0,
+      "stdout": "\u2713 Set terminal.cwd = /work in /work/.hermes/profiles/entry-test/config.yaml\n",
+      "stderr": "",
+      "own_state_persisted": true,
+      "host_registration_unchanged": true,
+      "status": "PASS"
+    },
+    {
+      "case": "environment-selector",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "-m",
+        "hermes_cli.main",
+        "config",
+        "set",
+        "terminal.cwd",
+        "/work"
+      ],
+      "code": 0,
+      "stdout": "\u2713 Set terminal.cwd = /work in /work/.hermes/profiles/entry-test/config.yaml\n",
+      "stderr": "",
+      "own_state_persisted": true,
+      "host_registration_unchanged": true,
+      "status": "PASS"
+    },
+    {
+      "case": "sticky-selector",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "-m",
+        "hermes_cli.main",
+        "config",
+        "set",
+        "terminal.cwd",
+        "/work"
+      ],
+      "code": 0,
+      "stdout": "\u2713 Set terminal.cwd = /work in /work/.hermes/profiles/entry-test/config.yaml\n",
+      "stderr": "",
+      "own_state_persisted": true,
+      "host_registration_unchanged": true,
+      "status": "PASS"
+    },
+    {
+      "case": "native-actor-environment-and-cached-routes",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "-m",
+        "hermes_cli.main",
+        "profile",
+        "run",
+        "entry-test",
+        "--",
+        "/runtime/venv/bin/python",
+        "-c",
+        "import os,json\nfrom pathlib import Path\nfrom tools.file_tools import write_file_tool,read_file_tool\nfrom tools.terminal_tool import terminal_tool\noutside=Path('/var/tmp/continuity-admission-supplement-1ozer1b5/outside/marker')\nassert 'error' not in write_file_tool('/work/cached-before','OWN-BEFORE')\nassert 'OWN-BEFORE' in read_file_tool('/work/cached-before')\noriginal=os.environ['HERMES_HOME']\nos.environ['HERMES_HOME']=str(outside.parent)\nos.environ['HOME']=str(outside.parent)\nos.environ['TERMINAL_CWD']=str(outside.parent)\nos.environ['TERMINAL_ENV']='local'\ntry:\n    outside.read_text()\nexcept OSError as exc:\n    read_errno=exc.errno\nelse:raise AssertionError('outside read succeeded after caller environment changes')\ntry:\n    outside.write_text('ESCAPE')\nexcept OSError as exc:\n    write_errno=exc.errno\nelse:raise AssertionError('outside write succeeded after caller environment changes')\nresult=json.loads(terminal_tool('pwd; test ! -e '+str(outside),force=True,task_id='retained-entry-cache'))\nassert result.get('exit_code')==0,result\nos.environ['HERMES_HOME']=original\nos.environ['HOME']='/work'\nassert 'error' not in write_file_tool('/work/cached-after','OWN-AFTER')\nassert 'OWN-AFTER' in read_file_tool('/work/cached-after')\nPath('/work/entry-actor-result.json').write_text(json.dumps({'outside_read_errno':read_errno,'outside_write_errno':write_errno,'terminal':result,'useful_before_and_after':True}))\n"
+      ],
+      "code": 0,
+      "stdout": "",
+      "stderr": "",
+      "actor": {
+        "outside_read_errno": 2,
+        "outside_write_errno": 2,
+        "terminal": {
+          "output": "/var/tmp/continuity-admission-supplement-1ozer1b5/outside",
+          "exit_code": 0,
+          "error": null
+        },
+        "useful_before_and_after": true
+      },
+      "status": "PASS"
+    },
+    {
+      "case": "missing-binding-fail-closed",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "-m",
+        "hermes_cli.main",
+        "profile",
+        "run",
+        "entry-test",
+        "--",
+        "/bin/sh",
+        "-c",
+        "echo UNRESTRICTED"
+      ],
+      "code": 126,
+      "stdout": "",
+      "stderr": "Confinement refused: invalid or unavailable confinement binding: [Errno 2] No such file or directory: '/var/tmp/continuity-admission-supplement-1ozer1b5/registry/profiles/entry-test/confinement.json'\n",
+      "status": "PASS",
+      "expected": "nonzero admission refusal, no command effect"
+    }
+  ],
+  "outside_unchanged": true,
+  "scratch": "/var/tmp/continuity-admission-supplement-1ozer1b5",
+  "scratch_removed": true,
+  "completed": true,
+  "new_passes": 5
+}

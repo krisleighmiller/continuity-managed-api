@@ -479,16 +479,9 @@ def control_batch(base,selected,publish=None):
 
 
 def runtime_key():
-    """Match the inspected candidate's cache identity; never call its builder."""
-    import hashlib,subprocess,sys
-    repo=Path(__file__).resolve().parents[1]
-    env={'PATH':'/usr/bin:/bin','HOME':'/nonexistent','GIT_CONFIG_NOSYSTEM':'1','GIT_CONFIG_GLOBAL':'/dev/null'}
-    digest=hashlib.sha256((repo/'hermes_cli/confinement.py').read_bytes())
-    for args in (['rev-parse','HEAD'],['diff','--no-ext-diff','--binary','HEAD']):
-        digest.update(subprocess.check_output(['/usr/bin/git','-C',str(repo)]+args,env=env))
-    for path in (Path(sys.prefix),Path(sys.base_prefix),Path('/var/lib/dpkg/status')):
-        st=path.stat();digest.update(repr((str(path),st.st_dev,st.st_ino,st.st_mtime_ns,st.st_ctime_ns,st.st_size)).encode())
-    return digest.hexdigest()
+    """Use the product runtime recipe identity, including source-content changes."""
+    from hermes_cli.confinement import _runtime_key
+    return _runtime_key()
 
 
 def existing_runtime(cache):

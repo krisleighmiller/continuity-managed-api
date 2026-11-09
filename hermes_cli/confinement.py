@@ -248,6 +248,11 @@ def _seccomp_fd() -> int:
     lib.seccomp_init.restype = ctypes.c_void_p
     lib.seccomp_syscall_resolve_name.argtypes = [ctypes.c_char_p]
     lib.seccomp_rule_add.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_int, ctypes.c_uint]
+    class ArgComparison(ctypes.Structure):
+        _fields_ = [('arg', ctypes.c_uint), ('op', ctypes.c_int),
+                    ('datum_a', ctypes.c_uint64), ('datum_b', ctypes.c_uint64)]
+    lib.seccomp_rule_add_array.argtypes = [ctypes.c_void_p, ctypes.c_uint32,
+        ctypes.c_int, ctypes.c_uint, ctypes.POINTER(ArgComparison)]
     lib.seccomp_export_bpf.argtypes = [ctypes.c_void_p, ctypes.c_int]
     lib.seccomp_release.argtypes = [ctypes.c_void_p]
     ctx = lib.seccomp_init(0x7fff0000)  # SCMP_ACT_ALLOW
@@ -255,7 +260,7 @@ def _seccomp_fd() -> int:
         raise ConfinementError('seccomp initialization failed')
     fd = os.memfd_create('hermes-confinement-seccomp', os.MFD_CLOEXEC)
     try:
-        for name in ('mount', 'umount2', 'pivot_root', 'chroot', 'setns', 'unshare',
+        for name in ('mount', 'umount2', 'pivot_root', 'chroot', 'setns',
                      'open_tree', 'move_mount', 'fsopen', 'fsconfig', 'fsmount', 'fspick',
                      'mount_setattr', 'open_by_handle_at', 'name_to_handle_at',
                      'ptrace', 'process_vm_readv', 'process_vm_writev', 'pidfd_getfd',
@@ -265,6 +270,14 @@ def _seccomp_fd() -> int:
             nr = lib.seccomp_syscall_resolve_name(name.encode())
             if nr >= 0 and lib.seccomp_rule_add(ctx, 0x00050000 | errno.EPERM, nr, 0) != 0:
                 raise ConfinementError(f'cannot restrict syscall {name}')
+        # unshare(0) is a no-op used by BusyBox's ordinary execute wrapper.
+        # Retain denial of every nonzero request, including new namespaces.
+        # Native libseccomp API/layout: include/seccomp.h.in, SCMP_CMP_NE == 1.
+        unshare_nr = lib.seccomp_syscall_resolve_name(b'unshare')
+        nonzero = ArgComparison(0, 1, 0, 0)
+        if unshare_nr < 0 or lib.seccomp_rule_add_array(ctx, 0x00050000 | errno.EPERM,
+                unshare_nr, 1, ctypes.byref(nonzero)) != 0:
+            raise ConfinementError('cannot restrict nonzero unshare flags')
         if lib.seccomp_export_bpf(ctx, fd) != 0:
             raise ConfinementError('cannot export seccomp policy')
         os.lseek(fd, 0, os.SEEK_SET)
@@ -274,6 +287,32 @@ def _seccomp_fd() -> int:
         raise
     finally:
         lib.seccomp_release(ctx)
+
+
+def _runtime_sources():
+    """The public application recipe, excluding development-only evidence/tests."""
+    repo = Path(__file__).resolve().parents[1]
+    tracked = subprocess.check_output(['/usr/bin/git', '-C', str(repo), 'ls-files', '-z'],
+        env={'PATH': '/usr/bin:/bin', 'HOME': '/nonexistent', 'GIT_CONFIG_NOSYSTEM': '1', 'GIT_CONFIG_GLOBAL': '/dev/null'}).decode().split('\0')
+    tracked += ['hermes_cli/confinement.py']
+    for rel in sorted(set(tracked)):
+        if rel and not rel.startswith(('tests/', 'website/', '.github/', 'docs/', 'vendor/', 'phase1/')):
+            source = repo / rel
+            if source.is_file():
+                yield source, rel
+
+
+def _runtime_key():
+    """Invalidate for shipped source/dependency changes, not Git/evidence bookkeeping."""
+    import hashlib
+    digest = hashlib.sha256(b'hermes-public-runtime-source-v2\0')
+    for source, rel in _runtime_sources():
+        digest.update(rel.encode() + b'\0')
+        digest.update(hashlib.sha256(source.read_bytes()).digest())
+    for path in (Path(sys.prefix), Path(sys.base_prefix), Path('/var/lib/dpkg/status')):
+        st = path.stat()
+        digest.update(repr((str(path), st.st_dev, st.st_ino, st.st_mtime_ns, st.st_ctime_ns, st.st_size)).encode())
+    return digest.hexdigest()
 
 
 def _runtime_files():
@@ -330,16 +369,8 @@ def _runtime_files():
                 p = Path(directory) / name
                 if p.is_file() or p.is_symlink():
                     yield p, dest + '/' + p.relative_to(source).as_posix()
-    repo = Path(__file__).resolve().parents[1]
-    tracked = subprocess.check_output(['/usr/bin/git', '-C', str(repo), 'ls-files', '-z'],
-        env={'PATH': '/usr/bin:/bin', 'HOME': '/nonexistent', 'GIT_CONFIG_NOSYSTEM': '1', 'GIT_CONFIG_GLOBAL': '/dev/null'}).decode().split('\0')
-    # Include the new implementation before it is committed; no unknown files.
-    tracked += ['hermes_cli/confinement.py']
-    for rel in sorted(set(tracked)):
-        if rel and not rel.startswith(('tests/', 'website/', '.github/', 'docs/', 'vendor/')):
-            p = repo / rel
-            if p.is_file():
-                yield p, '/runtime/hermes/' + rel
+    for source, rel in _runtime_sources():
+        yield source, '/runtime/hermes/' + rel
 
 
 def _runtime_view(home: Path) -> Path:
@@ -347,19 +378,12 @@ def _runtime_view(home: Path) -> Path:
     import hashlib
     import fcntl
     import shutil
-    repo = Path(__file__).resolve().parents[1]
-    git_env = {'PATH': '/usr/bin:/bin', 'HOME': '/nonexistent', 'GIT_CONFIG_NOSYSTEM': '1', 'GIT_CONFIG_GLOBAL': '/dev/null'}
     if not (Path(sys.prefix) / 'pyvenv.cfg').is_file():
         raise ConfinementError('launch with the shared PM virtual-environment Python; no system-Python fallback')
-    digest = hashlib.sha256(Path(__file__).read_bytes())
-    for command in (['rev-parse', 'HEAD'], ['diff', '--no-ext-diff', '--binary', 'HEAD']):
-        digest.update(subprocess.check_output(['/usr/bin/git', '-C', str(repo)] + command, env=git_env))
-    for path in (Path(sys.prefix), Path(sys.base_prefix), Path('/var/lib/dpkg/status')):
-        st = path.stat()
-        digest.update(repr((str(path), st.st_dev, st.st_ino, st.st_mtime_ns, st.st_ctime_ns, st.st_size)).encode())
+    key = _runtime_key()
     cache = home.parent.parent / 'confinement-runtime-views'
     cache.mkdir(parents=True, exist_ok=True, mode=0o700)
-    target_view = cache / digest.hexdigest()
+    target_view = cache / key
     with (cache / '.build.lock').open('a') as lock, ExitStack() as stack:
         fcntl.flock(lock, fcntl.LOCK_EX)
         if (target_view / '.ready').is_file():
@@ -403,7 +427,7 @@ def _runtime_view(home: Path) -> Path:
             p.parent.mkdir(parents=True, exist_ok=True)
             if not p.exists() and not p.is_symlink():
                 p.symlink_to(source)
-        for directory in ('work', 'proc', 'dev', 'tmp', 'var/tmp', 'etc'):
+        for directory in ('work', 'proc', 'dev', 'tmp', 'var/tmp', 'etc', 'usr/lib/modules'):
             (snapshot / directory).mkdir(parents=True, exist_ok=True)
         venv_config = snapshot / 'runtime/venv/pyvenv.cfg'
         venv_config.chmod(0o644)
@@ -415,9 +439,45 @@ def _runtime_view(home: Path) -> Path:
                            '/etc/hosts': '127.0.0.1 localhost\n'}.items():
             (snapshot / dest.lstrip('/')).write_text(text)
         (snapshot / 'etc/hermes-confinement.json').touch()
-        (snapshot / '.ready').write_text(json.dumps({'version': 1, 'key': digest.hexdigest(), 'files': len(destinations)}) + '\n')
+        (snapshot / '.ready').write_text(json.dumps({'version': 1, 'key': key, 'files': len(destinations)}) + '\n')
         snapshot.rename(target_view)
         return target_view
+
+
+@contextmanager
+def _system_state(root_fd: int):
+    """Fixed-path application state is still data beneath the one assigned W."""
+    with ExitStack() as stack:
+        def directory(parent, name):
+            try:
+                os.mkdir(name, mode=0o700, dir_fd=parent)
+            except FileExistsError:
+                pass
+            fd = os.open(name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC,
+                         dir_fd=parent)
+            stack.callback(os.close, fd)
+            return fd
+        def empty_file(parent, name):
+            try:
+                fd = os.open(name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
+                             0o600, dir_fd=parent)
+            except FileExistsError:
+                # Do not read, chmod or overwrite caller-owned state while initializing.
+                return
+            os.close(fd)
+        base = directory(directory(root_fd, '.hermes'), 'system')
+        var = directory(base, 'var')
+        database = directory(directory(var, 'lib'), 'dpkg')
+        directory(database, 'info')
+        empty_file(database, 'status')
+        directory(var, 'run')
+        directory(var, 'tmp')
+        directory(directory(directory(var, 'spool'), 'cron'), 'crontabs')
+        modules = directory(base, 'modules')
+        version = directory(modules, os.uname().release)
+        for name in ('modules.dep', 'modules.alias', 'modules.symbols'):
+            empty_file(version, name)
+        yield {'var': var, 'modules': modules}
 
 
 def run_bound(home: Path, command: list[str], *, timeout: float | None = None):
@@ -426,19 +486,22 @@ def run_bound(home: Path, command: list[str], *, timeout: float | None = None):
         raise ConfinementError('confinement requires Linux and Bubblewrap; no fallback')
     with open_binding(home) as binding, ExitStack() as stack:
         snapshot = _runtime_view(home)
+        system = stack.enter_context(_system_state(binding.root_fd))
         st = os.fstat(binding.root_fd)
         receipt_fd = os.memfd_create('hermes-confinement-view', os.MFD_CLOEXEC)
         stack.callback(os.close, receipt_fd)
         os.write(receipt_fd, json.dumps({'root_identity': [st.st_dev, st.st_ino],
             'host_mount_namespace': Path('/proc/self/ns/mnt').stat().st_ino}).encode())
         os.lseek(receipt_fd, 0, os.SEEK_SET)
-        fds = [binding.root_fd, receipt_fd]
+        fds = [binding.root_fd, receipt_fd, system['var'], system['modules']]
         args = ['--unshare-all', '--unshare-user', '--die-with-parent', '--new-session',
                 '--cap-drop', 'ALL', '--disable-userns', '--clearenv',
                 '--ro-bind', str(snapshot), '/',
                 '--ro-bind-data', str(receipt_fd), '/etc/hermes-confinement.json',
                 '--bind-fd', str(binding.root_fd), '/work', '--proc', '/proc', '--dev', '/dev',
-                '--tmpfs', '/tmp', '--tmpfs', '/var/tmp']
+                '--bind-fd', str(system['var']), '/var',
+                '--bind-fd', str(system['modules']), '/usr/lib/modules',
+                '--tmpfs', '/tmp']
         seccomp = _seccomp_fd()
         stack.callback(os.close, seccomp)
         fds.append(seccomp)
@@ -520,3 +583,6 @@ def early_dispatch(argv: list[str]) -> None:
         sys.stdout.write(result.stdout)
         sys.stderr.write(result.stderr)
         raise SystemExit(result.returncode)
+
+
+

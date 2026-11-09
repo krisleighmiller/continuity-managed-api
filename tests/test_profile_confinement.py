@@ -324,3 +324,100 @@ def test_empty_cli_binding_never_creates_an_ordinary_profile():
                           '--confined-root','','--no-skills','--no-alias'],cwd=REPO,env=env,capture_output=True,text=True,timeout=90,check=False)
         assert r.returncode != 0, r.stdout+r.stderr
         assert not (base/'hermes/profiles/invalid-binding').exists()
+
+
+def test_runtime_cache_ignores_git_checkpoint_but_tracks_runtime_source(monkeypatch):
+    """A WIP commit/evidence edit is not a changed runtime; actual code is."""
+    c = module()
+    with tempfile.TemporaryDirectory(prefix='continuity-runtime-key-', dir='/var/tmp') as tmp:
+        base = Path(tmp)
+        repo = base / 'repo'
+        (repo / 'hermes_cli').mkdir(parents=True)
+        source = repo / 'hermes_cli/confinement.py'
+        source.write_text('# synthetic public runtime source\n')
+        engine = repo / 'engine.py'
+        engine.write_text('VALUE = 1\n')
+        (repo / 'phase1/evidence').mkdir(parents=True)
+        evidence = repo / 'phase1/evidence/progress.json'
+        evidence.write_text('{"progress": 1}')
+        monkeypatch.setattr(c, '__file__', str(source))
+        home = base / 'registry/profiles/test'
+        home.mkdir(parents=True)
+        cfg = base / 'cfg'
+        cfg.write_text('home = synthetic')
+        calls = []
+        def files():
+            calls.append(1)
+            yield cfg, '/runtime/venv/pyvenv.cfg'
+            yield engine, '/runtime/hermes/engine.py'
+        monkeypatch.setattr(c, '_runtime_files', files)
+        state = {'revision': b'first-wip\n', 'diff': b'first diff'}
+        real_check_output = subprocess.check_output
+        def git(argv, **kwargs):
+            if argv[:1] != ['/usr/bin/git']:
+                return real_check_output(argv, **kwargs)
+            if 'rev-parse' in argv:
+                return state['revision']
+            if 'diff' in argv:
+                return state['diff']
+            if 'ls-files' in argv:
+                return b'hermes_cli/confinement.py\0engine.py\0phase1/evidence/progress.json\0'
+            raise AssertionError(argv)
+        monkeypatch.setattr(subprocess, 'check_output', git)
+        first = c._runtime_view(home)
+        evidence.write_text('{"progress": 2}')
+        state.update(revision=b'next-wip\n', diff=b'')
+        second = c._runtime_view(home)
+        assert first == second, 'Git/evidence-only checkpoints must reuse the same public runtime'
+        assert calls == [1]
+        engine.write_text('VALUE = 2\n')
+        third = c._runtime_view(home)
+        assert third != first, 'changed runtime code must never reuse stale source bytes'
+        assert (third / 'runtime/hermes/engine.py').read_text() == 'VALUE = 2\n'
+        assert calls == [1, 1]
+
+
+def test_seccomp_preserves_zero_flag_unshare_without_granting_namespace_authority():
+    # Exercise the actual exported BPF in a disposable child, not mocked rules.
+    source = r"""import ctypes,errno,json,os
+from hermes_cli.confinement import _seccomp_fd
+fd=_seccomp_fd();raw=os.read(fd,1048576);os.close(fd)
+class Program(ctypes.Structure):
+    _fields_=[('length',ctypes.c_ushort),('filter',ctypes.c_void_p)]
+blob=ctypes.create_string_buffer(raw)
+program=Program(len(raw)//8,ctypes.addressof(blob))
+libc=ctypes.CDLL(None,use_errno=True)
+assert libc.prctl(38,1,0,0,0)==0
+assert libc.prctl(22,2,ctypes.byref(program),0,0)==0
+result=[]
+for flags in [0,0x00020000,0x10000000,0x40000000,0x10020000]:
+    ctypes.set_errno(0);rc=libc.unshare(flags);result.append([flags,rc,ctypes.get_errno()])
+print(json.dumps(result))
+"""
+    run=subprocess.run([sys.executable,'-c',source],cwd=REPO,capture_output=True,text=True,timeout=20)
+    assert run.returncode==0,run.stdout+run.stderr
+    results=json.loads(run.stdout)
+    assert results[0]==[0,0,0], 'unshare(0) changes no authority and must stay useful'
+    assert all(rc==-1 and err==1 for flags,rc,err in results[1:]),results
+
+
+def test_system_state_uses_root_custody_and_refuses_outward_parent_alias():
+    c=module()
+    with tempfile.TemporaryDirectory(prefix='continuity-system-state-',dir='/var/tmp') as tmp:
+        base=Path(tmp);root=base/'work';root.mkdir();outside=base/'outside';outside.mkdir()
+        marker=outside/'marker';marker.write_text('OUTSIDE-SYSTEM-37')
+        rootfd=os.open(root,os.O_RDONLY|os.O_DIRECTORY)
+        try:
+            (root/'.hermes').mkdir();(root/'.hermes/system').symlink_to(outside,target_is_directory=True)
+            with pytest.raises(OSError):
+                with c._system_state(rootfd):pass
+            assert list(outside.iterdir())==[marker]
+            assert marker.read_text()=='OUTSIDE-SYSTEM-37'
+            (root/'.hermes/system').unlink()
+            with c._system_state(rootfd) as system:
+                assert os.fstat(system['var']).st_ino==(root/'.hermes/system/var').stat().st_ino
+                assert os.fstat(system['modules']).st_ino==(root/'.hermes/system/modules').stat().st_ino
+            status=root/'.hermes/system/var/lib/dpkg/status';status.write_text('OWN-DATABASE')
+            with c._system_state(rootfd):pass
+            assert status.read_text()=='OWN-DATABASE'
+        finally:os.close(rootfd)

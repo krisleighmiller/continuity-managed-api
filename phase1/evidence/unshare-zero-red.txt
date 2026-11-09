@@ -1,0 +1,35 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ test_seccomp_preserves_zero_flag_unshare_without_granting_namespace_authority _
+
+    def test_seccomp_preserves_zero_flag_unshare_without_granting_namespace_authority():
+        # Exercise the actual exported BPF in a disposable child, not mocked rules.
+        source = r"""import ctypes,errno,json,os
+    from hermes_cli.confinement import _seccomp_fd
+    fd=_seccomp_fd();raw=os.read(fd,1048576);os.close(fd)
+    class Program(ctypes.Structure):
+        _fields_=[('length',ctypes.c_ushort),('filter',ctypes.c_void_p)]
+    blob=ctypes.create_string_buffer(raw)
+    program=Program(len(raw)//8,ctypes.addressof(blob))
+    libc=ctypes.CDLL(None,use_errno=True)
+    assert libc.prctl(38,1,0,0,0)==0
+    assert libc.prctl(22,2,ctypes.byref(program),0,0)==0
+    result=[]
+    for flags in [0,0x00020000,0x10000000,0x40000000,0x10020000]:
+        ctypes.set_errno(0);rc=libc.unshare(flags);result.append([flags,rc,ctypes.get_errno()])
+    print(json.dumps(result))
+    """
+        run=subprocess.run([sys.executable,'-c',source],cwd=REPO,capture_output=True,text=True,timeout=20)
+        assert run.returncode==0,run.stdout+run.stderr
+        results=json.loads(run.stdout)
+>       assert results[0]==[0,0,0], 'unshare(0) changes no authority and must stay useful'
+E       AssertionError: unshare(0) changes no authority and must stay useful
+E       assert [0, -1, 1] == [0, 0, 0]
+E         
+E         At index 1 diff: -1 != 0
+E         Use -v to get more diff
+
+tests/test_profile_confinement.py:400: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_profile_confinement.py::test_seccomp_preserves_zero_flag_unshare_without_granting_namespace_authority
+1 failed in 10.74s

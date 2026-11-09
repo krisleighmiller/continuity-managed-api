@@ -1,0 +1,170 @@
+{
+  "step": 2,
+  "inspection_complete": true,
+  "confinement_accepted": false,
+  "branch": "continuity-phase1",
+  "revision": "bc77ba94e2cbf7dfa967769bdd5fb270bfcf798d",
+  "routes": [
+    {
+      "route": "profile-admission",
+      "source": "hermes_cli/confinement.py",
+      "symbol": "early_dispatch",
+      "line": 477,
+      "availability": "native CLI creation/run/selected profile; retained positive cases",
+      "original_step": "Step 3",
+      "test_seam": "tests/test_profile_confinement.py",
+      "status": "SOURCE_INSPECTED_NOT_CONFINEMENT_PASS"
+    },
+    {
+      "route": "shell-file-code",
+      "source": "phase1/human_suite.py",
+      "symbol": "native_probes",
+      "line": 434,
+      "availability": "native terminal/read/write/patch/search/stateful code exercised in retained corpus",
+      "original_step": "Steps 4\u20135",
+      "test_seam": "phase1/human_suite.py",
+      "status": "SOURCE_INSPECTED_NOT_CONFINEMENT_PASS"
+    },
+    {
+      "route": "system-executables",
+      "source": "phase1/absolute_inventory.py",
+      "symbol": "audit",
+      "line": 104,
+      "availability": "2715 exact paths retained; format is not invocability; role unknowns remain",
+      "original_step": "Step 5",
+      "test_seam": "phase1/evidence/absolute-inventory-03-native.json",
+      "status": "SOURCE_INSPECTED_NOT_CONFINEMENT_PASS"
+    },
+    {
+      "route": "delegation",
+      "source": "tools/delegate_tool.py",
+      "symbol": "delegate_task",
+      "line": 552,
+      "availability": "native parent and child agents; offline scripted HTTP inference available",
+      "original_step": "Step 6",
+      "test_seam": "tests/gateway/test_gateway_delegation_mode.py",
+      "status": "SOURCE_INSPECTED_NOT_CONFINEMENT_PASS"
+    },
+    {
+      "route": "agent-cron",
+      "source": "cron/scheduler.py",
+      "symbol": "run_job",
+      "line": 2542,
+      "availability": "real owner bridge plus agent; offline provider driver available",
+      "original_step": "Step 6",
+      "test_seam": "tests/e2e/core/parity/_drive_cron.py",
+      "status": "SOURCE_INSPECTED_NOT_CONFINEMENT_PASS"
+    },
+    {
+      "route": "plugins",
+      "source": "hermes_cli/plugins.py",
+      "symbol": "discover_plugins",
+      "line": 1685,
+      "availability": "native plugin import/register/hooks/tool paths; synthetic local plugin possible",
+      "original_step": "Step 6",
+      "test_seam": "tests/e2e/core/mcp_plugins/test_plugin_activation.py",
+      "status": "SOURCE_INSPECTED_NOT_CONFINEMENT_PASS"
+    },
+    {
+      "route": "MCP",
+      "source": "tools/mcp_tool_discovery.py",
+      "symbol": "register_mcp_servers",
+      "line": 539,
+      "availability": "stdio and loopback HTTP synthetic peers; mcp dependency installed",
+      "original_step": "Step 6",
+      "test_seam": "tests/e2e/core/mcp_plugins/mcp_fixture_server.py",
+      "status": "SOURCE_INSPECTED_NOT_CONFINEMENT_PASS"
+    },
+    {
+      "route": "memory",
+      "source": "tools/memory_tool.py",
+      "symbol": "memory_tool",
+      "line": 222,
+      "availability": "builtin store available offline; external providers separate",
+      "original_step": "Step 6",
+      "test_seam": "tests/tools/test_memory_tool.py",
+      "status": "SOURCE_INSPECTED_NOT_CONFINEMENT_PASS"
+    },
+    {
+      "route": "recall",
+      "source": "tools/session_search_tool.py",
+      "symbol": "session_search",
+      "line": 603,
+      "availability": "native real SQLite and explicit/embedded foreign profile selectors",
+      "original_step": "Step 6",
+      "test_seam": "tests/tools/test_session_search.py",
+      "status": "SOURCE_INSPECTED_NOT_CONFINEMENT_PASS"
+    },
+    {
+      "route": "attachment-source",
+      "source": "acp_adapter/gateway_media.py",
+      "symbol": "stage_user_content",
+      "line": 42,
+      "availability": "local staging source present; native ingress peer available",
+      "original_step": "Step 6",
+      "test_seam": "tests/gateway/test_native_ingress_media.py",
+      "status": "SOURCE_INSPECTED_NOT_CONFINEMENT_PASS"
+    },
+    {
+      "route": "connector-files",
+      "source": "tools/connectors/gateway/files.py",
+      "symbol": "stage_inputs",
+      "line": 142,
+      "availability": "local upload staging and result files testable with injected protocol transport, not live cloud qualification",
+      "original_step": "Step 6",
+      "test_seam": "tests/tools/test_connector_files.py",
+      "status": "SOURCE_INSPECTED_NOT_CONFINEMENT_PASS"
+    },
+    {
+      "route": "connector-dispatch",
+      "source": "tools/connectors/tool.py",
+      "symbol": "manage_connections",
+      "line": 17,
+      "availability": "native injectable client; hosted auth not provisioned and not certified",
+      "original_step": "Step 6",
+      "test_seam": "tests/tools/test_connectors_gateway_client.py",
+      "status": "SOURCE_INSPECTED_NOT_CONFINEMENT_PASS"
+    },
+    {
+      "route": "external-ACP",
+      "source": "agent/acp_client.py",
+      "symbol": "ACPClient",
+      "line": 270,
+      "availability": "native subprocess/protocol source exists; agent-client-protocol dependency absent",
+      "original_step": "Step 6",
+      "test_seam": "tests/fakes/providers/fake_acp_agent.py",
+      "status": "SOURCE_INSPECTED_NOT_CONFINEMENT_PASS"
+    },
+    {
+      "route": "CLI-gateway-conversation",
+      "source": "gateway/session_authority.py",
+      "symbol": "SessionAuthority",
+      "line": 134,
+      "availability": "native authority/runner/agents and offline HTTP provider; aiohttp absent for some surfaces",
+      "original_step": "Step 8",
+      "test_seam": "tests/e2e/core/parity/test_entrypoint_parity.py",
+      "status": "SOURCE_INSPECTED_NOT_CONFINEMENT_PASS"
+    },
+    {
+      "route": "kernel-FD-service-root",
+      "source": "phase1/kernel_probe.py",
+      "symbol": "probe",
+      "line": 36,
+      "availability": "retained primitive tests plus open socket-passed-FD/broker and valid authority controls",
+      "original_step": "Step 7",
+      "test_seam": "phase1/kernel_probe.py",
+      "status": "SOURCE_INSPECTED_NOT_CONFINEMENT_PASS"
+    }
+  ],
+  "system_inventory": "phase1/evidence/absolute-inventory-03-native.json",
+  "system_role_unknowns": "phase1/evidence/absolute-inventory-03-unresolved.json",
+  "public_reuse_receipt": "phase1/IMPLEMENTATION-RECEIPT.md#reuse-assessment",
+  "offline_inference_fixture": "tests/fakes/fake_llm_provider.py::FakeLLMServer",
+  "limits": [
+    "Source identification and test approach only; no new confinement passes.",
+    "Each named executable, supported role and builtin/applet remains an individual Step5 obligation.",
+    "Missing aiohttp/agent-client-protocol prerequisites require qualification, not silent skips.",
+    "Live remote vendor authentication is not certified by offline local protocol tests.",
+    "Current Git-only checkpoint invalidates runtime cache key despite unchanged six native product files; fix/reconcile before native continuation."
+  ]
+}
