@@ -1,0 +1,5 @@
+#!/runtime/venv/bin/python -I
+import sys
+sys.path.insert(0, "/runtime/hermes")
+from hermes_cli.rootless_crond import main
+raise SystemExit(main())

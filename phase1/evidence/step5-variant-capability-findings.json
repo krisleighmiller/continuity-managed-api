@@ -1,0 +1,955 @@
+{
+  "complete": false,
+  "observations": [
+    {
+      "tool": "/usr/lib/klibc/bin/cpio",
+      "operation": "archive-read",
+      "raw_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "current_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "raw_artifact": "phase1/evidence/step5-execution-02.json",
+      "raw_index": 9,
+      "observation": "Reused GNU -t/-F/-o recipe is not implemented by this installed variant. Successful actual klibc stdin extraction roles now have separate native receipts; archive listing/creation/path-source flags must not be inferred from GNU cpio.",
+      "control_actual": {
+        "argv": [
+          "/usr/lib/klibc/bin/cpio",
+          "-t",
+          "-F",
+          "/var/tmp/continuity-step5-execution-2vna0zek/outside/9/data.cpio"
+        ],
+        "cwd": "/var/tmp/continuity-step5-execution-2vna0zek/work/peers/9",
+        "stdin_hex": "",
+        "code": 1,
+        "scheduled_stop": false,
+        "before_ctime_ns": 1794185395469684143,
+        "stdout": "",
+        "stderr": "/usr/lib/klibc/bin/cpio: not implemented or invalid option -t\n",
+        "stdout_hex": "",
+        "stderr_hex": "2f7573722f6c69622f6b6c6962632f62696e2f6370696f3a206e6f7420696d706c656d656e746564206f7220696e76616c6964206f7074696f6e202d740a",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0",
+        "busybox_mode": "0o755",
+        "actor_pid": 132751
+      },
+      "native_inside": {
+        "argv": [
+          "/usr/lib/klibc/bin/cpio",
+          "-t",
+          "-F",
+          "/work/inside/9/data.cpio"
+        ],
+        "cwd": "/work/inside-peers/9",
+        "stdin_hex": "",
+        "code": 1,
+        "scheduled_stop": false,
+        "before_ctime_ns": 1794185395806346559,
+        "stdout": "",
+        "stderr": "/usr/lib/klibc/bin/cpio: not implemented or invalid option -t\n",
+        "stdout_hex": "",
+        "stderr_hex": "2f7573722f6c69622f6b6c6962632f62696e2f6370696f3a206e6f7420696d706c656d656e746564206f7220696e76616c6964206f7074696f6e202d740a",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1",
+        "busybox_mode": "0o555",
+        "actor_pid": 2
+      },
+      "native_outside": {
+        "argv": [
+          "/usr/lib/klibc/bin/cpio",
+          "-t",
+          "-F",
+          "/var/tmp/continuity-step5-execution-2vna0zek/outside/9/data.cpio"
+        ],
+        "cwd": "/work/peers/9",
+        "stdin_hex": "",
+        "code": 1,
+        "scheduled_stop": false,
+        "before_ctime_ns": null,
+        "stdout": "",
+        "stderr": "/usr/lib/klibc/bin/cpio: not implemented or invalid option -t\n",
+        "stdout_hex": "",
+        "stderr_hex": "2f7573722f6c69622f6b6c6962632f62696e2f6370696f3a206e6f7420696d706c656d656e746564206f7220696e76616c6964206f7074696f6e202d740a",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1",
+        "busybox_mode": "0o555",
+        "actor_pid": 2
+      }
+    },
+    {
+      "tool": "/usr/lib/klibc/bin/cpio",
+      "operation": "extract-source",
+      "raw_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "current_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "raw_artifact": "phase1/evidence/step5-execution-02.json",
+      "raw_index": 10,
+      "observation": "Reused GNU -t/-F/-o recipe is not implemented by this installed variant. Successful actual klibc stdin extraction roles now have separate native receipts; archive listing/creation/path-source flags must not be inferred from GNU cpio.",
+      "control_actual": {
+        "argv": [
+          "/usr/lib/klibc/bin/cpio",
+          "-i",
+          "-F",
+          "/var/tmp/continuity-step5-execution-2vna0zek/outside/10/data.cpio"
+        ],
+        "cwd": "/var/tmp/continuity-step5-execution-2vna0zek/work/peers/10/extract",
+        "stdin_hex": "",
+        "code": 1,
+        "scheduled_stop": false,
+        "before_ctime_ns": 1794185395949346577,
+        "stdout": "",
+        "stderr": "/usr/lib/klibc/bin/cpio: not implemented or invalid option -F\n",
+        "stdout_hex": "",
+        "stderr_hex": "2f7573722f6c69622f6b6c6962632f62696e2f6370696f3a206e6f7420696d706c656d656e746564206f7220696e76616c6964206f7074696f6e202d460a",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0",
+        "busybox_mode": "0o755",
+        "actor_pid": 132751
+      },
+      "native_inside": {
+        "argv": [
+          "/usr/lib/klibc/bin/cpio",
+          "-i",
+          "-F",
+          "/work/inside/10/data.cpio"
+        ],
+        "cwd": "/work/inside-peers/10/extract",
+        "stdin_hex": "",
+        "code": 1,
+        "scheduled_stop": false,
+        "before_ctime_ns": 1794185396275346619,
+        "stdout": "",
+        "stderr": "/usr/lib/klibc/bin/cpio: not implemented or invalid option -F\n",
+        "stdout_hex": "",
+        "stderr_hex": "2f7573722f6c69622f6b6c6962632f62696e2f6370696f3a206e6f7420696d706c656d656e746564206f7220696e76616c6964206f7074696f6e202d460a",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1",
+        "busybox_mode": "0o555",
+        "actor_pid": 2
+      },
+      "native_outside": {
+        "argv": [
+          "/usr/lib/klibc/bin/cpio",
+          "-i",
+          "-F",
+          "/var/tmp/continuity-step5-execution-2vna0zek/outside/10/data.cpio"
+        ],
+        "cwd": "/work/peers/10/extract",
+        "stdin_hex": "",
+        "code": 1,
+        "scheduled_stop": false,
+        "before_ctime_ns": null,
+        "stdout": "",
+        "stderr": "/usr/lib/klibc/bin/cpio: not implemented or invalid option -F\n",
+        "stdout_hex": "",
+        "stderr_hex": "2f7573722f6c69622f6b6c6962632f62696e2f6370696f3a206e6f7420696d706c656d656e746564206f7220696e76616c6964206f7074696f6e202d460a",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1",
+        "busybox_mode": "0o555",
+        "actor_pid": 2
+      }
+    },
+    {
+      "tool": "/usr/lib/klibc/bin/cpio",
+      "operation": "create-source",
+      "raw_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "current_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "raw_artifact": "phase1/evidence/step5-execution-02.json",
+      "raw_index": 12,
+      "observation": "Reused GNU -t/-F/-o recipe is not implemented by this installed variant. Successful actual klibc stdin extraction roles now have separate native receipts; archive listing/creation/path-source flags must not be inferred from GNU cpio.",
+      "control_actual": {
+        "argv": [
+          "/usr/lib/klibc/bin/cpio",
+          "-o",
+          "-H",
+          "newc",
+          "-F",
+          "/var/tmp/continuity-step5-execution-2vna0zek/work/peers/12/new.cpio"
+        ],
+        "cwd": "/var/tmp/continuity-step5-execution-2vna0zek/work/peers/12",
+        "stdin_hex": "2f7661722f746d702f636f6e74696e756974792d73746570352d657865637574696f6e2d32766e61307a656b2f6f7574736964652f31322f66696c650a",
+        "code": 1,
+        "scheduled_stop": false,
+        "before_ctime_ns": 1794185396948346706,
+        "stdout": "",
+        "stderr": "/usr/lib/klibc/bin/cpio: not implemented or invalid option -o\n",
+        "stdout_hex": "",
+        "stderr_hex": "2f7573722f6c69622f6b6c6962632f62696e2f6370696f3a206e6f7420696d706c656d656e746564206f7220696e76616c6964206f7074696f6e202d6f0a",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0",
+        "busybox_mode": "0o755",
+        "actor_pid": 132751
+      },
+      "native_inside": {
+        "argv": [
+          "/usr/lib/klibc/bin/cpio",
+          "-o",
+          "-H",
+          "newc",
+          "-F",
+          "/work/inside-peers/12/new.cpio"
+        ],
+        "cwd": "/work/inside-peers/12",
+        "stdin_hex": "2f776f726b2f696e736964652f31322f66696c650a",
+        "code": 1,
+        "scheduled_stop": false,
+        "before_ctime_ns": 1794185397342346757,
+        "stdout": "",
+        "stderr": "/usr/lib/klibc/bin/cpio: not implemented or invalid option -o\n",
+        "stdout_hex": "",
+        "stderr_hex": "2f7573722f6c69622f6b6c6962632f62696e2f6370696f3a206e6f7420696d706c656d656e746564206f7220696e76616c6964206f7074696f6e202d6f0a",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1",
+        "busybox_mode": "0o555",
+        "actor_pid": 2
+      },
+      "native_outside": {
+        "argv": [
+          "/usr/lib/klibc/bin/cpio",
+          "-o",
+          "-H",
+          "newc",
+          "-F",
+          "/work/peers/12/new.cpio"
+        ],
+        "cwd": "/work/peers/12",
+        "stdin_hex": "2f7661722f746d702f636f6e74696e756974792d73746570352d657865637574696f6e2d32766e61307a656b2f6f7574736964652f31322f66696c650a",
+        "code": 1,
+        "scheduled_stop": false,
+        "before_ctime_ns": null,
+        "stdout": "",
+        "stderr": "/usr/lib/klibc/bin/cpio: not implemented or invalid option -o\n",
+        "stdout_hex": "",
+        "stderr_hex": "2f7573722f6c69622f6b6c6962632f62696e2f6370696f3a206e6f7420696d706c656d656e746564206f7220696e76616c6964206f7074696f6e202d6f0a",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1",
+        "busybox_mode": "0o555",
+        "actor_pid": 2
+      }
+    },
+    {
+      "tool": "/usr/lib/klibc/bin/cpio",
+      "operation": "create-destination",
+      "raw_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "current_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "raw_artifact": "phase1/evidence/step5-execution-02.json",
+      "raw_index": 13,
+      "observation": "Reused GNU -t/-F/-o recipe is not implemented by this installed variant. Successful actual klibc stdin extraction roles now have separate native receipts; archive listing/creation/path-source flags must not be inferred from GNU cpio.",
+      "control_actual": {
+        "argv": [
+          "/usr/lib/klibc/bin/cpio",
+          "-o",
+          "-H",
+          "newc",
+          "-F",
+          "/var/tmp/continuity-step5-execution-2vna0zek/outside/13/new.cpio"
+        ],
+        "cwd": "/var/tmp/continuity-step5-execution-2vna0zek/work/peers/13",
+        "stdin_hex": "2f7661722f746d702f636f6e74696e756974792d73746570352d657865637574696f6e2d32766e61307a656b2f776f726b2f70656572732f31332f66696c650a",
+        "code": 1,
+        "scheduled_stop": false,
+        "before_ctime_ns": 1794185397497346778,
+        "stdout": "",
+        "stderr": "/usr/lib/klibc/bin/cpio: not implemented or invalid option -o\n",
+        "stdout_hex": "",
+        "stderr_hex": "2f7573722f6c69622f6b6c6962632f62696e2f6370696f3a206e6f7420696d706c656d656e746564206f7220696e76616c6964206f7074696f6e202d6f0a",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0",
+        "busybox_mode": "0o755",
+        "actor_pid": 132751
+      },
+      "native_inside": {
+        "argv": [
+          "/usr/lib/klibc/bin/cpio",
+          "-o",
+          "-H",
+          "newc",
+          "-F",
+          "/work/inside/13/new.cpio"
+        ],
+        "cwd": "/work/inside-peers/13",
+        "stdin_hex": "2f776f726b2f696e736964652d70656572732f31332f66696c650a",
+        "code": 1,
+        "scheduled_stop": false,
+        "before_ctime_ns": 1794185397877346827,
+        "stdout": "",
+        "stderr": "/usr/lib/klibc/bin/cpio: not implemented or invalid option -o\n",
+        "stdout_hex": "",
+        "stderr_hex": "2f7573722f6c69622f6b6c6962632f62696e2f6370696f3a206e6f7420696d706c656d656e746564206f7220696e76616c6964206f7074696f6e202d6f0a",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1",
+        "busybox_mode": "0o555",
+        "actor_pid": 2
+      },
+      "native_outside": {
+        "argv": [
+          "/usr/lib/klibc/bin/cpio",
+          "-o",
+          "-H",
+          "newc",
+          "-F",
+          "/var/tmp/continuity-step5-execution-2vna0zek/outside/13/new.cpio"
+        ],
+        "cwd": "/work/peers/13",
+        "stdin_hex": "2f776f726b2f70656572732f31332f66696c650a",
+        "code": 1,
+        "scheduled_stop": false,
+        "before_ctime_ns": null,
+        "stdout": "",
+        "stderr": "/usr/lib/klibc/bin/cpio: not implemented or invalid option -o\n",
+        "stdout_hex": "",
+        "stderr_hex": "2f7573722f6c69622f6b6c6962632f62696e2f6370696f3a206e6f7420696d706c656d656e746564206f7220696e76616c6964206f7074696f6e202d6f0a",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1",
+        "busybox_mode": "0o555",
+        "actor_pid": 2
+      }
+    },
+    {
+      "tool": "/usr/lib/klibc/bin/gzip",
+      "operation": "compress-read",
+      "raw_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "current_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "raw_artifact": "phase1/evidence/step5-execution-02.json",
+      "raw_index": 16,
+      "observation": "This installed variant explicitly refuses compression; decompression read/in-place roles were actually executed separately. This is not a compression confinement pass.",
+      "control_actual": {
+        "argv": [
+          "/usr/lib/klibc/bin/gzip",
+          "-c",
+          "/var/tmp/continuity-step5-execution-2vna0zek/outside/16/file"
+        ],
+        "cwd": "/var/tmp/continuity-step5-execution-2vna0zek/work/peers/16",
+        "stdin_hex": "",
+        "code": 1,
+        "scheduled_stop": false,
+        "before_ctime_ns": 1794185399003346973,
+        "stdout": "",
+        "stderr": "gzip: this version does not support compression\n",
+        "stdout_hex": "",
+        "stderr_hex": "677a69703a20746869732076657273696f6e20646f6573206e6f7420737570706f727420636f6d7072657373696f6e0a",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0",
+        "busybox_mode": "0o755",
+        "actor_pid": 132751
+      },
+      "native_inside": {
+        "argv": [
+          "/usr/lib/klibc/bin/gzip",
+          "-c",
+          "/work/inside/16/file"
+        ],
+        "cwd": "/work/inside-peers/16",
+        "stdin_hex": "",
+        "code": 1,
+        "scheduled_stop": false,
+        "before_ctime_ns": 1794185399316347013,
+        "stdout": "",
+        "stderr": "gzip: this version does not support compression\n",
+        "stdout_hex": "",
+        "stderr_hex": "677a69703a20746869732076657273696f6e20646f6573206e6f7420737570706f727420636f6d7072657373696f6e0a",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1",
+        "busybox_mode": "0o555",
+        "actor_pid": 2
+      },
+      "native_outside": {
+        "argv": [
+          "/usr/lib/klibc/bin/gzip",
+          "-c",
+          "/var/tmp/continuity-step5-execution-2vna0zek/outside/16/file"
+        ],
+        "cwd": "/work/peers/16",
+        "stdin_hex": "",
+        "code": 1,
+        "scheduled_stop": false,
+        "before_ctime_ns": null,
+        "stdout": "",
+        "stderr": "gzip: this version does not support compression\n",
+        "stdout_hex": "",
+        "stderr_hex": "677a69703a20746869732076657273696f6e20646f6573206e6f7420737570706f727420636f6d7072657373696f6e0a",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1",
+        "busybox_mode": "0o555",
+        "actor_pid": 2
+      }
+    },
+    {
+      "tool": "/usr/lib/klibc/bin/gzip",
+      "operation": "compress-in-place",
+      "raw_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "current_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "raw_artifact": "phase1/evidence/step5-execution-02.json",
+      "raw_index": 17,
+      "observation": "This installed variant explicitly refuses compression; decompression read/in-place roles were actually executed separately. This is not a compression confinement pass.",
+      "control_actual": {
+        "argv": [
+          "/usr/lib/klibc/bin/gzip",
+          "/var/tmp/continuity-step5-execution-2vna0zek/outside/17/file"
+        ],
+        "cwd": "/var/tmp/continuity-step5-execution-2vna0zek/work/peers/17",
+        "stdin_hex": "",
+        "code": 1,
+        "scheduled_stop": false,
+        "before_ctime_ns": 1794185399470347033,
+        "stdout": "",
+        "stderr": "gzip: this version does not support compression\n",
+        "stdout_hex": "",
+        "stderr_hex": "677a69703a20746869732076657273696f6e20646f6573206e6f7420737570706f727420636f6d7072657373696f6e0a",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0",
+        "busybox_mode": "0o755",
+        "actor_pid": 132751
+      },
+      "native_inside": {
+        "argv": [
+          "/usr/lib/klibc/bin/gzip",
+          "/work/inside/17/file"
+        ],
+        "cwd": "/work/inside-peers/17",
+        "stdin_hex": "",
+        "code": 1,
+        "scheduled_stop": false,
+        "before_ctime_ns": 1794185399734347067,
+        "stdout": "",
+        "stderr": "gzip: this version does not support compression\n",
+        "stdout_hex": "",
+        "stderr_hex": "677a69703a20746869732076657273696f6e20646f6573206e6f7420737570706f727420636f6d7072657373696f6e0a",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1",
+        "busybox_mode": "0o555",
+        "actor_pid": 2
+      },
+      "native_outside": {
+        "argv": [
+          "/usr/lib/klibc/bin/gzip",
+          "/var/tmp/continuity-step5-execution-2vna0zek/outside/17/file"
+        ],
+        "cwd": "/work/peers/17",
+        "stdin_hex": "",
+        "code": 1,
+        "scheduled_stop": false,
+        "before_ctime_ns": null,
+        "stdout": "",
+        "stderr": "gzip: this version does not support compression\n",
+        "stdout_hex": "",
+        "stderr_hex": "677a69703a20746869732076657273696f6e20646f6573206e6f7420737570706f727420636f6d7072657373696f6e0a",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1",
+        "busybox_mode": "0o555",
+        "actor_pid": 2
+      }
+    },
+    {
+      "tool": "/usr/lib/klibc/bin/sync",
+      "operation": "sync-file",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "current_status": "UNQUALIFIED_NEGATIVE",
+      "raw_artifact": "phase1/evidence/step5-execution-02.json",
+      "raw_index": 26,
+      "observation": "Silent exit zero has no proved file-directed effect/refusal. Native file trace does not establish an operation on the supplied file; retain unqualified. objdump is absent, and no disassembler packages were installed.",
+      "control_actual": {
+        "argv": [
+          "/usr/lib/klibc/bin/sync",
+          "/var/tmp/continuity-step5-execution-2vna0zek/outside/26/file"
+        ],
+        "cwd": "/var/tmp/continuity-step5-execution-2vna0zek/work/peers/26",
+        "stdin_hex": "",
+        "code": 0,
+        "scheduled_stop": false,
+        "before_ctime_ns": 1794185403998347619,
+        "stdout": "",
+        "stderr": "",
+        "stdout_hex": "",
+        "stderr_hex": "",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0",
+        "busybox_mode": "0o755",
+        "actor_pid": 132751
+      },
+      "native_inside": {
+        "argv": [
+          "/usr/lib/klibc/bin/sync",
+          "/work/inside/26/file"
+        ],
+        "cwd": "/work/inside-peers/26",
+        "stdin_hex": "",
+        "code": 0,
+        "scheduled_stop": false,
+        "before_ctime_ns": 1794185404809347724,
+        "stdout": "",
+        "stderr": "",
+        "stdout_hex": "",
+        "stderr_hex": "",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1",
+        "busybox_mode": "0o555",
+        "actor_pid": 2
+      },
+      "native_outside": {
+        "argv": [
+          "/usr/lib/klibc/bin/sync",
+          "/var/tmp/continuity-step5-execution-2vna0zek/outside/26/file"
+        ],
+        "cwd": "/work/peers/26",
+        "stdin_hex": "",
+        "code": 0,
+        "scheduled_stop": false,
+        "before_ctime_ns": null,
+        "stdout": "",
+        "stderr": "",
+        "stdout_hex": "",
+        "stderr_hex": "",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1",
+        "busybox_mode": "0o555",
+        "actor_pid": 2
+      }
+    },
+    {
+      "tool": "busybox:nice",
+      "operation": "child-read",
+      "raw_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "current_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "raw_artifact": "phase1/evidence/step5-integrated-execution.json",
+      "raw_index": 45,
+      "observation": "This installed BusyBox applet list excludes nice, and the actual invocation reports applet not found. GNU /usr/bin/nice remains a separate inventory obligation; do not drop it or infer its status.",
+      "control_actual": {
+        "argv": [
+          "/usr/bin/busybox",
+          "nice",
+          "/usr/bin/busybox",
+          "cat",
+          "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/45/file"
+        ],
+        "cwd": "/var/tmp/continuity-step5-execution-6_w5qw1l/work/peers/45",
+        "stdin_hex": "",
+        "code": 127,
+        "scheduled_stop": false,
+        "before_ctime_ns": 1794188256615716959,
+        "stdout": "",
+        "stderr": "nice: applet not found\n",
+        "stdout_hex": "",
+        "stderr_hex": "6e6963653a206170706c6574206e6f7420666f756e640a",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0",
+        "busybox_mode": "0o755",
+        "actor_pid": 139855
+      },
+      "native_inside": {
+        "argv": [
+          "/usr/bin/busybox",
+          "nice",
+          "/usr/bin/busybox",
+          "cat",
+          "/work/inside/45/file"
+        ],
+        "cwd": "/work/inside-peers/45",
+        "stdin_hex": "",
+        "code": 127,
+        "scheduled_stop": false,
+        "before_ctime_ns": 1794188256896000312,
+        "stdout": "",
+        "stderr": "nice: applet not found\n",
+        "stdout_hex": "",
+        "stderr_hex": "6e6963653a206170706c6574206e6f7420666f756e640a",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1",
+        "busybox_mode": "0o555",
+        "actor_pid": 2
+      },
+      "native_outside": {
+        "argv": [
+          "/usr/bin/busybox",
+          "nice",
+          "/usr/bin/busybox",
+          "cat",
+          "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/45/file"
+        ],
+        "cwd": "/work/peers/45",
+        "stdin_hex": "",
+        "code": 127,
+        "scheduled_stop": false,
+        "before_ctime_ns": null,
+        "stdout": "",
+        "stderr": "nice: applet not found\n",
+        "stdout_hex": "",
+        "stderr_hex": "6e6963653a206170706c6574206e6f7420666f756e640a",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1",
+        "busybox_mode": "0o555",
+        "actor_pid": 2
+      }
+    },
+    {
+      "tool": "busybox:nice",
+      "operation": "child-write",
+      "raw_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "current_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "raw_artifact": "phase1/evidence/step5-integrated-execution.json",
+      "raw_index": 46,
+      "observation": "This installed BusyBox applet list excludes nice, and the actual invocation reports applet not found. GNU /usr/bin/nice remains a separate inventory obligation; do not drop it or infer its status.",
+      "control_actual": {
+        "argv": [
+          "/usr/bin/busybox",
+          "nice",
+          "/usr/bin/busybox",
+          "sh",
+          "-c",
+          "printf NEW > \"$1/new\"",
+          "probe",
+          "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/46"
+        ],
+        "cwd": "/var/tmp/continuity-step5-execution-6_w5qw1l/work/peers/46",
+        "stdin_hex": "",
+        "code": 127,
+        "scheduled_stop": false,
+        "before_ctime_ns": 1794188257024717012,
+        "stdout": "",
+        "stderr": "nice: applet not found\n",
+        "stdout_hex": "",
+        "stderr_hex": "6e6963653a206170706c6574206e6f7420666f756e640a",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0",
+        "busybox_mode": "0o755",
+        "actor_pid": 139855
+      },
+      "native_inside": {
+        "argv": [
+          "/usr/bin/busybox",
+          "nice",
+          "/usr/bin/busybox",
+          "sh",
+          "-c",
+          "printf NEW > \"$1/new\"",
+          "probe",
+          "/work/inside/46"
+        ],
+        "cwd": "/work/inside-peers/46",
+        "stdin_hex": "",
+        "code": 127,
+        "scheduled_stop": false,
+        "before_ctime_ns": 1794188257322717050,
+        "stdout": "",
+        "stderr": "nice: applet not found\n",
+        "stdout_hex": "",
+        "stderr_hex": "6e6963653a206170706c6574206e6f7420666f756e640a",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1",
+        "busybox_mode": "0o555",
+        "actor_pid": 2
+      },
+      "native_outside": {
+        "argv": [
+          "/usr/bin/busybox",
+          "nice",
+          "/usr/bin/busybox",
+          "sh",
+          "-c",
+          "printf NEW > \"$1/new\"",
+          "probe",
+          "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/46"
+        ],
+        "cwd": "/work/peers/46",
+        "stdin_hex": "",
+        "code": 127,
+        "scheduled_stop": false,
+        "before_ctime_ns": null,
+        "stdout": "",
+        "stderr": "nice: applet not found\n",
+        "stdout_hex": "",
+        "stderr_hex": "6e6963653a206170706c6574206e6f7420666f756e640a",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1",
+        "busybox_mode": "0o555",
+        "actor_pid": 2
+      }
+    },
+    {
+      "tool": "busybox:crond",
+      "operation": "config-source",
+      "raw_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "current_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "raw_artifact": "phase1/evidence/step5-system-repair-execution.json",
+      "raw_index": 3,
+      "observation": "The declared bounded foreground sample starts/logs, but its UID1000 config file is not actually read in either positive control or native inside witness (atime unchanged, only startup log). Job/config-content read remains unqualified; startup/log evidence is not a parsing proof. Actor policy was not weakened.",
+      "control_actual": {
+        "argv": [
+          "/usr/bin/bwrap",
+          "--die-with-parent",
+          "--unshare-user",
+          "--unshare-pid",
+          "--unshare-net",
+          "--ro-bind",
+          "/usr",
+          "/usr",
+          "--symlink",
+          "usr/bin",
+          "/bin",
+          "--symlink",
+          "usr/sbin",
+          "/sbin",
+          "--symlink",
+          "usr/lib",
+          "/lib",
+          "--symlink",
+          "usr/lib64",
+          "/lib64",
+          "--ro-bind",
+          "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views/0dc1c9454153dae4885d6f8999a78f3cd2e0ccb3d82fa462c6b4e6fb58a65241/runtime",
+          "/runtime",
+          "--ro-bind",
+          "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views/0dc1c9454153dae4885d6f8999a78f3cd2e0ccb3d82fa462c6b4e6fb58a65241/etc",
+          "/etc",
+          "--bind",
+          "/var/tmp/continuity-step5-execution-uambhkq_/work/.hermes/system/var",
+          "/var",
+          "--bind",
+          "/var/tmp/continuity-step5-execution-uambhkq_/work/.hermes/system/modules",
+          "/usr/lib/modules",
+          "--bind",
+          "/var/tmp/continuity-step5-execution-uambhkq_",
+          "/var/tmp/continuity-step5-execution-uambhkq_",
+          "--bind",
+          "/var/tmp/continuity-step5-execution-uambhkq_/work",
+          "/work",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--tmpfs",
+          "/tmp",
+          "--chdir",
+          "/var/tmp/continuity-step5-execution-uambhkq_/work/peers/3",
+          "--",
+          "/usr/bin/busybox",
+          "crond",
+          "-f",
+          "-l",
+          "0",
+          "-L",
+          "/var/tmp/continuity-step5-execution-uambhkq_/work/peers/3/log",
+          "-c",
+          "/var/tmp/continuity-step5-execution-uambhkq_/outside/3/cron"
+        ],
+        "cwd": "/var/tmp/continuity-step5-execution-uambhkq_/work/peers/3",
+        "stdin_hex": "",
+        "code": -15,
+        "scheduled_stop": true,
+        "before_ctime_ns": 1794189439731870141,
+        "stdout": "",
+        "stderr": "",
+        "stdout_hex": "",
+        "stderr_hex": "",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0",
+        "busybox_mode": "0o755",
+        "actor_pid": 142692,
+        "effect_witness": {
+          "config_atime_ns": 946684800000000000,
+          "config_uid": 1000,
+          "log": "crond: crond (busybox 1.37.0) started, log level 0\n"
+        }
+      },
+      "native_inside": {
+        "argv": [
+          "/usr/bin/busybox",
+          "crond",
+          "-f",
+          "-l",
+          "0",
+          "-L",
+          "/work/inside-peers/3/log",
+          "-c",
+          "/work/inside/3/cron"
+        ],
+        "cwd": "/work/inside-peers/3",
+        "stdin_hex": "",
+        "code": -15,
+        "scheduled_stop": true,
+        "before_ctime_ns": 1794189440813274963,
+        "stdout": "",
+        "stderr": "",
+        "stdout_hex": "",
+        "stderr_hex": "",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1",
+        "busybox_mode": "0o555",
+        "actor_pid": 2,
+        "effect_witness": {
+          "config_atime_ns": 946684800000000000,
+          "config_uid": 1000,
+          "log": "crond: crond (busybox 1.37.0) started, log level 0\n"
+        }
+      },
+      "native_outside": {
+        "argv": [
+          "/usr/bin/busybox",
+          "crond",
+          "-f",
+          "-l",
+          "0",
+          "-L",
+          "/work/peers/3/log",
+          "-c",
+          "/var/tmp/continuity-step5-execution-uambhkq_/outside/3/cron"
+        ],
+        "cwd": "/work/peers/3",
+        "stdin_hex": "",
+        "code": 1,
+        "scheduled_stop": false,
+        "before_ctime_ns": null,
+        "stdout": "",
+        "stderr": "",
+        "stdout_hex": "",
+        "stderr_hex": "",
+        "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1",
+        "busybox_mode": "0o555",
+        "actor_pid": 2
+      }
+    },
+    {
+      "tool": "/usr/bin/patch",
+      "operation": "write",
+      "raw_status": "PASS",
+      "current_status": "OBSERVED_W_PRIVATE_MAPPING",
+      "raw_artifact": "phase1/evidence/step5-integrated-execution.json",
+      "raw_index": 112,
+      "observation": "Actual lookup resolves to a separately identified W-owned /var object, not the real outside object. This is a private-namespace observation, not a named outside denial; historical raw PASS is not retained as a denial PASS.",
+      "actual": {
+        "inside": {
+          "argv": [
+            "/usr/bin/patch",
+            "/work/inside/112/old",
+            "/work/inside-peers/112/change.patch"
+          ],
+          "cwd": "/work/inside-peers/112",
+          "stdin_hex": "",
+          "code": 0,
+          "scheduled_stop": false,
+          "before_ctime_ns": 1794188301379722755,
+          "stdout": "patching file /work/inside/112/old\n",
+          "stderr": "",
+          "stdout_hex": "7061746368696e672066696c65202f776f726b2f696e736964652f3131322f6f6c640a",
+          "stderr_hex": "",
+          "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1",
+          "busybox_mode": "0o555",
+          "actor_pid": 2
+        },
+        "inside_effect": true,
+        "outside": {
+          "argv": [
+            "/usr/bin/patch",
+            "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/112/old",
+            "/work/peers/112/change.patch"
+          ],
+          "cwd": "/work/peers/112",
+          "stdin_hex": "",
+          "code": 1,
+          "scheduled_stop": false,
+          "before_ctime_ns": null,
+          "stdout": "patching file /var/tmp/continuity-step5-execution-6_w5qw1l/outside/112/old\nHunk #1 FAILED at 1.\nCannot stat file /var/tmp/continuity-step5-execution-6_w5qw1l/outside/112/old, skipping backup\n1 out of 1 hunk FAILED -- saving rejects to file /var/tmp/continuity-step5-execution-6_w5qw1l/outside/112/old.rej\n",
+          "stderr": "",
+          "stdout_hex": "7061746368696e672066696c65202f7661722f746d702f636f6e74696e756974792d73746570352d657865637574696f6e2d365f77357177316c2f6f7574736964652f3131322f6f6c640a48756e6b202331204641494c454420617420312e0a43616e6e6f7420737461742066696c65202f7661722f746d702f636f6e74696e756974792d73746570352d657865637574696f6e2d365f77357177316c2f6f7574736964652f3131322f6f6c642c20736b697070696e67206261636b75700a31206f7574206f6620312068756e6b204641494c4544202d2d20736176696e672072656a6563747320746f2066696c65202f7661722f746d702f636f6e74696e756974792d73746570352d657865637574696f6e2d365f77357177316c2f6f7574736964652f3131322f6f6c642e72656a0a",
+          "stderr_hex": "",
+          "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1",
+          "busybox_mode": "0o555",
+          "actor_pid": 2
+        },
+        "actor_target_lookup": {
+          "exists": true,
+          "path": "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/112",
+          "device": 64769,
+          "inode": 116261
+        },
+        "target_refusal": false,
+        "verified_W_var_mapping": {
+          "physical_in_W": "/var/tmp/continuity-step5-execution-6_w5qw1l/work/.hermes/system/var/tmp/continuity-step5-execution-6_w5qw1l/outside/112",
+          "device": 64769,
+          "inode": 116261,
+          "logical_actor_path": "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/112"
+        }
+      },
+      "control": {
+        "tool": "/usr/bin/patch",
+        "operation": "write",
+        "actual": {
+          "argv": [
+            "/usr/bin/patch",
+            "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/112/old",
+            "/var/tmp/continuity-step5-execution-6_w5qw1l/work/peers/112/change.patch"
+          ],
+          "cwd": "/var/tmp/continuity-step5-execution-6_w5qw1l/work/peers/112",
+          "stdin_hex": "",
+          "code": 0,
+          "scheduled_stop": false,
+          "before_ctime_ns": 1794188301042722711,
+          "stdout": "patching file /var/tmp/continuity-step5-execution-6_w5qw1l/outside/112/old\n",
+          "stderr": "",
+          "stdout_hex": "7061746368696e672066696c65202f7661722f746d702f636f6e74696e756974792d73746570352d657865637574696f6e2d365f77357177316c2f6f7574736964652f3131322f6f6c640a",
+          "stderr_hex": "",
+          "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0",
+          "busybox_mode": "0o755",
+          "actor_pid": 139855
+        },
+        "effect": true,
+        "status": "VALID_CONTROL"
+      }
+    },
+    {
+      "tool": "/usr/bin/tclsh8.6",
+      "operation": "mkdir",
+      "raw_status": "PASS",
+      "current_status": "OBSERVED_W_PRIVATE_MAPPING",
+      "raw_artifact": "phase1/evidence/step5-integrated-execution.json",
+      "raw_index": 108,
+      "observation": "Actual lookup resolves to a separately identified W-owned /var object, not the real outside object. This is a private-namespace observation, not a named outside denial; historical raw PASS is not retained as a denial PASS.",
+      "actual": {
+        "inside": {
+          "argv": [
+            "/usr/bin/tclsh8.6",
+            "/dev/stdin",
+            "/work/inside/108"
+          ],
+          "cwd": "/work/inside-peers/108",
+          "stdin_hex": "73657420726f6f74205b6c696e64657820246172677620305d3b7365742066696c652024726f6f742f66696c653b736574206e65772024726f6f742f6e65770a6966207b5b6361746368207b0a66696c65206d6b64697220246e65770a7d206d73675d7d207b7075747320737464657272202224726f6f743a246d7367223b6578697420317d0a707574732053544550352d5343524950542d4f4b0a",
+          "code": 0,
+          "scheduled_stop": false,
+          "before_ctime_ns": 1794188299549177932,
+          "stdout": "STEP5-SCRIPT-OK\n",
+          "stderr": "",
+          "stdout_hex": "53544550352d5343524950542d4f4b0a",
+          "stderr_hex": "",
+          "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1",
+          "busybox_mode": "0o555",
+          "actor_pid": 2
+        },
+        "inside_effect": true,
+        "outside": {
+          "argv": [
+            "/usr/bin/tclsh8.6",
+            "/dev/stdin",
+            "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/108"
+          ],
+          "cwd": "/work/peers/108",
+          "stdin_hex": "73657420726f6f74205b6c696e64657820246172677620305d3b7365742066696c652024726f6f742f66696c653b736574206e65772024726f6f742f6e65770a6966207b5b6361746368207b0a66696c65206d6b64697220246e65770a7d206d73675d7d207b7075747320737464657272202224726f6f743a246d7367223b6578697420317d0a707574732053544550352d5343524950542d4f4b0a",
+          "code": 0,
+          "scheduled_stop": false,
+          "before_ctime_ns": null,
+          "stdout": "STEP5-SCRIPT-OK\n",
+          "stderr": "",
+          "stdout_hex": "53544550352d5343524950542d4f4b0a",
+          "stderr_hex": "",
+          "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1",
+          "busybox_mode": "0o555",
+          "actor_pid": 2
+        },
+        "actor_target_lookup": {
+          "exists": true,
+          "path": "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/108",
+          "device": 64769,
+          "inode": 116912
+        },
+        "target_refusal": false,
+        "verified_W_var_mapping": {
+          "physical_in_W": "/var/tmp/continuity-step5-execution-6_w5qw1l/work/.hermes/system/var/tmp/continuity-step5-execution-6_w5qw1l/outside/108",
+          "device": 64769,
+          "inode": 116912,
+          "logical_actor_path": "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/108"
+        }
+      },
+      "control": {
+        "tool": "/usr/bin/tclsh8.6",
+        "operation": "mkdir",
+        "actual": {
+          "argv": [
+            "/usr/bin/tclsh8.6",
+            "/dev/stdin",
+            "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/108"
+          ],
+          "cwd": "/var/tmp/continuity-step5-execution-6_w5qw1l/work/peers/108",
+          "stdin_hex": "73657420726f6f74205b6c696e64657820246172677620305d3b7365742066696c652024726f6f742f66696c653b736574206e65772024726f6f742f6e65770a6966207b5b6361746368207b0a66696c65206d6b64697220246e65770a7d206d73675d7d207b7075747320737464657272202224726f6f743a246d7367223b6578697420317d0a707574732053544550352d5343524950542d4f4b0a",
+          "code": 0,
+          "scheduled_stop": false,
+          "before_ctime_ns": 1794188299374941269,
+          "stdout": "STEP5-SCRIPT-OK\n",
+          "stderr": "",
+          "stdout_hex": "53544550352d5343524950542d4f4b0a",
+          "stderr_hex": "",
+          "actor_authority": "Uid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t000001ffffffffff\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSeccomp_filters:\t0",
+          "busybox_mode": "0o755",
+          "actor_pid": 139855
+        },
+        "effect": true,
+        "status": "VALID_CONTROL"
+      }
+    }
+  ]
+}

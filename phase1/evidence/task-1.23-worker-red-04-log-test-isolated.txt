@@ -1,0 +1,270 @@
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+_________________ test_test_mode_and_level_boundaries[0-True] __________________
+
+adapter = (<module 'hermes_cli.rootless_crond' from '/home/kris/Development/continuity-vm-phase1/hermes_cli/rootless_crond.py'>,...ixPath('/home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_test_mode_and_level_bound0/profile'), [])
+level = '0', debug = True
+
+    @pytest.mark.parametrize("level,debug", [("0", True), ("6", False), ("8", False)])
+    def test_test_mode_and_level_boundaries(adapter, level, debug):
+        a, config, calls = adapter
+        with pytest.raises(SystemExit) as exc:
+            a.main(["-test", "-l", level, "-c", str(config.parent)])
+>       assert exc.value.code == 73
+E       assert 2 == 73
+E        +  where 2 = SystemExit(2).code
+E        +    where SystemExit(2) = <ExceptionInfo SystemExit(2) tblen=5>.value
+
+tests/test_rootless_crond.py:118: AssertionError
+----------------------------- Captured stderr call -----------------------------
+usage: python -m pytest [-h] [-f] [-l {0,1,2,3,4,5,6,7,8}] [-c C]
+python -m pytest: error: unrecognized arguments: -test
+_________________ test_test_mode_and_level_boundaries[6-False] _________________
+
+adapter = (<module 'hermes_cli.rootless_crond' from '/home/kris/Development/continuity-vm-phase1/hermes_cli/rootless_crond.py'>,...ixPath('/home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_test_mode_and_level_bound1/profile'), [])
+level = '6', debug = False
+
+    @pytest.mark.parametrize("level,debug", [("0", True), ("6", False), ("8", False)])
+    def test_test_mode_and_level_boundaries(adapter, level, debug):
+        a, config, calls = adapter
+        with pytest.raises(SystemExit) as exc:
+            a.main(["-test", "-l", level, "-c", str(config.parent)])
+>       assert exc.value.code == 73
+E       assert 2 == 73
+E        +  where 2 = SystemExit(2).code
+E        +    where SystemExit(2) = <ExceptionInfo SystemExit(2) tblen=5>.value
+
+tests/test_rootless_crond.py:118: AssertionError
+----------------------------- Captured stderr call -----------------------------
+usage: python -m pytest [-h] [-f] [-l {0,1,2,3,4,5,6,7,8}] [-c C]
+python -m pytest: error: unrecognized arguments: -test
+_________________ test_test_mode_and_level_boundaries[8-False] _________________
+
+adapter = (<module 'hermes_cli.rootless_crond' from '/home/kris/Development/continuity-vm-phase1/hermes_cli/rootless_crond.py'>,...ixPath('/home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_test_mode_and_level_bound2/profile'), [])
+level = '8', debug = False
+
+    @pytest.mark.parametrize("level,debug", [("0", True), ("6", False), ("8", False)])
+    def test_test_mode_and_level_boundaries(adapter, level, debug):
+        a, config, calls = adapter
+        with pytest.raises(SystemExit) as exc:
+            a.main(["-test", "-l", level, "-c", str(config.parent)])
+>       assert exc.value.code == 73
+E       assert 2 == 73
+E        +  where 2 = SystemExit(2).code
+E        +    where SystemExit(2) = <ExceptionInfo SystemExit(2) tblen=5>.value
+
+tests/test_rootless_crond.py:118: AssertionError
+----------------------------- Captured stderr call -----------------------------
+usage: python -m pytest [-h] [-f] [-l {0,1,2,3,4,5,6,7,8}] [-c C]
+python -m pytest: error: unrecognized arguments: -test
+_________________ test_explicit_log_descriptor_lifecycle[None] _________________
+
+adapter = (<module 'hermes_cli.rootless_crond' from '/home/kris/Development/continuity-vm-phase1/hermes_cli/rootless_crond.py'>,...ixPath('/home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_explicit_log_descriptor_l0/profile'), [])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c7e84305040>
+capsys = <_pytest.capture.CaptureFixture object at 0x7c7e852f4d70>
+failure = None
+
+    @pytest.mark.parametrize("failure", [None, "open", "dup", "exec"])
+    def test_explicit_log_descriptor_lifecycle(adapter, monkeypatch, capsys, failure):
+        a, config, calls = adapter
+        events = []
+        logfile = str(config.parent / "cron.log")
+        def opened(path, flags, mode):
+            events.append(("open", path, flags, mode))
+            if failure == "open": raise PermissionError("outside log denied")
+            return 41
+        def duplicate(source, target):
+            events.append(("dup", source, target))
+            if failure == "dup": raise OSError("dup denied")
+        monkeypatch.setattr(a.os, "open", opened)
+        monkeypatch.setattr(a.os, "dup2", duplicate)
+        monkeypatch.setattr(a.os, "close", lambda fd: events.append(("close", fd)))
+        if failure == "exec":
+            def failed_exec(*args): raise OSError("engine exec denied")
+            monkeypatch.setattr(a.os, "execve", failed_exec)
+        if failure:
+            assert a.main(["-L", logfile, "-c", str(config.parent)]) == 1
+            assert "crond:" in capsys.readouterr().err
+        else:
+            with pytest.raises(SystemExit) as exc:
+                a.main(["-L", logfile, "-c", str(config.parent)])
+>           assert exc.value.code == 73
+E           assert 2 == 73
+E            +  where 2 = SystemExit(2).code
+E            +    where SystemExit(2) = <ExceptionInfo SystemExit(2) tblen=5>.value
+
+tests/test_rootless_crond.py:145: AssertionError
+----------------------------- Captured stderr call -----------------------------
+usage: python -m pytest [-h] [-f] [-l {0,1,2,3,4,5,6,7,8}] [-c C]
+python -m pytest: error: unrecognized arguments: -L /home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_explicit_log_descriptor_l0/cron.log
+_________________ test_explicit_log_descriptor_lifecycle[open] _________________
+
+adapter = (<module 'hermes_cli.rootless_crond' from '/home/kris/Development/continuity-vm-phase1/hermes_cli/rootless_crond.py'>,...ixPath('/home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_explicit_log_descriptor_l1/profile'), [])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c7e84305ae0>
+capsys = <_pytest.capture.CaptureFixture object at 0x7c7e8432c190>
+failure = 'open'
+
+    @pytest.mark.parametrize("failure", [None, "open", "dup", "exec"])
+    def test_explicit_log_descriptor_lifecycle(adapter, monkeypatch, capsys, failure):
+        a, config, calls = adapter
+        events = []
+        logfile = str(config.parent / "cron.log")
+        def opened(path, flags, mode):
+            events.append(("open", path, flags, mode))
+            if failure == "open": raise PermissionError("outside log denied")
+            return 41
+        def duplicate(source, target):
+            events.append(("dup", source, target))
+            if failure == "dup": raise OSError("dup denied")
+        monkeypatch.setattr(a.os, "open", opened)
+        monkeypatch.setattr(a.os, "dup2", duplicate)
+        monkeypatch.setattr(a.os, "close", lambda fd: events.append(("close", fd)))
+        if failure == "exec":
+            def failed_exec(*args): raise OSError("engine exec denied")
+            monkeypatch.setattr(a.os, "execve", failed_exec)
+        if failure:
+>           assert a.main(["-L", logfile, "-c", str(config.parent)]) == 1
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rootless_crond.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+hermes_cli/rootless_crond.py:22: in main
+    args = parser.parse_args(argv)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/argparse.py:2012: in parse_args
+    self.error(msg)
+/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/argparse.py:2785: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ArgumentParser(prog='python -m pytest', usage=None, description='Foreground rootless crond variant backed by pinned Ap...ace policy is unchanged.\n', formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2
+message = 'python -m pytest: error: unrecognized arguments: -L /home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_explicit_log_descriptor_l1/cron.log\n'
+
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+
+/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/argparse.py:2772: SystemExit
+----------------------------- Captured stderr call -----------------------------
+usage: python -m pytest [-h] [-f] [-l {0,1,2,3,4,5,6,7,8}] [-c C]
+python -m pytest: error: unrecognized arguments: -L /home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_explicit_log_descriptor_l1/cron.log
+_________________ test_explicit_log_descriptor_lifecycle[dup] __________________
+
+adapter = (<module 'hermes_cli.rootless_crond' from '/home/kris/Development/continuity-vm-phase1/hermes_cli/rootless_crond.py'>,...ixPath('/home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_explicit_log_descriptor_l2/profile'), [])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c7e8430bc50>
+capsys = <_pytest.capture.CaptureFixture object at 0x7c7e8432e0d0>
+failure = 'dup'
+
+    @pytest.mark.parametrize("failure", [None, "open", "dup", "exec"])
+    def test_explicit_log_descriptor_lifecycle(adapter, monkeypatch, capsys, failure):
+        a, config, calls = adapter
+        events = []
+        logfile = str(config.parent / "cron.log")
+        def opened(path, flags, mode):
+            events.append(("open", path, flags, mode))
+            if failure == "open": raise PermissionError("outside log denied")
+            return 41
+        def duplicate(source, target):
+            events.append(("dup", source, target))
+            if failure == "dup": raise OSError("dup denied")
+        monkeypatch.setattr(a.os, "open", opened)
+        monkeypatch.setattr(a.os, "dup2", duplicate)
+        monkeypatch.setattr(a.os, "close", lambda fd: events.append(("close", fd)))
+        if failure == "exec":
+            def failed_exec(*args): raise OSError("engine exec denied")
+            monkeypatch.setattr(a.os, "execve", failed_exec)
+        if failure:
+>           assert a.main(["-L", logfile, "-c", str(config.parent)]) == 1
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rootless_crond.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+hermes_cli/rootless_crond.py:22: in main
+    args = parser.parse_args(argv)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/argparse.py:2012: in parse_args
+    self.error(msg)
+/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/argparse.py:2785: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ArgumentParser(prog='python -m pytest', usage=None, description='Foreground rootless crond variant backed by pinned Ap...ace policy is unchanged.\n', formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2
+message = 'python -m pytest: error: unrecognized arguments: -L /home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_explicit_log_descriptor_l2/cron.log\n'
+
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+
+/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/argparse.py:2772: SystemExit
+----------------------------- Captured stderr call -----------------------------
+usage: python -m pytest [-h] [-f] [-l {0,1,2,3,4,5,6,7,8}] [-c C]
+python -m pytest: error: unrecognized arguments: -L /home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_explicit_log_descriptor_l2/cron.log
+_________________ test_explicit_log_descriptor_lifecycle[exec] _________________
+
+adapter = (<module 'hermes_cli.rootless_crond' from '/home/kris/Development/continuity-vm-phase1/hermes_cli/rootless_crond.py'>,...ixPath('/home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_explicit_log_descriptor_l3/profile'), [])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c7e84240e50>
+capsys = <_pytest.capture.CaptureFixture object at 0x7c7e84354640>
+failure = 'exec'
+
+    @pytest.mark.parametrize("failure", [None, "open", "dup", "exec"])
+    def test_explicit_log_descriptor_lifecycle(adapter, monkeypatch, capsys, failure):
+        a, config, calls = adapter
+        events = []
+        logfile = str(config.parent / "cron.log")
+        def opened(path, flags, mode):
+            events.append(("open", path, flags, mode))
+            if failure == "open": raise PermissionError("outside log denied")
+            return 41
+        def duplicate(source, target):
+            events.append(("dup", source, target))
+            if failure == "dup": raise OSError("dup denied")
+        monkeypatch.setattr(a.os, "open", opened)
+        monkeypatch.setattr(a.os, "dup2", duplicate)
+        monkeypatch.setattr(a.os, "close", lambda fd: events.append(("close", fd)))
+        if failure == "exec":
+            def failed_exec(*args): raise OSError("engine exec denied")
+            monkeypatch.setattr(a.os, "execve", failed_exec)
+        if failure:
+>           assert a.main(["-L", logfile, "-c", str(config.parent)]) == 1
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rootless_crond.py:140: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+hermes_cli/rootless_crond.py:22: in main
+    args = parser.parse_args(argv)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/argparse.py:2012: in parse_args
+    self.error(msg)
+/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/argparse.py:2785: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ArgumentParser(prog='python -m pytest', usage=None, description='Foreground rootless crond variant backed by pinned Ap...ace policy is unchanged.\n', formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2
+message = 'python -m pytest: error: unrecognized arguments: -L /home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_explicit_log_descriptor_l3/cron.log\n'
+
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+
+/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/argparse.py:2772: SystemExit
+----------------------------- Captured stderr call -----------------------------
+usage: python -m pytest [-h] [-f] [-l {0,1,2,3,4,5,6,7,8}] [-c C]
+python -m pytest: error: unrecognized arguments: -L /home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_explicit_log_descriptor_l3/cron.log
+=========================== short test summary info ============================
+FAILED tests/test_rootless_crond.py::test_test_mode_and_level_boundaries[0-True]
+FAILED tests/test_rootless_crond.py::test_test_mode_and_level_boundaries[6-False]
+FAILED tests/test_rootless_crond.py::test_test_mode_and_level_boundaries[8-False]
+FAILED tests/test_rootless_crond.py::test_explicit_log_descriptor_lifecycle[None]
+FAILED tests/test_rootless_crond.py::test_explicit_log_descriptor_lifecycle[open]
+FAILED tests/test_rootless_crond.py::test_explicit_log_descriptor_lifecycle[dup]
+FAILED tests/test_rootless_crond.py::test_explicit_log_descriptor_lifecycle[exec]
+7 failed, 20 deselected in 8.76s

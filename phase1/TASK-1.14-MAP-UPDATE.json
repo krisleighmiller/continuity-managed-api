@@ -1,0 +1,12 @@
+{
+  "row": "1.14",
+  "card_id": "t_ca410ab5",
+  "dependency_id": "t_a5eddba1",
+  "task": "Phase 1 1.14: Refuse startup when required enforcement fails.",
+  "status": "F",
+  "code_map": "hermes_cli/confinement.py::_seccomp_fd: required library/ABI/init/syscall/rule/export/memfd/rewind failures refuse with context/FD cleanup; no unresolved required syscall omission. ::run_bound: absolute /usr/bin/bwrap, mandatory --seccomp, explicit FD custody, exec failure becomes ConfinementError, no unrestricted retry. Existing hermes_cli/main.py pre-bootstrap admission exits 126 on ConfinementError; native workload statuses remain intact. Source identity refreshed only for confinement.py in phase1/native-route-map.json.",
+  "test": "tests/test_enforcement_failure.py (24 cases); tests/test_enforcement_native.py (37 cases). All original audit gaps (missing libseccomp, missing exact /usr/bin/bwrap, init/export failure) each covered through six selection forms; ABI/rule/resolution/memfd/rewind/permission edges, actual malformed/kernel-invalid BPF and bind setup failures, no workload/host-bootstrap/owner fallback, unchanged config/binding metadata, cleanup under repeated failure, valid confined recovery, stdio and nonzero workload status. Original tests/test_profile_confinement.py::test_missing_binding_and_unsafe_tree_fail_closed and ::test_seccomp_preserves_zero_flag_unshare_without_granting_namespace_authority remain passing within 102 affected existing regressions. Independent PASS_BOUNDED executed all written human tests; source validator PASS. Receipts: phase1/TASK-1.14-RECEIPT.md; phase1/evidence/task-1.14-independent-review.json, task-1.14-completion.json and task-1.14-cleanup.json. Missing dependencies injected at trusted loader/exec seams, not uninstalled; real bwrap kernel/setup failures also exercised. Supported guest boundary only, not whole-phase acceptance.",
+  "canonical_vault_map_modified": false,
+  "reason": "Exact completed row replacement retained inside checkout to honor checkout-only scope. No external board/Vault write implied.",
+  "other_task_states_changed": false
+}

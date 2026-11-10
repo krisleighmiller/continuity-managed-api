@@ -1,0 +1,27 @@
+{
+  "task": "1.14",
+  "card_id": "t_ca410ab5",
+  "dependency": "t_a5eddba1",
+  "status": "F",
+  "unique_passing_tests": 163,
+  "task_checks_independently_passed": 61,
+  "affected_existing_regressions_passed": 102,
+  "remaining_failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "independent_review": {
+    "verdict": "PASS_BOUNDED",
+    "evidence": "phase1/evidence/task-1.14-independent-review.json",
+    "candidate_unchanged": true
+  },
+  "source_validator": {
+    "mapping_complete": true,
+    "errors": []
+  },
+  "cleanup": "phase1/evidence/task-1.14-cleanup.json",
+  "runtime_reused": true,
+  "canonical_external_board_or_vault_modified": false,
+  "other_tasks_changed_or_completed": false,
+  "whole_phase_accepted": false,
+  "regression_evidence_note": "101 initially passed unaffected cases retain acceptance; only the changed source-map identity case was repaired and rerun successfully. Exact latest case identity reconciliation is in task-1.14-manager-results.json."
+}

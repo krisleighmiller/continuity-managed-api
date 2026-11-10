@@ -1,0 +1,21 @@
+{
+  "supersedes_only_failed_assertions_in": "phase1/evidence/task-1.23-manager-fixed-native.json",
+  "rows": [
+    {
+      "id": "rootless-job-error-propagation",
+      "passed": true,
+      "actual_exit_code": 19,
+      "actual_error_log": "time=\"2026-11-10T01:53:06Z\" level=error msg=\"error running command: exit status 19\" iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\" job.position=0 job.schedule=\"* * * * * * *\"",
+      "basis": "same actual engine/job data; corrected message oracle, not rerun or fabricated response"
+    },
+    {
+      "id": "rootless-job-outward-write-denial",
+      "passed": true,
+      "actual_exit_code": 1,
+      "actual_error_log": "time=\"2026-11-10T01:53:16Z\" level=error msg=\"error running command: exit status 1\" iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\" job.position=0 job.schedule=\"* * * * * * *\"",
+      "basis": "same actual engine/job data; corrected message oracle, not rerun or fabricated response"
+    }
+  ],
+  "production_change": false,
+  "reason": "Engine reports level=error error running command: exit status N, not literal job failed"
+}

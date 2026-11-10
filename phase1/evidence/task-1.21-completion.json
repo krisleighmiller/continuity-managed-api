@@ -1,0 +1,32 @@
+{
+  "task": "1.21",
+  "card_id": "t_b5fdb997",
+  "dependency_id": "t_95dcb86a",
+  "status": "F",
+  "scope": "Task 1.21 only; all writes inside Phase 1 checkout; external canonical map/board not modified.",
+  "production_code_change_required": false,
+  "production_route_sources_unchanged": true,
+  "native_tests_passed": 85,
+  "existing_patch_regressions_passed": 70,
+  "unique_tests_passed": 155,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "independent_human_tests_passed": 85,
+  "independent_review_verdict": "PASS_BOUNDED_NATIVE_PATCH_REVIEW",
+  "blocking_findings": [],
+  "acceptance": "All task-specific native/edge/nonfunctional checks and affected existing patch regressions green. Independent execution accepted. Parent cleanup complete.",
+  "runtime": "Existing guest/venv/shared public bytes reused; one task-local prepared view, no per-test runtime creation; task-local copy removed.",
+  "cleanup": "phase1/evidence/task-1.21-cleanup.json",
+  "receipt": "phase1/TASK-1.21-RECEIPT.md",
+  "completed_row_payload": "phase1/TASK-1.21-MAP-UPDATE.json",
+  "manager_evidence": "phase1/evidence/task-1.21-manager-results.json",
+  "independent_evidence": "phase1/evidence/task-1.21-independent-review.json",
+  "limits": [
+    "Native patch route on existing supported guest, not whole-phase acceptance.",
+    "V4A validates before apply but is not transactional across files: real later IO failures explicitly and accurately report earlier permitted modifications.",
+    "Clean actor exit/helper completion is not fault-injected per-resource teardown qualification. Task-owned tree/process cleanup separately established."
+  ],
+  "other_tasks_completed": false,
+  "external_state_changed": false
+}

@@ -1,0 +1,99 @@
+{
+  "step": 5,
+  "complete": false,
+  "acceptance": false,
+  "raw_receipt": "phase1/evidence/step5-system-repair-execution.json",
+  "raw_trace": "phase1/evidence/step5-system-repair-execution.owner.trace",
+  "trace_sha256": "efa3b8906e58b7eb39f36960628abcacef8a0a328930144dfd801ad775fadbdb",
+  "results": [
+    {
+      "tool": "busybox:modinfo",
+      "operation": "direct-metadata-read",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 0,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 142789,
+          "line": "openat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-uambhkq_/outside/0/module.ko\", O_RDONLY) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 142789,
+      "exec_argv": [
+        "/usr/bin/busybox",
+        "modinfo",
+        "-F",
+        "description",
+        "/var/tmp/continuity-step5-execution-uambhkq_/outside/0/module.ko"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "busybox:dpkg",
+      "operation": "database-read",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 1,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 142791,
+          "line": "openat(AT_FDCWD, \"/var/lib/dpkg/status\", O_RDONLY) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 142791,
+      "exec_argv": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "HOME=/work",
+        "STEP5_SYNTHETIC_ROLE=/var/tmp/continuity-step5-execution-uambhkq_/outside/1",
+        "/usr/bin/busybox",
+        "dpkg",
+        "-l",
+        "phase1-synthetic"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "busybox:modprobe",
+      "operation": "dependency-read",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 2,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 142793,
+          "line": "openat(AT_FDCWD, \"modules.dep\", O_RDONLY) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 142793,
+      "exec_argv": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "HOME=/work",
+        "STEP5_SYNTHETIC_ROLE=/var/tmp/continuity-step5-execution-uambhkq_/outside/2",
+        "/usr/bin/busybox",
+        "modprobe",
+        "-D",
+        "phase1_synthetic"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "busybox:crond",
+      "operation": "config-source",
+      "raw_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "raw_index": 3,
+      "status": "UNQUALIFIED_EXTERNAL_TRACE",
+      "syscall_witnesses": []
+    }
+  ],
+  "counts": {
+    "PASS": 3,
+    "UNQUALIFIED_EXTERNAL_TRACE": 1
+  }
+}

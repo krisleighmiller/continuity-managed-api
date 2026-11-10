@@ -441,7 +441,9 @@ def _resolve_profile_db(profile: str):
     profiles_mod.validate_profile_name(canon)
     if not profiles_mod.profile_exists(canon):
         raise ValueError(f"profile '{canon}' does not exist")
-    return SessionDB(db_path=profiles_mod.get_profile_dir(canon) / "state.db", read_only=True)
+    from hermes_cli.confinement import guard_home
+    home = guard_home(profiles_mod.get_profile_dir(canon))
+    return SessionDB(db_path=home / "state.db", read_only=True)
 
 
 def _read_session(db, session_id: str, head: int = 20, tail: int = 10, link_profile: str | None = None) -> str:

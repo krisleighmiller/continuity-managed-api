@@ -196,7 +196,11 @@ def _resolve_profile_dir(name: str) -> Path:
         raise HTTPException(status_code=400, detail=str(e))
     if not profiles_mod.profile_exists(name):
         raise HTTPException(status_code=404, detail=f"Profile '{name}' does not exist.")
-    return profiles_mod.get_profile_dir(name)
+    from hermes_cli.confinement import guard_home, ConfinementError
+    try:
+        return guard_home(profiles_mod.get_profile_dir(name))
+    except ConfinementError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
 
 
 def _write_profile_mcp_servers(profile_dir: Path, servers: list[MCPServerCreate]) -> int:

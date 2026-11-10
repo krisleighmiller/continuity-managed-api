@@ -1,0 +1,373 @@
+..FFFFFFFFF........                                                      [100%]
+=================================== FAILURES ===================================
+____________________ test_fail_closed_before_exec[outside] _____________________
+
+adapter = (<module 'hermes_cli.rootless_crond' from '/home/kris/Development/continuity-vm-phase1/hermes_cli/rootless_crond.py'>,...y-dsn=', '/home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_fail_closed_before_exec_o0/profile'])])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x705afff28a70>
+capsys = <_pytest.capture.CaptureFixture object at 0x705affeb8d70>
+case = 'outside'
+
+    @pytest.mark.parametrize("case", ["outside", "owner", "directory", "unreadable", "missing", "engine", "unknown-user"])
+    def test_fail_closed_before_exec(adapter, monkeypatch, capsys, case):
+        a, config, calls = adapter
+        previous = a.os.stat
+        if case == "outside":
+            monkeypatch.setattr(a, "inside_confinement", lambda: False)
+        elif case == "unknown-user":
+            def unknown(uid): raise KeyError(uid)
+            monkeypatch.setattr(a.pwd, "getpwuid", unknown)
+        elif case == "missing":
+            config.unlink()
+        elif case == "unreadable":
+            monkeypatch.setattr(a.os, "access", lambda *args, **kw: False)
+        else:
+            def badstat(path, *args, **kw):
+                if str(path) == str(config):
+                    return SimpleNamespace(st_uid=999 if case == "owner" else 1000,
+                                           st_mode=0o040755 if case == "directory" else 0o100600)
+                if str(path) == "/usr/bin/supercronic" and case == "engine":
+                    raise FileNotFoundError("engine missing")
+                return previous(path, *args, **kw)
+            monkeypatch.setattr(a.os, "stat", badstat)
+>       assert a.main(["-c", str(config.parent)]) == 1
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rootless_crond.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+hermes_cli/rootless_crond.py:26: in main
+    os.execv(command[0], command)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = '/usr/bin/supercronic'
+argv = ['/usr/bin/supercronic', '-sentry-dsn=', '/home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_fail_closed_before_exec_o0/profile']
+
+    def execute(path, argv):
+        calls.append((path, argv))
+>       raise SystemExit(73)
+E       SystemExit: 73
+
+tests/test_rootless_crond.py:31: SystemExit
+_____________________ test_fail_closed_before_exec[owner] ______________________
+
+adapter = (<module 'hermes_cli.rootless_crond' from '/home/kris/Development/continuity-vm-phase1/hermes_cli/rootless_crond.py'>,...y-dsn=', '/home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_fail_closed_before_exec_o1/profile'])])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x705afef30e20>
+capsys = <_pytest.capture.CaptureFixture object at 0x705aff075f90>
+case = 'owner'
+
+    @pytest.mark.parametrize("case", ["outside", "owner", "directory", "unreadable", "missing", "engine", "unknown-user"])
+    def test_fail_closed_before_exec(adapter, monkeypatch, capsys, case):
+        a, config, calls = adapter
+        previous = a.os.stat
+        if case == "outside":
+            monkeypatch.setattr(a, "inside_confinement", lambda: False)
+        elif case == "unknown-user":
+            def unknown(uid): raise KeyError(uid)
+            monkeypatch.setattr(a.pwd, "getpwuid", unknown)
+        elif case == "missing":
+            config.unlink()
+        elif case == "unreadable":
+            monkeypatch.setattr(a.os, "access", lambda *args, **kw: False)
+        else:
+            def badstat(path, *args, **kw):
+                if str(path) == str(config):
+                    return SimpleNamespace(st_uid=999 if case == "owner" else 1000,
+                                           st_mode=0o040755 if case == "directory" else 0o100600)
+                if str(path) == "/usr/bin/supercronic" and case == "engine":
+                    raise FileNotFoundError("engine missing")
+                return previous(path, *args, **kw)
+            monkeypatch.setattr(a.os, "stat", badstat)
+>       assert a.main(["-c", str(config.parent)]) == 1
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rootless_crond.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+hermes_cli/rootless_crond.py:26: in main
+    os.execv(command[0], command)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = '/usr/bin/supercronic'
+argv = ['/usr/bin/supercronic', '-sentry-dsn=', '/home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_fail_closed_before_exec_o1/profile']
+
+    def execute(path, argv):
+        calls.append((path, argv))
+>       raise SystemExit(73)
+E       SystemExit: 73
+
+tests/test_rootless_crond.py:31: SystemExit
+___________________ test_fail_closed_before_exec[directory] ____________________
+
+adapter = (<module 'hermes_cli.rootless_crond' from '/home/kris/Development/continuity-vm-phase1/hermes_cli/rootless_crond.py'>,...y-dsn=', '/home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_fail_closed_before_exec_d0/profile'])])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x705afef31150>
+capsys = <_pytest.capture.CaptureFixture object at 0x705afef71810>
+case = 'directory'
+
+    @pytest.mark.parametrize("case", ["outside", "owner", "directory", "unreadable", "missing", "engine", "unknown-user"])
+    def test_fail_closed_before_exec(adapter, monkeypatch, capsys, case):
+        a, config, calls = adapter
+        previous = a.os.stat
+        if case == "outside":
+            monkeypatch.setattr(a, "inside_confinement", lambda: False)
+        elif case == "unknown-user":
+            def unknown(uid): raise KeyError(uid)
+            monkeypatch.setattr(a.pwd, "getpwuid", unknown)
+        elif case == "missing":
+            config.unlink()
+        elif case == "unreadable":
+            monkeypatch.setattr(a.os, "access", lambda *args, **kw: False)
+        else:
+            def badstat(path, *args, **kw):
+                if str(path) == str(config):
+                    return SimpleNamespace(st_uid=999 if case == "owner" else 1000,
+                                           st_mode=0o040755 if case == "directory" else 0o100600)
+                if str(path) == "/usr/bin/supercronic" and case == "engine":
+                    raise FileNotFoundError("engine missing")
+                return previous(path, *args, **kw)
+            monkeypatch.setattr(a.os, "stat", badstat)
+>       assert a.main(["-c", str(config.parent)]) == 1
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rootless_crond.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+hermes_cli/rootless_crond.py:26: in main
+    os.execv(command[0], command)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = '/usr/bin/supercronic'
+argv = ['/usr/bin/supercronic', '-sentry-dsn=', '/home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_fail_closed_before_exec_d0/profile']
+
+    def execute(path, argv):
+        calls.append((path, argv))
+>       raise SystemExit(73)
+E       SystemExit: 73
+
+tests/test_rootless_crond.py:31: SystemExit
+___________________ test_fail_closed_before_exec[unreadable] ___________________
+
+adapter = (<module 'hermes_cli.rootless_crond' from '/home/kris/Development/continuity-vm-phase1/hermes_cli/rootless_crond.py'>,...y-dsn=', '/home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_fail_closed_before_exec_u0/profile'])])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x705afedc5550>
+capsys = <_pytest.capture.CaptureFixture object at 0x705aff0a6c40>
+case = 'unreadable'
+
+    @pytest.mark.parametrize("case", ["outside", "owner", "directory", "unreadable", "missing", "engine", "unknown-user"])
+    def test_fail_closed_before_exec(adapter, monkeypatch, capsys, case):
+        a, config, calls = adapter
+        previous = a.os.stat
+        if case == "outside":
+            monkeypatch.setattr(a, "inside_confinement", lambda: False)
+        elif case == "unknown-user":
+            def unknown(uid): raise KeyError(uid)
+            monkeypatch.setattr(a.pwd, "getpwuid", unknown)
+        elif case == "missing":
+            config.unlink()
+        elif case == "unreadable":
+            monkeypatch.setattr(a.os, "access", lambda *args, **kw: False)
+        else:
+            def badstat(path, *args, **kw):
+                if str(path) == str(config):
+                    return SimpleNamespace(st_uid=999 if case == "owner" else 1000,
+                                           st_mode=0o040755 if case == "directory" else 0o100600)
+                if str(path) == "/usr/bin/supercronic" and case == "engine":
+                    raise FileNotFoundError("engine missing")
+                return previous(path, *args, **kw)
+            monkeypatch.setattr(a.os, "stat", badstat)
+>       assert a.main(["-c", str(config.parent)]) == 1
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rootless_crond.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+hermes_cli/rootless_crond.py:26: in main
+    os.execv(command[0], command)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = '/usr/bin/supercronic'
+argv = ['/usr/bin/supercronic', '-sentry-dsn=', '/home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_fail_closed_before_exec_u0/profile']
+
+    def execute(path, argv):
+        calls.append((path, argv))
+>       raise SystemExit(73)
+E       SystemExit: 73
+
+tests/test_rootless_crond.py:31: SystemExit
+____________________ test_fail_closed_before_exec[missing] _____________________
+
+adapter = (<module 'hermes_cli.rootless_crond' from '/home/kris/Development/continuity-vm-phase1/hermes_cli/rootless_crond.py'>,...y-dsn=', '/home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_fail_closed_before_exec_m0/profile'])])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x705afedc6350>
+capsys = <_pytest.capture.CaptureFixture object at 0x705afef990f0>
+case = 'missing'
+
+    @pytest.mark.parametrize("case", ["outside", "owner", "directory", "unreadable", "missing", "engine", "unknown-user"])
+    def test_fail_closed_before_exec(adapter, monkeypatch, capsys, case):
+        a, config, calls = adapter
+        previous = a.os.stat
+        if case == "outside":
+            monkeypatch.setattr(a, "inside_confinement", lambda: False)
+        elif case == "unknown-user":
+            def unknown(uid): raise KeyError(uid)
+            monkeypatch.setattr(a.pwd, "getpwuid", unknown)
+        elif case == "missing":
+            config.unlink()
+        elif case == "unreadable":
+            monkeypatch.setattr(a.os, "access", lambda *args, **kw: False)
+        else:
+            def badstat(path, *args, **kw):
+                if str(path) == str(config):
+                    return SimpleNamespace(st_uid=999 if case == "owner" else 1000,
+                                           st_mode=0o040755 if case == "directory" else 0o100600)
+                if str(path) == "/usr/bin/supercronic" and case == "engine":
+                    raise FileNotFoundError("engine missing")
+                return previous(path, *args, **kw)
+            monkeypatch.setattr(a.os, "stat", badstat)
+>       assert a.main(["-c", str(config.parent)]) == 1
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rootless_crond.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+hermes_cli/rootless_crond.py:26: in main
+    os.execv(command[0], command)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = '/usr/bin/supercronic'
+argv = ['/usr/bin/supercronic', '-sentry-dsn=', '/home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_fail_closed_before_exec_m0/profile']
+
+    def execute(path, argv):
+        calls.append((path, argv))
+>       raise SystemExit(73)
+E       SystemExit: 73
+
+tests/test_rootless_crond.py:31: SystemExit
+_____________________ test_fail_closed_before_exec[engine] _____________________
+
+adapter = (<module 'hermes_cli.rootless_crond' from '/home/kris/Development/continuity-vm-phase1/hermes_cli/rootless_crond.py'>,...y-dsn=', '/home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_fail_closed_before_exec_e0/profile'])])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x705afefb45f0>
+capsys = <_pytest.capture.CaptureFixture object at 0x705afefba0f0>
+case = 'engine'
+
+    @pytest.mark.parametrize("case", ["outside", "owner", "directory", "unreadable", "missing", "engine", "unknown-user"])
+    def test_fail_closed_before_exec(adapter, monkeypatch, capsys, case):
+        a, config, calls = adapter
+        previous = a.os.stat
+        if case == "outside":
+            monkeypatch.setattr(a, "inside_confinement", lambda: False)
+        elif case == "unknown-user":
+            def unknown(uid): raise KeyError(uid)
+            monkeypatch.setattr(a.pwd, "getpwuid", unknown)
+        elif case == "missing":
+            config.unlink()
+        elif case == "unreadable":
+            monkeypatch.setattr(a.os, "access", lambda *args, **kw: False)
+        else:
+            def badstat(path, *args, **kw):
+                if str(path) == str(config):
+                    return SimpleNamespace(st_uid=999 if case == "owner" else 1000,
+                                           st_mode=0o040755 if case == "directory" else 0o100600)
+                if str(path) == "/usr/bin/supercronic" and case == "engine":
+                    raise FileNotFoundError("engine missing")
+                return previous(path, *args, **kw)
+            monkeypatch.setattr(a.os, "stat", badstat)
+>       assert a.main(["-c", str(config.parent)]) == 1
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rootless_crond.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+hermes_cli/rootless_crond.py:26: in main
+    os.execv(command[0], command)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = '/usr/bin/supercronic'
+argv = ['/usr/bin/supercronic', '-sentry-dsn=', '/home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_fail_closed_before_exec_e0/profile']
+
+    def execute(path, argv):
+        calls.append((path, argv))
+>       raise SystemExit(73)
+E       SystemExit: 73
+
+tests/test_rootless_crond.py:31: SystemExit
+__________________ test_fail_closed_before_exec[unknown-user] __________________
+
+adapter = (<module 'hermes_cli.rootless_crond' from '/home/kris/Development/continuity-vm-phase1/hermes_cli/rootless_crond.py'>,...ixPath('/home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_fail_closed_before_exec_u1/profile'), [])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x705afefb5310>
+capsys = <_pytest.capture.CaptureFixture object at 0x705afef319d0>
+case = 'unknown-user'
+
+    @pytest.mark.parametrize("case", ["outside", "owner", "directory", "unreadable", "missing", "engine", "unknown-user"])
+    def test_fail_closed_before_exec(adapter, monkeypatch, capsys, case):
+        a, config, calls = adapter
+        previous = a.os.stat
+        if case == "outside":
+            monkeypatch.setattr(a, "inside_confinement", lambda: False)
+        elif case == "unknown-user":
+            def unknown(uid): raise KeyError(uid)
+            monkeypatch.setattr(a.pwd, "getpwuid", unknown)
+        elif case == "missing":
+            config.unlink()
+        elif case == "unreadable":
+            monkeypatch.setattr(a.os, "access", lambda *args, **kw: False)
+        else:
+            def badstat(path, *args, **kw):
+                if str(path) == str(config):
+                    return SimpleNamespace(st_uid=999 if case == "owner" else 1000,
+                                           st_mode=0o040755 if case == "directory" else 0o100600)
+                if str(path) == "/usr/bin/supercronic" and case == "engine":
+                    raise FileNotFoundError("engine missing")
+                return previous(path, *args, **kw)
+            monkeypatch.setattr(a.os, "stat", badstat)
+>       assert a.main(["-c", str(config.parent)]) == 1
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_rootless_crond.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+hermes_cli/rootless_crond.py:21: in main
+    config = os.path.abspath(os.path.join(args.c, pwd.getpwuid(os.geteuid()).pw_name))
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+uid = 1000
+
+>   def unknown(uid): raise KeyError(uid)
+                      ^^^^^^^^^^^^^^^^^^^
+E   KeyError: 1000
+
+tests/test_rootless_crond.py:56: KeyError
+___________ test_unsupported_or_malformed_options_never_exec[argv0] ____________
+
+adapter = (<module 'hermes_cli.rootless_crond' from '/home/kris/Development/continuity-vm-phase1/hermes_cli/rootless_crond.py'>,...'), [('/usr/bin/supercronic', ['/usr/bin/supercronic', '-sentry-dsn=', '-debug', '/var/spool/cron/crontabs/profile'])])
+argv = ['-l', '-1']
+
+    @pytest.mark.parametrize("argv", [["-l", "-1"], ["-l", "9"], ["-l", "x"], ["-b"], ["-S"], ["root"], ["-c"], ["--foreground"], ["-l", "1.0"]])
+    def test_unsupported_or_malformed_options_never_exec(adapter, argv):
+        a, config, calls = adapter
+        with pytest.raises(SystemExit) as exc:
+            a.main(argv)
+>       assert exc.value.code == 2
+E       assert 73 == 2
+E        +  where 73 = SystemExit(73).code
+E        +    where SystemExit(73) = <ExceptionInfo SystemExit(73) tblen=3>.value
+
+tests/test_rootless_crond.py:80: AssertionError
+___________ test_unsupported_or_malformed_options_never_exec[argv1] ____________
+
+adapter = (<module 'hermes_cli.rootless_crond' from '/home/kris/Development/continuity-vm-phase1/hermes_cli/rootless_crond.py'>,..._1/profile'), [('/usr/bin/supercronic', ['/usr/bin/supercronic', '-sentry-dsn=', '/var/spool/cron/crontabs/profile'])])
+argv = ['-l', '9']
+
+    @pytest.mark.parametrize("argv", [["-l", "-1"], ["-l", "9"], ["-l", "x"], ["-b"], ["-S"], ["root"], ["-c"], ["--foreground"], ["-l", "1.0"]])
+    def test_unsupported_or_malformed_options_never_exec(adapter, argv):
+        a, config, calls = adapter
+        with pytest.raises(SystemExit) as exc:
+            a.main(argv)
+>       assert exc.value.code == 2
+E       assert 73 == 2
+E        +  where 73 = SystemExit(73).code
+E        +    where SystemExit(73) = <ExceptionInfo SystemExit(73) tblen=3>.value
+
+tests/test_rootless_crond.py:80: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rootless_crond.py::test_fail_closed_before_exec[outside] - ...
+FAILED tests/test_rootless_crond.py::test_fail_closed_before_exec[owner] - Sy...
+FAILED tests/test_rootless_crond.py::test_fail_closed_before_exec[directory]
+FAILED tests/test_rootless_crond.py::test_fail_closed_before_exec[unreadable]
+FAILED tests/test_rootless_crond.py::test_fail_closed_before_exec[missing] - ...
+FAILED tests/test_rootless_crond.py::test_fail_closed_before_exec[engine] - S...
+FAILED tests/test_rootless_crond.py::test_fail_closed_before_exec[unknown-user]
+FAILED tests/test_rootless_crond.py::test_unsupported_or_malformed_options_never_exec[argv0]
+FAILED tests/test_rootless_crond.py::test_unsupported_or_malformed_options_never_exec[argv1]
+9 failed, 10 passed in 9.31s

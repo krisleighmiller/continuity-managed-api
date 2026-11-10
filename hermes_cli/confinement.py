@@ -25,32 +25,89 @@ import tempfile
 
 MARKER = '.confined-profile'
 RECORD = 'confinement.json'
+# A process that observed a registration must not later reinterpret its loss as
+# permission to serve that same path as an ordinary profile. No negative cache.
+_KNOWN_BOUND_HOMES: set[str] = set()
 
 
 class ConfinementError(RuntimeError):
     pass
 
 
-def inside_confinement() -> bool:
-    """Kernel-view admission, not an environment flag or writable profile setting."""
+def _admitted_profile_home() -> Path | None:
+    """Read the launcher-owned receipt; mutable env/registration data is not authority."""
+    import re
     try:
         receipt = json.loads(Path('/etc/hermes-confinement.json').read_text())
-        st = Path('/work').stat()
+        root = Path('/work').stat()
         namespace = Path('/proc/self/ns/mnt').stat().st_ino
-        return ((st.st_dev, st.st_ino) == tuple(receipt['root_identity'])
-                and namespace != receipt['host_mount_namespace'])
-    except (OSError, ValueError, KeyError):
-        return False
+        host_namespace = receipt['host_mount_namespace']
+        for key in ('root_identity', 'profile_identity'):
+            identity = receipt[key]
+            if (not isinstance(identity, list) or len(identity) != 2
+                    or any(type(n) is not int or n < 0 for n in identity)):
+                return None
+        name = receipt['profile_name']
+        if not isinstance(name, str) or not re.fullmatch(r'[a-z0-9][a-z0-9_-]{0,63}', name):
+            return None
+        if (type(host_namespace) is not int or host_namespace <= 0
+                or namespace == host_namespace
+                or (root.st_dev, root.st_ino) != tuple(receipt['root_identity'])):
+            return None
+        home = Path('/work/.hermes/profiles') / name
+        if home.resolve() != home:
+            return None
+        profile = home.stat()
+        if (profile.st_dev, profile.st_ino) != tuple(receipt['profile_identity']):
+            return None
+        return home
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+
+
+def inside_confinement() -> bool:
+    """An established root AND profile identity in the admitted kernel view."""
+    return _admitted_profile_home() is not None
 
 
 def guard_home(home: Path) -> Path:
-    if is_bound(home) and not inside_confinement():
-        raise ConfinementError('bound profile requires the native confined launcher')
+    bound = is_bound(home)
+    admitted = _admitted_profile_home()
+    if admitted is not None:
+        if Path(home).resolve() != admitted:
+            raise ConfinementError('profile identity differs from the native confined launcher admission')
+    else:
+        # A damaged receipt cannot downgrade an admitted helper to an ordinary
+        # host helper, even when its writable registration metadata disappears.
+        try:
+            Path('/etc/hermes-confinement.json').lstat()
+            has_receipt = True
+        except FileNotFoundError:
+            has_receipt = False
+        except OSError:
+            has_receipt = True
+        if bound or has_receipt:
+            raise ConfinementError('bound profile requires the native confined launcher')
     return home
 
 
 def is_bound(home: Path) -> bool:
-    return (home / MARKER).exists() or (home / RECORD).exists()
+    # A dangling/special metadata entry is a damaged binding, not an ordinary
+    # profile. Permission errors must not silently downgrade admission either.
+    try:
+        keys = {os.path.abspath(home), str(Path(home).resolve())}
+    except OSError as exc:
+        raise ConfinementError(f'cannot establish profile home identity: {exc}') from exc
+    for name in (MARKER, RECORD):
+        try:
+            (home / name).lstat()
+            _KNOWN_BOUND_HOMES.update(keys)
+            return True
+        except FileNotFoundError:
+            continue
+        except OSError as exc:
+            raise ConfinementError(f'cannot establish profile binding identity: {exc}') from exc
+    return bool(keys & _KNOWN_BOUND_HOMES)
 
 
 def _validate_tree(root: Path, root_fd: int | None = None):
@@ -219,11 +276,22 @@ class Binding:
 def open_binding(home: Path):
     fd = None
     try:
-        if not (home / MARKER).is_file():
-            raise ConfinementError('missing confinement marker')
-        record = json.loads((home / RECORD).read_text())
-        if record['version'] != 1:
+        if not stat.S_ISREG((home / MARKER).lstat().st_mode):
+            raise ConfinementError('missing or nonregular confinement marker')
+        # Never follow an admission-record alias or block on a FIFO/device.
+        record_fd = os.open(home / RECORD, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
+        with os.fdopen(record_fd) as stream:
+            if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+                raise ConfinementError('nonregular confinement record')
+            record = json.load(stream)
+        if type(record['version']) is not int or record['version'] != 1:
             raise ConfinementError('unsupported confinement version')
+        if (not isinstance(record['root'], str)
+                or any(type(record[k]) is not int or record[k] < 0 for k in ('device', 'inode'))
+                or not isinstance(record['name'], str)):
+            raise ConfinementError('invalid confinement binding schema')
+        from hermes_cli.profiles import validate_profile_name
+        validate_profile_name(record['name'])
         root = Path(record['root'])
         if not root.is_absolute():
             raise ConfinementError('binding root must be absolute')
@@ -234,7 +302,7 @@ def open_binding(home: Path):
             raise ConfinementError('bound root identity changed')
         _validate_tree(root, fd)
         yield Binding(root, fd, record['name'])
-    except (KeyError, ValueError, OSError) as exc:
+    except (KeyError, ValueError, TypeError, OSError) as exc:
         raise ConfinementError(f'invalid or unavailable confinement binding: {exc}') from exc
     finally:
         if fd is not None:
@@ -243,23 +311,27 @@ def open_binding(home: Path):
 
 def _seccomp_fd() -> int:
     """Deny authority recovery and externally passed FDs; fail closed if unavailable."""
-    lib = ctypes.CDLL('libseccomp.so.2', use_errno=True)
-    lib.seccomp_init.argtypes = [ctypes.c_uint32]
-    lib.seccomp_init.restype = ctypes.c_void_p
-    lib.seccomp_syscall_resolve_name.argtypes = [ctypes.c_char_p]
-    lib.seccomp_rule_add.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_int, ctypes.c_uint]
-    class ArgComparison(ctypes.Structure):
-        _fields_ = [('arg', ctypes.c_uint), ('op', ctypes.c_int),
-                    ('datum_a', ctypes.c_uint64), ('datum_b', ctypes.c_uint64)]
-    lib.seccomp_rule_add_array.argtypes = [ctypes.c_void_p, ctypes.c_uint32,
-        ctypes.c_int, ctypes.c_uint, ctypes.POINTER(ArgComparison)]
-    lib.seccomp_export_bpf.argtypes = [ctypes.c_void_p, ctypes.c_int]
-    lib.seccomp_release.argtypes = [ctypes.c_void_p]
+    try:
+        lib = ctypes.CDLL('libseccomp.so.2', use_errno=True)
+        lib.seccomp_init.argtypes = [ctypes.c_uint32]
+        lib.seccomp_init.restype = ctypes.c_void_p
+        lib.seccomp_syscall_resolve_name.argtypes = [ctypes.c_char_p]
+        lib.seccomp_rule_add.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_int, ctypes.c_uint]
+        class ArgComparison(ctypes.Structure):
+            _fields_ = [('arg', ctypes.c_uint), ('op', ctypes.c_int),
+                        ('datum_a', ctypes.c_uint64), ('datum_b', ctypes.c_uint64)]
+        lib.seccomp_rule_add_array.argtypes = [ctypes.c_void_p, ctypes.c_uint32,
+            ctypes.c_int, ctypes.c_uint, ctypes.POINTER(ArgComparison)]
+        lib.seccomp_export_bpf.argtypes = [ctypes.c_void_p, ctypes.c_int]
+        lib.seccomp_release.argtypes = [ctypes.c_void_p]
+    except (OSError, AttributeError) as exc:
+        raise ConfinementError(f'required seccomp enforcement unavailable: {exc}') from exc
     ctx = lib.seccomp_init(0x7fff0000)  # SCMP_ACT_ALLOW
     if not ctx:
         raise ConfinementError('seccomp initialization failed')
-    fd = os.memfd_create('hermes-confinement-seccomp', os.MFD_CLOEXEC)
+    fd = None
     try:
+        fd = os.memfd_create('hermes-confinement-seccomp', os.MFD_CLOEXEC)
         for name in ('mount', 'umount2', 'pivot_root', 'chroot', 'setns',
                      'open_tree', 'move_mount', 'fsopen', 'fsconfig', 'fsmount', 'fspick',
                      'mount_setattr', 'open_by_handle_at', 'name_to_handle_at',
@@ -268,7 +340,9 @@ def _seccomp_fd() -> int:
                      'kexec_load', 'kexec_file_load', 'init_module', 'finit_module',
                      'delete_module', 'reboot', 'swapon', 'swapoff'):
             nr = lib.seccomp_syscall_resolve_name(name.encode())
-            if nr >= 0 and lib.seccomp_rule_add(ctx, 0x00050000 | errno.EPERM, nr, 0) != 0:
+            if nr < 0:
+                raise ConfinementError(f'cannot resolve required syscall {name}')
+            if lib.seccomp_rule_add(ctx, 0x00050000 | errno.EPERM, nr, 0) != 0:
                 raise ConfinementError(f'cannot restrict syscall {name}')
         # unshare(0) is a no-op used by BusyBox's ordinary execute wrapper.
         # Retain denial of every nonzero request, including new namespaces.
@@ -282,8 +356,11 @@ def _seccomp_fd() -> int:
             raise ConfinementError('cannot export seccomp policy')
         os.lseek(fd, 0, os.SEEK_SET)
         return fd
-    except BaseException:
-        os.close(fd)
+    except BaseException as exc:
+        if fd is not None:
+            os.close(fd)
+        if isinstance(exc, (OSError, AttributeError)):
+            raise ConfinementError(f'required seccomp enforcement unavailable: {exc}') from exc
         raise
     finally:
         lib.seccomp_release(ctx)
@@ -292,9 +369,55 @@ def _seccomp_fd() -> int:
 def _runtime_sources():
     """The public application recipe, excluding development-only evidence/tests."""
     repo = Path(__file__).resolve().parents[1]
+    import hashlib
+    vendor = repo / 'hermes_cli/_vendor'
+    try:
+        if not stat.S_ISREG((vendor / 'supercronic.json').lstat().st_mode):
+            raise ValueError('manifest must be a regular file')
+        manifest = json.loads((vendor / 'supercronic.json').read_text())
+        expected = {
+            'name': 'Supercronic', 'version': 'v0.2.51',
+            'platform': 'linux', 'architecture': 'x86_64',
+            'asset': 'supercronic-linux-amd64', 'size': 15507435,
+            'sha256': 'cc232108374e8e2b537045f2d5eaa1229f619db314c3ba6a14d38b35dc0aa123',
+            'license_file': 'LICENSE-supercronic.md',
+            'license_sha256': 'f61b5a0800deae2cca667eaf6429e92613db156226eaa7cdb139dbc803001ae3',
+            'source_repository': 'https://github.com/aptible/supercronic',
+            'source_url': 'https://github.com/aptible/supercronic/releases/download/v0.2.51/supercronic-linux-amd64',
+            'license_url': 'https://raw.githubusercontent.com/aptible/supercronic/v0.2.51/LICENSE.md',
+            'release_metadata_url': 'https://api.github.com/repos/aptible/supercronic/releases/tags/v0.2.51',
+        }
+        if (not isinstance(manifest, dict) or
+                any(manifest.get(k) != v for k, v in expected.items()) or
+                type(manifest.get('size')) is not int):
+            raise ValueError('manifest does not match pinned release')
+        if sys.platform != 'linux' or os.uname().machine != manifest['architecture']:
+            raise ValueError('engine requires native linux x86_64')
+        engine = vendor / expected['asset']
+        info = engine.lstat()
+        if (not stat.S_ISREG(info.st_mode) or not info.st_mode & 0o111 or
+                info.st_size != expected['size'] or
+                hashlib.sha256(engine.read_bytes()).hexdigest() != expected['sha256']):
+            raise ValueError('engine is missing, non-executable, or corrupt')
+        for filename in ('supercronic.json', expected['license_file']):
+            if not stat.S_ISREG((vendor / filename).lstat().st_mode):
+                raise ValueError('manifest/license must be regular files')
+        if hashlib.sha256((vendor / expected['license_file']).read_bytes()).hexdigest() != expected['license_sha256']:
+            raise ValueError('license does not match pinned release')
+        for filename in ('rootless_crond.py', 'rootless_crond'):
+            helper = repo / 'hermes_cli' / filename
+            mode = helper.lstat().st_mode
+            if not stat.S_ISREG(mode) or (filename == 'rootless_crond' and not mode & 0o111):
+                raise ValueError('rootless wrapper/helper missing or non-executable')
+    except (OSError, ValueError, TypeError, KeyError) as exc:
+        raise ConfinementError(f'Supercronic runtime input rejected: {exc}') from exc
     tracked = subprocess.check_output(['/usr/bin/git', '-C', str(repo), 'ls-files', '-z'],
         env={'PATH': '/usr/bin:/bin', 'HOME': '/nonexistent', 'GIT_CONFIG_NOSYSTEM': '1', 'GIT_CONFIG_GLOBAL': '/dev/null'}).decode().split('\0')
-    tracked += ['hermes_cli/confinement.py']
+    tracked += ['hermes_cli/confinement.py', 'hermes_cli/_profile_selection.py',
+                'hermes_cli/rootless_crond.py', 'hermes_cli/rootless_crond',
+                'hermes_cli/_vendor/supercronic-linux-amd64',
+                'hermes_cli/_vendor/supercronic.json',
+                'hermes_cli/_vendor/LICENSE-supercronic.md']
     for rel in sorted(set(tracked)):
         if rel and not rel.startswith(('tests/', 'website/', '.github/', 'docs/', 'vendor/', 'phase1/')):
             source = repo / rel
@@ -323,6 +446,11 @@ def _runtime_files():
     The single shared PM Python and site-packages are materialized, not installed
     again. bwrap copies bytes: the sandbox cannot access their host inode/parent.
     """
+    # New named rootless utilities; stock BusyBox and package inventory unchanged.
+    sources = tuple(_runtime_sources())  # Validate pinned inputs before any admission.
+    repo = Path(__file__).resolve().parents[1]
+    yield repo / 'hermes_cli/rootless_crond', '/usr/bin/crond'
+    yield repo / 'hermes_cli/_vendor/supercronic-linux-amd64', '/usr/bin/supercronic'
     prefixes = ('/usr/',)
     seen = set()
     public_regular = set()
@@ -355,9 +483,10 @@ def _runtime_files():
                 if p.is_symlink() and str(p) not in seen:
                     candidates.append((p, str(p)))
                     seen.add(str(p))
+    public_directories = {parent for file in public_regular for parent in file.parents}
     for source, dest in candidates:
         canonical = source.resolve() if source.is_symlink() else canonical_parents[source.parent] / source.name
-        if canonical in public_regular:
+        if canonical in public_regular or (source.is_symlink() and canonical in public_directories):
             yield source, dest
     # The PM runtime is selected from the running checkout interpreter, never caller env.
     python_root = Path(sys.base_prefix).resolve()
@@ -369,7 +498,7 @@ def _runtime_files():
                 p = Path(directory) / name
                 if p.is_file() or p.is_symlink():
                     yield p, dest + '/' + p.relative_to(source).as_posix()
-    for source, rel in _runtime_sources():
+    for source, rel in sources:
         yield source, '/runtime/hermes/' + rel
 
 
@@ -393,11 +522,15 @@ def _runtime_view(home: Path) -> Path:
         snapshot = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix='owned-build-', dir=cache)))
         copied = {}
         destinations = set()
+        directory_aliases = []
         for source, dest in _runtime_files():
             interpreter_alias = dest.startswith('/runtime/venv/bin/') and dest.rsplit('/', 1)[-1] in {'python', 'python3', f'python{sys.version_info.major}.{sys.version_info.minor}'}
             if dest in destinations or interpreter_alias:
                 continue
             destinations.add(dest)
+            if source.is_symlink() and not source.is_file():
+                directory_aliases.append((dest, os.readlink(source)))
+                continue
             if not source.exists() or not source.is_file():
                 continue
             target = snapshot / dest.lstrip('/')
@@ -417,6 +550,18 @@ def _runtime_view(home: Path) -> Path:
                         target.write_bytes(b'#!' + interpreter + b'\n' + body)
                 target.chmod(0o555 if st.st_mode & 0o111 else 0o444)
                 copied[identity] = target
+        # Restore package-owned directory aliases only into directories already
+        # populated with admitted public bytes. Never bind/follow host dirs or
+        # allow a private /etc/home target merely because the alias is in /usr.
+        for dest, link in directory_aliases:
+            target_name = os.path.normpath(link if link.startswith('/') else os.path.join(os.path.dirname(dest), link))
+            if not target_name.startswith('/usr/'):
+                continue
+            target = snapshot / target_name.lstrip('/')
+            alias = snapshot / dest.lstrip('/')
+            if target.is_dir() and not alias.exists() and not alias.is_symlink():
+                alias.parent.mkdir(parents=True, exist_ok=True)
+                alias.symlink_to(target_name)
         for dest, source in {'bin': 'usr/bin', 'sbin': 'usr/sbin', 'lib': 'usr/lib',
                              'lib64': 'usr/lib64',
                              'runtime/venv/bin/python': '/runtime/python/bin/python3',
@@ -485,13 +630,20 @@ def run_bound(home: Path, command: list[str], *, timeout: float | None = None):
     if sys.platform != 'linux':
         raise ConfinementError('confinement requires Linux and Bubblewrap; no fallback')
     with open_binding(home) as binding, ExitStack() as stack:
+        try:
+            with _state_directory(binding.root_fd, binding.name) as profile_fd:
+                profile = os.fstat(profile_fd)
+        except OSError as exc:
+            raise ConfinementError(f'admitted profile state identity unavailable: {exc}') from exc
         snapshot = _runtime_view(home)
         system = stack.enter_context(_system_state(binding.root_fd))
         st = os.fstat(binding.root_fd)
         receipt_fd = os.memfd_create('hermes-confinement-view', os.MFD_CLOEXEC)
         stack.callback(os.close, receipt_fd)
         os.write(receipt_fd, json.dumps({'root_identity': [st.st_dev, st.st_ino],
-            'host_mount_namespace': Path('/proc/self/ns/mnt').stat().st_ino}).encode())
+            'host_mount_namespace': Path('/proc/self/ns/mnt').stat().st_ino,
+            'profile_name': binding.name,
+            'profile_identity': [profile.st_dev, profile.st_ino]}).encode())
         os.lseek(receipt_fd, 0, os.SEEK_SET)
         fds = [binding.root_fd, receipt_fd, system['var'], system['modules']]
         args = ['--unshare-all', '--unshare-user', '--die-with-parent', '--new-session',
@@ -514,12 +666,18 @@ def run_bound(home: Path, command: list[str], *, timeout: float | None = None):
                'LANG': 'C', 'LC_ALL': 'C', 'PYTHONUTF8': '1', 'TERM': 'xterm-256color'}
         for key, value in env.items():
             args += ['--setenv', key, value]
-        args += ['--chdir', '/work', '--'] + command
+        # Establish the receipt's profile-object identity inside the new kernel
+        # view before *any* requested executable, not only Hermes-aware commands.
+        gate = "import os, sys\nfrom hermes_cli.confinement import inside_confinement\nif not inside_confinement():\n    print('Confinement refused: confined profile identity changed before exec', file=sys.stderr)\n    raise SystemExit(126)\ntry:\n    os.execvpe(sys.argv[1], sys.argv[1:], os.environ)\nexcept OSError as exc:\n    print(f'Confinement exec failed: {exc}', file=sys.stderr)\n    raise SystemExit(127 if isinstance(exc, FileNotFoundError) else 126)\n"
+        args += ['--chdir', '/work', '--', '/runtime/venv/bin/python', '-c', gate] + command
         # No env-controlled executable, no shell, no inherited cwd, sockets or FDs.
-        return subprocess.run(['/usr/bin/bwrap'] + args,
-                              pass_fds=tuple(fds), close_fds=True, cwd='/',
-                              env={'PATH': '/usr/bin:/bin'}, stdin=subprocess.DEVNULL,
-                              capture_output=True, text=True, timeout=timeout, check=False)
+        try:
+            return subprocess.run(['/usr/bin/bwrap'] + args,
+                                  pass_fds=tuple(fds), close_fds=True, cwd='/',
+                                  env={'PATH': '/usr/bin:/bin'}, stdin=subprocess.DEVNULL,
+                                  capture_output=True, text=True, timeout=timeout, check=False)
+        except OSError as exc:
+            raise ConfinementError(f'required Bubblewrap enforcement unavailable: {exc}') from exc
 
 
 def create_bound_profile(name: str, root: str) -> Path:
@@ -540,6 +698,16 @@ def create_bound_profile(name: str, root: str) -> Path:
 def early_dispatch(argv: list[str]) -> None:
     """Called before bootstrap/config/plugin imports for explicit bound launches."""
     if inside_confinement():
+        # A valid admission for A is not permission to select B, even if B is
+        # reachable inside the same W or has an ordinary-looking registration.
+        from hermes_cli._profile_selection import _scan_profile_flag
+        name, _, _ = _scan_profile_flag(argv[1:])
+        if name is not None:
+            from hermes_cli.profiles import get_profile_dir
+            guard_home(get_profile_dir(name))
+        else:
+            from hermes_constants import get_process_hermes_home
+            get_process_hermes_home()
         return
     if len(argv) >= 4 and argv[1:3] == ['profile', 'run']:
         from hermes_cli.profiles import get_profile_dir
@@ -558,26 +726,30 @@ def early_dispatch(argv: list[str]) -> None:
     # by main.py's legacy ordinary-profile fallback.
     from hermes_cli.profiles import get_profile_dir
     from hermes_constants import get_default_hermes_root
-    name = None
+    from hermes_cli._profile_selection import (
+        _scan_profile_flag, _under_gateway_supervisor, _s6_supervised_gateway_run,
+    )
+    from hermes_cli import _startup_fast
+    from hermes_constants import _get_platform_default_hermes_home
+    name, consume, index = _scan_profile_flag(argv[1:])
     stripped = list(argv[1:])
-    for i, arg in enumerate(argv[1:]):
-        if arg in ('-p', '--profile') and i + 2 < len(argv):
-            name = argv[i + 2]
-            del stripped[i:i + 2]
-            break
-        if arg.startswith('--profile='):
-            name = arg.split('=', 1)[1]
-            del stripped[i]
-            break
-    home = Path(os.path.expandvars(os.path.expanduser(os.environ.get('HERMES_HOME', str(Path.home() / '.hermes')))))
+    if consume:
+        del stripped[index:index + consume]
+    env_home = os.environ.get('HERMES_HOME', '').strip()
+    home = Path(os.path.expandvars(os.path.expanduser(env_home))) if env_home else _get_platform_default_hermes_home()
     if name is not None:
         home = get_profile_dir(name)
-    elif not is_bound(home):
+    elif (not is_bound(home) and home.parent.name != 'profiles'
+          and not _under_gateway_supervisor(argv[1:])
+          and not _startup_fast.is_desktop_ssh_backend_argv(argv[1:])
+          and not _s6_supervised_gateway_run(argv[1:])):
         sticky = get_default_hermes_root() / 'active_profile'
-        if sticky.is_file():
-            active = sticky.read_text().strip()
-            if active and active != 'default':
-                home = get_profile_dir(active)
+        try:
+            active = sticky.read_text(encoding='utf-8-sig').strip()
+        except (OSError, UnicodeDecodeError):
+            active = ''  # Match ordinary native startup for corrupt/missing sticky metadata.
+        if active and active != 'default':
+            home = get_profile_dir(active)
     if is_bound(home):
         result = run_bound(home, ['/runtime/venv/bin/python', '-m', 'hermes_cli.main'] + stripped)
         sys.stdout.write(result.stdout)

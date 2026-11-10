@@ -1,0 +1,26 @@
+$ .venv/bin/python -m pytest -q --basetemp=/home/kris/Development/continuity-vm-phase1/.task109/pytest -p no:cacheprovider tests/test_admission_identity.py -k cached_secret or native_override or selection_is_shipped --tb=short
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_________________ test_cached_secret_snapshot_is_not_admission _________________
+tests/test_admission_identity.py:73: in test_cached_secret_snapshot_is_not_admission
+    with pytest.raises(c.ConfinementError):env_loader.get_secret_source_values(sealed)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+_________ test_native_override_never_falls_back_after_identity_refusal _________
+tests/test_admission_identity.py:81: in test_native_override_never_falls_back_after_identity_refusal
+    with pytest.raises(c.ConfinementError): main._apply_profile_override()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+----------------------------- Captured stderr call -----------------------------
+Warning: profile override failed (refused identity), using default
+______________ test_shared_selection_is_shipped_in_public_runtime ______________
+tests/test_admission_identity.py:85: in test_shared_selection_is_shipped_in_public_runtime
+    assert 'hermes_cli/_profile_selection.py' in {rel for _,rel in c._runtime_sources()}
+E   AssertionError: assert 'hermes_cli/_profile_selection.py' in {'.coderabbit.yaml', '.dockerignore', '.env.example', '.envrc', '.gitattributes', '.gitignore', ...}
+=========================== short test summary info ============================
+FAILED tests/test_admission_identity.py::test_cached_secret_snapshot_is_not_admission
+FAILED tests/test_admission_identity.py::test_native_override_never_falls_back_after_identity_refusal
+FAILED tests/test_admission_identity.py::test_shared_selection_is_shipped_in_public_runtime
+3 failed, 22 deselected in 12.62s
+
+exit=1

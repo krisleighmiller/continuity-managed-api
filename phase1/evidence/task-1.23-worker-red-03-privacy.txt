@@ -1,0 +1,30 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__________ test_engine_privacy_environment_preserves_ordinary_job_env __________
+
+adapter = (<module 'hermes_cli.rootless_crond' from '/home/kris/Development/continuity-vm-phase1/hermes_cli/rootless_crond.py'>,...y-dsn=', '/home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_engine_privacy_environmen0/profile'])])
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ba95d220fc0>
+
+    def test_engine_privacy_environment_preserves_ordinary_job_env(adapter, monkeypatch):
+        # Upstream v0.2.51 main.go falls back to SENTRY_DSN for an EMPTY flag.
+        a, config, calls = adapter
+        monkeypatch.setenv("SENTRY_DSN", "https://secret@example.invalid/1")
+        monkeypatch.setenv("SENTRY_ENVIRONMENT", "private")
+        monkeypatch.setenv("SENTRY_RELEASE", "private-release")
+        monkeypatch.setenv("TASK123_JOB_VALUE", "ordinary-value")
+        envs = []
+        def execute(path, argv, env):
+            envs.append(env)
+            raise SystemExit(73)
+        monkeypatch.setattr(a.os, "execve", execute)
+        with pytest.raises(SystemExit):
+            a.main(["-c", str(config.parent)])
+>       assert len(envs) == 1, "must explicitly pass a telemetry-scrubbed exec environment"
+E       AssertionError: must explicitly pass a telemetry-scrubbed exec environment
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/test_rootless_crond.py:106: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rootless_crond.py::test_engine_privacy_environment_preserves_ordinary_job_env
+1 failed, 19 deselected in 7.33s

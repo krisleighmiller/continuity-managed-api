@@ -1,0 +1,12 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+__ test_missing_bwrap_is_reported_as_required_enforcement_not_binding_failure __
+tests/test_enforcement_failure.py:77: in test_missing_bwrap_is_reported_as_required_enforcement_not_binding_failure
+    with pytest.raises(c.ConfinementError,match='required Bubblewrap enforcement unavailable'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'required Bubblewrap enforcement unavailable'
+E     Actual message: "invalid or unavailable confinement binding: [Errno 2] injected exact executable absence: '/usr/bin/bwrap'"
+=========================== short test summary info ============================
+FAILED tests/test_enforcement_failure.py::test_missing_bwrap_is_reported_as_required_enforcement_not_binding_failure
+1 failed in 5.69s

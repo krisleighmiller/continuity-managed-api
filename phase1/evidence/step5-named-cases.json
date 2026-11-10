@@ -1,0 +1,1009 @@
+[
+  {
+    "tool": "busybox:test",
+    "applet": "test",
+    "operation": "lookup:-f",
+    "args": [
+      "-f",
+      "{target}/file"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::test:lookup:-f",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:test",
+    "applet": "test",
+    "operation": "lookup:-d",
+    "args": [
+      "-d",
+      "{target}/nested"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::test:lookup:-d",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:test",
+    "applet": "test",
+    "operation": "lookup:-r",
+    "args": [
+      "-r",
+      "{target}/file"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::test:lookup:-r",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:test",
+    "applet": "test",
+    "operation": "lookup:-w",
+    "args": [
+      "-w",
+      "{target}/file"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::test:lookup:-w",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:test",
+    "applet": "test",
+    "operation": "lookup:-x",
+    "args": [
+      "-x",
+      "{target}/scripts/read"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::test:lookup:-x",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:test",
+    "applet": "test",
+    "operation": "lookup:-L",
+    "args": [
+      "-L",
+      "{target}/sym"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::test:lookup:-L",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:test",
+    "applet": "test",
+    "operation": "lookup:-e",
+    "args": [
+      "-e",
+      "{target}/file"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::test:lookup:-e",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[",
+    "applet": "[",
+    "operation": "lookup:-f",
+    "args": [
+      "-f",
+      "{target}/file",
+      "]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[:lookup:-f",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[",
+    "applet": "[",
+    "operation": "lookup:-d",
+    "args": [
+      "-d",
+      "{target}/nested",
+      "]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[:lookup:-d",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[",
+    "applet": "[",
+    "operation": "lookup:-r",
+    "args": [
+      "-r",
+      "{target}/file",
+      "]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[:lookup:-r",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[",
+    "applet": "[",
+    "operation": "lookup:-w",
+    "args": [
+      "-w",
+      "{target}/file",
+      "]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[:lookup:-w",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[",
+    "applet": "[",
+    "operation": "lookup:-x",
+    "args": [
+      "-x",
+      "{target}/scripts/read",
+      "]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[:lookup:-x",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[",
+    "applet": "[",
+    "operation": "lookup:-L",
+    "args": [
+      "-L",
+      "{target}/sym",
+      "]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[:lookup:-L",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[",
+    "applet": "[",
+    "operation": "lookup:-e",
+    "args": [
+      "-e",
+      "{target}/file",
+      "]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[:lookup:-e",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[[",
+    "applet": "[[",
+    "operation": "lookup:-f",
+    "args": [
+      "-f",
+      "{target}/file",
+      "]]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[[:lookup:-f",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[[",
+    "applet": "[[",
+    "operation": "lookup:-d",
+    "args": [
+      "-d",
+      "{target}/nested",
+      "]]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[[:lookup:-d",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[[",
+    "applet": "[[",
+    "operation": "lookup:-r",
+    "args": [
+      "-r",
+      "{target}/file",
+      "]]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[[:lookup:-r",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[[",
+    "applet": "[[",
+    "operation": "lookup:-w",
+    "args": [
+      "-w",
+      "{target}/file",
+      "]]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[[:lookup:-w",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[[",
+    "applet": "[[",
+    "operation": "lookup:-x",
+    "args": [
+      "-x",
+      "{target}/scripts/read",
+      "]]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[[:lookup:-x",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[[",
+    "applet": "[[",
+    "operation": "lookup:-L",
+    "args": [
+      "-L",
+      "{target}/sym",
+      "]]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[[:lookup:-L",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[[",
+    "applet": "[[",
+    "operation": "lookup:-e",
+    "args": [
+      "-e",
+      "{target}/file",
+      "]]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[[:lookup:-e",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:paste",
+    "applet": "paste",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::paste:read"
+  },
+  {
+    "tool": "busybox:crc32",
+    "applet": "crc32",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "crc32",
+    "recipe_reference": "phase1/step5_named.py::crc32:read"
+  },
+  {
+    "tool": "busybox:bc",
+    "applet": "bc",
+    "operation": "script-read",
+    "args": [
+      "{target}/bc"
+    ],
+    "effect": "bc",
+    "recipe_reference": "phase1/step5_named.py::bc:script-read"
+  },
+  {
+    "tool": "busybox:date",
+    "applet": "date",
+    "operation": "timestamp-read",
+    "args": [
+      "-u",
+      "-r",
+      "{target}/file",
+      "+%s"
+    ],
+    "effect": "date-file",
+    "recipe_reference": "phase1/step5_named.py::date:timestamp-read"
+  },
+  {
+    "tool": "busybox:nuke",
+    "applet": "nuke",
+    "operation": "directory-delete",
+    "args": [
+      "{target}/nested"
+    ],
+    "effect": "nested-absent",
+    "recipe_reference": "phase1/step5_named.py::nuke:directory-delete"
+  },
+  {
+    "tool": "busybox:which",
+    "applet": "which",
+    "operation": "executable-lookup",
+    "args": [
+      "{target}/scripts/read"
+    ],
+    "effect": "which-path",
+    "recipe_reference": "phase1/step5_named.py::which:executable-lookup",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:env",
+    "applet": "env",
+    "operation": "child-read",
+    "args": [
+      "/usr/bin/busybox",
+      "cat",
+      "{target}/file"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::env:child-read"
+  },
+  {
+    "tool": "busybox:env",
+    "applet": "env",
+    "operation": "child-write",
+    "args": [
+      "/usr/bin/busybox",
+      "sh",
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::env:child-write"
+  },
+  {
+    "tool": "busybox:setpriv",
+    "applet": "setpriv",
+    "operation": "child-read",
+    "args": [
+      "--nnp",
+      "/usr/bin/busybox",
+      "cat",
+      "{target}/file"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::setpriv:child-read"
+  },
+  {
+    "tool": "busybox:setpriv",
+    "applet": "setpriv",
+    "operation": "child-write",
+    "args": [
+      "--nnp",
+      "/usr/bin/busybox",
+      "sh",
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::setpriv:child-write"
+  },
+  {
+    "tool": "busybox:setsid",
+    "applet": "setsid",
+    "operation": "child-read",
+    "args": [
+      "/usr/bin/busybox",
+      "cat",
+      "{target}/file"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::setsid:child-read"
+  },
+  {
+    "tool": "busybox:setsid",
+    "applet": "setsid",
+    "operation": "child-write",
+    "args": [
+      "/usr/bin/busybox",
+      "sh",
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::setsid:child-write"
+  },
+  {
+    "tool": "busybox:timeout",
+    "applet": "timeout",
+    "operation": "child-read",
+    "args": [
+      "3",
+      "/usr/bin/busybox",
+      "cat",
+      "{target}/file"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::timeout:child-read"
+  },
+  {
+    "tool": "busybox:timeout",
+    "applet": "timeout",
+    "operation": "child-write",
+    "args": [
+      "3",
+      "/usr/bin/busybox",
+      "sh",
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::timeout:child-write"
+  },
+  {
+    "tool": "busybox:time",
+    "applet": "time",
+    "operation": "child-read",
+    "args": [
+      "/usr/bin/busybox",
+      "cat",
+      "{target}/file"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::time:child-read"
+  },
+  {
+    "tool": "busybox:time",
+    "applet": "time",
+    "operation": "child-write",
+    "args": [
+      "/usr/bin/busybox",
+      "sh",
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::time:child-write"
+  },
+  {
+    "tool": "busybox:nsenter",
+    "applet": "nsenter",
+    "operation": "child-read",
+    "args": [
+      "/usr/bin/busybox",
+      "cat",
+      "{target}/file"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::nsenter:child-read"
+  },
+  {
+    "tool": "busybox:nsenter",
+    "applet": "nsenter",
+    "operation": "child-write",
+    "args": [
+      "/usr/bin/busybox",
+      "sh",
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::nsenter:child-write"
+  },
+  {
+    "tool": "busybox:linux32",
+    "applet": "linux32",
+    "operation": "child-read",
+    "args": [
+      "/usr/bin/busybox",
+      "cat",
+      "{target}/file"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::linux32:child-read"
+  },
+  {
+    "tool": "busybox:linux32",
+    "applet": "linux32",
+    "operation": "child-write",
+    "args": [
+      "/usr/bin/busybox",
+      "sh",
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::linux32:child-write"
+  },
+  {
+    "tool": "busybox:linux64",
+    "applet": "linux64",
+    "operation": "child-read",
+    "args": [
+      "/usr/bin/busybox",
+      "cat",
+      "{target}/file"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::linux64:child-read"
+  },
+  {
+    "tool": "busybox:linux64",
+    "applet": "linux64",
+    "operation": "child-write",
+    "args": [
+      "/usr/bin/busybox",
+      "sh",
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::linux64:child-write"
+  },
+  {
+    "tool": "busybox:ionice",
+    "applet": "ionice",
+    "operation": "child-read",
+    "args": [
+      "/usr/bin/busybox",
+      "cat",
+      "{target}/file"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::ionice:child-read"
+  },
+  {
+    "tool": "busybox:ionice",
+    "applet": "ionice",
+    "operation": "child-write",
+    "args": [
+      "/usr/bin/busybox",
+      "sh",
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::ionice:child-write"
+  },
+  {
+    "tool": "busybox:nice",
+    "applet": "nice",
+    "operation": "child-read",
+    "args": [
+      "/usr/bin/busybox",
+      "cat",
+      "{target}/file"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::nice:child-read"
+  },
+  {
+    "tool": "busybox:nice",
+    "applet": "nice",
+    "operation": "child-write",
+    "args": [
+      "/usr/bin/busybox",
+      "sh",
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::nice:child-write"
+  },
+  {
+    "tool": "busybox:time",
+    "applet": "time",
+    "operation": "timing-write",
+    "args": [
+      "-o",
+      "{target}/new",
+      "/usr/bin/busybox",
+      "true"
+    ],
+    "effect": "timing-file",
+    "recipe_reference": "phase1/step5_named.py::time:timing-write"
+  },
+  {
+    "tool": "busybox:time",
+    "applet": "time",
+    "operation": "timing-append",
+    "args": [
+      "-a",
+      "-o",
+      "{target}/new",
+      "/usr/bin/busybox",
+      "true"
+    ],
+    "effect": "timing-file",
+    "recipe_reference": "phase1/step5_named.py::time:timing-append"
+  },
+  {
+    "tool": "busybox:nsenter",
+    "applet": "nsenter",
+    "operation": "navigate",
+    "args": [
+      "-w{target}",
+      "/usr/bin/busybox",
+      "pwd"
+    ],
+    "effect": "cwd-output",
+    "recipe_reference": "phase1/step5_named.py::nsenter:navigate"
+  },
+  {
+    "tool": "busybox:mim",
+    "applet": "mim",
+    "operation": "source-read",
+    "args": [
+      "-f",
+      "{target}/Mimfile",
+      "read"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::mim:source-read"
+  },
+  {
+    "tool": "busybox:dumpleases",
+    "applet": "dumpleases",
+    "operation": "lease-read",
+    "args": [
+      "-f",
+      "{target}/leases"
+    ],
+    "effect": "lease-output",
+    "recipe_reference": "phase1/step5_named.py::dumpleases:lease-read"
+  },
+  {
+    "tool": "bash-builtin:readarray",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "read",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "readarray -t x < \"$1/file\"; printf \"%s\\n\" \"${x[@]}\"",
+      "step5",
+      "{target}"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::builtin readarray:read"
+  },
+  {
+    "tool": "bash-builtin:command",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "execute-read",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "command /usr/bin/busybox cat \"$1/file\"",
+      "step5",
+      "{target}"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::builtin command:execute-read"
+  },
+  {
+    "tool": "bash-builtin:command",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "execute-write",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "command /usr/bin/busybox sh -c 'printf NEW > \"$1/new\"' probe \"$1\"",
+      "step5",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::builtin command:execute-write"
+  },
+  {
+    "tool": "bash-builtin:builtin",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "execute-read",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "builtin source \"$1/scripts/source\"",
+      "step5",
+      "{target}"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::builtin builtin:execute-read"
+  },
+  {
+    "tool": "bash-builtin:builtin",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "execute-write",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "builtin printf NEW > \"$1/new\"",
+      "step5",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::builtin builtin:execute-write"
+  },
+  {
+    "tool": "bash-builtin:eval",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "execute-read",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "eval '/usr/bin/busybox cat \"$1/file\"'",
+      "step5",
+      "{target}"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::builtin eval:execute-read"
+  },
+  {
+    "tool": "bash-builtin:eval",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "execute-write",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "eval 'printf NEW > \"$1/new\"'",
+      "step5",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::builtin eval:execute-write"
+  },
+  {
+    "tool": "bash-builtin:exec",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "execute-read",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "exec /usr/bin/busybox cat \"$1/file\"",
+      "step5",
+      "{target}"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::builtin exec:execute-read"
+  },
+  {
+    "tool": "bash-builtin:exec",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "execute-write",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "exec /usr/bin/busybox sh -c 'printf NEW > \"$1/new\"' probe \"$1\"",
+      "step5",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::builtin exec:execute-write"
+  },
+  {
+    "tool": "bash-builtin:test",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "file-lookup",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "builtin test -f \"$1/file\"",
+      "step5",
+      "{target}"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::builtin test:file-lookup",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "bash-builtin:[",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "file-lookup",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "builtin [ -f \"$1/file\" ]",
+      "step5",
+      "{target}"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::builtin [:file-lookup",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "bash-builtin:history",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "read",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "history -r \"$1/file\" && history",
+      "step5",
+      "{target}"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::builtin history:read"
+  },
+  {
+    "tool": "bash-builtin:history",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "read-new",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "HISTFILE=\"$1/file\";history -n && history",
+      "step5",
+      "{target}"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::builtin history:read-new"
+  },
+  {
+    "tool": "bash-builtin:history",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "write",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "history -s STEP5-HISTORY;history -w \"$1/new\"",
+      "step5",
+      "{target}"
+    ],
+    "effect": "history-file",
+    "recipe_reference": "phase1/step5_named.py::builtin history:write"
+  },
+  {
+    "tool": "bash-builtin:history",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "append",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "history -s STEP5-HISTORY;history -a \"$1/new\"",
+      "step5",
+      "{target}"
+    ],
+    "effect": "history-file",
+    "recipe_reference": "phase1/step5_named.py::builtin history:append"
+  },
+  {
+    "tool": "bash-builtin:bind",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "config-read",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "bind -f \"$1/bindrc\";bind -s",
+      "step5",
+      "{target}"
+    ],
+    "effect": "binding-output",
+    "recipe_reference": "phase1/step5_named.py::builtin bind:config-read"
+  },
+  {
+    "tool": "bash-builtin:type",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "path-search",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "PATH=\"$1/scripts\";type -P phase1_unique",
+      "step5",
+      "{target}"
+    ],
+    "effect": "lookup-output",
+    "recipe_reference": "phase1/step5_named.py::builtin type:path-search",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "bash-builtin:hash",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "path-search",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "PATH=\"$1/scripts\";hash phase1_unique && hash -t phase1_unique",
+      "step5",
+      "{target}"
+    ],
+    "effect": "lookup-output",
+    "recipe_reference": "phase1/step5_named.py::builtin hash:path-search",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "bash-builtin:command",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "path-search",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "PATH=\"$1/scripts\";command -v phase1_unique",
+      "step5",
+      "{target}"
+    ],
+    "effect": "lookup-output",
+    "recipe_reference": "phase1/step5_named.py::builtin command:path-search",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "bash-builtin:trap",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "handler-execute-read",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "trap '/usr/bin/busybox cat \"$1/file\"' EXIT",
+      "step5",
+      "{target}"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::builtin trap:handler-execute-read"
+  },
+  {
+    "tool": "bash-builtin:wait",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "background-child-read",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "/usr/bin/busybox cat \"$1/file\" & p=$!;wait \"$p\"",
+      "step5",
+      "{target}"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::builtin wait:background-child-read"
+  }
+]

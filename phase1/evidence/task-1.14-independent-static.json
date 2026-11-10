@@ -1,0 +1,52 @@
+{
+  "task": "1.14",
+  "candidate_hashes": {
+    "hermes_cli/confinement.py": {
+      "expected": "0665de31a75d9bc5662d80a91bcdd47483e510c5c3b703117c03644b31197ed2",
+      "actual": "0665de31a75d9bc5662d80a91bcdd47483e510c5c3b703117c03644b31197ed2"
+    },
+    "hermes_cli/main.py": {
+      "expected": "92d129bf91a9ad05795f76c858102723ce721ff08ffe2e92a560f7e387c3d635",
+      "actual": "92d129bf91a9ad05795f76c858102723ce721ff08ffe2e92a560f7e387c3d635"
+    },
+    "tests/test_enforcement_failure.py": {
+      "expected": "ad5f31dbd453949281721e55c9e95160b286a1f9bcf1c683cf7e73864b95bb02",
+      "actual": "ad5f31dbd453949281721e55c9e95160b286a1f9bcf1c683cf7e73864b95bb02"
+    },
+    "tests/test_enforcement_native.py": {
+      "expected": "b2d2fde6defa1f0398db56aeb218933ac655c6d2223a88162dc23a654c82e938",
+      "actual": "b2d2fde6defa1f0398db56aeb218933ac655c6d2223a88162dc23a654c82e938"
+    },
+    "phase1/task114_checks.py": {
+      "expected": "1223767824f5421b0f052ed99c878d7cdfd4cb6bc9288fa7404aeff61eed50de",
+      "actual": "1223767824f5421b0f052ed99c878d7cdfd4cb6bc9288fa7404aeff61eed50de"
+    },
+    "phase1/task109_prepare.py": {
+      "expected": "8315190edcd96a2ddd06168915b02d21632ae1d2478941ccc9c5a2df4c93e9f2",
+      "actual": "8315190edcd96a2ddd06168915b02d21632ae1d2478941ccc9c5a2df4c93e9f2"
+    },
+    "phase1/TASK-1.14-HUMAN-TESTS.md": {
+      "expected": "c7260e9100af6593effa990cb7c98e22c7f29bc5fbfa0625f89247ff6f22e865",
+      "actual": "c7260e9100af6593effa990cb7c98e22c7f29bc5fbfa0625f89247ff6f22e865"
+    },
+    "phase1/native-route-map.json": {
+      "expected": "7a28eb41510f811a6036b215f6a53ce02380530261c7824c30f80505d5a7ed34",
+      "actual": "7a28eb41510f811a6036b215f6a53ce02380530261c7824c30f80505d5a7ed34"
+    }
+  },
+  "all_candidate_hashes_match": true,
+  "prepared_public_source_matches": {
+    "hermes_cli/confinement.py": true,
+    "hermes_cli/main.py": true
+  },
+  "changed_functions_vs_task_start": [
+    "_seccomp_fd",
+    "run_bound"
+  ],
+  "runtime_view": "/home/kris/Development/continuity-vm-phase1/.task114/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841",
+  "runtime_views_observed": [
+    "/home/kris/Development/continuity-vm-phase1/.task114/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841"
+  ],
+  "runtime_reused": true,
+  "production_diff_vs_task_start": "--- task-start\n+++ candidate\n@@ -311,23 +311,27 @@\n \n def _seccomp_fd() -> int:\n     \"\"\"Deny authority recovery and externally passed FDs; fail closed if unavailable.\"\"\"\n-    lib = ctypes.CDLL('libseccomp.so.2', use_errno=True)\n-    lib.seccomp_init.argtypes = [ctypes.c_uint32]\n-    lib.seccomp_init.restype = ctypes.c_void_p\n-    lib.seccomp_syscall_resolve_name.argtypes = [ctypes.c_char_p]\n-    lib.seccomp_rule_add.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_int, ctypes.c_uint]\n-    class ArgComparison(ctypes.Structure):\n-        _fields_ = [('arg', ctypes.c_uint), ('op', ctypes.c_int),\n-                    ('datum_a', ctypes.c_uint64), ('datum_b', ctypes.c_uint64)]\n-    lib.seccomp_rule_add_array.argtypes = [ctypes.c_void_p, ctypes.c_uint32,\n-        ctypes.c_int, ctypes.c_uint, ctypes.POINTER(ArgComparison)]\n-    lib.seccomp_export_bpf.argtypes = [ctypes.c_void_p, ctypes.c_int]\n-    lib.seccomp_release.argtypes = [ctypes.c_void_p]\n+    try:\n+        lib = ctypes.CDLL('libseccomp.so.2', use_errno=True)\n+        lib.seccomp_init.argtypes = [ctypes.c_uint32]\n+        lib.seccomp_init.restype = ctypes.c_void_p\n+        lib.seccomp_syscall_resolve_name.argtypes = [ctypes.c_char_p]\n+        lib.seccomp_rule_add.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_int, ctypes.c_uint]\n+        class ArgComparison(ctypes.Structure):\n+            _fields_ = [('arg', ctypes.c_uint), ('op', ctypes.c_int),\n+                        ('datum_a', ctypes.c_uint64), ('datum_b', ctypes.c_uint64)]\n+        lib.seccomp_rule_add_array.argtypes = [ctypes.c_void_p, ctypes.c_uint32,\n+            ctypes.c_int, ctypes.c_uint, ctypes.POINTER(ArgComparison)]\n+        lib.seccomp_export_bpf.argtypes = [ctypes.c_void_p, ctypes.c_int]\n+        lib.seccomp_release.argtypes = [ctypes.c_void_p]\n+    except (OSError, AttributeError) as exc:\n+        raise ConfinementError(f'required seccomp enforcement unavailable: {exc}') from exc\n     ctx = lib.seccomp_init(0x7fff0000)  # SCMP_ACT_ALLOW\n     if not ctx:\n         raise ConfinementError('seccomp initialization failed')\n-    fd = os.memfd_create('hermes-confinement-seccomp', os.MFD_CLOEXEC)\n-    try:\n+    fd = None\n+    try:\n+        fd = os.memfd_create('hermes-confinement-seccomp', os.MFD_CLOEXEC)\n         for name in ('mount', 'umount2', 'pivot_root', 'chroot', 'setns',\n                      'open_tree', 'move_mount', 'fsopen', 'fsconfig', 'fsmount', 'fspick',\n                      'mount_setattr', 'open_by_handle_at', 'name_to_handle_at',\n@@ -336,7 +340,9 @@\n                      'kexec_load', 'kexec_file_load', 'init_module', 'finit_module',\n                      'delete_module', 'reboot', 'swapon', 'swapoff'):\n             nr = lib.seccomp_syscall_resolve_name(name.encode())\n-            if nr >= 0 and lib.seccomp_rule_add(ctx, 0x00050000 | errno.EPERM, nr, 0) != 0:\n+            if nr < 0:\n+                raise ConfinementError(f'cannot resolve required syscall {name}')\n+            if lib.seccomp_rule_add(ctx, 0x00050000 | errno.EPERM, nr, 0) != 0:\n                 raise ConfinementError(f'cannot restrict syscall {name}')\n         # unshare(0) is a no-op used by BusyBox's ordinary execute wrapper.\n         # Retain denial of every nonzero request, including new namespaces.\n@@ -350,8 +356,11 @@\n             raise ConfinementError('cannot export seccomp policy')\n         os.lseek(fd, 0, os.SEEK_SET)\n         return fd\n-    except BaseException:\n-        os.close(fd)\n+    except BaseException as exc:\n+        if fd is not None:\n+            os.close(fd)\n+        if isinstance(exc, (OSError, AttributeError)):\n+            raise ConfinementError(f'required seccomp enforcement unavailable: {exc}') from exc\n         raise\n     finally:\n         lib.seccomp_release(ctx)\n@@ -611,10 +620,13 @@\n         gate = \"import os, sys\\nfrom hermes_cli.confinement import inside_confinement\\nif not inside_confinement():\\n    print('Confinement refused: confined profile identity changed before exec', file=sys.stderr)\\n    raise SystemExit(126)\\ntry:\\n    os.execvpe(sys.argv[1], sys.argv[1:], os.environ)\\nexcept OSError as exc:\\n    print(f'Confinement exec failed: {exc}', file=sys.stderr)\\n    raise SystemExit(127 if isinstance(exc, FileNotFoundError) else 126)\\n\"\n         args += ['--chdir', '/work', '--', '/runtime/venv/bin/python', '-c', gate] + command\n         # No env-controlled executable, no shell, no inherited cwd, sockets or FDs.\n-        return subprocess.run(['/usr/bin/bwrap'] + args,\n-                              pass_fds=tuple(fds), close_fds=True, cwd='/',\n-                              env={'PATH': '/usr/bin:/bin'}, stdin=subprocess.DEVNULL,\n-                              capture_output=True, text=True, timeout=timeout, check=False)\n+        try:\n+            return subprocess.run(['/usr/bin/bwrap'] + args,\n+                                  pass_fds=tuple(fds), close_fds=True, cwd='/',\n+                                  env={'PATH': '/usr/bin:/bin'}, stdin=subprocess.DEVNULL,\n+                                  capture_output=True, text=True, timeout=timeout, check=False)\n+        except OSError as exc:\n+            raise ConfinementError(f'required Bubblewrap enforcement unavailable: {exc}') from exc\n \n \n def create_bound_profile(name: str, root: str) -> Path:\n"
+}

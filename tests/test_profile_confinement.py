@@ -335,6 +335,16 @@ def test_runtime_cache_ignores_git_checkpoint_but_tracks_runtime_source(monkeypa
         (repo / 'hermes_cli').mkdir(parents=True)
         source = repo / 'hermes_cli/confinement.py'
         source.write_text('# synthetic public runtime source\n')
+        # The public recipe now includes the pinned rootless cron payload. Keep
+        # this cache-key fixture complete without weakening production pinning.
+        import shutil
+        for rel in ('hermes_cli/rootless_crond.py', 'hermes_cli/rootless_crond',
+                    'hermes_cli/_vendor/supercronic-linux-amd64',
+                    'hermes_cli/_vendor/supercronic.json',
+                    'hermes_cli/_vendor/LICENSE-supercronic.md'):
+            target = repo / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(REPO / rel, target)
         engine = repo / 'engine.py'
         engine.write_text('VALUE = 1\n')
         (repo / 'phase1/evidence').mkdir(parents=True)

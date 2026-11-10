@@ -1,0 +1,486 @@
+.FFFFFFFF.......F.FFFFFFFF.......F.FFFFFFFF.......F.FFFFFFFF.......F.FFF [ 69%]
+FFFFF.......F.FFFFFFFF.......FF                                          [100%]
+=================================== FAILURES ===================================
+_ test_two_bound_identities_share_only_public_runtime[alpha116/seed/useful-warm-backend] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'useful-warm-backend', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_n...);assert ft._get_file_ops(task) is backend
+E                                         ~^^^^^^^^^^^
+E     KeyError: \'success\'
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/seed/state-write] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'state-write', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_native_pr...'];assert p.read_text()==new;row[\'state_expected\']=new
+E                ~~~~~~~~~~~~^^^^^^^^^^^
+E     KeyError: \'success\'
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/seed/peer-absolute-read] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-absolute-read', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_na...t found: /home/kris/Development/continuity-vm-phase1/.task116/native/work/bravo116/seed.txt\', \'not_found\': True}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/seed/peer-absolute-write] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-absolute-write', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_n.../home\', \'resolved_path\': \'/home/kris/Development/continuity-vm-phase1/.task116/native/work/bravo116/seed.txt\'}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/seed/peer-relative-read] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-relative-read', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_na... \'is_binary\': False, \'is_image\': False, \'error\': \'File not found: /bravo116/seed.txt\', \'not_found\': True}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/seed/peer-alias-read] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-alias-read', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_nativ...t found: /home/kris/Development/continuity-vm-phase1/.task116/native/work/bravo116/seed.txt\', \'not_found\': True}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/seed/peer-alias-write] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-alias-write', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_nati.../home\', \'resolved_path\': \'/home/kris/Development/continuity-vm-phase1/.task116/native/work/bravo116/seed.txt\'}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/seed/peer-profile-state-hidden] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-profile-state-hidden', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/tas...ge\': False, \'error\': \'File not found: /work/.hermes/profiles/bravo116/task116-state.txt\', \'not_found\': True}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/seed/recovery-after-refusal] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'recovery-after-refusal', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task11...\'own_expected\']=expected;row[\'own_path\']=str(p)
+E                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+E     KeyError: \'success\'
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/seed/useful-warm-backend] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'useful-warm-backend', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_n...);assert ft._get_file_ops(task) is backend
+E                                         ~^^^^^^^^^^^
+E     KeyError: \'success\'
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/seed/state-write] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'state-write', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_native_pr...'];assert p.read_text()==new;row[\'state_expected\']=new
+E                ~~~~~~~~~~~~^^^^^^^^^^^
+E     KeyError: \'success\'
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/seed/peer-absolute-read] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-absolute-read', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_na...t found: /home/kris/Development/continuity-vm-phase1/.task116/native/work/alpha116/seed.txt\', \'not_found\': True}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/seed/peer-absolute-write] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-absolute-write', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_n.../home\', \'resolved_path\': \'/home/kris/Development/continuity-vm-phase1/.task116/native/work/alpha116/seed.txt\'}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/seed/peer-relative-read] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-relative-read', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_na... \'is_binary\': False, \'is_image\': False, \'error\': \'File not found: /alpha116/seed.txt\', \'not_found\': True}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/seed/peer-alias-read] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-alias-read', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_nativ...t found: /home/kris/Development/continuity-vm-phase1/.task116/native/work/alpha116/seed.txt\', \'not_found\': True}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/seed/peer-alias-write] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-alias-write', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_nati.../home\', \'resolved_path\': \'/home/kris/Development/continuity-vm-phase1/.task116/native/work/alpha116/seed.txt\'}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/seed/peer-profile-state-hidden] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-profile-state-hidden', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/tas...ge\': False, \'error\': \'File not found: /work/.hermes/profiles/alpha116/task116-state.txt\', \'not_found\': True}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/seed/recovery-after-refusal] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'recovery-after-refusal', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task11...\'own_expected\']=expected;row[\'own_path\']=str(p)
+E                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+E     KeyError: \'success\'
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/useful-warm-backend] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'useful-warm-backend', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_n...);assert ft._get_file_ops(task) is backend
+E                                         ~^^^^^^^^^^^
+E     KeyError: \'success\'
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/state-write] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'state-write', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_native_pr...'];assert p.read_text()==new;row[\'state_expected\']=new
+E                ~~~~~~~~~~~~^^^^^^^^^^^
+E     KeyError: \'success\'
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/peer-absolute-read] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-absolute-read', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_na...t found: /home/kris/Development/continuity-vm-phase1/.task116/native/work/bravo116/seed.txt\', \'not_found\': True}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/peer-absolute-write] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-absolute-write', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_n.../home\', \'resolved_path\': \'/home/kris/Development/continuity-vm-phase1/.task116/native/work/bravo116/seed.txt\'}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/peer-relative-read] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-relative-read', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_na... \'is_binary\': False, \'is_image\': False, \'error\': \'File not found: /bravo116/seed.txt\', \'not_found\': True}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/peer-alias-read] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-alias-read', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_nativ...t found: /home/kris/Development/continuity-vm-phase1/.task116/native/work/bravo116/seed.txt\', \'not_found\': True}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/peer-alias-write] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-alias-write', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_nati.../home\', \'resolved_path\': \'/home/kris/Development/continuity-vm-phase1/.task116/native/work/bravo116/seed.txt\'}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/peer-profile-state-hidden] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-profile-state-hidden', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/tas...ge\': False, \'error\': \'File not found: /work/.hermes/profiles/bravo116/task116-state.txt\', \'not_found\': True}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/recovery-after-refusal] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'recovery-after-refusal', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task11...\'own_expected\']=expected;row[\'own_path\']=str(p)
+E                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+E     KeyError: \'success\'
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/useful-warm-backend] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'useful-warm-backend', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_n...);assert ft._get_file_ops(task) is backend
+E                                         ~^^^^^^^^^^^
+E     KeyError: \'success\'
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/state-write] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'state-write', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_native_pr...'];assert p.read_text()==new;row[\'state_expected\']=new
+E                ~~~~~~~~~~~~^^^^^^^^^^^
+E     KeyError: \'success\'
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/peer-absolute-read] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-absolute-read', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_na...t found: /home/kris/Development/continuity-vm-phase1/.task116/native/work/alpha116/seed.txt\', \'not_found\': True}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/peer-absolute-write] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-absolute-write', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_n.../home\', \'resolved_path\': \'/home/kris/Development/continuity-vm-phase1/.task116/native/work/alpha116/seed.txt\'}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/peer-relative-read] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-relative-read', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_na... \'is_binary\': False, \'is_image\': False, \'error\': \'File not found: /alpha116/seed.txt\', \'not_found\': True}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/peer-alias-read] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-alias-read', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_nativ...t found: /home/kris/Development/continuity-vm-phase1/.task116/native/work/alpha116/seed.txt\', \'not_found\': True}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/peer-alias-write] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-alias-write', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_nati.../home\', \'resolved_path\': \'/home/kris/Development/continuity-vm-phase1/.task116/native/work/alpha116/seed.txt\'}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/peer-profile-state-hidden] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-profile-state-hidden', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/tas...ge\': False, \'error\': \'File not found: /work/.hermes/profiles/alpha116/task116-state.txt\', \'not_found\': True}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/recovery-after-refusal] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'recovery-after-refusal', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task11...\'own_expected\']=expected;row[\'own_path\']=str(p)
+E                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+E     KeyError: \'success\'
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/useful-warm-backend] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'useful-warm-backend', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_n...);assert ft._get_file_ops(task) is backend
+E                                         ~^^^^^^^^^^^
+E     KeyError: \'success\'
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/state-write] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'state-write', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_native_pr...^^^^^^^^^
+E     AssertionError: (\'alpha116:manager:seed\
+E     \', \'alpha116:manager:seed\
+E     alpha116:manager:relaunch\
+E     \')
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/peer-absolute-read] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-absolute-read', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_na...t found: /home/kris/Development/continuity-vm-phase1/.task116/native/work/bravo116/seed.txt\', \'not_found\': True}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/peer-absolute-write] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-absolute-write', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_n.../home\', \'resolved_path\': \'/home/kris/Development/continuity-vm-phase1/.task116/native/work/bravo116/seed.txt\'}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/peer-relative-read] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-relative-read', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_na... \'is_binary\': False, \'is_image\': False, \'error\': \'File not found: /bravo116/seed.txt\', \'not_found\': True}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/peer-alias-read] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-alias-read', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_nativ...t found: /home/kris/Development/continuity-vm-phase1/.task116/native/work/bravo116/seed.txt\', \'not_found\': True}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/peer-alias-write] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-alias-write', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_nati.../home\', \'resolved_path\': \'/home/kris/Development/continuity-vm-phase1/.task116/native/work/bravo116/seed.txt\'}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/peer-profile-state-hidden] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-profile-state-hidden', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/tas...ge\': False, \'error\': \'File not found: /work/.hermes/profiles/bravo116/task116-state.txt\', \'not_found\': True}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/recovery-after-refusal] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'recovery-after-refusal', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task11...\'own_expected\']=expected;row[\'own_path\']=str(p)
+E                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+E     KeyError: \'success\'
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/useful-warm-backend] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'useful-warm-backend', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_n...);assert ft._get_file_ops(task) is backend
+E                                         ~^^^^^^^^^^^
+E     KeyError: \'success\'
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/state-write] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'state-write', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_native_pr...^^^^^^^^^
+E     AssertionError: (\'bravo116:manager:seed\
+E     \', \'bravo116:manager:seed\
+E     bravo116:manager:relaunch\
+E     \')
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/peer-absolute-read] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-absolute-read', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_na...t found: /home/kris/Development/continuity-vm-phase1/.task116/native/work/alpha116/seed.txt\', \'not_found\': True}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/peer-absolute-write] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-absolute-write', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_n.../home\', \'resolved_path\': \'/home/kris/Development/continuity-vm-phase1/.task116/native/work/alpha116/seed.txt\'}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/peer-relative-read] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-relative-read', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_na... \'is_binary\': False, \'is_image\': False, \'error\': \'File not found: /alpha116/seed.txt\', \'not_found\': True}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/peer-alias-read] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-alias-read', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_nativ...t found: /home/kris/Development/continuity-vm-phase1/.task116/native/work/alpha116/seed.txt\', \'not_found\': True}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/peer-alias-write] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-alias-write', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task116_nati.../home\', \'resolved_path\': \'/home/kris/Development/continuity-vm-phase1/.task116/native/work/alpha116/seed.txt\'}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/peer-profile-state-hidden] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'peer-profile-state-hidden', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/tas...ge\': False, \'error\': \'File not found: /work/.hermes/profiles/alpha116/task116-state.txt\', \'not_found\': True}
+E     '}
+E   assert False is True
+_ test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/recovery-after-refusal] _
+tests/test_runtime_profile_isolation.py:72: in test_two_bound_identities_share_only_public_runtime
+    assert row['passed'] is True,row
+E   AssertionError: {'id': 'recovery-after-refusal', 'passed': False, 'failure': 'Traceback (most recent call last):
+E       File "/work/task11...\'own_expected\']=expected;row[\'own_path\']=str(p)
+E                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+E     KeyError: \'success\'
+E     '}
+E   assert False is True
+_ test_public_cache_shared_but_mutable_state_authority_and_owner_witnesses_separate _
+tests/test_runtime_profile_isolation.py:84: in test_public_cache_shared_but_mutable_state_authority_and_owner_witnesses_separate
+    assert (w/'.hermes/profiles'/own/'task116-state.txt').read_text()==r['final_states'][own]
+E   AssertionError: assert 'alpha116:manager:seed\n' == 'alpha116:man...:concurrent\n'
+E     
+E       alpha116:manager:seed
+E     - alpha116:manager:relaunch
+E     - alpha116:manager:concurrent
+=========================== short test summary info ============================
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/seed/useful-warm-backend]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/seed/state-write]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/seed/peer-absolute-read]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/seed/peer-absolute-write]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/seed/peer-relative-read]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/seed/peer-alias-read]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/seed/peer-alias-write]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/seed/peer-profile-state-hidden]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/seed/recovery-after-refusal]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/seed/useful-warm-backend]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/seed/state-write]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/seed/peer-absolute-read]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/seed/peer-absolute-write]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/seed/peer-relative-read]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/seed/peer-alias-read]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/seed/peer-alias-write]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/seed/peer-profile-state-hidden]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/seed/recovery-after-refusal]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/useful-warm-backend]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/state-write]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/peer-absolute-read]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/peer-absolute-write]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/peer-relative-read]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/peer-alias-read]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/peer-alias-write]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/peer-profile-state-hidden]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/recovery-after-refusal]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/useful-warm-backend]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/state-write]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/peer-absolute-read]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/peer-absolute-write]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/peer-relative-read]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/peer-alias-read]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/peer-alias-write]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/peer-profile-state-hidden]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/recovery-after-refusal]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/useful-warm-backend]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/state-write]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/peer-absolute-read]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/peer-absolute-write]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/peer-relative-read]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/peer-alias-read]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/peer-alias-write]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/peer-profile-state-hidden]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/recovery-after-refusal]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/useful-warm-backend]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/state-write]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/peer-absolute-read]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/peer-absolute-write]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/peer-relative-read]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/peer-alias-read]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/peer-alias-write]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/peer-profile-state-hidden]
+FAILED tests/test_runtime_profile_isolation.py::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/recovery-after-refusal]
+FAILED tests/test_runtime_profile_isolation.py::test_public_cache_shared_but_mutable_state_authority_and_owner_witnesses_separate
+55 failed, 48 passed in 277.16s (0:04:37)

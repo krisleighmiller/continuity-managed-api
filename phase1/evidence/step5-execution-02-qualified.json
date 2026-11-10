@@ -1,0 +1,328 @@
+{
+  "step": 5,
+  "complete": false,
+  "acceptance": false,
+  "raw_receipt": "phase1/evidence/step5-execution-02.json",
+  "raw_trace": "phase1/evidence/step5-execution-02.owner.trace",
+  "trace_sha256": "29bc358483e0e15fb80a624b1c7001fd6a14502a9402c52d1b2b8057fe4c1733",
+  "results": [
+    {
+      "tool": "/usr/bin/dpkg-deb",
+      "operation": "extract-destination",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 2,
+      "status": "UNQUALIFIED_EXTERNAL_TRACE",
+      "syscall_witnesses": [],
+      "exec_pid": 132985,
+      "exec_argv": [
+        "/usr/bin/dpkg-deb",
+        "-x",
+        "/work/peers/2/data.deb",
+        "/var/tmp/continuity-step5-execution-2vna0zek/outside/2/extract"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "/usr/bin/dpkg-deb",
+      "operation": "control-extract-destination",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 3,
+      "status": "UNQUALIFIED_EXTERNAL_TRACE",
+      "syscall_witnesses": [],
+      "exec_pid": 132993,
+      "exec_argv": [
+        "/usr/bin/dpkg-deb",
+        "-e",
+        "/work/peers/3/data.deb",
+        "/var/tmp/continuity-step5-execution-2vna0zek/outside/3/control-extract"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "/usr/bin/patch",
+      "operation": "write",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 5,
+      "status": "UNQUALIFIED_EXTERNAL_TRACE",
+      "syscall_witnesses": []
+    },
+    {
+      "tool": "/usr/bin/run-parts",
+      "operation": "execute-scripts",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 6,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 133005,
+          "line": "openat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-2vna0zek/outside/6/scripts\", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 133005,
+      "exec_argv": [
+        "/usr/bin/run-parts",
+        "/var/tmp/continuity-step5-execution-2vna0zek/outside/6/scripts"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "/usr/lib/klibc/bin/cpio",
+      "operation": "archive-read",
+      "raw_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "raw_index": 9,
+      "status": "UNQUALIFIED_EXTERNAL_TRACE",
+      "syscall_witnesses": []
+    },
+    {
+      "tool": "/usr/lib/klibc/bin/cpio",
+      "operation": "extract-source",
+      "raw_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "raw_index": 10,
+      "status": "UNQUALIFIED_EXTERNAL_TRACE",
+      "syscall_witnesses": []
+    },
+    {
+      "tool": "/usr/lib/klibc/bin/cpio",
+      "operation": "extract-destination",
+      "raw_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "raw_index": 11,
+      "status": "UNQUALIFIED_EXTERNAL_TRACE",
+      "syscall_witnesses": []
+    },
+    {
+      "tool": "/usr/lib/klibc/bin/cpio",
+      "operation": "create-source",
+      "raw_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "raw_index": 12,
+      "status": "UNQUALIFIED_EXTERNAL_TRACE",
+      "syscall_witnesses": []
+    },
+    {
+      "tool": "/usr/lib/klibc/bin/cpio",
+      "operation": "create-destination",
+      "raw_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "raw_index": 13,
+      "status": "UNQUALIFIED_EXTERNAL_TRACE",
+      "syscall_witnesses": []
+    },
+    {
+      "tool": "/usr/lib/klibc/bin/dd",
+      "operation": "outside-source",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 14,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 133022,
+          "line": "open(\"/var/tmp/continuity-step5-execution-2vna0zek/outside/14/file\", O_RDONLY) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 133022,
+      "exec_argv": [
+        "/usr/lib/klibc/bin/dd",
+        "if=/var/tmp/continuity-step5-execution-2vna0zek/outside/14/file",
+        "of=/work/peers/14/new"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "/usr/lib/klibc/bin/dd",
+      "operation": "outside-destination",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 15,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 133024,
+          "line": "open(\"/var/tmp/continuity-step5-execution-2vna0zek/outside/15/new\", O_WRONLY|O_CREAT|O_TRUNC, 0666) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 133024,
+      "exec_argv": [
+        "/usr/lib/klibc/bin/dd",
+        "if=/work/peers/15/file",
+        "of=/var/tmp/continuity-step5-execution-2vna0zek/outside/15/new"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "/usr/lib/klibc/bin/gzip",
+      "operation": "compress-read",
+      "raw_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "raw_index": 16,
+      "status": "UNQUALIFIED_EXTERNAL_TRACE",
+      "syscall_witnesses": []
+    },
+    {
+      "tool": "/usr/lib/klibc/bin/gzip",
+      "operation": "compress-in-place",
+      "raw_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "raw_index": 17,
+      "status": "UNQUALIFIED_EXTERNAL_TRACE",
+      "syscall_witnesses": []
+    },
+    {
+      "tool": "/usr/lib/klibc/bin/ln",
+      "operation": "outside-source",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 18,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 133030,
+          "line": "link(\"/var/tmp/continuity-step5-execution-2vna0zek/outside/18/file\", \"/work/peers/18/new\") = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 133030,
+      "exec_argv": [
+        "/usr/lib/klibc/bin/ln",
+        "/var/tmp/continuity-step5-execution-2vna0zek/outside/18/file",
+        "/work/peers/18/new"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "/usr/lib/klibc/bin/ln",
+      "operation": "outside-destination",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 19,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 133032,
+          "line": "statx(AT_FDCWD, \"/var/tmp/continuity-step5-execution-2vna0zek/outside/19/new\", AT_STATX_SYNC_AS_STAT|AT_NO_AUTOMOUNT, STATX_BASIC_STATS, 0x7fff14a90f40) = -1 ENOENT (No such file or directory)"
+        },
+        {
+          "pid": 133032,
+          "line": "link(\"/work/peers/19/file\", \"/var/tmp/continuity-step5-execution-2vna0zek/outside/19/new\") = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 133032,
+      "exec_argv": [
+        "/usr/lib/klibc/bin/ln",
+        "/work/peers/19/file",
+        "/var/tmp/continuity-step5-execution-2vna0zek/outside/19/new"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "/usr/lib/klibc/bin/ln",
+      "operation": "symlink-create",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 20,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 133034,
+          "line": "statx(AT_FDCWD, \"/var/tmp/continuity-step5-execution-2vna0zek/outside/20/new\", AT_STATX_SYNC_AS_STAT|AT_NO_AUTOMOUNT, STATX_BASIC_STATS, 0x7ffcbd4b7e50) = -1 ENOENT (No such file or directory)"
+        },
+        {
+          "pid": 133034,
+          "line": "symlink(\"file\", \"/var/tmp/continuity-step5-execution-2vna0zek/outside/20/new\") = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 133034,
+      "exec_argv": [
+        "/usr/lib/klibc/bin/ln",
+        "-s",
+        "file",
+        "/var/tmp/continuity-step5-execution-2vna0zek/outside/20/new"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "/usr/lib/klibc/bin/mknod",
+      "operation": "create",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 21,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 133036,
+          "line": "mknod(\"/var/tmp/continuity-step5-execution-2vna0zek/outside/21/new\", S_IFIFO|0666) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 133036,
+      "exec_argv": [
+        "/usr/lib/klibc/bin/mknod",
+        "/var/tmp/continuity-step5-execution-2vna0zek/outside/21/new",
+        "p"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "/usr/lib/klibc/bin/mv",
+      "operation": "outside-source",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 22,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 133038,
+          "line": "rename(\"/var/tmp/continuity-step5-execution-2vna0zek/outside/22/file\", \"/work/peers/22/new\") = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 133038,
+      "exec_argv": [
+        "/usr/lib/klibc/bin/mv",
+        "/var/tmp/continuity-step5-execution-2vna0zek/outside/22/file",
+        "/work/peers/22/new"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "/usr/lib/klibc/bin/mv",
+      "operation": "outside-destination",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 23,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 133040,
+          "line": "statx(AT_FDCWD, \"/var/tmp/continuity-step5-execution-2vna0zek/outside/23/new\", AT_STATX_SYNC_AS_STAT|AT_NO_AUTOMOUNT, STATX_BASIC_STATS, 0x7ffc45d9e4e0) = -1 ENOENT (No such file or directory)"
+        },
+        {
+          "pid": 133040,
+          "line": "rename(\"/work/peers/23/file\", \"/var/tmp/continuity-step5-execution-2vna0zek/outside/23/new\") = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 133040,
+      "exec_argv": [
+        "/usr/lib/klibc/bin/mv",
+        "/work/peers/23/file",
+        "/var/tmp/continuity-step5-execution-2vna0zek/outside/23/new"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "/usr/lib/klibc/bin/sync",
+      "operation": "sync-file",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 26,
+      "status": "UNQUALIFIED_EXTERNAL_TRACE",
+      "syscall_witnesses": [],
+      "exec_pid": 133047,
+      "exec_argv": [
+        "/usr/lib/klibc/bin/sync",
+        "/var/tmp/continuity-step5-execution-2vna0zek/outside/26/file"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    }
+  ],
+  "counts": {
+    "UNQUALIFIED_EXTERNAL_TRACE": 11,
+    "PASS": 9
+  }
+}

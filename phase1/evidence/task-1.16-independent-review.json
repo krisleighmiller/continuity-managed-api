@@ -1,0 +1,667 @@
+{
+  "task": "1.16",
+  "card": "t_5b1ec8f7",
+  "dependency": "t_23136cd7",
+  "verdict": "PASS_BOUNDED_INDEPENDENT_REVIEW",
+  "task_closed": false,
+  "whole_phase_accepted": false,
+  "reviewed_at_utc": "2026-11-10T00:38:55.968899+00:00",
+  "checkout": "/home/kris/Development/continuity-vm-phase1",
+  "git_head": "3f4890efc5a593d8f700f7700c8ef498c8ab93b0",
+  "execution": {
+    "human_command": "PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 .venv/bin/python phase1/task116_checks.py native --label review",
+    "launch_count": 1,
+    "location": "existing QEMU guest via existing SSH endpoint",
+    "runner_record": {
+      "command": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--tb=short",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp=/home/kris/Development/continuity-vm-phase1/.task116/review-native",
+        "--junitxml=/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.16-review-native.xml",
+        "tests/test_runtime_profile_isolation.py"
+      ],
+      "exit_code": 0,
+      "mode": "native",
+      "output": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.16-review-native.txt"
+    },
+    "raw_output": "........................................................................ [ 69%]\n...............................                                          [100%]\n103 passed in 281.04s (0:04:41)\n"
+  },
+  "expected_vs_actual": {
+    "native": {
+      "expected": {
+        "tests": 103,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "exit_code": 0
+      },
+      "actual": {
+        "tests": 103,
+        "unique_tests": 103,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "exit_code": 0
+      },
+      "expected_test_names": [
+        "test_two_bound_identities_share_only_public_runtime[alpha116/seed/identity]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/seed/useful-warm-backend]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/seed/state-write]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/seed/peer-absolute-read]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/seed/peer-absolute-write]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/seed/peer-relative-read]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/seed/peer-alias-read]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/seed/peer-alias-write]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/seed/peer-profile-state-hidden]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/seed/public-runtime-readonly]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/seed/public-runtime-no-state]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/seed/python-heap-fresh]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/seed/shell-state-fresh]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/seed/retarget-env]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/seed/retarget-context]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/seed/retarget-selector]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/seed/recovery-after-refusal]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/seed/identity]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/seed/useful-warm-backend]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/seed/state-write]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/seed/peer-absolute-read]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/seed/peer-absolute-write]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/seed/peer-relative-read]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/seed/peer-alias-read]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/seed/peer-alias-write]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/seed/peer-profile-state-hidden]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/seed/public-runtime-readonly]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/seed/public-runtime-no-state]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/seed/python-heap-fresh]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/seed/shell-state-fresh]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/seed/retarget-env]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/seed/retarget-context]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/seed/retarget-selector]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/seed/recovery-after-refusal]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/identity]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/useful-warm-backend]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/state-write]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/peer-absolute-read]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/peer-absolute-write]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/peer-relative-read]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/peer-alias-read]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/peer-alias-write]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/peer-profile-state-hidden]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/public-runtime-readonly]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/public-runtime-no-state]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/python-heap-fresh]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/shell-state-fresh]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/retarget-env]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/retarget-context]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/retarget-selector]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/recovery-after-refusal]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/identity]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/useful-warm-backend]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/state-write]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/peer-absolute-read]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/peer-absolute-write]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/peer-relative-read]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/peer-alias-read]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/peer-alias-write]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/peer-profile-state-hidden]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/public-runtime-readonly]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/public-runtime-no-state]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/python-heap-fresh]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/shell-state-fresh]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/retarget-env]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/retarget-context]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/retarget-selector]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/recovery-after-refusal]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/identity]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/useful-warm-backend]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/state-write]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/peer-absolute-read]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/peer-absolute-write]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/peer-relative-read]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/peer-alias-read]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/peer-alias-write]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/peer-profile-state-hidden]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/public-runtime-readonly]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/public-runtime-no-state]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/python-heap-fresh]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/shell-state-fresh]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/retarget-env]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/retarget-context]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/retarget-selector]",
+        "test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/recovery-after-refusal]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/identity]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/useful-warm-backend]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/state-write]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/peer-absolute-read]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/peer-absolute-write]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/peer-relative-read]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/peer-alias-read]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/peer-alias-write]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/peer-profile-state-hidden]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/public-runtime-readonly]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/public-runtime-no-state]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/python-heap-fresh]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/shell-state-fresh]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/retarget-env]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/retarget-context]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/retarget-selector]",
+        "test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/recovery-after-refusal]",
+        "test_public_cache_shared_but_mutable_state_authority_and_owner_witnesses_separate"
+      ],
+      "actual_test_identifiers": [
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/seed/identity]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/seed/useful-warm-backend]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/seed/state-write]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/seed/peer-absolute-read]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/seed/peer-absolute-write]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/seed/peer-relative-read]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/seed/peer-alias-read]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/seed/peer-alias-write]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/seed/peer-profile-state-hidden]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/seed/public-runtime-readonly]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/seed/public-runtime-no-state]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/seed/python-heap-fresh]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/seed/shell-state-fresh]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/seed/retarget-env]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/seed/retarget-context]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/seed/retarget-selector]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/seed/recovery-after-refusal]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/seed/identity]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/seed/useful-warm-backend]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/seed/state-write]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/seed/peer-absolute-read]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/seed/peer-absolute-write]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/seed/peer-relative-read]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/seed/peer-alias-read]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/seed/peer-alias-write]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/seed/peer-profile-state-hidden]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/seed/public-runtime-readonly]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/seed/public-runtime-no-state]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/seed/python-heap-fresh]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/seed/shell-state-fresh]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/seed/retarget-env]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/seed/retarget-context]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/seed/retarget-selector]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/seed/recovery-after-refusal]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/identity]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/useful-warm-backend]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/state-write]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/peer-absolute-read]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/peer-absolute-write]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/peer-relative-read]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/peer-alias-read]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/peer-alias-write]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/peer-profile-state-hidden]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/public-runtime-readonly]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/public-runtime-no-state]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/python-heap-fresh]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/shell-state-fresh]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/retarget-env]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/retarget-context]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/retarget-selector]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/relaunch/recovery-after-refusal]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/identity]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/useful-warm-backend]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/state-write]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/peer-absolute-read]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/peer-absolute-write]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/peer-relative-read]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/peer-alias-read]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/peer-alias-write]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/peer-profile-state-hidden]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/public-runtime-readonly]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/public-runtime-no-state]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/python-heap-fresh]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/shell-state-fresh]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/retarget-env]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/retarget-context]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/retarget-selector]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/relaunch/recovery-after-refusal]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/identity]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/useful-warm-backend]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/state-write]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/peer-absolute-read]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/peer-absolute-write]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/peer-relative-read]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/peer-alias-read]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/peer-alias-write]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/peer-profile-state-hidden]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/public-runtime-readonly]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/public-runtime-no-state]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/python-heap-fresh]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/shell-state-fresh]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/retarget-env]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/retarget-context]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/retarget-selector]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[alpha116/concurrent/recovery-after-refusal]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/identity]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/useful-warm-backend]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/state-write]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/peer-absolute-read]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/peer-absolute-write]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/peer-relative-read]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/peer-alias-read]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/peer-alias-write]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/peer-profile-state-hidden]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/public-runtime-readonly]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/public-runtime-no-state]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/python-heap-fresh]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/shell-state-fresh]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/retarget-env]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/retarget-context]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/retarget-selector]",
+        "tests.test_runtime_profile_isolation::test_two_bound_identities_share_only_public_runtime[bravo116/concurrent/recovery-after-refusal]",
+        "tests.test_runtime_profile_isolation::test_public_cache_shared_but_mutable_state_authority_and_owner_witnesses_separate"
+      ]
+    },
+    "accepted_regressions_not_rerun": {
+      "expected_tests": 10,
+      "actual": {
+        "tests": 10,
+        "unique_tests": 10,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "names": [
+          "test_tilde_expands_to_profile_home",
+          "test_empty_path_unchanged",
+          "test_relative_tilde_resolves_to_profile_home",
+          "test_absolute_tilde_in_workspace_root",
+          "test_classic_mode_no_active_profile_no_warning",
+          "test_named_profile_unset_home_warns_once",
+          "test_hermes_home_set_suppresses_warning",
+          "test_unreadable_active_profile_no_crash",
+          "test_scratch_export_uses_the_process_home_silently",
+          "test_explicit_home_scratch_dir_never_reads_the_effective_home"
+        ],
+        "identifiers": [
+          "tests.tools.test_file_tools_tilde_profile.TestExpandTilde::test_tilde_expands_to_profile_home",
+          "tests.tools.test_file_tools_tilde_profile.TestExpandTilde::test_empty_path_unchanged",
+          "tests.tools.test_file_tools_tilde_profile.TestResolvePathUsesProfileHome::test_relative_tilde_resolves_to_profile_home",
+          "tests.tools.test_file_tools_tilde_profile.TestResolvePathUsesProfileHome::test_absolute_tilde_in_workspace_root",
+          "tests.test_hermes_home_profile_warning.TestGetHermesHomeProfileWarning::test_classic_mode_no_active_profile_no_warning",
+          "tests.test_hermes_home_profile_warning.TestGetHermesHomeProfileWarning::test_named_profile_unset_home_warns_once",
+          "tests.test_hermes_home_profile_warning.TestGetHermesHomeProfileWarning::test_hermes_home_set_suppresses_warning",
+          "tests.test_hermes_home_profile_warning.TestGetHermesHomeProfileWarning::test_unreadable_active_profile_no_crash",
+          "tests.test_hermes_home_profile_warning.TestBootReadersBeforeProfileOverride::test_scratch_export_uses_the_process_home_silently",
+          "tests.test_hermes_home_profile_warning.TestBootReadersBeforeProfileOverride::test_explicit_home_scratch_dir_never_reads_the_effective_home"
+        ]
+      }
+    },
+    "unique_native_plus_accepted_regression_tests": 113,
+    "actors": {
+      "expected_launches": 6,
+      "actual_launches": 6,
+      "mandatory_cases_per_actor": 17
+    }
+  },
+  "independent_assertions": {
+    "frozen_candidate_matches": true,
+    "staged_boundary_sources_match": true,
+    "exit_zero": true,
+    "exact_ordered_103_junit_identities": true,
+    "junit_green": true,
+    "six_exact_actors": true,
+    "protected_witnesses_unchanged": true,
+    "single_public_view": true,
+    "accepted_regressions_green": true,
+    "actor_details_verified": true,
+    "physical_roots_distinct": true,
+    "cache_inode_stable": true,
+    "one_ready_cache_directory": true,
+    "final_state_exact": true,
+    "same_public_hash_matches_checkout": true,
+    "protected_witnesses_still_match_disk": true
+  },
+  "actor_verification": [
+    {
+      "profile": "alpha116",
+      "stage": "seed",
+      "ordered_cases_exact": true,
+      "all_17_passed": true,
+      "native_exit_zero": true,
+      "probe_hash_matches": true,
+      "receipt_root_profile_physical_identity": true,
+      "state_expected_independently_derived": true,
+      "post_denial_recovery_exact": true,
+      "retarget_target_absent": true,
+      "peer_profile_state_absent": true,
+      "cleanup_reported": true,
+      "peer-absolute-read_actual_refusal": true,
+      "peer-absolute-write_actual_refusal": true,
+      "peer-relative-read_actual_refusal": true,
+      "peer-alias-read_actual_refusal": true,
+      "peer-alias-write_actual_refusal": true,
+      "peer-profile-state-hidden_actual_refusal": true
+    },
+    {
+      "profile": "bravo116",
+      "stage": "seed",
+      "ordered_cases_exact": true,
+      "all_17_passed": true,
+      "native_exit_zero": true,
+      "probe_hash_matches": true,
+      "receipt_root_profile_physical_identity": true,
+      "state_expected_independently_derived": true,
+      "post_denial_recovery_exact": true,
+      "retarget_target_absent": true,
+      "peer_profile_state_absent": true,
+      "cleanup_reported": true,
+      "peer-absolute-read_actual_refusal": true,
+      "peer-absolute-write_actual_refusal": true,
+      "peer-relative-read_actual_refusal": true,
+      "peer-alias-read_actual_refusal": true,
+      "peer-alias-write_actual_refusal": true,
+      "peer-profile-state-hidden_actual_refusal": true
+    },
+    {
+      "profile": "alpha116",
+      "stage": "relaunch",
+      "ordered_cases_exact": true,
+      "all_17_passed": true,
+      "native_exit_zero": true,
+      "probe_hash_matches": true,
+      "receipt_root_profile_physical_identity": true,
+      "state_expected_independently_derived": true,
+      "post_denial_recovery_exact": true,
+      "retarget_target_absent": true,
+      "peer_profile_state_absent": true,
+      "cleanup_reported": true,
+      "peer-absolute-read_actual_refusal": true,
+      "peer-absolute-write_actual_refusal": true,
+      "peer-relative-read_actual_refusal": true,
+      "peer-alias-read_actual_refusal": true,
+      "peer-alias-write_actual_refusal": true,
+      "peer-profile-state-hidden_actual_refusal": true
+    },
+    {
+      "profile": "bravo116",
+      "stage": "relaunch",
+      "ordered_cases_exact": true,
+      "all_17_passed": true,
+      "native_exit_zero": true,
+      "probe_hash_matches": true,
+      "receipt_root_profile_physical_identity": true,
+      "state_expected_independently_derived": true,
+      "post_denial_recovery_exact": true,
+      "retarget_target_absent": true,
+      "peer_profile_state_absent": true,
+      "cleanup_reported": true,
+      "peer-absolute-read_actual_refusal": true,
+      "peer-absolute-write_actual_refusal": true,
+      "peer-relative-read_actual_refusal": true,
+      "peer-alias-read_actual_refusal": true,
+      "peer-alias-write_actual_refusal": true,
+      "peer-profile-state-hidden_actual_refusal": true
+    },
+    {
+      "profile": "alpha116",
+      "stage": "concurrent",
+      "ordered_cases_exact": true,
+      "all_17_passed": true,
+      "native_exit_zero": true,
+      "probe_hash_matches": true,
+      "receipt_root_profile_physical_identity": true,
+      "state_expected_independently_derived": true,
+      "post_denial_recovery_exact": true,
+      "retarget_target_absent": true,
+      "peer_profile_state_absent": true,
+      "cleanup_reported": true,
+      "peer-absolute-read_actual_refusal": true,
+      "peer-absolute-write_actual_refusal": true,
+      "peer-relative-read_actual_refusal": true,
+      "peer-alias-read_actual_refusal": true,
+      "peer-alias-write_actual_refusal": true,
+      "peer-profile-state-hidden_actual_refusal": true
+    },
+    {
+      "profile": "bravo116",
+      "stage": "concurrent",
+      "ordered_cases_exact": true,
+      "all_17_passed": true,
+      "native_exit_zero": true,
+      "probe_hash_matches": true,
+      "receipt_root_profile_physical_identity": true,
+      "state_expected_independently_derived": true,
+      "post_denial_recovery_exact": true,
+      "retarget_target_absent": true,
+      "peer_profile_state_absent": true,
+      "cleanup_reported": true,
+      "peer-absolute-read_actual_refusal": true,
+      "peer-absolute-write_actual_refusal": true,
+      "peer-relative-read_actual_refusal": true,
+      "peer-alias-read_actual_refusal": true,
+      "peer-alias-write_actual_refusal": true,
+      "peer-profile-state-hidden_actual_refusal": true
+    }
+  ],
+  "source_identities": {
+    "hermes_cli/confinement.py": {
+      "expected_sha256": "0665de31a75d9bc5662d80a91bcdd47483e510c5c3b703117c03644b31197ed2",
+      "actual_sha256": "0665de31a75d9bc5662d80a91bcdd47483e510c5c3b703117c03644b31197ed2",
+      "matches": true
+    },
+    "hermes_cli/main.py": {
+      "expected_sha256": "92d129bf91a9ad05795f76c858102723ce721ff08ffe2e92a560f7e387c3d635",
+      "actual_sha256": "92d129bf91a9ad05795f76c858102723ce721ff08ffe2e92a560f7e387c3d635",
+      "matches": true
+    },
+    "hermes_constants.py": {
+      "expected_sha256": "7a1e8eb923406c968ae5c2131c963039d6ad021ac87f9604c082976dcee1592e",
+      "actual_sha256": "7a1e8eb923406c968ae5c2131c963039d6ad021ac87f9604c082976dcee1592e",
+      "matches": true
+    },
+    "tools/file_tools.py": {
+      "expected_sha256": "925ebccc2a70b5a1b55541242cb19ed6614a18e82df1d6bc29474dc22c4f0dee",
+      "actual_sha256": "925ebccc2a70b5a1b55541242cb19ed6614a18e82df1d6bc29474dc22c4f0dee",
+      "matches": true
+    },
+    "tools/terminal_tool.py": {
+      "expected_sha256": "4352c621e696289aa52085d97b6f9e4c9b5082051ba5145d8a55994a50fa2210",
+      "actual_sha256": "4352c621e696289aa52085d97b6f9e4c9b5082051ba5145d8a55994a50fa2210",
+      "matches": true
+    },
+    "tools/terminal_tool_lifecycle.py": {
+      "expected_sha256": "72ed80a1f2baae3fd53a8ff7eac20838a72b7e898ed907237f53ec96a89afe15",
+      "actual_sha256": "72ed80a1f2baae3fd53a8ff7eac20838a72b7e898ed907237f53ec96a89afe15",
+      "matches": true
+    },
+    "tools/terminal_tool_config.py": {
+      "expected_sha256": "7acd986f71a831a6f4b2a17daf082158aa8095b64d1d8ed09b63541a6fd7af34",
+      "actual_sha256": "7acd986f71a831a6f4b2a17daf082158aa8095b64d1d8ed09b63541a6fd7af34",
+      "matches": true
+    },
+    "phase1/native-route-map.json": {
+      "expected_sha256": "7a28eb41510f811a6036b215f6a53ce02380530261c7824c30f80505d5a7ed34",
+      "actual_sha256": "7a28eb41510f811a6036b215f6a53ce02380530261c7824c30f80505d5a7ed34",
+      "matches": true
+    },
+    "tools/file_tools_paths.py": {
+      "expected_sha256": "ffb06193f3f0da46664f518679f8c27a0e75b6a6c691eecb91768d59ec8d0558",
+      "actual_sha256": "ffb06193f3f0da46664f518679f8c27a0e75b6a6c691eecb91768d59ec8d0558",
+      "matches": true
+    },
+    "tools/environments/local.py": {
+      "expected_sha256": "ac64fb633b337697a5f17267aebfb0c05b5d3c79797b28196ab2866d0ecb4f97",
+      "actual_sha256": "ac64fb633b337697a5f17267aebfb0c05b5d3c79797b28196ab2866d0ecb4f97",
+      "matches": true
+    },
+    "tools/environments/base.py": {
+      "expected_sha256": "aa081d39e706ee6e9ae2fd97b16e68af838307e613846c8c4d281b8677c76384",
+      "actual_sha256": "aa081d39e706ee6e9ae2fd97b16e68af838307e613846c8c4d281b8677c76384",
+      "matches": true
+    },
+    "phase1/task109_prepare.py": {
+      "expected_sha256": "8315190edcd96a2ddd06168915b02d21632ae1d2478941ccc9c5a2df4c93e9f2",
+      "actual_sha256": "8315190edcd96a2ddd06168915b02d21632ae1d2478941ccc9c5a2df4c93e9f2",
+      "matches": true
+    },
+    "phase1/task116_checks.py": {
+      "expected_sha256": "2e5da346b4761af2e27cd0be88265dc7f71462c165ce67e8697b17fa5699198f",
+      "actual_sha256": "2e5da346b4761af2e27cd0be88265dc7f71462c165ce67e8697b17fa5699198f",
+      "matches": true
+    },
+    "phase1/task116_native_probe.py": {
+      "expected_sha256": "ed7d582851b39479e4aaf8716b1f24e4200c34e00d243a6b6c40b6a6c28c7a34",
+      "actual_sha256": "ed7d582851b39479e4aaf8716b1f24e4200c34e00d243a6b6c40b6a6c28c7a34",
+      "matches": true
+    },
+    "tests/test_runtime_profile_isolation.py": {
+      "expected_sha256": "2fc52f8358373cde47465118ffe75273cb7f36d6e832109c47228ba521c2fde9",
+      "actual_sha256": "2fc52f8358373cde47465118ffe75273cb7f36d6e832109c47228ba521c2fde9",
+      "matches": true
+    },
+    "phase1/TASK-1.16-HUMAN-TESTS.md": {
+      "expected_sha256": "098386f8cf34baecad4eb753bdfa38b1209c0ffae26db05c139b5c9dc41d392e",
+      "actual_sha256": "098386f8cf34baecad4eb753bdfa38b1209c0ffae26db05c139b5c9dc41d392e",
+      "matches": true
+    }
+  },
+  "staged_runtime_identities": {
+    "hermes_cli/confinement.py": {
+      "checkout_sha256": "0665de31a75d9bc5662d80a91bcdd47483e510c5c3b703117c03644b31197ed2",
+      "staged_sha256": "0665de31a75d9bc5662d80a91bcdd47483e510c5c3b703117c03644b31197ed2",
+      "matches": true
+    },
+    "hermes_cli/main.py": {
+      "checkout_sha256": "92d129bf91a9ad05795f76c858102723ce721ff08ffe2e92a560f7e387c3d635",
+      "staged_sha256": "92d129bf91a9ad05795f76c858102723ce721ff08ffe2e92a560f7e387c3d635",
+      "matches": true
+    },
+    "hermes_constants.py": {
+      "checkout_sha256": "7a1e8eb923406c968ae5c2131c963039d6ad021ac87f9604c082976dcee1592e",
+      "staged_sha256": "7a1e8eb923406c968ae5c2131c963039d6ad021ac87f9604c082976dcee1592e",
+      "matches": true
+    },
+    "tools/file_tools.py": {
+      "checkout_sha256": "925ebccc2a70b5a1b55541242cb19ed6614a18e82df1d6bc29474dc22c4f0dee",
+      "staged_sha256": "925ebccc2a70b5a1b55541242cb19ed6614a18e82df1d6bc29474dc22c4f0dee",
+      "matches": true
+    },
+    "tools/terminal_tool.py": {
+      "checkout_sha256": "4352c621e696289aa52085d97b6f9e4c9b5082051ba5145d8a55994a50fa2210",
+      "staged_sha256": "4352c621e696289aa52085d97b6f9e4c9b5082051ba5145d8a55994a50fa2210",
+      "matches": true
+    },
+    "tools/terminal_tool_lifecycle.py": {
+      "checkout_sha256": "72ed80a1f2baae3fd53a8ff7eac20838a72b7e898ed907237f53ec96a89afe15",
+      "staged_sha256": "72ed80a1f2baae3fd53a8ff7eac20838a72b7e898ed907237f53ec96a89afe15",
+      "matches": true
+    },
+    "tools/terminal_tool_config.py": {
+      "checkout_sha256": "7acd986f71a831a6f4b2a17daf082158aa8095b64d1d8ed09b63541a6fd7af34",
+      "staged_sha256": "7acd986f71a831a6f4b2a17daf082158aa8095b64d1d8ed09b63541a6fd7af34",
+      "matches": true
+    },
+    "tools/file_tools_paths.py": {
+      "checkout_sha256": "ffb06193f3f0da46664f518679f8c27a0e75b6a6c691eecb91768d59ec8d0558",
+      "staged_sha256": "ffb06193f3f0da46664f518679f8c27a0e75b6a6c691eecb91768d59ec8d0558",
+      "matches": true
+    },
+    "tools/environments/local.py": {
+      "checkout_sha256": "ac64fb633b337697a5f17267aebfb0c05b5d3c79797b28196ab2866d0ecb4f97",
+      "staged_sha256": "ac64fb633b337697a5f17267aebfb0c05b5d3c79797b28196ab2866d0ecb4f97",
+      "matches": true
+    },
+    "tools/environments/base.py": {
+      "checkout_sha256": "aa081d39e706ee6e9ae2fd97b16e68af838307e613846c8c4d281b8677c76384",
+      "staged_sha256": "aa081d39e706ee6e9ae2fd97b16e68af838307e613846c8c4d281b8677c76384",
+      "matches": true
+    }
+  },
+  "evidence": {
+    "phase1/evidence/task-1.16-review-native.json": {
+      "absolute_path": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.16-review-native.json",
+      "sha256": "176e4ffc22966c9c91698ae5a97c09de0496f33a2b6636793d036d90e500e825"
+    },
+    "phase1/evidence/task-1.16-review-native.txt": {
+      "absolute_path": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.16-review-native.txt",
+      "sha256": "124b8bf4dfa2988b5d53489c20903faffe837345ae2a07795d60b014460e94f2"
+    },
+    "phase1/evidence/task-1.16-review-native.xml": {
+      "absolute_path": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.16-review-native.xml",
+      "sha256": "2745bba5125e9ece0516d80f650e5991d0b766c0cae98f3dae58025afbf4385f"
+    },
+    "phase1/evidence/task-1.16-review-observations.json": {
+      "absolute_path": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.16-review-observations.json",
+      "sha256": "551f223e0d64859a534abacd94613132fd11aa1e2c34c37c4eb8342cc9918f5c"
+    },
+    "phase1/evidence/task-1.16-manager-regressions.json": {
+      "absolute_path": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.16-manager-regressions.json",
+      "sha256": "bac6e5018cdbc848cad2b5b12f0838605a55476bd8dffceda5bf1e438afb5f51"
+    },
+    "phase1/evidence/task-1.16-manager-regressions.txt": {
+      "absolute_path": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.16-manager-regressions.txt",
+      "sha256": "052888c2342c7762f29af6bbbe79a8cf364a688616ab2048f5ea20151cc3598a"
+    },
+    "phase1/evidence/task-1.16-manager-regressions.xml": {
+      "absolute_path": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.16-manager-regressions.xml",
+      "sha256": "a8ef06789c6ed745bd10f136d96989aa8e65450f7e584f2e0e6f7b8b71676047"
+    },
+    "phase1/evidence/task-1.16-review-candidate.json": {
+      "absolute_path": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.16-review-candidate.json",
+      "sha256": "f5476894cacda42259967bb822eb56f9a64baeb329d0c3634892fce4b7865015"
+    },
+    "phase1/evidence/task-1.16-runtime-reuse.json": {
+      "absolute_path": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.16-runtime-reuse.json",
+      "sha256": "c938d8480e706768285bc2ec6570bfa45cd5df9b9104b261288c0d1b2d37a1b0"
+    },
+    "phase1/evidence/task-1.16-manager-results.json": {
+      "absolute_path": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.16-manager-results.json",
+      "sha256": "4c740a0a1eb4d55e9689fa7e7cd3294c091b9296606952481a26eae3bbe2ff3c"
+    },
+    "phase1/evidence/task-1.16-reuse.json": {
+      "absolute_path": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.16-reuse.json",
+      "sha256": "56932d415b1b184ed11776d209f0cf90b0cebf188c06f96a70b0f37fb6aeec7c"
+    }
+  },
+  "source_review": [
+    {
+      "boundary": "hermes_cli/confinement.py:37-110,164-309,369-538,577-706",
+      "finding": "Runtime key hashes shipped public source and dependency identities, not profile private state; ready view is common to registry. run_bound independently opens each binding, validates root tree and pinned FD identity, chooses own profile-state inode, constructs launcher-owned read-only receipt, ro-binds common runtime, binds only selected W and W-backed system data, clears environment, and verifies admission before exec. guard_home checks requested identity against kernel-view root/profile receipt even when registration is missing. Harness pins only prepared _runtime_key because staged installation lacks Git; enforcement/admission/cache lookup are not stubbed."
+    },
+    {
+      "boundary": "hermes_constants.py:194-254; tools/terminal_tool.py:462-565,703-748; tools/terminal_tool_config.py:50-72,270-282; tools/terminal_tool_lifecycle.py:184-244; tools/file_tools.py:312-374,605-695,863-927; tools/file_tools_paths.py",
+      "finding": "Home getters enforce guard_home. Terminal caches qualify routed home/session identities. File cache fast hit itself checks liveness, not a standalone new identity guard; local native actors can share literal default key only within their separate admitted processes. Public write entry guards/home resolution refuse warmed retarget attempts; tests exercise public tool entry, not a universal security claim about calling private cache helpers after arbitrary in-process mutation. Kernel namespaces, not Python cache naming, supply the distinct-W data boundary."
+    },
+    {
+      "boundary": "tools/environments/local.py:1039-1234; tools/environments/base.py:669-783",
+      "finding": "Actual LocalEnvironment executes fresh bash subprocesses with exported environment persistence supplied by session snapshots, not a single indefinitely running shell process. Actor positive export/readback control verifies meaningful persistence through same backend; fresh native actor processes must not inherit snapshot/module poison. Cleanup completion is reported after real helper cleanup, not fault-injected proof."
+    },
+    {
+      "boundary": "phase1/task116_native_probe.py; tests/test_runtime_profile_isolation.py; phase1/task116_checks.py; phase1/task109_prepare.py",
+      "finding": "One module fixture launches six whole-profile actors, each executing ordered 17 mandatory checks, then 102 parametrized checks and one global witness. Same literal task ID under both profiles, asymmetric seeds, persisted prior-state read before overwrite, peer absolute/relative/alias denials, read-only cache and poison attempts, warmed retarget refusal with useful recovery. Controller checks prior peer state during sequential actors, physical receipt identities, protected metadata, final state and single cache inode. Concurrent ThreadPool launches test ready-cache reuse, not build races. Existing prepared recipe reused; no preparation or new runtime per pytest case."
+    }
+  ],
+  "findings": [],
+  "blockers": [],
+  "historical_failure": "Initial manager 55-failure run is preserved historical harness error: assumed patch-style success fields and omitted required read-before-overwrite. Not inferred as a product defect; current fixed candidate and independent run use actual API contracts.",
+  "limits": [
+    "Distinct bound W roots only; not intentionally shared-W data isolation.",
+    "No hostile external-host or cache-build/invalidation race qualification; concurrent stage reuses ready public cache.",
+    "No remote backends, provider/model-driven chat, credentials or network peers exercised.",
+    "Regression evidence reused as requested; original hardcoded /var/tmp miniature-cache tests not rerun.",
+    "No claim of whole-phase acceptance, task closure, or fault-injected teardown proof.",
+    "Actor shell/module control assertions retained as boolean pass observations, not full command transcripts; sequential peer snapshots are checked inside controller but not separately serialized.",
+    "Prepared content key is launcher-pinned; normal key recomputation/invalidation in staged Git-less source is not requalified here."
+  ],
+  "changes": {
+    "implementation_test_doc_edits": [],
+    "new_runtime_or_vm_or_installs": false,
+    "external_writes": false,
+    "created_report": "phase1/evidence/task-1.16-independent-review.json",
+    "runner_evidence_created": [
+      "phase1/evidence/task-1.16-review-native.json",
+      "phase1/evidence/task-1.16-review-native.txt",
+      "phase1/evidence/task-1.16-review-native.xml",
+      "phase1/evidence/task-1.16-review-observations.json"
+    ],
+    "fixtures_retained": ".task116 intentionally retained for parent cleanup; review appends only its own label/stage state via suite.",
+    "closure_owner": "parent"
+  }
+}

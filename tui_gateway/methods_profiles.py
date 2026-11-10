@@ -82,6 +82,11 @@ def _resolve_profile(rid, params):
         return name, None, _err(rid, 4064, f"profile '{name}' not found")
     if not profile_dir.is_dir():
         return name, None, _err(rid, 4064, f"profile '{name}' not found")
+    from hermes_cli.confinement import guard_home, ConfinementError
+    try:
+        guard_home(profile_dir)
+    except ConfinementError as exc:
+        return name, None, _err(rid, 4064, str(exc))
     return name, profile_dir, None
 
 

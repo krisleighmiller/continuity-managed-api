@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="2" time="17.797" timestamp="2026-11-10T05:11:58.348036+00:00" hostname="setup01"><testcase classname="tests.tools.test_lightpanda_cache_capability" name="test_serve_specific_cache_capability" time="12.493"><failure message="AssertionError: assert False is True&#10; +  where False = &lt;functools._lru_cache_wrapper object at 0x73ea10730f60&gt;('/fixture/lightpanda')&#10; +    where &lt;functools._lru_cache_wrapper object at 0x73ea10730f60&gt; = lp._binary_supports_http_cache">tests/tools/test_lightpanda_cache_capability.py:12: in test_serve_specific_cache_capability
+    assert lp._binary_supports_http_cache('/fixture/lightpanda') is True
+E   AssertionError: assert False is True
+E    +  where False = &lt;functools._lru_cache_wrapper object at 0x73ea10730f60&gt;('/fixture/lightpanda')
+E    +    where &lt;functools._lru_cache_wrapper object at 0x73ea10730f60&gt; = lp._binary_supports_http_cache</failure></testcase><testcase classname="tests.tools.test_lightpanda_cache_capability" name="test_failed_help_does_not_enable_flag" time="0.118"><failure message="AssertionError: assert True is False&#10; +  where True = &lt;functools._lru_cache_wrapper object at 0x73ea10730f60&gt;('/fixture/lightpanda')&#10; +    where &lt;functools._lru_cache_wrapper object at 0x73ea10730f60&gt; = lp._binary_supports_http_cache">tests/tools/test_lightpanda_cache_capability.py:20: in test_failed_help_does_not_enable_flag
+    try:assert lp._binary_supports_http_cache('/fixture/lightpanda') is False
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: assert True is False
+E    +  where True = &lt;functools._lru_cache_wrapper object at 0x73ea10730f60&gt;('/fixture/lightpanda')
+E    +    where &lt;functools._lru_cache_wrapper object at 0x73ea10730f60&gt; = lp._binary_supports_http_cache</failure></testcase></testsuite></testsuites>

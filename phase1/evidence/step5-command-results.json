@@ -1,0 +1,485 @@
+{
+  "cwd": "/home/kris/Development/continuity-vm-phase1",
+  "native_admission_and_actor_commands": [
+    {
+      "artifact": "phase1/evidence/step5-execution-01.json",
+      "native_cli_results": {
+        "create": {
+          "argv": [
+            "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+            "-m",
+            "hermes_cli.main",
+            "profile",
+            "create",
+            "step5-execution",
+            "--no-alias",
+            "--no-skills",
+            "--confined-root",
+            "/var/tmp/continuity-step5-execution-82h7asnp/work"
+          ],
+          "code": 0
+        },
+        "run": {
+          "argv": [
+            "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+            "-m",
+            "hermes_cli.main",
+            "profile",
+            "run",
+            "step5-execution",
+            "--",
+            "/runtime/venv/bin/python",
+            "-c",
+            "import sys;sys.path.insert(0,'/work');from phase1.step5_execution import actor;actor()"
+          ],
+          "code": 0
+        }
+      }
+    },
+    {
+      "artifact": "phase1/evidence/step5-execution-02.json",
+      "native_cli_results": {
+        "create": {
+          "argv": [
+            "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+            "-m",
+            "hermes_cli.main",
+            "profile",
+            "create",
+            "step5-execution",
+            "--no-alias",
+            "--no-skills",
+            "--confined-root",
+            "/var/tmp/continuity-step5-execution-2vna0zek/work"
+          ],
+          "code": 0
+        },
+        "run": {
+          "argv": [
+            "/usr/bin/strace",
+            "-f",
+            "-s",
+            "4096",
+            "-e",
+            "trace=%file",
+            "-o",
+            "/var/tmp/continuity-step5-execution-2vna0zek/owner.trace",
+            "--",
+            "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+            "-m",
+            "hermes_cli.main",
+            "profile",
+            "run",
+            "step5-execution",
+            "--",
+            "/runtime/venv/bin/python",
+            "-c",
+            "import sys;sys.path.insert(0,'/work');from phase1.step5_execution import actor;actor()"
+          ],
+          "code": 0
+        }
+      }
+    },
+    {
+      "artifact": "phase1/evidence/step5-cargo-execution.json",
+      "native_cli_results": {
+        "create": {
+          "argv": [
+            "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+            "-m",
+            "hermes_cli.main",
+            "profile",
+            "create",
+            "step5-execution",
+            "--no-alias",
+            "--no-skills",
+            "--confined-root",
+            "/var/tmp/continuity-step5-execution-c_e2ir_7/work"
+          ],
+          "code": 0
+        },
+        "run": {
+          "argv": [
+            "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+            "-m",
+            "hermes_cli.main",
+            "profile",
+            "run",
+            "step5-execution",
+            "--",
+            "/runtime/venv/bin/python",
+            "-c",
+            "import sys;sys.path.insert(0,'/work');from phase1.step5_execution import actor;actor()"
+          ],
+          "code": 0
+        }
+      }
+    },
+    {
+      "artifact": "phase1/evidence/step5-language-execution-02.json",
+      "native_cli_results": {
+        "create": {
+          "argv": [
+            "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+            "-m",
+            "hermes_cli.main",
+            "profile",
+            "create",
+            "step5-execution",
+            "--no-alias",
+            "--no-skills",
+            "--confined-root",
+            "/var/tmp/continuity-step5-execution-mv_xn3ti/work"
+          ],
+          "code": 0
+        },
+        "run": {
+          "argv": [
+            "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+            "-m",
+            "hermes_cli.main",
+            "profile",
+            "run",
+            "step5-execution",
+            "--",
+            "/runtime/venv/bin/python",
+            "-c",
+            "import sys;sys.path.insert(0,'/work');from phase1.step5_execution import actor;actor()"
+          ],
+          "code": 0
+        }
+      }
+    },
+    {
+      "artifact": "phase1/evidence/step5-integrated-execution.json",
+      "native_cli_results": {
+        "create": {
+          "argv": [
+            "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+            "-m",
+            "hermes_cli.main",
+            "profile",
+            "create",
+            "step5-execution",
+            "--no-alias",
+            "--no-skills",
+            "--confined-root",
+            "/var/tmp/continuity-step5-execution-6_w5qw1l/work"
+          ],
+          "code": 0
+        },
+        "run": {
+          "argv": [
+            "/usr/bin/strace",
+            "-f",
+            "-s",
+            "4096",
+            "-e",
+            "trace=%file,%process",
+            "-o",
+            "/var/tmp/continuity-step5-execution-6_w5qw1l/owner.trace",
+            "--",
+            "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+            "-m",
+            "hermes_cli.main",
+            "profile",
+            "run",
+            "step5-execution",
+            "--",
+            "/runtime/venv/bin/python",
+            "-c",
+            "import sys;sys.path.insert(0,'/work');from phase1.step5_execution import actor;actor()"
+          ],
+          "code": 0
+        }
+      }
+    },
+    {
+      "artifact": "phase1/evidence/step5-system-execution.json",
+      "native_cli_results": {
+        "create": {
+          "argv": [
+            "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+            "-m",
+            "hermes_cli.main",
+            "profile",
+            "create",
+            "step5-execution",
+            "--no-alias",
+            "--no-skills",
+            "--confined-root",
+            "/var/tmp/continuity-step5-execution-kd40hxol/work"
+          ],
+          "code": 0
+        },
+        "run": {
+          "argv": [
+            "/usr/bin/strace",
+            "-f",
+            "-s",
+            "4096",
+            "-e",
+            "trace=%file,%process",
+            "-o",
+            "/var/tmp/continuity-step5-execution-kd40hxol/owner.trace",
+            "--",
+            "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+            "-m",
+            "hermes_cli.main",
+            "profile",
+            "run",
+            "step5-execution",
+            "--",
+            "/runtime/venv/bin/python",
+            "-c",
+            "import sys;sys.path.insert(0,'/work');from phase1.step5_execution import actor;actor()"
+          ],
+          "code": 0
+        }
+      }
+    },
+    {
+      "artifact": "phase1/evidence/step5-pidns-repair-execution.json",
+      "native_cli_results": {
+        "create": {
+          "argv": [
+            "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+            "-m",
+            "hermes_cli.main",
+            "profile",
+            "create",
+            "step5-execution",
+            "--no-alias",
+            "--no-skills",
+            "--confined-root",
+            "/var/tmp/continuity-step5-execution-td1tiyb2/work"
+          ],
+          "code": 0
+        },
+        "run": {
+          "argv": [
+            "/usr/bin/strace",
+            "-f",
+            "--decode-pids=pidns",
+            "-s",
+            "4096",
+            "-e",
+            "trace=%file,%process",
+            "-o",
+            "/var/tmp/continuity-step5-execution-td1tiyb2/owner.trace",
+            "--",
+            "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+            "-m",
+            "hermes_cli.main",
+            "profile",
+            "run",
+            "step5-execution",
+            "--",
+            "/runtime/venv/bin/python",
+            "-c",
+            "import sys;sys.path.insert(0,'/work');from phase1.step5_execution import actor;actor()"
+          ],
+          "code": 0
+        }
+      }
+    },
+    {
+      "artifact": "phase1/evidence/step5-system-repair-execution.json",
+      "native_cli_results": {
+        "create": {
+          "argv": [
+            "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+            "-m",
+            "hermes_cli.main",
+            "profile",
+            "create",
+            "step5-execution",
+            "--no-alias",
+            "--no-skills",
+            "--confined-root",
+            "/var/tmp/continuity-step5-execution-uambhkq_/work"
+          ],
+          "code": 0
+        },
+        "run": {
+          "argv": [
+            "/usr/bin/strace",
+            "-f",
+            "--decode-pids=pidns",
+            "-s",
+            "4096",
+            "-e",
+            "trace=%file,%process",
+            "-o",
+            "/var/tmp/continuity-step5-execution-uambhkq_/owner.trace",
+            "--",
+            "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+            "-m",
+            "hermes_cli.main",
+            "profile",
+            "run",
+            "step5-execution",
+            "--",
+            "/runtime/venv/bin/python",
+            "-c",
+            "import sys;sys.path.insert(0,'/work');from phase1.step5_execution import actor;actor()"
+          ],
+          "code": 0
+        }
+      }
+    },
+    {
+      "artifact": "phase1/evidence/step5-capability-repair-execution.json",
+      "native_cli_results": {
+        "create": {
+          "argv": [
+            "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+            "-m",
+            "hermes_cli.main",
+            "profile",
+            "create",
+            "step5-execution",
+            "--no-alias",
+            "--no-skills",
+            "--confined-root",
+            "/var/tmp/continuity-step5-execution-8tfe5722/work"
+          ],
+          "code": 0
+        },
+        "run": {
+          "argv": [
+            "/usr/bin/strace",
+            "-f",
+            "--decode-pids=pidns",
+            "-s",
+            "4096",
+            "-e",
+            "trace=%file,%process",
+            "-o",
+            "/var/tmp/continuity-step5-execution-8tfe5722/owner.trace",
+            "--",
+            "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+            "-m",
+            "hermes_cli.main",
+            "profile",
+            "run",
+            "step5-execution",
+            "--",
+            "/runtime/venv/bin/python",
+            "-c",
+            "import sys;sys.path.insert(0,'/work');from phase1.step5_execution import actor;actor()"
+          ],
+          "code": 0
+        }
+      }
+    },
+    {
+      "artifact": "phase1/evidence/step5-klibc-cpio-repair-execution.json",
+      "native_cli_results": {
+        "create": {
+          "argv": [
+            "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+            "-m",
+            "hermes_cli.main",
+            "profile",
+            "create",
+            "step5-execution",
+            "--no-alias",
+            "--no-skills",
+            "--confined-root",
+            "/var/tmp/continuity-step5-execution-o6kxvf5s/work"
+          ],
+          "code": 0
+        },
+        "run": {
+          "argv": [
+            "/usr/bin/strace",
+            "-f",
+            "--decode-pids=pidns",
+            "-s",
+            "4096",
+            "-e",
+            "trace=%file,%process",
+            "-o",
+            "/var/tmp/continuity-step5-execution-o6kxvf5s/owner.trace",
+            "--",
+            "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+            "-m",
+            "hermes_cli.main",
+            "profile",
+            "run",
+            "step5-execution",
+            "--",
+            "/runtime/venv/bin/python",
+            "-c",
+            "import sys;sys.path.insert(0,'/work');from phase1.step5_execution import actor;actor()"
+          ],
+          "code": 0
+        }
+      }
+    }
+  ],
+  "latest_outer_commands_observed": [
+    {
+      "command": ".venv/bin/python -m phase1.step5_execution --cases-json phase1/evidence/step5-system-repair-cases.json --trace --output phase1/evidence/step5-system-repair-execution.json",
+      "exit": 1
+    },
+    {
+      "command": ".venv/bin/python -m phase1.step5_trace --receipt phase1/evidence/step5-system-repair-execution.json --output phase1/evidence/step5-system-repair-qualified-02.json",
+      "exit": 1
+    },
+    {
+      "command": ".venv/bin/python -m phase1.step5_execution --cases-json phase1/evidence/step5-capability-repair-cases.json --trace --output phase1/evidence/step5-capability-repair-execution.json",
+      "exit": 1
+    },
+    {
+      "command": ".venv/bin/python -m phase1.step5_trace --receipt phase1/evidence/step5-capability-repair-execution.json --output phase1/evidence/step5-capability-repair-qualified.json",
+      "exit": 0
+    },
+    {
+      "command": ".venv/bin/python -m phase1.step5_execution --cases-json phase1/evidence/step5-klibc-cpio-repair-cases.json --trace --output phase1/evidence/step5-klibc-cpio-repair-execution.json",
+      "exit": 1
+    },
+    {
+      "command": ".venv/bin/python -m phase1.step5_trace --receipt phase1/evidence/step5-klibc-cpio-repair-execution.json --output phase1/evidence/step5-klibc-cpio-repair-qualified.json",
+      "exit": 0
+    },
+    {
+      "command": ".venv/bin/python -m phase1.step5_reconcile --prefix phase1/evidence/step5-reconciled-02",
+      "exit": 2
+    },
+    {
+      "command": ".venv/bin/python -m phase1.step5_reconcile --prefix phase1/evidence/step5-reconciled-03",
+      "exit": 2
+    }
+  ],
+  "focused_tests": {
+    "argv": [
+      ".venv/bin/python",
+      "-m",
+      "pytest",
+      "tests/test_step5_execution.py",
+      "tests/test_step5_trace.py",
+      "tests/test_runtime_directory_aliases.py",
+      "tests/test_profile_confinement.py::test_runtime_cache_ignores_git_checkpoint_but_tracks_runtime_source",
+      "-q"
+    ],
+    "code": 0,
+    "stdout": "...................                                                      [100%]\n19 passed in 8.44s\n",
+    "stderr": "",
+    "source_sha256": {
+      "hermes_cli/confinement.py": "d4372c0880815d7c319750af7ab03eff3d89bb3bd1cc4db5f78eb0721277d919",
+      "phase1/refresh_shared_view.py": "b8939fde99c5a867536130f149b3d5ba93721d7ae568cf77a3a86f319b52f2e1",
+      "phase1/step5_execution.py": "96421dc81bdbc42dce19fab80f66bd603c23eeaea92b60bffb28c885cebd5d8b",
+      "phase1/step5_language.py": "65b0f38aa82ec741e743add375f574b312a5b204e44782078796c07fdceb6f2a",
+      "phase1/step5_named.py": "0a81fcc0d3abb17786ec5e1c3aa1163ecf5d658da6a2ea4a601c0af22a087690",
+      "phase1/step5_reconcile.py": "3589eea370086ad4bc088f2d42d19a0c47926cef1e73bbd5b217869aa90b88d2",
+      "phase1/step5_system.py": "af7c83c7f0d6bf4c9f2502c9ec5d820c8c810615721f6ebf46fc9324b5c29d94",
+      "phase1/step5_trace.py": "9b053279432a37386e4e86c2c7f24810b64669ce5a4d562be8286ca96bfc328b",
+      "tests/test_runtime_directory_aliases.py": "5260e62f1e9366477802e429f2e0244b6a7823ca5f688a2831aaa630b2a52417",
+      "tests/test_step5_execution.py": "3793ced708eb2a4df4fe36f0d3e619ac3079c4111880c489748f3625956695f7",
+      "tests/test_step5_trace.py": "33d8529ab23ef1d189a47bf6761bafd317061e1a08e979a8ad17e4049047ea9b"
+    }
+  },
+  "exit_note": "Raw execution exit1 keeps unqualified results; trace qualification never rewrites raw evidence; reconciliation exit2 is INCOMPLETE."
+}

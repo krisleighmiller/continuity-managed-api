@@ -1,0 +1,12 @@
+{
+  "row": "1.21",
+  "card_id": "t_b5fdb997",
+  "dependency_id": "t_95dcb86a",
+  "task": "Phase 1 1.21: Route native patches through confinement.",
+  "status": "F",
+  "code_map": "Existing ToolRegistry.dispatch -> _handle_patch -> patch_tool -> cached ShellFileOperations.patch_replace/patch_v4a -> native POSIX atomic_write or LocalEnvironment shell descendants, all inside existing run_bound/Bubblewrap namespace. Production route/source-map inputs unchanged; no replacement patch engine or unrestricted route introduced. Executable qualification: phase1/task121_native_probe.py, tests/test_confined_patch_routes.py, phase1/task121_checks.py.",
+  "test": "85 native tests (42 actual registered patch cases per native/shell IO branch plus global witness check), 70 existing patch regressions, 155 unique passing tests; zero failures/errors/skips. Actual inside positives; outside absolute/relative and symlink/source/destination/add/delete refusals; task/process cwd; V4A validation no-mutation and accurate real apply-failure partial reporting; inside symlinks; malformed/ambiguous/multifile/alias, permission/recovery, BOM/CRLF/Unicode/long-tail and cleanup edges. Independent written human suite: 85/85 pass, 118 target witnesses read back, PASS_BOUNDED_NATIVE_PATCH_REVIEW, no blocking findings. One prepared runtime reused, task fixtures/copy removed, no active task processes/new bytecode. Evidence: phase1/TASK-1.21-RECEIPT.md; phase1/evidence/task-1.21-{manager-results,independent-review,completion,cleanup}.json. No multi-file rollback guarantee or whole-phase acceptance claimed.",
+  "canonical_vault_map_modified": false,
+  "reason": "Exact completed row replacement retained inside checkout to honor checkout-only scope. No external board/Vault write implied.",
+  "other_task_states_changed": false
+}

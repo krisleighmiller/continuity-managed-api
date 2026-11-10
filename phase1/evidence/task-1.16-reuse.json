@@ -1,0 +1,21 @@
+{
+  "task": "1.16",
+  "inspected_native": [
+    "hermes_cli/confinement.py::_runtime_key/_runtime_view/run_bound/guard_home",
+    "hermes_constants.py::get_hermes_home/get_process_hermes_home",
+    "tools/terminal_tool.py::_resolve_container_task_id/_qualify_task_key/_routed_home_task_key",
+    "tools/file_tools.py::_get_file_ops",
+    "phase1/task109_prepare.py",
+    "phase1/task121_checks.py",
+    "tests/test_profile_confinement.py::test_runtime_view_is_shared_across_relaunches/test_runtime_cache_ignores_git_checkpoint_but_tracks_runtime_source"
+  ],
+  "public_sources": [
+    "https://github.com/NousResearch/hermes-agent/blob/88b9d35e/tools/terminal_tool.py",
+    "https://raw.githubusercontent.com/NousResearch/hermes-agent/88b9d35ee05bc35783e68456a9c0f40ab151c6a9/tools/terminal_tool_lifecycle.py"
+  ],
+  "reuse": "Existing shared immutable public runtime recipe, profile/root receipt and guard, existing cache/home scoping, existing task-local preparation and pytest runner. No production implementation rewritten.",
+  "gap": "Original tests do not execute two different bound identities against the same native public view. Add actual two-profile launch/interleaving/concurrency, warm backend identity refusal, separate mutable state, relaunch persistence, public immutability and peer/owner witnesses.",
+  "adaptation": "Task-local real actor/controller and bounded fixture-only preparation. All mutable fixture output inside checkout, one staged view reused.",
+  "original_cache_unit_tests": "Accepted prior results retained: unchanged production/cache implementation. Original tests hardcode /var/tmp and miniature cache materialization; not rerun outside checkout or as new full runtimes.",
+  "board_lookup": "Hosted Kanban tools unavailable; default local ~/.hermes/kanban.db contains neither exact task/dependency ID. Canonical supplied row provides identity/scope. No board state inferred or modified."
+}

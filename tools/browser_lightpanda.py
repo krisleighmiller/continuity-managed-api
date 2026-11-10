@@ -121,13 +121,16 @@ def _binary_supports_http_cache(binary: str) -> bool:
     versions, and the lru_cache keeps it once per binary per process.
     """
     try:
-        proc = subprocess.run(
-            [binary, "help"],
-            capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=3.0,
-            stdin=subprocess.DEVNULL,
-            check=False,
-        )
-        return _HTTP_CACHE_FLAG in ((proc.stdout or "") + (proc.stderr or ""))
+        for help_args in (("help",), ("help", "serve")):
+            proc = subprocess.run(
+                [binary, *help_args],
+                capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=3.0,
+                stdin=subprocess.DEVNULL,
+                check=False,
+            )
+            if proc.returncode == 0 and _HTTP_CACHE_FLAG in ((proc.stdout or "") + (proc.stderr or "")):
+                return True
+        return False
     except Exception as e:
         logger.debug("lightpanda http-cache probe failed (%s); assuming no", e)
         return False

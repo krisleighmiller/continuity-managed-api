@@ -1,0 +1,16 @@
+$ .venv/bin/python -m pytest -q --basetemp=/home/kris/Development/continuity-vm-phase1/.task109/green-native-identity/pytest -p no:cacheprovider tests/test_admission_native.py -k replacement_before_exec or real_admitted_profile --tb=short
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+________ test_real_admitted_profile_refuses_foreign_selectors_and_store ________
+tests/test_admission_native.py:177: in test_real_admitted_profile_refuses_foreign_selectors_and_store
+    assert p.returncode==0 and 'FOREIGN-IDENTITY-REFUSED-109' in p.stdout,p.stdout+p.stderr
+E   AssertionError: FOREIGN-IDENTITY-REFUSED-109
+E     
+E   assert (0 == 0 and 'FOREIGN-IDENTITY-REFUSED-109' in '')
+E    +  where 0 = CompletedProcess(args=['/home/kris/Development/continuity-vm-phase1/.venv/bin/python', '-c', 'from hermes_cli import c..._module(\'hermes_cli.main\',run_name=\'__main__\')'], returncode=0, stdout='', stderr='FOREIGN-IDENTITY-REFUSED-109\n').returncode
+E    +  and   '' = CompletedProcess(args=['/home/kris/Development/continuity-vm-phase1/.venv/bin/python', '-c', 'from hermes_cli import c..._module(\'hermes_cli.main\',run_name=\'__main__\')'], returncode=0, stdout='', stderr='FOREIGN-IDENTITY-REFUSED-109\n').stdout
+=========================== short test summary info ============================
+FAILED tests/test_admission_native.py::test_real_admitted_profile_refuses_foreign_selectors_and_store
+1 failed, 1 passed, 15 deselected in 71.58s (0:01:11)
+
+exit=1

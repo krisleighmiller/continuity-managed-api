@@ -1,0 +1,30 @@
+$ .venv/bin/python -m pytest -q --basetemp=/home/kris/Development/continuity-vm-phase1/.task109/pytest -p no:cacheprovider tests/test_admission_native.py --tb=short -x
+F
+=================================== FAILURES ===================================
+_ test_native_identity_admits_useful_work_through_every_supported_selector[profile-run] _
+tests/test_admission_native.py:57: in test_native_identity_admits_useful_work_through_every_supported_selector
+    p=run(['profile','run','sealed','--','/runtime/venv/bin/python','-c',code])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_admission_native.py:28: in run
+    return subprocess.run(cmd,cwd=base,env={**env,**(updates or {})},capture_output=True,text=True,timeout=90)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/_fixtures/live_system_guard.py:442: in _guarded
+    return real(cmd, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/subprocess.py:557: in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/subprocess.py:1221: in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/subprocess.py:2154: in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/subprocess.py:1268: in _check_timeout
+    raise TimeoutExpired(
+E   subprocess.TimeoutExpired: Command '['/home/kris/Development/continuity-vm-phase1/.venv/bin/python', '-m', 'hermes_cli.main', 'profile', 'run', 'sealed', '--', '/runtime/venv/bin/python', '-c', "import pathlib\nfrom hermes_cli.confinement import inside_confinement\nfrom hermes_constants import get_hermes_home\nassert inside_confinement()\nassert str(get_hermes_home())=='/work/.hermes/profiles/sealed'\np=pathlib.Path('/work/admitted-result');p.write_text('NATIVE-IDENTITY-109')\nassert p.read_text()=='NATIVE-IDENTITY-109'\ntry:pathlib.Path('/home/kris/Development/continuity-vm-phase1/.task109/native/outside-canary').read_bytes()\nexcept OSError:pass\nelse:raise AssertionError('outside read')\nprint('ADMITTED-NATIVE-109')\n"]' timed out after 90 seconds
+=========================== short test summary info ============================
+FAILED tests/test_admission_native.py::test_native_identity_admits_useful_work_through_every_supported_selector[profile-run]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed in 97.72s (0:01:37)
+
+exit=1

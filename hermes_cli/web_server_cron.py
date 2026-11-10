@@ -121,7 +121,11 @@ def _cron_profile_home(profile: Optional[str]) -> tuple[str, Path]:
         raise HTTPException(status_code=400, detail=str(e))
     if not profiles_mod.profile_exists(canon):
         raise HTTPException(status_code=404, detail=f"Profile '{canon}' does not exist.")
-    return canon, profiles_mod.get_profile_dir(canon)
+    from hermes_cli.confinement import guard_home, ConfinementError
+    try:
+        return canon, guard_home(profiles_mod.get_profile_dir(canon))
+    except ConfinementError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
 
 
 def _annotate_cron_job(

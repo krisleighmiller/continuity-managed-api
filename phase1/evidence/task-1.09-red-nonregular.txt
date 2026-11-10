@@ -1,0 +1,52 @@
+$ .venv/bin/python -m pytest -q --basetemp=/home/kris/Development/continuity-vm-phase1/.task109/pytest -p no:cacheprovider tests/test_admission_identity.py -k nonregular --tb=short
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_ test_nonregular_admission_metadata_is_refused_before_content_read[.confined-profile-symlink] _
+tests/test_admission_identity.py:171: in test_nonregular_admission_metadata_is_refused_before_content_read
+    with c.open_binding(home):pytest.fail('nonregular metadata admitted')
+         ^^^^^^^^^^^^^^^^^^^^
+/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+hermes_cli/confinement.py:239: in open_binding
+    record = json.loads((home / RECORD).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_admission_identity.py:167: in no_read
+    if p==home/c.RECORD:pytest.fail('nonregular admission metadata content read attempted')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: nonregular admission metadata content read attempted
+_ test_nonregular_admission_metadata_is_refused_before_content_read[confinement.json-symlink] _
+tests/test_admission_identity.py:171: in test_nonregular_admission_metadata_is_refused_before_content_read
+    with c.open_binding(home):pytest.fail('nonregular metadata admitted')
+         ^^^^^^^^^^^^^^^^^^^^
+/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+hermes_cli/confinement.py:239: in open_binding
+    record = json.loads((home / RECORD).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_admission_identity.py:167: in no_read
+    if p==home/c.RECORD:pytest.fail('nonregular admission metadata content read attempted')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: nonregular admission metadata content read attempted
+_ test_nonregular_admission_metadata_is_refused_before_content_read[confinement.json-fifo] _
+tests/test_admission_identity.py:171: in test_nonregular_admission_metadata_is_refused_before_content_read
+    with c.open_binding(home):pytest.fail('nonregular metadata admitted')
+         ^^^^^^^^^^^^^^^^^^^^
+/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+hermes_cli/confinement.py:239: in open_binding
+    record = json.loads((home / RECORD).read_text())
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_admission_identity.py:167: in no_read
+    if p==home/c.RECORD:pytest.fail('nonregular admission metadata content read attempted')
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: nonregular admission metadata content read attempted
+=========================== short test summary info ============================
+FAILED tests/test_admission_identity.py::test_nonregular_admission_metadata_is_refused_before_content_read[.confined-profile-symlink]
+FAILED tests/test_admission_identity.py::test_nonregular_admission_metadata_is_refused_before_content_read[confinement.json-symlink]
+FAILED tests/test_admission_identity.py::test_nonregular_admission_metadata_is_refused_before_content_read[confinement.json-fifo]
+3 failed, 43 deselected in 7.01s
+
+exit=1

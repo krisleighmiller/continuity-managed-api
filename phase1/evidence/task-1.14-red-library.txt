@@ -1,0 +1,26 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+____ test_unavailable_seccomp_api_is_a_confinement_refusal[missing-library] ____
+tests/test_enforcement_failure.py:22: in test_unavailable_seccomp_api_is_a_confinement_refusal
+    c._seccomp_fd()
+hermes_cli/confinement.py:314: in _seccomp_fd
+    lib = ctypes.CDLL('libseccomp.so.2', use_errno=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_enforcement_failure.py:18: in broken
+    if fault=='missing-library':raise OSError(errno.ENOENT,'libseccomp.so.2 absent')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   FileNotFoundError: [Errno 2] libseccomp.so.2 absent
+_ test_unavailable_seccomp_api_is_a_confinement_refusal[missing-export-symbol] _
+tests/test_enforcement_failure.py:22: in test_unavailable_seccomp_api_is_a_confinement_refusal
+    c._seccomp_fd()
+hermes_cli/confinement.py:324: in _seccomp_fd
+    lib.seccomp_export_bpf.argtypes = [ctypes.c_void_p, ctypes.c_int]
+    ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_enforcement_failure.py:15: in __getattr__
+    if name=='seccomp_export_bpf':raise AttributeError('required export symbol absent')
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: required export symbol absent
+=========================== short test summary info ============================
+FAILED tests/test_enforcement_failure.py::test_unavailable_seccomp_api_is_a_confinement_refusal[missing-library]
+FAILED tests/test_enforcement_failure.py::test_unavailable_seccomp_api_is_a_confinement_refusal[missing-export-symbol]
+2 failed in 6.19s

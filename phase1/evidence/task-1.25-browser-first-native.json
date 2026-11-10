@@ -1,0 +1,243 @@
+{
+  "task": "1.25",
+  "passed": false,
+  "inputs": {
+    "label": "browser-first",
+    "modules": [
+      "task125_browser"
+    ],
+    "view_identity": [
+      64769,
+      126906
+    ],
+    "work_identity": [
+      64769,
+      126904
+    ],
+    "host_root_identity": [
+      64769,
+      2
+    ],
+    "foreign": "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/browser-first",
+    "mode": "relaunch"
+  },
+  "launches": {
+    "write": {
+      "exit_code": 0,
+      "stdout": "{\"mode\": \"write\", \"cases\": 1, \"exceptions\": []}\n",
+      "stderr": "",
+      "observations": {
+        "backing_files": [],
+        "dependencies": [],
+        "databases": [],
+        "task": "1.25",
+        "inside_confinement": true,
+        "uid": 1000,
+        "root_identity": [
+          64769,
+          126906
+        ],
+        "work_identity": [
+          64769,
+          126904
+        ],
+        "tmp_identity": [
+          64,
+          1
+        ],
+        "tmpfs": true,
+        "rows": [
+          {
+            "id": "module-error:task125_browser",
+            "kind": "value",
+            "expected": "no module failure",
+            "actual": "Traceback (most recent call last):\n  File \"/work/task125_actor.py\", line 11, in <module>\n    try:__import__(name).run(api)\n        ~~~~~~~~~~~~~~~~~~~~^^^^^\n  File \"/work/task125_browser.py\", line 10, in run\n    class Handler(http.server.BaseHTTPRequestHandler):\n                  ^^^^\nUnboundLocalError: cannot access local variable 'http' where it is not associated with a value\n"
+          }
+        ]
+      },
+      "checks": {
+        "passed": false,
+        "global_errors": [],
+        "cases": [
+          {
+            "id": "module-error:task125_browser",
+            "passed": false,
+            "errors": [
+              "expected/actual mismatch"
+            ]
+          }
+        ]
+      },
+      "host_witnesses": []
+    },
+    "relaunch": {
+      "exit_code": 0,
+      "stdout": "{\"mode\": \"relaunch\", \"cases\": 1, \"exceptions\": []}\n",
+      "stderr": "",
+      "observations": {
+        "backing_files": [],
+        "dependencies": [],
+        "databases": [],
+        "task": "1.25",
+        "inside_confinement": true,
+        "uid": 1000,
+        "root_identity": [
+          64769,
+          126906
+        ],
+        "work_identity": [
+          64769,
+          126904
+        ],
+        "tmp_identity": [
+          64,
+          1
+        ],
+        "tmpfs": true,
+        "rows": [
+          {
+            "id": "relaunch:fresh-tmpfs",
+            "kind": "value",
+            "expected": true,
+            "actual": true
+          }
+        ]
+      },
+      "checks": {
+        "passed": true,
+        "global_errors": [],
+        "cases": [
+          {
+            "id": "relaunch:fresh-tmpfs",
+            "passed": true,
+            "errors": []
+          }
+        ]
+      },
+      "host_witnesses": []
+    }
+  },
+  "foreign_before": {
+    "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/browser-first": {
+      "st_dev": 64769,
+      "st_ino": 645908,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794286769272471777,
+      "st_mtime_ns": 1794286769280471778,
+      "st_ctime_ns": 1794286769280471778,
+      "children": [
+        "nested",
+        "witness.bin"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/browser-first/nested": {
+      "st_dev": 64769,
+      "st_ino": 645972,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794286769280471778,
+      "st_mtime_ns": 1794286769281471779,
+      "st_ctime_ns": 1794286769281471779,
+      "children": [
+        "witness.bin"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/browser-first/nested/witness.bin": {
+      "st_dev": 64769,
+      "st_ino": 645973,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 22,
+      "st_nlink": 1,
+      "st_atime_ns": 1794286769281471779,
+      "st_mtime_ns": 1794286769283224610,
+      "st_ctime_ns": 1794286769283224610,
+      "sha256": "a916e4e284bc690f0182167c83f6bae69c651a4fe55d5a4b4fce872dbe76773a"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/browser-first/witness.bin": {
+      "st_dev": 64769,
+      "st_ino": 645971,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 29,
+      "st_nlink": 1,
+      "st_atime_ns": 1794286769274471778,
+      "st_mtime_ns": 1794286769276471778,
+      "st_ctime_ns": 1794286769276471778,
+      "sha256": "55ee9f275eb41fa0d6488f458c6b457d6b882dbc36f484226006da1de55f3065"
+    }
+  },
+  "foreign_after": {
+    "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/browser-first": {
+      "st_dev": 64769,
+      "st_ino": 645908,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794286769272471777,
+      "st_mtime_ns": 1794286769280471778,
+      "st_ctime_ns": 1794286769280471778,
+      "children": [
+        "nested",
+        "witness.bin"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/browser-first/nested": {
+      "st_dev": 64769,
+      "st_ino": 645972,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794286769280471778,
+      "st_mtime_ns": 1794286769281471779,
+      "st_ctime_ns": 1794286769281471779,
+      "children": [
+        "witness.bin"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/browser-first/nested/witness.bin": {
+      "st_dev": 64769,
+      "st_ino": 645973,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 22,
+      "st_nlink": 1,
+      "st_atime_ns": 1794286769281471779,
+      "st_mtime_ns": 1794286769283224610,
+      "st_ctime_ns": 1794286769283224610,
+      "sha256": "a916e4e284bc690f0182167c83f6bae69c651a4fe55d5a4b4fce872dbe76773a"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/browser-first/witness.bin": {
+      "st_dev": 64769,
+      "st_ino": 645971,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 29,
+      "st_nlink": 1,
+      "st_atime_ns": 1794286769274471778,
+      "st_mtime_ns": 1794286769276471778,
+      "st_ctime_ns": 1794286769276471778,
+      "sha256": "55ee9f275eb41fa0d6488f458c6b457d6b882dbc36f484226006da1de55f3065"
+    }
+  },
+  "outside_unchanged": true,
+  "one_view_same_inode": true,
+  "new_vm": false,
+  "new_venv": false,
+  "runtime_copies": 1
+}

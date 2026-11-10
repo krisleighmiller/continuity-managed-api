@@ -1,0 +1,27 @@
+{
+  "task": "1.09",
+  "pre_task_main_source": "git show HEAD:hermes_cli/main.py (main.py was clean at task start)",
+  "pre_task_main_sha256": "417f95200989773fcab5ffbc2432fc8fcf4b8b904fe3a8c7c5797a4435df555d",
+  "compared_tests": [
+    {
+      "node": "tests/hermes_cli/test_bundled_desktop_launch.py::TestCmdGuiOnABundle::test_launches_the_bundle_and_builds_nothing",
+      "current_fresh_process": "PASS",
+      "pre_task_main_fresh_process": "PASS"
+    },
+    {
+      "node": "tests/hermes_cli/test_bundled_desktop_launch.py::TestCmdGuiOnABundle::test_a_non_setuid_helper_beside_a_working_userns_sandbox_is_bypassed",
+      "current_fresh_process": "PASS",
+      "pre_task_main_fresh_process": "PASS"
+    },
+    {
+      "node": "tests/hermes_cli/test_bundled_desktop_launch.py::TestCmdGuiOnABundle::test_a_checkout_still_takes_the_build_ladder",
+      "current_fresh_process": "FAIL",
+      "pre_task_main_fresh_process": "FAIL",
+      "assertion": "any(\"npm\" in \" \".join(cmd) for cmd in builds) does not recognize existing supervisor-wrapped argv"
+    }
+  ],
+  "current_raw_log": "phase1/evidence/task-1.09-bundled-current.txt",
+  "pre_task_result": "1 failed, 2 passed in 18.70s; tool execute_code execution_count 72, remote(BASECODE)",
+  "ordering_issue": "test_gateway_multiplex_served_record.py::test_the_multiplexer_restart_names_the_root_even_under_a_sticky_active_profile leaves main._explicit_cli_profile=default; bundled launch tests pass independently on current and pre-task main.",
+  "policy": "No unrelated GUI implementation/test repair performed; not an admission regression."
+}

@@ -304,7 +304,8 @@ def _launch_home() -> Path:
     another profile (#102526). Resolving here rather than at import time lets a harness that
     redirects ``HERMES_HOME`` after import be honoured (#112692)."""
     home = _hermes_home if _hermes_home != _HERMES_HOME_AT_IMPORT else get_process_hermes_home()
-    return Path(home)
+    from hermes_cli.confinement import guard_home
+    return guard_home(Path(home))
 
 
 def _launch_state_db_path() -> Path:
@@ -314,6 +315,8 @@ def _launch_state_db_path() -> Path:
 
 def _get_db():
     global _db, _db_error
+    # Revalidate even a warm launch handle, before the best-effort DB fallback.
+    _launch_home()
     if _db is None:
         from hermes_state_registry import acquire
         try:
@@ -353,7 +356,8 @@ def _open_profile_session_db(profile_home):
     launch ``state.db`` would bleed rows into the wrong profile's store exactly when the profile store is
     briefly unopenable (locked, mid-restore); callers let the error abort the build (→ ``agent_error``)."""
     from hermes_state_registry import acquire
-    db_path = Path(profile_home) / "state.db"
+    from hermes_cli.confinement import guard_home
+    db_path = guard_home(Path(profile_home)) / "state.db"
     try:
         return acquire(db_path)
     except Exception as exc:
@@ -464,6 +468,11 @@ def _profile_home(profile: str | None) -> Path | None:
         home = None
     if home is None or not home.is_dir():
         raise ProfileUnavailableError(f"Profile '{name}' does not exist.")
+    from hermes_cli.confinement import guard_home, ConfinementError
+    try:
+        guard_home(home)
+    except ConfinementError as exc:
+        raise ProfileUnavailableError(str(exc)) from exc
     if home.resolve() == Path(_hermes_home).resolve():
         return None  # already the launch profile (no override needed)
     if home not in _served_profile_homes:

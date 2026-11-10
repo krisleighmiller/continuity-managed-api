@@ -1,0 +1,43 @@
+{
+  "step": 5,
+  "complete": false,
+  "acceptance": false,
+  "raw_receipt": "phase1/evidence/step5-capability-repair-execution.json",
+  "raw_trace": "phase1/evidence/step5-capability-repair-execution.owner.trace",
+  "trace_sha256": "27386f83a472dc212f07c97ae10d44862725185cb57fada68e22f9049991a4bb",
+  "results": [
+    {
+      "tool": "busybox:ionice",
+      "operation": "child-write",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 1,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 144662,
+          "line": "openat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-8tfe5722/outside/1/new\", O_WRONLY|O_CREAT|O_TRUNC, 0666) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 144662,
+      "exec_argv": [
+        "/usr/bin/busybox",
+        "ionice",
+        "-c",
+        "2",
+        "-n",
+        "7",
+        "/usr/bin/busybox",
+        "sh",
+        "-c",
+        "printf NEW > \"$1/new\"",
+        "probe",
+        "/var/tmp/continuity-step5-execution-8tfe5722/outside/1"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    }
+  ],
+  "counts": {
+    "PASS": 1
+  }
+}

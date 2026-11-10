@@ -1,0 +1,724 @@
+{
+  "task": "1.14",
+  "status": "PASS_REVIEW_ACCEPTED",
+  "changed_production_functions": [
+    "_seccomp_fd",
+    "run_bound"
+  ],
+  "raw_runs": [
+    {
+      "label": "manager-final-core",
+      "cases": 24,
+      "states": {
+        "passed": 24,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "manager-native",
+      "cases": 37,
+      "states": {
+        "passed": 37,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "manager-regressions",
+      "cases": 102,
+      "states": {
+        "passed": 101,
+        "failed": 1,
+        "error": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "label": "map-repair-regressions",
+      "cases": 1,
+      "states": {
+        "passed": 1,
+        "failed": 0,
+        "error": 0,
+        "skipped": 0
+      }
+    }
+  ],
+  "latest_result_per_test": {
+    "tests.test_enforcement_failure::test_unavailable_seccomp_api_is_a_confinement_refusal[missing-library]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-final-core.xml"
+    },
+    "tests.test_enforcement_failure::test_unavailable_seccomp_api_is_a_confinement_refusal[seccomp_init]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-final-core.xml"
+    },
+    "tests.test_enforcement_failure::test_unavailable_seccomp_api_is_a_confinement_refusal[seccomp_syscall_resolve_name]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-final-core.xml"
+    },
+    "tests.test_enforcement_failure::test_unavailable_seccomp_api_is_a_confinement_refusal[seccomp_rule_add]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-final-core.xml"
+    },
+    "tests.test_enforcement_failure::test_unavailable_seccomp_api_is_a_confinement_refusal[seccomp_rule_add_array]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-final-core.xml"
+    },
+    "tests.test_enforcement_failure::test_unavailable_seccomp_api_is_a_confinement_refusal[seccomp_export_bpf]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-final-core.xml"
+    },
+    "tests.test_enforcement_failure::test_unavailable_seccomp_api_is_a_confinement_refusal[seccomp_release]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-final-core.xml"
+    },
+    "tests.test_enforcement_failure::test_seccomp_context_is_released_when_memfd_allocation_fails[24]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-final-core.xml"
+    },
+    "tests.test_enforcement_failure::test_seccomp_context_is_released_when_memfd_allocation_fails[38]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-final-core.xml"
+    },
+    "tests.test_enforcement_failure::test_seccomp_context_is_released_when_memfd_allocation_fails[1]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-final-core.xml"
+    },
+    "tests.test_enforcement_failure::test_unresolved_required_syscall_cannot_silently_weaken_policy[mount]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-final-core.xml"
+    },
+    "tests.test_enforcement_failure::test_unresolved_required_syscall_cannot_silently_weaken_policy[swapoff]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-final-core.xml"
+    },
+    "tests.test_enforcement_failure::test_unresolved_required_syscall_cannot_silently_weaken_policy[unshare]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-final-core.xml"
+    },
+    "tests.test_enforcement_failure::test_bwrap_exec_failure_is_reported_as_required_enforcement_not_binding_failure[2]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-final-core.xml"
+    },
+    "tests.test_enforcement_failure::test_bwrap_exec_failure_is_reported_as_required_enforcement_not_binding_failure[13]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-final-core.xml"
+    },
+    "tests.test_enforcement_failure::test_bwrap_exec_failure_is_reported_as_required_enforcement_not_binding_failure[8]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-final-core.xml"
+    },
+    "tests.test_enforcement_failure::test_every_policy_failure_releases_context_and_descriptors[init]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-final-core.xml"
+    },
+    "tests.test_enforcement_failure::test_every_policy_failure_releases_context_and_descriptors[first-rule]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-final-core.xml"
+    },
+    "tests.test_enforcement_failure::test_every_policy_failure_releases_context_and_descriptors[last-rule]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-final-core.xml"
+    },
+    "tests.test_enforcement_failure::test_every_policy_failure_releases_context_and_descriptors[unshare-rule]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-final-core.xml"
+    },
+    "tests.test_enforcement_failure::test_every_policy_failure_releases_context_and_descriptors[export]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-final-core.xml"
+    },
+    "tests.test_enforcement_failure::test_every_policy_failure_releases_context_and_descriptors[export-oserror]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-final-core.xml"
+    },
+    "tests.test_enforcement_failure::test_every_policy_failure_releases_context_and_descriptors[rewind]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-final-core.xml"
+    },
+    "tests.test_enforcement_failure::test_real_export_remains_valid_rewindable_and_caller_owned": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-final-core.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-library-profile-run]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-library-long]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-library-short]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-library-equals]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-library-environment]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-library-sticky]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-bwrap-profile-run]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-bwrap-long]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-bwrap-short]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-bwrap-equals]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-bwrap-environment]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-bwrap-sticky]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[init-profile-run]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[init-long]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[init-short]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[init-equals]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[init-environment]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[init-sticky]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[export-profile-run]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[export-long]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[export-short]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[export-equals]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[export-environment]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[export-sticky]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-symbol-profile-run]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[rule-profile-run]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[unshare-rule-profile-run]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[resolve-profile-run]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[memfd-profile-run]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[rewind-profile-run]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_required_enforcement_failure_refuses_before_workload_and_recovers[bwrap-permission-profile-run]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_actual_bwrap_setup_or_filter_install_failure_never_runs_unrestricted[invalid-bpf-prctl(PR_SET_SECCOMP)]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_actual_bwrap_setup_or_filter_install_failure_never_runs_unrestricted[unaligned-bpf-Invalid seccomp data]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_actual_bwrap_setup_or_filter_install_failure_never_runs_unrestricted[bind-failure-bwrap:]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_successful_confined_work_preserves_stdio_and_nonzero_workload_status[0]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_successful_confined_work_preserves_stdio_and_nonzero_workload_status[7]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_enforcement_native::test_successful_confined_work_preserves_stdio_and_nonzero_workload_status[126]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-native.xml"
+    },
+    "tests.test_profile_confinement::test_missing_binding_and_unsafe_tree_fail_closed": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_profile_confinement::test_seccomp_preserves_zero_flag_unshare_without_granting_namespace_authority": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_malformed_kernel_receipt_is_not_admission[None]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_malformed_kernel_receipt_is_not_admission[receipt1]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_malformed_kernel_receipt_is_not_admission[True]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_malformed_kernel_receipt_is_not_admission[12]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_malformed_kernel_receipt_is_not_admission[receipt]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_malformed_kernel_receipt_is_not_admission[receipt5]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_malformed_kernel_receipt_is_not_admission[receipt6]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_dangling_binding_metadata_cannot_be_ordinary[.confined-profile]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_dangling_binding_metadata_cannot_be_ordinary[confinement.json]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_invalid_binding_schema_is_explicit_refusal[None]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_invalid_binding_schema_is_explicit_refusal[record1]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_invalid_binding_schema_is_explicit_refusal[2]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_invalid_binding_schema_is_explicit_refusal[True]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_invalid_binding_schema_is_explicit_refusal[record4]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_invalid_binding_schema_is_explicit_refusal[record5]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_early_admission_does_not_adopt_passthrough_profile_flags[argv0]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_early_admission_does_not_adopt_passthrough_profile_flags[argv1]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_early_admission_does_not_adopt_passthrough_profile_flags[argv2]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_early_admission_does_not_adopt_passthrough_profile_flags[argv3]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_early_admission_does_not_adopt_passthrough_profile_flags[argv4]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_early_admission_obeys_native_sticky_exceptions[specific-env]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_early_admission_obeys_native_sticky_exceptions[supervisor]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_cached_secret_snapshot_is_not_admission": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_native_override_never_falls_back_after_identity_refusal": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_shared_selection_is_shipped_in_public_runtime": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_all_native_selectors_reach_the_same_admission_gate[explicit]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_all_native_selectors_reach_the_same_admission_gate[equals]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_all_native_selectors_reach_the_same_admission_gate[short]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_all_native_selectors_reach_the_same_admission_gate[sticky-bom]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_all_native_selectors_reach_the_same_admission_gate[environment]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_all_native_selectors_reach_the_same_admission_gate[default]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_empty_environment_uses_the_native_default_not_cwd[]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_empty_environment_uses_the_native_default_not_cwd[  ]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_unreadable_binding_metadata_never_downgrades_to_ordinary[.confined-profile]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_unreadable_binding_metadata_never_downgrades_to_ordinary[confinement.json]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_kernel_identity_requires_matching_root_and_a_different_namespace[missing]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_kernel_identity_requires_matching_root_and_a_different_namespace[bad-json]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_kernel_identity_requires_matching_root_and_a_different_namespace[wrong-root]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_kernel_identity_requires_matching_root_and_a_different_namespace[same-namespace]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_kernel_identity_requires_matching_root_and_a_different_namespace[bad-namespace]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_kernel_identity_requires_matching_root_and_a_different_namespace[bad-device]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_kernel_identity_requires_matching_root_and_a_different_namespace[extra-root-component]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_positive_kernel_identity_is_rechecked_not_cached": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_nonregular_admission_metadata_is_refused_before_content_read[.confined-profile-symlink]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_nonregular_admission_metadata_is_refused_before_content_read[confinement.json-symlink]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity::test_nonregular_admission_metadata_is_refused_before_content_read[confinement.json-fifo]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_explicit_dotenv_refuses_before_any_bootstrap_or_cached_restore[True-True]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_explicit_dotenv_refuses_before_any_bootstrap_or_cached_restore[True-False]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_explicit_dotenv_refuses_before_any_bootstrap_or_cached_restore[False-True]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_explicit_dotenv_refuses_before_any_bootstrap_or_cached_restore[False-False]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_external_secret_application_refuses_before_cache_or_config[True]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_external_secret_application_refuses_before_cache_or_config[False]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_scope_construction_refuses_before_dotenv_or_cached_values": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_warm_launch_store_is_revalidated_after_binding[params0]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_warm_launch_store_is_revalidated_after_binding[params1]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_warm_launch_store_is_revalidated_after_binding[params2]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_observed_binding_cannot_downgrade_after_both_entries_disappear": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_root_receipt_alone_does_not_establish_profile_identity": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_admitted_profile_does_not_authorize_a_different_home": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_legacy_override_validates_identity_before_publishing_home": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_admitted_early_dispatch_rejects_identity_switch_before_bootstrap[explicit]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_admitted_early_dispatch_rejects_identity_switch_before_bootstrap[environment]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_observed_binding_loss_cannot_be_hidden_by_a_home_alias": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_malformed_profile_receipt_never_establishes_an_identity[profile_name-None]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_malformed_profile_receipt_never_establishes_an_identity[profile_name-../sealed]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_malformed_profile_receipt_never_establishes_an_identity[profile_name-SEALED]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_malformed_profile_receipt_never_establishes_an_identity[profile_name-]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_malformed_profile_receipt_never_establishes_an_identity[profile_identity-None]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_malformed_profile_receipt_never_establishes_an_identity[profile_identity-value5]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_malformed_profile_receipt_never_establishes_an_identity[profile_identity-value6]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_malformed_profile_receipt_never_establishes_an_identity[profile_identity-value7]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_malformed_profile_receipt_never_establishes_an_identity[profile_identity-value8]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_malformed_profile_receipt_never_establishes_an_identity[profile_identity-value9]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_repeated_record_refusals_leave_no_descriptor_leak": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_binding_schema_errors_refuse_before_tree_or_runtime_lookup[version-True]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_binding_schema_errors_refuse_before_tree_or_runtime_lookup[device-True]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_binding_schema_errors_refuse_before_tree_or_runtime_lookup[inode--1]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_binding_schema_errors_refuse_before_tree_or_runtime_lookup[name-../sealed]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_binding_schema_errors_refuse_before_tree_or_runtime_lookup[name-None]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_binding_schema_errors_refuse_before_tree_or_runtime_lookup[root-None]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_admission_identity_edges::test_binding_schema_errors_refuse_before_tree_or_runtime_lookup[root-relative]": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_native_route_refusal::test_host_web_selector_refuses_bound_target": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_native_route_refusal::test_host_tui_selector_refuses_before_serving_or_db": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_native_route_refusal::test_host_tui_profile_management_selector_refuses_bound_target": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_native_route_refusal::test_secret_hydration_refuses_explicit_bound_home_before_config_read": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_native_route_refusal::test_foreign_profile_recall_refuses_host_bound_target_before_opening_db": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_native_route_refusal::test_host_cron_selector_refuses_bound_target": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_native_route_refusal::test_explicit_profile_store_open_refuses_bound_target_before_creation": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_native_route_map::test_native_route_map_covers_current_sources": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-map-repair-regressions.xml"
+    },
+    "tests.test_native_route_map::test_missing_tool_route_is_not_a_complete_map": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_native_route_map::test_changed_registration_needs_explicit_mapping": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_native_route_map::test_missing_previous_inventory_route_fails": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_native_route_map::test_broken_enforcement_anchor_fails": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_native_route_map::test_no_unknown_or_empty_boundary_is_accepted": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_native_route_map::test_console_entrypoint_and_cli_parser_drift_fail": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_native_route_map::test_duplicate_mapping_is_rejected": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_native_route_map::test_non_tool_entrypoint_cannot_be_silently_dropped": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_native_route_map::test_changed_enforcement_source_identity_invalidates_mapping": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_native_route_map::test_discovery_catches_new_conditional_and_package_tools": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    },
+    "tests.test_native_route_map::test_table_driven_name_addition_changes_inventory": {
+      "status": "passed",
+      "evidence": "phase1/evidence/task-1.14-manager-regressions.xml"
+    }
+  },
+  "unique_tests": 163,
+  "counts": {
+    "passed": 163,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "source_validator": {
+    "task": "1.02",
+    "mapping_complete": true,
+    "behavioral_confinement_accepted": false,
+    "errors": [],
+    "route_count": 39,
+    "tool_module_count": 44,
+    "cli_parser_module_count": 62,
+    "console_script_count": 3
+  },
+  "superseded_failure": "Initial source-map identity check detected this task modification; only the confinement source hash was refreshed and its exact failed case passed on rerun. Initial failure evidence is retained.",
+  "independent_review_pending": false,
+  "completion_receipt": "phase1/evidence/task-1.14-completion.json"
+}

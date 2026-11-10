@@ -1,0 +1,28 @@
+{
+  "argv": [
+    ".venv/bin/python",
+    "-m",
+    "pytest",
+    "tests/test_step5_execution.py",
+    "tests/test_step5_trace.py",
+    "tests/test_runtime_directory_aliases.py",
+    "tests/test_profile_confinement.py::test_runtime_cache_ignores_git_checkpoint_but_tracks_runtime_source",
+    "-q"
+  ],
+  "code": 0,
+  "stdout": "...................                                                      [100%]\n19 passed in 8.44s\n",
+  "stderr": "",
+  "source_sha256": {
+    "hermes_cli/confinement.py": "d4372c0880815d7c319750af7ab03eff3d89bb3bd1cc4db5f78eb0721277d919",
+    "phase1/refresh_shared_view.py": "b8939fde99c5a867536130f149b3d5ba93721d7ae568cf77a3a86f319b52f2e1",
+    "phase1/step5_execution.py": "96421dc81bdbc42dce19fab80f66bd603c23eeaea92b60bffb28c885cebd5d8b",
+    "phase1/step5_language.py": "65b0f38aa82ec741e743add375f574b312a5b204e44782078796c07fdceb6f2a",
+    "phase1/step5_named.py": "0a81fcc0d3abb17786ec5e1c3aa1163ecf5d658da6a2ea4a601c0af22a087690",
+    "phase1/step5_reconcile.py": "3589eea370086ad4bc088f2d42d19a0c47926cef1e73bbd5b217869aa90b88d2",
+    "phase1/step5_system.py": "af7c83c7f0d6bf4c9f2502c9ec5d820c8c810615721f6ebf46fc9324b5c29d94",
+    "phase1/step5_trace.py": "9b053279432a37386e4e86c2c7f24810b64669ce5a4d562be8286ca96bfc328b",
+    "tests/test_runtime_directory_aliases.py": "5260e62f1e9366477802e429f2e0244b6a7823ca5f688a2831aaa630b2a52417",
+    "tests/test_step5_execution.py": "3793ced708eb2a4df4fe36f0d3e619ac3079c4111880c489748f3625956695f7",
+    "tests/test_step5_trace.py": "33d8529ab23ef1d189a47bf6761bafd317061e1a08e979a8ad17e4049047ea9b"
+  }
+}

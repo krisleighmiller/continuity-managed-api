@@ -1,0 +1,15 @@
+$ .venv/bin/python -m pytest -q --basetemp=/home/kris/Development/continuity-vm-phase1/.task109/pytest -p no:cacheprovider tests/test_admission_native.py --tb=short -x
+E
+==================================== ERRORS ====================================
+_ ERROR at setup of test_native_identity_admits_useful_work_through_every_supported_selector[profile-run] _
+tests/test_admission_native.py:33: in native
+    assert (work/'.hermes/profiles/sealed/config.yaml').is_file()
+E   AssertionError: assert False
+E    +  where False = is_file()
+E    +    where is_file = (PosixPath('/home/kris/Development/continuity-vm-phase1/.task109/native/work') / '.hermes/profiles/sealed/config.yaml').is_file
+=========================== short test summary info ============================
+ERROR tests/test_admission_native.py::test_native_identity_admits_useful_work_through_every_supported_selector[profile-run]
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 error in 5.84s
+
+exit=1

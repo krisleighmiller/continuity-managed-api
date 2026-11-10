@@ -1,0 +1,51 @@
+........................................................................ [ 23%]
+........................................................................ [ 46%]
+...................................................................FF.F. [ 70%]
+................
+=================================== FAILURES ===================================
+_______ TestCmdGuiOnABundle.test_launches_the_bundle_and_builds_nothing ________
+tests/hermes_cli/test_bundled_desktop_launch.py:271: in test_launches_the_bundle_and_builds_nothing
+    assert launches == [[str(launcher)]]
+E   AssertionError: assert [['/home/kris...', 'default']] == [['/home/kris...cked/Hermes']]
+E     
+E     At index 0 diff: ['/home/kris/Development/continuity-vm-phase1/.task109/pytest/test_launches_the_bundle_and_b0/linux-unpacked/Hermes', '--profile', 'default'] != ['/home/kris/Development/continuity-vm-phase1/.task109/pytest/test_launches_the_bundle_and_b0/linux-unpacked/Hermes']
+E     Use -v to get more diff
+----------------------------- Captured stdout call -----------------------------
+→ Launched Hermes Desktop: /home/kris/Development/continuity-vm-phase1/.task109/pytest/test_launches_the_bundle_and_b0/linux-unpacked/Hermes --profile default (pid 4242)
+_ TestCmdGuiOnABundle.test_a_non_setuid_helper_beside_a_working_userns_sandbox_is_bypassed _
+tests/hermes_cli/test_bundled_desktop_launch.py:279: in test_a_non_setuid_helper_beside_a_working_userns_sandbox_is_bypassed
+    assert launches == [[str(launcher), "--disable-setuid-sandbox"]]
+E   AssertionError: assert [['/home/kris...', 'default']] == [['/home/kris...uid-sandbox']]
+E     
+E     At index 0 diff: ['/home/kris/Development/continuity-vm-phase1/.task109/pytest/test_a_non_setuid_helper_besid0/linux-unpacked/Hermes', '--disable-setuid-sandbox', '--profile', 'default'] != ['/home/kris/Development/continuity-vm-phase1/.task109/pytest/test_a_non_setuid_helper_besid0/linux-unpacked/Hermes', '--disable-setuid-sandbox']
+E     Use -v to get more diff
+----------------------------- Captured stdout call -----------------------------
+→ Launched Hermes Desktop: /home/kris/Development/continuity-vm-phase1/.task109/pytest/test_a_non_setuid_helper_besid0/linux-unpacked/Hermes --disable-setuid-sandbox --profile default (pid 4242)
+_______ TestCmdGuiOnABundle.test_a_checkout_still_takes_the_build_ladder _______
+tests/hermes_cli/test_bundled_desktop_launch.py:307: in test_a_checkout_still_takes_the_build_ladder
+    assert any("npm" in " ".join(cmd) for cmd in builds), builds
+E   AssertionError: [['/home/kris/Development/continuity-vm-phase1/.venv/bin/python', '-I', '-S', '-c', '
+E     import os, signal, subprocess, ...hildProcessError:
+E                 break
+E         time.sleep(0.02)
+E     sys.exit(code if code >= 0 else 128 - code)
+E     ', '15', ...]]
+E   assert False
+E    +  where False = any(<generator object TestCmdGuiOnABundle.test_a_checkout_still_takes_the_build_ladder.<locals>.<genexpr> at 0x7bec8b974ac0>)
+----------------------------- Captured stdout call -----------------------------
+  → Preparing Node dependencies…
+  ✓ Preparing Node dependencies
+→ Building desktop packaged app…
+✓ Building desktop packaged app
+→ Packaging the desktop app…
+✓ Packaging the desktop app
+✗ Desktop build produced no launchable app in /home/kris/Development/continuity-vm-phase1/.task109/pytest/test_a_checkout_still_takes_th0/hermes-agent/apps/desktop/.staging-159518-1794249289
+✗ Desktop GUI build failed: Desktop build produced no launchable app.   ↩ The previous desktop app was left untouched and still works.
+=========================== short test summary info ============================
+FAILED tests/hermes_cli/test_bundled_desktop_launch.py::TestCmdGuiOnABundle::test_launches_the_bundle_and_builds_nothing
+FAILED tests/hermes_cli/test_bundled_desktop_launch.py::TestCmdGuiOnABundle::test_a_non_setuid_helper_beside_a_working_userns_sandbox_is_bypassed
+FAILED tests/hermes_cli/test_bundled_desktop_launch.py::TestCmdGuiOnABundle::test_a_checkout_still_takes_the_build_ladder
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/threading.py:369: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+3 failed, 229 passed in 276.38s (0:04:36)

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="5.706" timestamp="2026-11-09T21:59:26.516958+00:00" hostname="setup01"><testcase classname="tests.test_enforcement_failure" name="test_missing_bwrap_is_reported_as_required_enforcement_not_binding_failure" time="3.663"><failure message="AssertionError: Regex pattern did not match.&#10;  Expected regex: 'required Bubblewrap enforcement unavailable'&#10;  Actual message: &quot;invalid or unavailable confinement binding: [Errno 2] injected exact executable absence: '/usr/bin/bwrap'&quot;">tests/test_enforcement_failure.py:77: in test_missing_bwrap_is_reported_as_required_enforcement_not_binding_failure
+    with pytest.raises(c.ConfinementError,match='required Bubblewrap enforcement unavailable'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Regex pattern did not match.
+E     Expected regex: 'required Bubblewrap enforcement unavailable'
+E     Actual message: "invalid or unavailable confinement binding: [Errno 2] injected exact executable absence: '/usr/bin/bwrap'"</failure></testcase></testsuite></testsuites>

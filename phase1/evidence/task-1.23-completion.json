@@ -1,0 +1,112 @@
+{
+  "task": "1.23",
+  "card_id": "t_3bebc5f3",
+  "dependency_id": "t_75e34541",
+  "status": "F",
+  "scope": "Ordinary shell work inside W, including explicitly approved named rootless cron alternative; not whole-phase acceptance",
+  "counts": {
+    "focused_units": 66,
+    "affected_existing_regressions": 16,
+    "independent_native_human_checks": 52,
+    "total_current_passing_checks": 134
+  },
+  "all_current_task_checks_green": true,
+  "independent_verdict": "PASS_BOUNDED_TASK_1_23",
+  "independent_report": "phase1/evidence/task-1.23-independent-review.json",
+  "native_evidence": "phase1/evidence/task-1.23-independent-native.json",
+  "cleanup": "phase1/evidence/task-1.23-cleanup.json",
+  "same_prepared_view_inode": 126894,
+  "stock_busybox_unchanged": true,
+  "native_uid_cap_seccomp_binding_policy_unchanged": true,
+  "rootless_implementation": "Named /usr/bin/crond foreground adapter with pinned Aptible Supercronic v0.2.51 linux-amd64, not stock busybox crond",
+  "limits": [
+    "Foreground documented subset only; no background/syslog/user-switch/MAILTO/drop-in compatibility",
+    "Stock BusyBox root-only config limitation preserved as an explicit negative control",
+    "Historical Step5 raw FAIL_INSIDE evidence preserved, not rewritten; this task supplies scoped replacement qualification",
+    "No whole-phase acceptance, unrelated cleanup, commit, push, system install or board/Vault transition"
+  ],
+  "regression_final_results": [
+    {
+      "id": "tests.test_native_route_map::test_broken_enforcement_anchor_fails",
+      "passed": true,
+      "evidence": "phase1/evidence/task-1.23-manager-regressions.xml"
+    },
+    {
+      "id": "tests.test_native_route_map::test_changed_enforcement_source_identity_invalidates_mapping",
+      "passed": true,
+      "evidence": "phase1/evidence/task-1.23-manager-regressions.xml"
+    },
+    {
+      "id": "tests.test_native_route_map::test_changed_registration_needs_explicit_mapping",
+      "passed": true,
+      "evidence": "phase1/evidence/task-1.23-manager-regressions.xml"
+    },
+    {
+      "id": "tests.test_native_route_map::test_console_entrypoint_and_cli_parser_drift_fail",
+      "passed": true,
+      "evidence": "phase1/evidence/task-1.23-manager-regressions.xml"
+    },
+    {
+      "id": "tests.test_native_route_map::test_discovery_catches_new_conditional_and_package_tools",
+      "passed": true,
+      "evidence": "phase1/evidence/task-1.23-manager-regressions.xml"
+    },
+    {
+      "id": "tests.test_native_route_map::test_duplicate_mapping_is_rejected",
+      "passed": true,
+      "evidence": "phase1/evidence/task-1.23-manager-regressions.xml"
+    },
+    {
+      "id": "tests.test_native_route_map::test_missing_previous_inventory_route_fails",
+      "passed": true,
+      "evidence": "phase1/evidence/task-1.23-manager-regressions.xml"
+    },
+    {
+      "id": "tests.test_native_route_map::test_missing_tool_route_is_not_a_complete_map",
+      "passed": true,
+      "evidence": "phase1/evidence/task-1.23-manager-regressions.xml"
+    },
+    {
+      "id": "tests.test_native_route_map::test_native_route_map_covers_current_sources",
+      "passed": true,
+      "evidence": "phase1/evidence/task-1.23-manager-regressions.xml"
+    },
+    {
+      "id": "tests.test_native_route_map::test_no_unknown_or_empty_boundary_is_accepted",
+      "passed": true,
+      "evidence": "phase1/evidence/task-1.23-manager-regressions.xml"
+    },
+    {
+      "id": "tests.test_native_route_map::test_non_tool_entrypoint_cannot_be_silently_dropped",
+      "passed": true,
+      "evidence": "phase1/evidence/task-1.23-manager-regressions.xml"
+    },
+    {
+      "id": "tests.test_native_route_map::test_table_driven_name_addition_changes_inventory",
+      "passed": true,
+      "evidence": "phase1/evidence/task-1.23-manager-regressions.xml"
+    },
+    {
+      "id": "tests.test_profile_confinement::test_runtime_cache_ignores_git_checkpoint_but_tracks_runtime_source",
+      "passed": true,
+      "evidence": "phase1/evidence/task-1.23-manager-cache-fixed-regressions.xml"
+    },
+    {
+      "id": "tests.test_profile_confinement::test_runtime_recipe_preserves_public_executable_alternatives",
+      "passed": true,
+      "evidence": "phase1/evidence/task-1.23-manager-regressions.xml"
+    },
+    {
+      "id": "tests.test_runtime_directory_aliases::test_directory_alias_materialization_never_includes_private_target",
+      "passed": true,
+      "evidence": "phase1/evidence/task-1.23-manager-regressions.xml"
+    },
+    {
+      "id": "tests.test_runtime_directory_aliases::test_public_perl_directory_aliases_are_in_runtime_recipe",
+      "passed": true,
+      "evidence": "phase1/evidence/task-1.23-manager-regressions.xml"
+    }
+  ],
+  "canonical_vault_map_modified_for_1_23": false,
+  "other_task_states_changed": false
+}

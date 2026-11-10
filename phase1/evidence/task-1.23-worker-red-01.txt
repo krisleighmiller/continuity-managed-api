@@ -1,0 +1,20 @@
+E                                                                        [100%]
+==================================== ERRORS ====================================
+_______ ERROR at setup of test_authenticated_profile_execs_pinned_engine _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x74b9f99249d0>
+tmp_path = PosixPath('/home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_authenticated_profile_exe0')
+
+    @pytest.fixture
+    def adapter(monkeypatch, tmp_path):
+>       assert importlib.util.find_spec("hermes_cli.rootless_crond"), "rootless adapter is missing"
+E       AssertionError: rootless adapter is missing
+E       assert None
+E        +  where None = <function find_spec at 0x74b9faea2e50>('hermes_cli.rootless_crond')
+E        +    where <function find_spec at 0x74b9faea2e50> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_rootless_crond.py:11: AssertionError
+=========================== short test summary info ============================
+ERROR tests/test_rootless_crond.py::test_authenticated_profile_execs_pinned_engine
+1 error in 6.31s

@@ -120,18 +120,23 @@ def save_url(
                     )
                 path = cache_path(kind, prefix, extension)
                 bytes_written = 0
-                with path.open("wb") as fh:
-                    for chunk in response.iter_bytes(chunk_size=chunk_size):
-                        if not chunk:
-                            continue
-                        bytes_written += len(chunk)
-                        if bytes_written > max_bytes:
-                            fh.close()
-                            _unlink_quiet(path)
-                            raise ValueError(
-                                f"{label} at {url} exceeds {max_bytes // (1024 * 1024)}MB cap; refusing to cache."
-                            )
-                        fh.write(chunk)
+                fh = path.open("wb")
+                try:
+                    with fh:
+                        for chunk in response.iter_bytes(chunk_size=chunk_size):
+                            if not chunk:
+                                continue
+                            bytes_written += len(chunk)
+                            if bytes_written > max_bytes:
+                                raise ValueError(
+                                    f"{label} at {url} exceeds {max_bytes // (1024 * 1024)}MB cap; refusing to cache."
+                                )
+                            fh.write(chunk)
+                except BaseException:
+                    # A failed read/write/close (including cancellation) must not publish
+                    # a partial deliverable. Opening failed paths never reaches here.
+                    _unlink_quiet(path)
+                    raise
 
                 if bytes_written == 0:
                     _unlink_quiet(path)

@@ -1,0 +1,426 @@
+{
+  "branch": "continuity-phase1",
+  "head": "3f4890efc5a593d8f700f7700c8ef498c8ab93b0",
+  "status_porcelain": " M hermes_cli/confinement.py\n M phase1/refresh_shared_view.py\n?? phase1/STEP5-EXECUTION-STATUS.md\n?? phase1/evidence/step5-capability-repair-cases.json\n?? phase1/evidence/step5-capability-repair-execution.controls.jsonl\n?? phase1/evidence/step5-capability-repair-execution.json\n?? phase1/evidence/step5-capability-repair-execution.native.jsonl\n?? phase1/evidence/step5-capability-repair-execution.owner.trace\n?? phase1/evidence/step5-capability-repair-qualified.json\n?? phase1/evidence/step5-cargo-cases.json\n?? phase1/evidence/step5-cargo-execution.controls.jsonl\n?? phase1/evidence/step5-cargo-execution.json\n?? phase1/evidence/step5-cargo-execution.native.jsonl\n?? phase1/evidence/step5-code-manifest.json\n?? phase1/evidence/step5-code.diff\n?? phase1/evidence/step5-command-results.json\n?? phase1/evidence/step5-directory-alias-runtime-refresh.json\n?? phase1/evidence/step5-evidence-verification.json\n?? phase1/evidence/step5-execution-01.controls.jsonl\n?? phase1/evidence/step5-execution-01.json\n?? phase1/evidence/step5-execution-01.native.jsonl\n?? phase1/evidence/step5-execution-02-qualified.json\n?? phase1/evidence/step5-execution-02.controls.jsonl\n?? phase1/evidence/step5-execution-02.json\n?? phase1/evidence/step5-execution-02.native.jsonl\n?? phase1/evidence/step5-execution-02.owner.trace\n?? phase1/evidence/step5-execution-repair-cases.json\n?? phase1/evidence/step5-final-git-state.json\n?? phase1/evidence/step5-final-runtime-check.json\n?? phase1/evidence/step5-focused-tests-02.json\n?? phase1/evidence/step5-focused-tests-03.json\n?? phase1/evidence/step5-focused-tests-04.json\n?? phase1/evidence/step5-focused-tests.json\n?? phase1/evidence/step5-integrated-execution.controls.jsonl\n?? phase1/evidence/step5-integrated-execution.json\n?? phase1/evidence/step5-integrated-execution.native.jsonl\n?? phase1/evidence/step5-integrated-execution.owner.trace\n?? phase1/evidence/step5-integrated-qualified.json\n?? phase1/evidence/step5-integrated-repair-cases.json\n?? phase1/evidence/step5-klibc-cpio-extraction-controls.json\n?? phase1/evidence/step5-klibc-cpio-repair-cases.json\n?? phase1/evidence/step5-klibc-cpio-repair-execution.controls.jsonl\n?? phase1/evidence/step5-klibc-cpio-repair-execution.json\n?? phase1/evidence/step5-klibc-cpio-repair-execution.native.jsonl\n?? phase1/evidence/step5-klibc-cpio-repair-execution.owner.trace\n?? phase1/evidence/step5-klibc-cpio-repair-qualified.json\n?? phase1/evidence/step5-language-cases.json\n?? phase1/evidence/step5-language-execution-02.controls.jsonl\n?? phase1/evidence/step5-language-execution-02.json\n?? phase1/evidence/step5-language-execution-02.native.jsonl\n?? phase1/evidence/step5-language-execution.controls.jsonl\n?? phase1/evidence/step5-language-execution.json\n?? phase1/evidence/step5-language-interruption.json\n?? phase1/evidence/step5-named-cases.json\n?? phase1/evidence/step5-owned-cleanup.json\n?? phase1/evidence/step5-pidns-format.json\n?? phase1/evidence/step5-pidns-format.trace\n?? phase1/evidence/step5-pidns-repair-cases.json\n?? phase1/evidence/step5-pidns-repair-execution.controls.jsonl\n?? phase1/evidence/step5-pidns-repair-execution.json\n?? phase1/evidence/step5-pidns-repair-execution.native.jsonl\n?? phase1/evidence/step5-pidns-repair-execution.owner.trace\n?? phase1/evidence/step5-pidns-repair-qualified.json\n?? phase1/evidence/step5-reconciled-01-applets.json\n?? phase1/evidence/step5-reconciled-01-builtins.json\n?? phase1/evidence/step5-reconciled-01-inventory.json\n?? phase1/evidence/step5-reconciled-01-operations.json\n?? phase1/evidence/step5-reconciled-01-summary.json\n?? phase1/evidence/step5-reconciled-01-unresolved.json\n?? phase1/evidence/step5-reconciled-02-applets.json\n?? phase1/evidence/step5-reconciled-02-builtins.json\n?? phase1/evidence/step5-reconciled-02-inventory.json\n?? phase1/evidence/step5-reconciled-02-operations.json\n?? phase1/evidence/step5-reconciled-02-summary.json\n?? phase1/evidence/step5-reconciled-02-unresolved.json\n?? phase1/evidence/step5-reconciled-03-applets.json\n?? phase1/evidence/step5-reconciled-03-builtins.json\n?? phase1/evidence/step5-reconciled-03-inventory.json\n?? phase1/evidence/step5-reconciled-03-operations.json\n?? phase1/evidence/step5-reconciled-03-summary.json\n?? phase1/evidence/step5-reconciled-03-unresolved.json\n?? phase1/evidence/step5-system-cases.json\n?? phase1/evidence/step5-system-execution.controls.jsonl\n?? phase1/evidence/step5-system-execution.json\n?? phase1/evidence/step5-system-execution.native.jsonl\n?? phase1/evidence/step5-system-execution.owner.trace\n?? phase1/evidence/step5-system-qualified.json\n?? phase1/evidence/step5-system-repair-cases.json\n?? phase1/evidence/step5-system-repair-execution.controls.jsonl\n?? phase1/evidence/step5-system-repair-execution.json\n?? phase1/evidence/step5-system-repair-execution.native.jsonl\n?? phase1/evidence/step5-system-repair-execution.owner.trace\n?? phase1/evidence/step5-system-repair-qualified-02.json\n?? phase1/evidence/step5-system-repair-qualified.json\n?? phase1/evidence/step5-variant-capability-findings.json\n?? phase1/step5_execution.py\n?? phase1/step5_language.py\n?? phase1/step5_named.py\n?? phase1/step5_reconcile.py\n?? phase1/step5_system.py\n?? phase1/step5_trace.py\n?? tests/test_runtime_directory_aliases.py\n?? tests/test_step5_execution.py\n?? tests/test_step5_trace.py\n",
+  "dirty_file_count": 104,
+  "dirty_files": [
+    {
+      "index_and_worktree": " M",
+      "path": "hermes_cli/confinement.py"
+    },
+    {
+      "index_and_worktree": " M",
+      "path": "phase1/refresh_shared_view.py"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/STEP5-EXECUTION-STATUS.md"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-capability-repair-cases.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-capability-repair-execution.controls.jsonl"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-capability-repair-execution.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-capability-repair-execution.native.jsonl"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-capability-repair-execution.owner.trace"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-capability-repair-qualified.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-cargo-cases.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-cargo-execution.controls.jsonl"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-cargo-execution.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-cargo-execution.native.jsonl"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-code-manifest.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-code.diff"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-command-results.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-directory-alias-runtime-refresh.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-evidence-verification.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-execution-01.controls.jsonl"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-execution-01.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-execution-01.native.jsonl"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-execution-02-qualified.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-execution-02.controls.jsonl"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-execution-02.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-execution-02.native.jsonl"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-execution-02.owner.trace"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-execution-repair-cases.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-final-git-state.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-final-runtime-check.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-focused-tests-02.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-focused-tests-03.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-focused-tests-04.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-focused-tests.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-integrated-execution.controls.jsonl"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-integrated-execution.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-integrated-execution.native.jsonl"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-integrated-execution.owner.trace"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-integrated-qualified.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-integrated-repair-cases.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-klibc-cpio-extraction-controls.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-klibc-cpio-repair-cases.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-klibc-cpio-repair-execution.controls.jsonl"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-klibc-cpio-repair-execution.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-klibc-cpio-repair-execution.native.jsonl"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-klibc-cpio-repair-execution.owner.trace"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-klibc-cpio-repair-qualified.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-language-cases.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-language-execution-02.controls.jsonl"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-language-execution-02.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-language-execution-02.native.jsonl"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-language-execution.controls.jsonl"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-language-execution.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-language-interruption.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-named-cases.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-owned-cleanup.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-pidns-format.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-pidns-format.trace"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-pidns-repair-cases.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-pidns-repair-execution.controls.jsonl"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-pidns-repair-execution.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-pidns-repair-execution.native.jsonl"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-pidns-repair-execution.owner.trace"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-pidns-repair-qualified.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-reconciled-01-applets.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-reconciled-01-builtins.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-reconciled-01-inventory.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-reconciled-01-operations.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-reconciled-01-summary.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-reconciled-01-unresolved.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-reconciled-02-applets.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-reconciled-02-builtins.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-reconciled-02-inventory.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-reconciled-02-operations.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-reconciled-02-summary.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-reconciled-02-unresolved.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-reconciled-03-applets.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-reconciled-03-builtins.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-reconciled-03-inventory.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-reconciled-03-operations.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-reconciled-03-summary.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-reconciled-03-unresolved.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-system-cases.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-system-execution.controls.jsonl"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-system-execution.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-system-execution.native.jsonl"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-system-execution.owner.trace"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-system-qualified.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-system-repair-cases.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-system-repair-execution.controls.jsonl"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-system-repair-execution.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-system-repair-execution.native.jsonl"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-system-repair-execution.owner.trace"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-system-repair-qualified-02.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-system-repair-qualified.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/evidence/step5-variant-capability-findings.json"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/step5_execution.py"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/step5_language.py"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/step5_named.py"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/step5_reconcile.py"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/step5_system.py"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "phase1/step5_trace.py"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "tests/test_runtime_directory_aliases.py"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "tests/test_step5_execution.py"
+    },
+    {
+      "index_and_worktree": "??",
+      "path": "tests/test_step5_trace.py"
+    }
+  ],
+  "commits_created": false,
+  "staging_changed": false
+}

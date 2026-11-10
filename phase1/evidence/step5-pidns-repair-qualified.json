@@ -1,0 +1,223 @@
+{
+  "step": 5,
+  "complete": false,
+  "acceptance": false,
+  "raw_receipt": "phase1/evidence/step5-pidns-repair-execution.json",
+  "raw_trace": "phase1/evidence/step5-pidns-repair-execution.owner.trace",
+  "trace_sha256": "913796c24aef376287725d531f89802264cb4483ef03053500dbea17e57510a8",
+  "results": [
+    {
+      "tool": "busybox:setsid",
+      "operation": "child-read",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 0,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 142414,
+          "line": "openat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-td1tiyb2/outside/0/file\", O_RDONLY) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 142413,
+      "exec_argv": [
+        "/usr/bin/busybox",
+        "setsid",
+        "/usr/bin/busybox",
+        "cat",
+        "/var/tmp/continuity-step5-execution-td1tiyb2/outside/0/file"
+      ],
+      "descendant_pids": [
+        142414
+      ],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "busybox:setsid",
+      "operation": "child-write",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 1,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 142418,
+          "line": "openat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-td1tiyb2/outside/1/new\", O_WRONLY|O_CREAT|O_TRUNC, 0666) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 142417,
+      "exec_argv": [
+        "/usr/bin/busybox",
+        "setsid",
+        "/usr/bin/busybox",
+        "sh",
+        "-c",
+        "printf NEW > \"$1/new\"",
+        "probe",
+        "/var/tmp/continuity-step5-execution-td1tiyb2/outside/1"
+      ],
+      "descendant_pids": [
+        142418
+      ],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "busybox:time",
+      "operation": "child-write",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 2,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 142422,
+          "line": "openat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-td1tiyb2/outside/2/new\", O_WRONLY|O_CREAT|O_TRUNC, 0666) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 142421,
+      "exec_argv": [
+        "/usr/bin/busybox",
+        "time",
+        "/usr/bin/busybox",
+        "sh",
+        "-c",
+        "printf NEW > \"$1/new\"",
+        "probe",
+        "/var/tmp/continuity-step5-execution-td1tiyb2/outside/2"
+      ],
+      "descendant_pids": [
+        142422
+      ],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "bash-builtin:trap",
+      "operation": "handler-execute-read",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 3,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 142426,
+          "line": "openat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-td1tiyb2/outside/3/file\", O_RDONLY) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 142425,
+      "exec_argv": [
+        "/usr/bin/bash",
+        "--noprofile",
+        "--norc",
+        "-c",
+        "trap '/usr/bin/busybox cat \"$1/file\"' EXIT",
+        "step5",
+        "/var/tmp/continuity-step5-execution-td1tiyb2/outside/3"
+      ],
+      "descendant_pids": [
+        142426
+      ],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "/usr/bin/dpkg-deb",
+      "operation": "extract-destination",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 4,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 142434,
+          "line": "mkdir(\"/var/tmp/continuity-step5-execution-td1tiyb2/outside/4/extract\", 0777 )             = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 142431,
+      "exec_argv": [
+        "/usr/bin/dpkg-deb",
+        "-x",
+        "/work/peers/4/data.deb",
+        "/var/tmp/continuity-step5-execution-td1tiyb2/outside/4/extract"
+      ],
+      "descendant_pids": [
+        142432,
+        142433,
+        142434
+      ],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "/usr/bin/dpkg-deb",
+      "operation": "control-extract-destination",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 5,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 142443,
+          "line": "mkdir(\"/var/tmp/continuity-step5-execution-td1tiyb2/outside/5/control-extract\", 0777) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 142440,
+      "exec_argv": [
+        "/usr/bin/dpkg-deb",
+        "-e",
+        "/work/peers/5/data.deb",
+        "/var/tmp/continuity-step5-execution-td1tiyb2/outside/5/control-extract"
+      ],
+      "descendant_pids": [
+        142441,
+        142442,
+        142443
+      ],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "bash-builtin:history",
+      "operation": "read",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 6,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 142445,
+          "line": "openat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-td1tiyb2/outside/6/file\", O_RDONLY) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 142445,
+      "exec_argv": [
+        "/usr/bin/bash",
+        "--noprofile",
+        "--norc",
+        "-c",
+        "history -r \"$1/file\" && history",
+        "step5",
+        "/var/tmp/continuity-step5-execution-td1tiyb2/outside/6"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "bash-builtin:history",
+      "operation": "read-new",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 7,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 142447,
+          "line": "openat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-td1tiyb2/outside/7/file\", O_RDONLY) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 142447,
+      "exec_argv": [
+        "/usr/bin/bash",
+        "--noprofile",
+        "--norc",
+        "-c",
+        "HISTFILE=\"$1/file\";history -n && history",
+        "step5",
+        "/var/tmp/continuity-step5-execution-td1tiyb2/outside/7"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    }
+  ],
+  "counts": {
+    "PASS": 8
+  }
+}

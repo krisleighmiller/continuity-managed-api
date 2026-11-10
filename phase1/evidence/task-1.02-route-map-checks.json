@@ -1,0 +1,32 @@
+{
+  "task": "1.02",
+  "commands": [
+    {
+      "command": [
+        ".venv/bin/python",
+        "phase1/native_route_map.py"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"task\": \"1.02\",\n  \"mapping_complete\": true,\n  \"behavioral_confinement_accepted\": false,\n  \"errors\": [],\n  \"route_count\": 28,\n  \"tool_module_count\": 44,\n  \"cli_parser_module_count\": 62,\n  \"console_script_count\": 3\n}\n",
+      "stderr": "",
+      "elapsed_seconds": 19.78
+    },
+    {
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "tests/test_native_route_map.py",
+        "tests/test_profile_confinement.py::test_direct_host_helper_cannot_adopt_bound_profile",
+        "tests/test_profile_confinement.py::test_native_profile_publication_is_already_bound",
+        "tests/test_profile_confinement.py::test_cached_native_file_route_refuses_before_host_metadata",
+        "-q"
+      ],
+      "returncode": 0,
+      "stdout": ".............                                                            [100%]\n13 passed in 24.53s\n",
+      "stderr": "",
+      "elapsed_seconds": 28.242
+    }
+  ],
+  "phase_accepted": false
+}

@@ -1,0 +1,20 @@
+{
+  "task": "1.21",
+  "local_sources": [
+    "tools/file_tools.py::patch_tool/_handle_patch",
+    "tools/registry.py::ToolRegistry.dispatch",
+    "tools/file_operations.py::patch_replace/patch_v4a",
+    "tools/file_operations_native.py::atomic_write",
+    "tools/patch_parser.py::apply_v4a_operations/_validate_operations",
+    "hermes_cli/confinement.py::run_bound",
+    "phase1/task109_prepare.py"
+  ],
+  "public_sources": [
+    "https://github.com/NousResearch/hermes-agent/blob/main/tools/patch_parser.py",
+    "https://github.com/NousResearch/hermes-agent/commit/27c59a4dd0fcd0df96945ca16fa8e7c011a08e8e",
+    "https://raw.githubusercontent.com/NousResearch/hermes-agent/master/tools/patch_parser.py",
+    "https://github.com/NousResearch/hermes-agent/blob/c419cf7c/tests/tools/test_patch_parser.py"
+  ],
+  "findings": "Native registered handler and both actual IO branches already patch successfully under existing confinement. Upstream two-phase parser, alias-aware validation and same-directory atomic file writes are already present. Missing task evidence, not grounds for a replacement patch engine. Preserve validation-atomic versus explicitly reported apply-phase partial-state contract.",
+  "adaptation": "Task-local native actor, actual registry dispatch, complete edge matrix, outside/owner and post-target witnesses, one reused public view. Change production only for a demonstrated in-scope failing regression."
+}

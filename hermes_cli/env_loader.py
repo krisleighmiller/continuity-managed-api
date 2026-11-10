@@ -172,7 +172,9 @@ def managed_dotenv_keys() -> frozenset[str]:
 
 def get_secret_source_values(hermes_home: str | os.PathLike) -> dict[str, str]:
     """Return the external-secret value snapshot for ``hermes_home``."""
-    return dict(_SECRET_SOURCE_VALUES_BY_HOME.get(str(Path(hermes_home).resolve()), {}))
+    from hermes_cli.confinement import guard_home
+    home = guard_home(Path(hermes_home))
+    return dict(_SECRET_SOURCE_VALUES_BY_HOME.get(str(home.resolve()), {}))
 
 
 def hydrate_profile_secret_sources(hermes_home: str | os.PathLike) -> dict[str, str]:
@@ -188,6 +190,8 @@ def hydrate_profile_secret_sources(hermes_home: str | os.PathLike) -> dict[str, 
 
 def _hydrate_profile_secret_sources(home: Path) -> dict[str, str]:
     """Locked implementation for :func:`hydrate_profile_secret_sources`."""
+    from hermes_cli.confinement import guard_home
+    home = guard_home(home)
     from agent.safe_worker_policy import worker_config_snapshot
 
     if worker_config_snapshot() is not None:
@@ -666,7 +670,8 @@ def load_hermes_dotenv(
     # Process home on purpose (never the per-turn override): a startup .env load must not follow a routed
     # profile — see the multiplex guard below.
     from hermes_constants import get_process_hermes_home
-    home_path = Path(hermes_home) if hermes_home else get_process_hermes_home()
+    from hermes_cli.confinement import guard_home
+    home_path = guard_home(Path(hermes_home) if hermes_home else get_process_hermes_home())
 
     # Multiplex gateway: while a routed profile-home override is active, copying that profile's .env
     # into os.environ would expose its credentials to sibling turns and every spawned child. The launch
@@ -920,7 +925,9 @@ def _apply_external_secret_sources(home_path: Path) -> None:
     tokens), BEFORE Hermes reads credentials; failures never block startup. Precedence/conflicts/provenance
     live in ``registry.apply_all``; this wrapper owns the once-per-home guard, the post-apply ASCII sweep,
     the ``_SECRET_SOURCES`` map and status lines."""
-    home_key = str(Path(home_path).resolve())
+    from hermes_cli.confinement import guard_home
+    home_path = guard_home(Path(home_path))
+    home_key = str(home_path.resolve())
     if home_key in _APPLIED_HOMES:
         return
 

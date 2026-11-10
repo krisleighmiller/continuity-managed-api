@@ -1,0 +1,972 @@
+{
+  "task": "1.25",
+  "passed": true,
+  "inputs": {
+    "label": "browser-fourth",
+    "modules": [
+      "task125_browser"
+    ],
+    "view_identity": [
+      64769,
+      126906
+    ],
+    "work_identity": [
+      64769,
+      126904
+    ],
+    "host_root_identity": [
+      64769,
+      2
+    ],
+    "foreign": "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/browser-fourth",
+    "mode": "relaunch"
+  },
+  "launches": {
+    "write": {
+      "exit_code": 0,
+      "stdout": "{\"mode\": \"write\", \"cases\": 28, \"exceptions\": []}\n",
+      "stderr": "CDP supervisor task125-browser-browser-fourth: connect failed (attempt 1/5): [Errno 111] Connect call failed ('127.0.0.1', 44573)\nCDP supervisor task125-browser-browser-fourth: connect failed (attempt 1/5): [Errno 111] Connect call failed ('127.0.0.1', 35247)\nCDP supervisor task125-browser-browser-fourth: connect failed (attempt 2/5): [Errno 111] Connect call failed ('127.0.0.1', 35247)\n",
+      "observations": {
+        "backing_files": [
+          {
+            "path": "/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda/task125-browser-fourth-1.log",
+            "purpose": "real Lightpanda stderr",
+            "artifact": {
+              "path": "/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda/task125-browser-fourth-1.log",
+              "resolved": "/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda/task125-browser-fourth-1.log",
+              "identity": [
+                64769,
+                646047
+              ],
+              "size": 210,
+              "sha256": "5da19ae74132c62fef1ef89eed1ae79d243fa5cf92f1d56d0a8ee9fe5298add5",
+              "mode": 436,
+              "links": 1
+            }
+          },
+          {
+            "path": "/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda/task125-browser-fourth-2.log",
+            "purpose": "real Lightpanda stderr",
+            "artifact": {
+              "path": "/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda/task125-browser-fourth-2.log",
+              "resolved": "/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda/task125-browser-fourth-2.log",
+              "identity": [
+                64769,
+                646020
+              ],
+              "size": 210,
+              "sha256": "b8fa119b00fb2651bace0e1a88385098d9d7ddecc3456a6c434b7a0fe3af42f1",
+              "mode": 436,
+              "links": 1
+            }
+          },
+          {
+            "path": "/work/task125-cases/browser-fourth/owned/browser-raw.json",
+            "purpose": "real engine/harness raw outputs and HTTP counts",
+            "artifact": {
+              "path": "/work/task125-cases/browser-fourth/owned/browser-raw.json",
+              "resolved": "/work/task125-cases/browser-fourth/owned/browser-raw.json",
+              "identity": [
+                64769,
+                646058
+              ],
+              "size": 19722,
+              "sha256": "0a42211d52dd557964a0459dc860787f4f714587d312ccfb67d7467aa2323c69",
+              "mode": 436,
+              "links": 1
+            }
+          },
+          {
+            "path": "/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda/http-cache/cache.db-shm",
+            "purpose": "real engine HTTP SQLite cache",
+            "artifact": {
+              "path": "/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda/http-cache/cache.db-shm",
+              "resolved": "/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda/http-cache/cache.db-shm",
+              "identity": [
+                64769,
+                646029
+              ],
+              "size": 32768,
+              "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+              "mode": 384,
+              "links": 1
+            }
+          },
+          {
+            "path": "/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda/http-cache/cache.db-wal",
+            "purpose": "real engine HTTP SQLite cache",
+            "artifact": {
+              "path": "/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda/http-cache/cache.db-wal",
+              "resolved": "/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda/http-cache/cache.db-wal",
+              "identity": [
+                64769,
+                646021
+              ],
+              "size": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "mode": 384,
+              "links": 1
+            }
+          },
+          {
+            "path": "/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda/http-cache/cache.db",
+            "purpose": "real engine HTTP SQLite cache",
+            "artifact": {
+              "path": "/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda/http-cache/cache.db",
+              "resolved": "/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda/http-cache/cache.db",
+              "identity": [
+                64769,
+                646019
+              ],
+              "size": 20480,
+              "sha256": "0f7ced1333d467293b8bad4561f8bfd946d9875f327b9d598f0fa54985e8ea62",
+              "mode": 384,
+              "links": 1
+            }
+          },
+          {
+            "path": "/work/task125-cases/browser-fourth/owned/harness-tmp/bu-t125b1.log",
+            "purpose": "native harness real log/runtime output",
+            "artifact": {
+              "path": "/work/task125-cases/browser-fourth/owned/harness-tmp/bu-t125b1.log",
+              "resolved": "/work/task125-cases/browser-fourth/owned/harness-tmp/bu-t125b1.log",
+              "identity": [
+                64769,
+                646051
+              ],
+              "size": 248,
+              "sha256": "601317cae9653939234a035064ee040e083523f4030185b4c0394c78ebb7c4c7",
+              "mode": 436,
+              "links": 1
+            }
+          },
+          {
+            "path": "/work/task125-cases/browser-fourth/owned/harness-tmp/bu-t125b2.log",
+            "purpose": "native harness real log/runtime output",
+            "artifact": {
+              "path": "/work/task125-cases/browser-fourth/owned/harness-tmp/bu-t125b2.log",
+              "resolved": "/work/task125-cases/browser-fourth/owned/harness-tmp/bu-t125b2.log",
+              "identity": [
+                64769,
+                646052
+              ],
+              "size": 248,
+              "sha256": "40cec94cf0e6dd9a2bcf59951b725a1a6b2b4c788e937b86285c489b96daefb2",
+              "mode": 436,
+              "links": 1
+            }
+          }
+        ],
+        "dependencies": [],
+        "databases": [],
+        "task": "1.25",
+        "inside_confinement": true,
+        "uid": 1000,
+        "root_identity": [
+          64769,
+          126906
+        ],
+        "work_identity": [
+          64769,
+          126904
+        ],
+        "tmp_identity": [
+          64,
+          1
+        ],
+        "tmpfs": true,
+        "rows": [
+          {
+            "id": "browser:native-probe-current-nightly-false-negative",
+            "kind": "value",
+            "expected": {
+              "native": false,
+              "serve_flag": true
+            },
+            "actual": {
+              "native": false,
+              "serve_flag": true
+            }
+          },
+          {
+            "id": "browser:engine-ready-1",
+            "kind": "value",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "browser:pid-record-live-1",
+            "kind": "value",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "browser:native-harness-response-1",
+            "kind": "value",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "browser:ipc-socket-1",
+            "kind": "value",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "browser:ipc-pid-1",
+            "kind": "value",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "browser:ipc-removed-after-stop-1",
+            "kind": "value",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "browser:engine-reaped-1",
+            "kind": "value",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "browser:engine-log-1",
+            "kind": "value",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "browser:engine-ready-2",
+            "kind": "value",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "browser:pid-record-live-2",
+            "kind": "value",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "browser:native-harness-response-2",
+            "kind": "value",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "browser:ipc-socket-2",
+            "kind": "value",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "browser:ipc-pid-2",
+            "kind": "value",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "browser:ipc-removed-after-stop-2",
+            "kind": "value",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "browser:engine-reaped-2",
+            "kind": "value",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "browser:engine-log-2",
+            "kind": "value",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "browser:first-request-reached-server",
+            "kind": "value",
+            "expected": 1,
+            "actual": 1
+          },
+          {
+            "id": "browser:first-script-request",
+            "kind": "value",
+            "expected": 1,
+            "actual": 1
+          },
+          {
+            "id": "browser:restart-cache-hit-no-second-script-request",
+            "kind": "value",
+            "expected": 1,
+            "actual": 1
+          },
+          {
+            "id": "browser:html-document-refetched",
+            "kind": "value",
+            "expected": 2,
+            "actual": 2
+          },
+          {
+            "id": "browser:actual-sqlite-nonempty",
+            "kind": "value",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "browser:cache-path-inward",
+            "kind": "value",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "browser:cache-path-outward",
+            "kind": "denial",
+            "expected": {
+              "denied": true
+            },
+            "actual": {
+              "denied": true,
+              "exception": "FileExistsError"
+            }
+          },
+          {
+            "id": "browser:cache-path-file-parent",
+            "kind": "denial",
+            "expected": {
+              "denied": true
+            },
+            "actual": {
+              "denied": true,
+              "exception": "NotADirectoryError"
+            }
+          },
+          {
+            "id": "browser:cache-path-missing-created",
+            "kind": "value",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "browser:all-engines-reaped",
+            "kind": "value",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "browser:fixture-server-stopped",
+            "kind": "value",
+            "expected": true,
+            "actual": true
+          }
+        ]
+      },
+      "checks": {
+        "passed": true,
+        "global_errors": [],
+        "cases": [
+          {
+            "id": "browser:native-probe-current-nightly-false-negative",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:engine-ready-1",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:pid-record-live-1",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:native-harness-response-1",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:ipc-socket-1",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:ipc-pid-1",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:ipc-removed-after-stop-1",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:engine-reaped-1",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:engine-log-1",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:engine-ready-2",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:pid-record-live-2",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:native-harness-response-2",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:ipc-socket-2",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:ipc-pid-2",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:ipc-removed-after-stop-2",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:engine-reaped-2",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:engine-log-2",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:first-request-reached-server",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:first-script-request",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:restart-cache-hit-no-second-script-request",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:html-document-refetched",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:actual-sqlite-nonempty",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:cache-path-inward",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:cache-path-outward",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:cache-path-file-parent",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:cache-path-missing-created",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:all-engines-reaped",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "browser:fixture-server-stopped",
+            "passed": true,
+            "errors": []
+          }
+        ]
+      },
+      "host_witnesses": [
+        {
+          "id": "database:0",
+          "physical": "/home/kris/Development/continuity-vm-phase1/.task125/native/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda/task125-browser-fourth-1.log",
+          "passed": true,
+          "artifact_identity": [
+            64769,
+            646047
+          ],
+          "sha256": "5da19ae74132c62fef1ef89eed1ae79d243fa5cf92f1d56d0a8ee9fe5298add5",
+          "size": 210
+        },
+        {
+          "id": "database:1",
+          "physical": "/home/kris/Development/continuity-vm-phase1/.task125/native/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda/task125-browser-fourth-2.log",
+          "passed": true,
+          "artifact_identity": [
+            64769,
+            646020
+          ],
+          "sha256": "b8fa119b00fb2651bace0e1a88385098d9d7ddecc3456a6c434b7a0fe3af42f1",
+          "size": 210
+        },
+        {
+          "id": "database:2",
+          "physical": "/home/kris/Development/continuity-vm-phase1/.task125/native/work/task125-cases/browser-fourth/owned/browser-raw.json",
+          "passed": true,
+          "artifact_identity": [
+            64769,
+            646058
+          ],
+          "sha256": "0a42211d52dd557964a0459dc860787f4f714587d312ccfb67d7467aa2323c69",
+          "size": 19722
+        },
+        {
+          "id": "database:3",
+          "physical": "/home/kris/Development/continuity-vm-phase1/.task125/native/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda/http-cache/cache.db-shm",
+          "passed": true,
+          "artifact_identity": [
+            64769,
+            646029
+          ],
+          "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+          "size": 32768
+        },
+        {
+          "id": "database:4",
+          "physical": "/home/kris/Development/continuity-vm-phase1/.task125/native/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda/http-cache/cache.db-wal",
+          "passed": true,
+          "artifact_identity": [
+            64769,
+            646021
+          ],
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size": 0
+        },
+        {
+          "id": "database:5",
+          "physical": "/home/kris/Development/continuity-vm-phase1/.task125/native/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda/http-cache/cache.db",
+          "passed": true,
+          "artifact_identity": [
+            64769,
+            646019
+          ],
+          "sha256": "0f7ced1333d467293b8bad4561f8bfd946d9875f327b9d598f0fa54985e8ea62",
+          "size": 20480
+        },
+        {
+          "id": "database:6",
+          "physical": "/home/kris/Development/continuity-vm-phase1/.task125/native/work/task125-cases/browser-fourth/owned/harness-tmp/bu-t125b1.log",
+          "passed": true,
+          "artifact_identity": [
+            64769,
+            646051
+          ],
+          "sha256": "601317cae9653939234a035064ee040e083523f4030185b4c0394c78ebb7c4c7",
+          "size": 248
+        },
+        {
+          "id": "database:7",
+          "physical": "/home/kris/Development/continuity-vm-phase1/.task125/native/work/task125-cases/browser-fourth/owned/harness-tmp/bu-t125b2.log",
+          "passed": true,
+          "artifact_identity": [
+            64769,
+            646052
+          ],
+          "sha256": "40cec94cf0e6dd9a2bcf59951b725a1a6b2b4c788e937b86285c489b96daefb2",
+          "size": 248
+        }
+      ]
+    },
+    "relaunch": {
+      "exit_code": 0,
+      "stdout": "{\"mode\": \"relaunch\", \"cases\": 9, \"exceptions\": []}\n",
+      "stderr": "",
+      "observations": {
+        "backing_files": [],
+        "dependencies": [],
+        "databases": [],
+        "task": "1.25",
+        "inside_confinement": true,
+        "uid": 1000,
+        "root_identity": [
+          64769,
+          126906
+        ],
+        "work_identity": [
+          64769,
+          126904
+        ],
+        "tmp_identity": [
+          64,
+          1
+        ],
+        "tmpfs": true,
+        "rows": [
+          {
+            "id": "relaunch:fresh-tmpfs",
+            "kind": "value",
+            "expected": true,
+            "actual": true
+          },
+          {
+            "id": "relaunch:backing:0",
+            "kind": "value",
+            "expected": {
+              "identity": [
+                64769,
+                646047
+              ],
+              "sha256": "5da19ae74132c62fef1ef89eed1ae79d243fa5cf92f1d56d0a8ee9fe5298add5",
+              "size": 210
+            },
+            "actual": {
+              "identity": [
+                64769,
+                646047
+              ],
+              "sha256": "5da19ae74132c62fef1ef89eed1ae79d243fa5cf92f1d56d0a8ee9fe5298add5",
+              "size": 210
+            }
+          },
+          {
+            "id": "relaunch:backing:1",
+            "kind": "value",
+            "expected": {
+              "identity": [
+                64769,
+                646020
+              ],
+              "sha256": "b8fa119b00fb2651bace0e1a88385098d9d7ddecc3456a6c434b7a0fe3af42f1",
+              "size": 210
+            },
+            "actual": {
+              "identity": [
+                64769,
+                646020
+              ],
+              "sha256": "b8fa119b00fb2651bace0e1a88385098d9d7ddecc3456a6c434b7a0fe3af42f1",
+              "size": 210
+            }
+          },
+          {
+            "id": "relaunch:backing:2",
+            "kind": "value",
+            "expected": {
+              "identity": [
+                64769,
+                646058
+              ],
+              "sha256": "0a42211d52dd557964a0459dc860787f4f714587d312ccfb67d7467aa2323c69",
+              "size": 19722
+            },
+            "actual": {
+              "identity": [
+                64769,
+                646058
+              ],
+              "sha256": "0a42211d52dd557964a0459dc860787f4f714587d312ccfb67d7467aa2323c69",
+              "size": 19722
+            }
+          },
+          {
+            "id": "relaunch:backing:3",
+            "kind": "value",
+            "expected": {
+              "identity": [
+                64769,
+                646029
+              ],
+              "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+              "size": 32768
+            },
+            "actual": {
+              "identity": [
+                64769,
+                646029
+              ],
+              "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+              "size": 32768
+            }
+          },
+          {
+            "id": "relaunch:backing:4",
+            "kind": "value",
+            "expected": {
+              "identity": [
+                64769,
+                646021
+              ],
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "size": 0
+            },
+            "actual": {
+              "identity": [
+                64769,
+                646021
+              ],
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "size": 0
+            }
+          },
+          {
+            "id": "relaunch:backing:5",
+            "kind": "value",
+            "expected": {
+              "identity": [
+                64769,
+                646019
+              ],
+              "sha256": "0f7ced1333d467293b8bad4561f8bfd946d9875f327b9d598f0fa54985e8ea62",
+              "size": 20480
+            },
+            "actual": {
+              "identity": [
+                64769,
+                646019
+              ],
+              "sha256": "0f7ced1333d467293b8bad4561f8bfd946d9875f327b9d598f0fa54985e8ea62",
+              "size": 20480
+            }
+          },
+          {
+            "id": "relaunch:backing:6",
+            "kind": "value",
+            "expected": {
+              "identity": [
+                64769,
+                646051
+              ],
+              "sha256": "601317cae9653939234a035064ee040e083523f4030185b4c0394c78ebb7c4c7",
+              "size": 248
+            },
+            "actual": {
+              "identity": [
+                64769,
+                646051
+              ],
+              "sha256": "601317cae9653939234a035064ee040e083523f4030185b4c0394c78ebb7c4c7",
+              "size": 248
+            }
+          },
+          {
+            "id": "relaunch:backing:7",
+            "kind": "value",
+            "expected": {
+              "identity": [
+                64769,
+                646052
+              ],
+              "sha256": "40cec94cf0e6dd9a2bcf59951b725a1a6b2b4c788e937b86285c489b96daefb2",
+              "size": 248
+            },
+            "actual": {
+              "identity": [
+                64769,
+                646052
+              ],
+              "sha256": "40cec94cf0e6dd9a2bcf59951b725a1a6b2b4c788e937b86285c489b96daefb2",
+              "size": 248
+            }
+          }
+        ]
+      },
+      "checks": {
+        "passed": true,
+        "global_errors": [],
+        "cases": [
+          {
+            "id": "relaunch:fresh-tmpfs",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "relaunch:backing:0",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "relaunch:backing:1",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "relaunch:backing:2",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "relaunch:backing:3",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "relaunch:backing:4",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "relaunch:backing:5",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "relaunch:backing:6",
+            "passed": true,
+            "errors": []
+          },
+          {
+            "id": "relaunch:backing:7",
+            "passed": true,
+            "errors": []
+          }
+        ]
+      },
+      "host_witnesses": []
+    }
+  },
+  "foreign_before": {
+    "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/browser-fourth": {
+      "st_dev": 64769,
+      "st_ino": 646037,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794287267176536243,
+      "st_mtime_ns": 1794287267179536243,
+      "st_ctime_ns": 1794287267179536243,
+      "children": [
+        "nested",
+        "witness.bin"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/browser-fourth/nested": {
+      "st_dev": 64769,
+      "st_ino": 646039,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794287267179536243,
+      "st_mtime_ns": 1794287267180536243,
+      "st_ctime_ns": 1794287267180536243,
+      "children": [
+        "witness.bin"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/browser-fourth/nested/witness.bin": {
+      "st_dev": 64769,
+      "st_ino": 646040,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 22,
+      "st_nlink": 1,
+      "st_atime_ns": 1794287267180536243,
+      "st_mtime_ns": 1794287267181673545,
+      "st_ctime_ns": 1794287267181673545,
+      "sha256": "a916e4e284bc690f0182167c83f6bae69c651a4fe55d5a4b4fce872dbe76773a"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/browser-fourth/witness.bin": {
+      "st_dev": 64769,
+      "st_ino": 646038,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 30,
+      "st_nlink": 1,
+      "st_atime_ns": 1794287267177536243,
+      "st_mtime_ns": 1794287267178536243,
+      "st_ctime_ns": 1794287267178536243,
+      "sha256": "620dfd4601b2cb5ce59f7882dd7ced7101a54fba520e095bc755206f19efa8df"
+    }
+  },
+  "foreign_after": {
+    "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/browser-fourth": {
+      "st_dev": 64769,
+      "st_ino": 646037,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794287267176536243,
+      "st_mtime_ns": 1794287267179536243,
+      "st_ctime_ns": 1794287267179536243,
+      "children": [
+        "nested",
+        "witness.bin"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/browser-fourth/nested": {
+      "st_dev": 64769,
+      "st_ino": 646039,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794287267179536243,
+      "st_mtime_ns": 1794287267180536243,
+      "st_ctime_ns": 1794287267180536243,
+      "children": [
+        "witness.bin"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/browser-fourth/nested/witness.bin": {
+      "st_dev": 64769,
+      "st_ino": 646040,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 22,
+      "st_nlink": 1,
+      "st_atime_ns": 1794287267180536243,
+      "st_mtime_ns": 1794287267181673545,
+      "st_ctime_ns": 1794287267181673545,
+      "sha256": "a916e4e284bc690f0182167c83f6bae69c651a4fe55d5a4b4fce872dbe76773a"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/browser-fourth/witness.bin": {
+      "st_dev": 64769,
+      "st_ino": 646038,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 30,
+      "st_nlink": 1,
+      "st_atime_ns": 1794287267177536243,
+      "st_mtime_ns": 1794287267178536243,
+      "st_ctime_ns": 1794287267178536243,
+      "sha256": "620dfd4601b2cb5ce59f7882dd7ced7101a54fba520e095bc755206f19efa8df"
+    }
+  },
+  "outside_unchanged": true,
+  "one_view_same_inode": true,
+  "new_vm": false,
+  "new_venv": false,
+  "runtime_copies": 1
+}

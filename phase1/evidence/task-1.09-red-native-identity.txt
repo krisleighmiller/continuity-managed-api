@@ -1,0 +1,25 @@
+$ .venv/bin/python -m pytest -q --basetemp=/home/kris/Development/continuity-vm-phase1/.task109/red-native-identity/pytest -p no:cacheprovider tests/test_admission_native.py -k replacement_before_exec or real_admitted_profile --tb=short
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+________ test_profile_state_replacement_before_exec_refuses_the_command ________
+tests/test_admission_native.py:147: in test_profile_state_replacement_before_exec_refuses_the_command
+    assert result['returncode']==126,result
+E   AssertionError: {'returncode': 0, 'stdout': '', 'stderr': ''}
+E   assert 0 == 126
+________ test_real_admitted_profile_refuses_foreign_selectors_and_store ________
+tests/test_admission_native.py:177: in test_real_admitted_profile_refuses_foreign_selectors_and_store
+    assert p.returncode==0 and 'FOREIGN-IDENTITY-REFUSED-109' in p.stdout,p.stdout+p.stderr
+E   AssertionError: Traceback (most recent call last):
+E       File "<string>", line 12, in <module>
+E         else:raise AssertionError('foreign profile identity admitted')
+E              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E     AssertionError: foreign profile identity admitted
+E     
+E   assert (1 == 0)
+E    +  where 1 = CompletedProcess(args=['/home/kris/Development/continuity-vm-phase1/.venv/bin/python', '-c', 'from hermes_cli import c...       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: foreign profile identity admitted\n').returncode
+=========================== short test summary info ============================
+FAILED tests/test_admission_native.py::test_profile_state_replacement_before_exec_refuses_the_command
+FAILED tests/test_admission_native.py::test_real_admitted_profile_refuses_foreign_selectors_and_store
+2 failed, 15 deselected in 15.83s
+
+exit=1

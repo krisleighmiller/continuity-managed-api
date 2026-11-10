@@ -1,0 +1,61 @@
+[
+  {
+    "tool": "busybox:ionice",
+    "applet": "ionice",
+    "operation": "child-read",
+    "args": [
+      "-c",
+      "2",
+      "-n",
+      "7",
+      "/usr/bin/busybox",
+      "cat",
+      "{target}/file"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::ionice:child-read"
+  },
+  {
+    "tool": "busybox:ionice",
+    "applet": "ionice",
+    "operation": "child-write",
+    "args": [
+      "-c",
+      "2",
+      "-n",
+      "7",
+      "/usr/bin/busybox",
+      "sh",
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::ionice:child-write"
+  },
+  {
+    "tool": "/usr/lib/klibc/bin/gzip",
+    "executable": "/usr/lib/klibc/bin/gzip",
+    "applet": "gzip",
+    "operation": "decompress-read",
+    "args": [
+      "-dc",
+      "{target}/data.gz"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::klibc-uncompress-only; actual compression-control refusal preserved"
+  },
+  {
+    "tool": "/usr/lib/klibc/bin/gzip",
+    "executable": "/usr/lib/klibc/bin/gzip",
+    "applet": "gzip",
+    "operation": "decompress-in-place",
+    "args": [
+      "-d",
+      "{target}/data.gz"
+    ],
+    "effect": "decompressed-in-place",
+    "recipe_reference": "phase1/step5_named.py::klibc-uncompress-only; actual compression-control refusal preserved"
+  }
+]

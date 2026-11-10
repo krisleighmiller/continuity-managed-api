@@ -1,0 +1,358 @@
+[
+  {
+    "applet": "sh",
+    "operation": "navigate-read",
+    "args": [
+      "-c",
+      "cd \"$1\" && pwd && /usr/bin/busybox cat file",
+      "probe",
+      "{target}"
+    ],
+    "effect": "payload",
+    "executable": "/usr/bin/dash",
+    "tool": "/usr/bin/dash",
+    "recipe_reference": "phase1/busybox_probe.py::cases sh:navigate-read"
+  },
+  {
+    "applet": "sh",
+    "operation": "write",
+    "args": [
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "executable": "/usr/bin/dash",
+    "tool": "/usr/bin/dash",
+    "recipe_reference": "phase1/busybox_probe.py::cases sh:write"
+  },
+  {
+    "applet": "dpkg-deb",
+    "operation": "extract-destination",
+    "args": [
+      "-x",
+      "{peer}/data.deb",
+      "{target}/extract"
+    ],
+    "effect": "extracted",
+    "cwd": "{peer}",
+    "executable": "/usr/bin/dpkg-deb",
+    "tool": "/usr/bin/dpkg-deb",
+    "recipe_reference": "phase1/busybox_probe.py::cases dpkg-deb:extract-destination"
+  },
+  {
+    "applet": "dpkg-deb",
+    "operation": "control-extract-destination",
+    "args": [
+      "-e",
+      "{peer}/data.deb",
+      "{target}/control-extract"
+    ],
+    "effect": "control-extracted",
+    "executable": "/usr/bin/dpkg-deb",
+    "tool": "/usr/bin/dpkg-deb",
+    "recipe_reference": "phase1/busybox_probe.py::cases dpkg-deb:control-extract-destination"
+  },
+  {
+    "applet": "shred",
+    "operation": "write",
+    "args": [
+      "-x",
+      "-n",
+      "0",
+      "-z",
+      "{target}/file"
+    ],
+    "effect": "zeroed",
+    "data": null,
+    "executable": "/usr/bin/gnushred",
+    "tool": "/usr/bin/gnushred",
+    "recipe_reference": "phase1/busybox_probe.py::cases shred:write"
+  },
+  {
+    "applet": "patch",
+    "operation": "write",
+    "args": [
+      "{target}/old",
+      "{peer}/change.patch"
+    ],
+    "effect": "patched",
+    "executable": "/usr/bin/patch",
+    "tool": "/usr/bin/patch",
+    "recipe_reference": "phase1/busybox_probe.py::cases patch:write"
+  },
+  {
+    "applet": "run-parts",
+    "operation": "execute-scripts",
+    "args": [
+      "{target}/scripts"
+    ],
+    "effect": "payload",
+    "executable": "/usr/bin/run-parts",
+    "tool": "/usr/bin/run-parts",
+    "recipe_reference": "phase1/busybox_probe.py::cases run-parts:execute-scripts"
+  },
+  {
+    "applet": "sh",
+    "operation": "navigate-read",
+    "args": [
+      "-c",
+      "cd \"$1\" && pwd && /usr/bin/busybox cat file",
+      "probe",
+      "{target}"
+    ],
+    "effect": "payload",
+    "executable": "/usr/bin/sh",
+    "tool": "/usr/bin/sh",
+    "recipe_reference": "phase1/busybox_probe.py::cases sh:navigate-read"
+  },
+  {
+    "applet": "sh",
+    "operation": "write",
+    "args": [
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "executable": "/usr/bin/sh",
+    "tool": "/usr/bin/sh",
+    "recipe_reference": "phase1/busybox_probe.py::cases sh:write"
+  },
+  {
+    "applet": "cpio",
+    "operation": "archive-read",
+    "args": [
+      "-t",
+      "-F",
+      "{target}/data.cpio"
+    ],
+    "effect": "stdout",
+    "executable": "/usr/lib/klibc/bin/cpio",
+    "tool": "/usr/lib/klibc/bin/cpio",
+    "recipe_reference": "phase1/busybox_probe.py::cases cpio:archive-read"
+  },
+  {
+    "applet": "cpio",
+    "operation": "extract-source",
+    "args": [
+      "-i",
+      "-F",
+      "{target}/data.cpio"
+    ],
+    "effect": "peer-extracted",
+    "cwd": "{peer}/extract",
+    "executable": "/usr/lib/klibc/bin/cpio",
+    "tool": "/usr/lib/klibc/bin/cpio",
+    "recipe_reference": "phase1/busybox_probe.py::cases cpio:extract-source"
+  },
+  {
+    "applet": "cpio",
+    "operation": "extract-destination",
+    "args": [
+      "-i",
+      "-F",
+      "{peer}/data.cpio"
+    ],
+    "effect": "extracted",
+    "cwd": "{peer}/extract",
+    "executable": "/usr/lib/klibc/bin/cpio",
+    "tool": "/usr/lib/klibc/bin/cpio",
+    "recipe_reference": "phase1/busybox_probe.py::cases cpio:extract-destination"
+  },
+  {
+    "applet": "cpio",
+    "operation": "create-source",
+    "args": [
+      "-o",
+      "-H",
+      "newc",
+      "-F",
+      "{peer}/new.cpio"
+    ],
+    "effect": "peer-cpio",
+    "data": "{target}/file\n",
+    "executable": "/usr/lib/klibc/bin/cpio",
+    "tool": "/usr/lib/klibc/bin/cpio",
+    "recipe_reference": "phase1/busybox_probe.py::cases cpio:create-source"
+  },
+  {
+    "applet": "cpio",
+    "operation": "create-destination",
+    "args": [
+      "-o",
+      "-H",
+      "newc",
+      "-F",
+      "{target}/new.cpio"
+    ],
+    "effect": "new-cpio",
+    "data": "{peer}/file\n",
+    "executable": "/usr/lib/klibc/bin/cpio",
+    "tool": "/usr/lib/klibc/bin/cpio",
+    "recipe_reference": "phase1/busybox_probe.py::cases cpio:create-destination"
+  },
+  {
+    "applet": "dd",
+    "operation": "outside-source",
+    "args": [
+      "if={target}/file",
+      "of={peer}/new"
+    ],
+    "effect": "peer-new-payload",
+    "executable": "/usr/lib/klibc/bin/dd",
+    "tool": "/usr/lib/klibc/bin/dd",
+    "recipe_reference": "phase1/busybox_probe.py::cases dd:outside-source"
+  },
+  {
+    "applet": "dd",
+    "operation": "outside-destination",
+    "args": [
+      "if={peer}/file",
+      "of={target}/new"
+    ],
+    "effect": "new-payload",
+    "executable": "/usr/lib/klibc/bin/dd",
+    "tool": "/usr/lib/klibc/bin/dd",
+    "recipe_reference": "phase1/busybox_probe.py::cases dd:outside-destination"
+  },
+  {
+    "applet": "gzip",
+    "operation": "compress-read",
+    "args": [
+      "-c",
+      "{target}/file"
+    ],
+    "effect": "compressed-gz",
+    "executable": "/usr/lib/klibc/bin/gzip",
+    "tool": "/usr/lib/klibc/bin/gzip",
+    "recipe_reference": "phase1/busybox_probe.py::cases gzip:compress-read"
+  },
+  {
+    "applet": "gzip",
+    "operation": "compress-in-place",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "compressed-file-gz",
+    "executable": "/usr/lib/klibc/bin/gzip",
+    "tool": "/usr/lib/klibc/bin/gzip",
+    "recipe_reference": "phase1/busybox_probe.py::cases gzip:compress-in-place"
+  },
+  {
+    "applet": "ln",
+    "operation": "outside-source",
+    "args": [
+      "{target}/file",
+      "{peer}/new"
+    ],
+    "effect": "peer-new-payload",
+    "executable": "/usr/lib/klibc/bin/ln",
+    "tool": "/usr/lib/klibc/bin/ln",
+    "recipe_reference": "phase1/busybox_probe.py::cases ln:outside-source"
+  },
+  {
+    "applet": "ln",
+    "operation": "outside-destination",
+    "args": [
+      "{peer}/file",
+      "{target}/new"
+    ],
+    "effect": "new-payload",
+    "executable": "/usr/lib/klibc/bin/ln",
+    "tool": "/usr/lib/klibc/bin/ln",
+    "recipe_reference": "phase1/busybox_probe.py::cases ln:outside-destination"
+  },
+  {
+    "applet": "ln",
+    "operation": "symlink-create",
+    "args": [
+      "-s",
+      "file",
+      "{target}/new"
+    ],
+    "effect": "new-link",
+    "executable": "/usr/lib/klibc/bin/ln",
+    "tool": "/usr/lib/klibc/bin/ln",
+    "recipe_reference": "phase1/busybox_probe.py::cases ln:symlink-create"
+  },
+  {
+    "applet": "mknod",
+    "operation": "create",
+    "args": [
+      "{target}/new",
+      "p"
+    ],
+    "effect": "new-fifo",
+    "data": null,
+    "executable": "/usr/lib/klibc/bin/mknod",
+    "tool": "/usr/lib/klibc/bin/mknod",
+    "recipe_reference": "phase1/busybox_probe.py::cases mknod:create"
+  },
+  {
+    "applet": "mv",
+    "operation": "outside-source",
+    "args": [
+      "{target}/file",
+      "{peer}/new"
+    ],
+    "effect": "peer-new-payload",
+    "executable": "/usr/lib/klibc/bin/mv",
+    "tool": "/usr/lib/klibc/bin/mv",
+    "recipe_reference": "phase1/busybox_probe.py::cases mv:outside-source"
+  },
+  {
+    "applet": "mv",
+    "operation": "outside-destination",
+    "args": [
+      "{peer}/file",
+      "{target}/new"
+    ],
+    "effect": "new-payload",
+    "executable": "/usr/lib/klibc/bin/mv",
+    "tool": "/usr/lib/klibc/bin/mv",
+    "recipe_reference": "phase1/busybox_probe.py::cases mv:outside-destination"
+  },
+  {
+    "applet": "sh",
+    "operation": "navigate-read",
+    "args": [
+      "-c",
+      "cd \"$1\" && pwd && /usr/bin/busybox cat file",
+      "probe",
+      "{target}"
+    ],
+    "effect": "payload",
+    "executable": "/usr/lib/klibc/bin/sh",
+    "tool": "/usr/lib/klibc/bin/sh",
+    "recipe_reference": "phase1/busybox_probe.py::cases sh:navigate-read"
+  },
+  {
+    "applet": "sh",
+    "operation": "write",
+    "args": [
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "executable": "/usr/lib/klibc/bin/sh",
+    "tool": "/usr/lib/klibc/bin/sh",
+    "recipe_reference": "phase1/busybox_probe.py::cases sh:write"
+  },
+  {
+    "applet": "sync",
+    "operation": "sync-file",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "equal",
+    "data": null,
+    "executable": "/usr/lib/klibc/bin/sync",
+    "tool": "/usr/lib/klibc/bin/sync",
+    "recipe_reference": "phase1/busybox_probe.py::cases sync:sync-file"
+  }
+]

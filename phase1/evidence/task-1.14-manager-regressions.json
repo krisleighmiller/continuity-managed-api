@@ -1,0 +1,10 @@
+{
+  "command": [
+    "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+    "-c",
+    "from phase1.task114_checks import LegacyPlacement;import pytest;raise SystemExit(pytest.main(['-q', '--tb=short', '-p', 'no:cacheprovider', '--basetemp=/home/kris/Development/continuity-vm-phase1/.task114/manager-regressions', '--junitxml=/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.14-manager-regressions.xml', 'tests/test_profile_confinement.py::test_missing_binding_and_unsafe_tree_fail_closed', 'tests/test_profile_confinement.py::test_seccomp_preserves_zero_flag_unshare_without_granting_namespace_authority', 'tests/test_admission_identity.py', 'tests/test_admission_identity_edges.py', 'tests/test_native_route_refusal.py', 'tests/test_native_route_map.py'],plugins=[LegacyPlacement().plugin]))"
+  ],
+  "exit_code": 1,
+  "mode": "regressions",
+  "output": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.14-manager-regressions.txt"
+}

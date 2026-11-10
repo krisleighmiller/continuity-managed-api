@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--tb=short",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/home/kris/Development/continuity-vm-phase1/.task114/review-core",
+    "--junitxml=/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.14-review-core.xml",
+    "tests/test_enforcement_failure.py"
+  ],
+  "exit_code": 0,
+  "mode": "core",
+  "output": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.14-review-core.txt"
+}

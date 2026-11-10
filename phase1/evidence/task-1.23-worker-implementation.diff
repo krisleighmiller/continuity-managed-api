@@ -1,0 +1,80 @@
+--- task-1.23-start/confinement.py
++++ hermes_cli/confinement.py
+@@ -369,9 +369,55 @@
+ def _runtime_sources():
+     """The public application recipe, excluding development-only evidence/tests."""
+     repo = Path(__file__).resolve().parents[1]
++    import hashlib
++    vendor = repo / 'hermes_cli/_vendor'
++    try:
++        if not stat.S_ISREG((vendor / 'supercronic.json').lstat().st_mode):
++            raise ValueError('manifest must be a regular file')
++        manifest = json.loads((vendor / 'supercronic.json').read_text())
++        expected = {
++            'name': 'Supercronic', 'version': 'v0.2.51',
++            'platform': 'linux', 'architecture': 'x86_64',
++            'asset': 'supercronic-linux-amd64', 'size': 15507435,
++            'sha256': 'cc232108374e8e2b537045f2d5eaa1229f619db314c3ba6a14d38b35dc0aa123',
++            'license_file': 'LICENSE-supercronic.md',
++            'license_sha256': 'f61b5a0800deae2cca667eaf6429e92613db156226eaa7cdb139dbc803001ae3',
++            'source_repository': 'https://github.com/aptible/supercronic',
++            'source_url': 'https://github.com/aptible/supercronic/releases/download/v0.2.51/supercronic-linux-amd64',
++            'license_url': 'https://raw.githubusercontent.com/aptible/supercronic/v0.2.51/LICENSE.md',
++            'release_metadata_url': 'https://api.github.com/repos/aptible/supercronic/releases/tags/v0.2.51',
++        }
++        if (not isinstance(manifest, dict) or
++                any(manifest.get(k) != v for k, v in expected.items()) or
++                type(manifest.get('size')) is not int):
++            raise ValueError('manifest does not match pinned release')
++        if sys.platform != 'linux' or os.uname().machine != manifest['architecture']:
++            raise ValueError('engine requires native linux x86_64')
++        engine = vendor / expected['asset']
++        info = engine.lstat()
++        if (not stat.S_ISREG(info.st_mode) or not info.st_mode & 0o111 or
++                info.st_size != expected['size'] or
++                hashlib.sha256(engine.read_bytes()).hexdigest() != expected['sha256']):
++            raise ValueError('engine is missing, non-executable, or corrupt')
++        for filename in ('supercronic.json', expected['license_file']):
++            if not stat.S_ISREG((vendor / filename).lstat().st_mode):
++                raise ValueError('manifest/license must be regular files')
++        if hashlib.sha256((vendor / expected['license_file']).read_bytes()).hexdigest() != expected['license_sha256']:
++            raise ValueError('license does not match pinned release')
++        for filename in ('rootless_crond.py', 'rootless_crond'):
++            helper = repo / 'hermes_cli' / filename
++            mode = helper.lstat().st_mode
++            if not stat.S_ISREG(mode) or (filename == 'rootless_crond' and not mode & 0o111):
++                raise ValueError('rootless wrapper/helper missing or non-executable')
++    except (OSError, ValueError, TypeError, KeyError) as exc:
++        raise ConfinementError(f'Supercronic runtime input rejected: {exc}') from exc
+     tracked = subprocess.check_output(['/usr/bin/git', '-C', str(repo), 'ls-files', '-z'],
+         env={'PATH': '/usr/bin:/bin', 'HOME': '/nonexistent', 'GIT_CONFIG_NOSYSTEM': '1', 'GIT_CONFIG_GLOBAL': '/dev/null'}).decode().split('\0')
+-    tracked += ['hermes_cli/confinement.py', 'hermes_cli/_profile_selection.py']
++    tracked += ['hermes_cli/confinement.py', 'hermes_cli/_profile_selection.py',
++                'hermes_cli/rootless_crond.py', 'hermes_cli/rootless_crond',
++                'hermes_cli/_vendor/supercronic-linux-amd64',
++                'hermes_cli/_vendor/supercronic.json',
++                'hermes_cli/_vendor/LICENSE-supercronic.md']
+     for rel in sorted(set(tracked)):
+         if rel and not rel.startswith(('tests/', 'website/', '.github/', 'docs/', 'vendor/', 'phase1/')):
+             source = repo / rel
+@@ -400,6 +446,11 @@
+     The single shared PM Python and site-packages are materialized, not installed
+     again. bwrap copies bytes: the sandbox cannot access their host inode/parent.
+     """
++    # New named rootless utilities; stock BusyBox and package inventory unchanged.
++    sources = tuple(_runtime_sources())  # Validate pinned inputs before any admission.
++    repo = Path(__file__).resolve().parents[1]
++    yield repo / 'hermes_cli/rootless_crond', '/usr/bin/crond'
++    yield repo / 'hermes_cli/_vendor/supercronic-linux-amd64', '/usr/bin/supercronic'
+     prefixes = ('/usr/',)
+     seen = set()
+     public_regular = set()
+@@ -447,7 +498,7 @@
+                 p = Path(directory) / name
+                 if p.is_file() or p.is_symlink():
+                     yield p, dest + '/' + p.relative_to(source).as_posix()
+-    for source, rel in _runtime_sources():
++    for source, rel in sources:
+         yield source, '/runtime/hermes/' + rel
+ 
+ 

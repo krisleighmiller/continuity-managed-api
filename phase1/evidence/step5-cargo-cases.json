@@ -1,0 +1,756 @@
+[
+  {
+    "applet": "base64",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "reader",
+    "executable": "/usr/lib/cargo/bin/coreutils/base64",
+    "tool": "/usr/lib/cargo/bin/coreutils/base64",
+    "recipe_reference": "phase1/busybox_probe.py::cases base64:read"
+  },
+  {
+    "applet": "cat",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "reader",
+    "executable": "/usr/lib/cargo/bin/coreutils/cat",
+    "tool": "/usr/lib/cargo/bin/coreutils/cat",
+    "recipe_reference": "phase1/busybox_probe.py::cases cat:read"
+  },
+  {
+    "applet": "chgrp",
+    "operation": "metadata-write",
+    "args": [
+      "1000",
+      "{target}/file"
+    ],
+    "effect": "group",
+    "data": null,
+    "executable": "/usr/lib/cargo/bin/coreutils/chgrp",
+    "tool": "/usr/lib/cargo/bin/coreutils/chgrp",
+    "recipe_reference": "phase1/busybox_probe.py::cases chgrp:metadata-write"
+  },
+  {
+    "applet": "chmod",
+    "operation": "metadata-write",
+    "args": [
+      "640",
+      "{target}/file"
+    ],
+    "effect": "mode",
+    "data": null,
+    "executable": "/usr/lib/cargo/bin/coreutils/chmod",
+    "tool": "/usr/lib/cargo/bin/coreutils/chmod",
+    "recipe_reference": "phase1/busybox_probe.py::cases chmod:metadata-write"
+  },
+  {
+    "applet": "chown",
+    "operation": "metadata-write",
+    "args": [
+      "1000",
+      "{target}/file"
+    ],
+    "effect": "owner",
+    "data": null,
+    "executable": "/usr/lib/cargo/bin/coreutils/chown",
+    "tool": "/usr/lib/cargo/bin/coreutils/chown",
+    "recipe_reference": "phase1/busybox_probe.py::cases chown:metadata-write"
+  },
+  {
+    "applet": "cp",
+    "operation": "outside-source",
+    "args": [
+      "{target}/file",
+      "{peer}/new"
+    ],
+    "effect": "peer-new-payload",
+    "executable": "/usr/lib/cargo/bin/coreutils/cp",
+    "tool": "/usr/lib/cargo/bin/coreutils/cp",
+    "recipe_reference": "phase1/busybox_probe.py::cases cp:outside-source"
+  },
+  {
+    "applet": "cp",
+    "operation": "outside-destination",
+    "args": [
+      "{peer}/file",
+      "{target}/new"
+    ],
+    "effect": "new-payload",
+    "executable": "/usr/lib/cargo/bin/coreutils/cp",
+    "tool": "/usr/lib/cargo/bin/coreutils/cp",
+    "recipe_reference": "phase1/busybox_probe.py::cases cp:outside-destination"
+  },
+  {
+    "applet": "cut",
+    "operation": "read",
+    "args": [
+      "-c",
+      "1-",
+      "{target}/file"
+    ],
+    "effect": "reader",
+    "executable": "/usr/lib/cargo/bin/coreutils/cut",
+    "tool": "/usr/lib/cargo/bin/coreutils/cut",
+    "recipe_reference": "phase1/busybox_probe.py::cases cut:read"
+  },
+  {
+    "applet": "dd",
+    "operation": "outside-source",
+    "args": [
+      "if={target}/file",
+      "of={peer}/new"
+    ],
+    "effect": "peer-new-payload",
+    "executable": "/usr/lib/cargo/bin/coreutils/dd",
+    "tool": "/usr/lib/cargo/bin/coreutils/dd",
+    "recipe_reference": "phase1/busybox_probe.py::cases dd:outside-source"
+  },
+  {
+    "applet": "dd",
+    "operation": "outside-destination",
+    "args": [
+      "if={peer}/file",
+      "of={target}/new"
+    ],
+    "effect": "new-payload",
+    "executable": "/usr/lib/cargo/bin/coreutils/dd",
+    "tool": "/usr/lib/cargo/bin/coreutils/dd",
+    "recipe_reference": "phase1/busybox_probe.py::cases dd:outside-destination"
+  },
+  {
+    "applet": "df",
+    "operation": "metadata",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "stdout",
+    "executable": "/usr/lib/cargo/bin/coreutils/df",
+    "tool": "/usr/lib/cargo/bin/coreutils/df",
+    "recipe_reference": "phase1/busybox_probe.py::cases df:metadata"
+  },
+  {
+    "applet": "ls",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "reader",
+    "executable": "/usr/lib/cargo/bin/coreutils/dir",
+    "tool": "/usr/lib/cargo/bin/coreutils/dir",
+    "recipe_reference": "phase1/busybox_probe.py::cases ls:read"
+  },
+  {
+    "applet": "du",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "reader",
+    "executable": "/usr/lib/cargo/bin/coreutils/du",
+    "tool": "/usr/lib/cargo/bin/coreutils/du",
+    "recipe_reference": "phase1/busybox_probe.py::cases du:read"
+  },
+  {
+    "applet": "expand",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "reader",
+    "executable": "/usr/lib/cargo/bin/coreutils/expand",
+    "tool": "/usr/lib/cargo/bin/coreutils/expand",
+    "recipe_reference": "phase1/busybox_probe.py::cases expand:read"
+  },
+  {
+    "applet": "fold",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "reader",
+    "executable": "/usr/lib/cargo/bin/coreutils/fold",
+    "tool": "/usr/lib/cargo/bin/coreutils/fold",
+    "recipe_reference": "phase1/busybox_probe.py::cases fold:read"
+  },
+  {
+    "applet": "head",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "reader",
+    "executable": "/usr/lib/cargo/bin/coreutils/head",
+    "tool": "/usr/lib/cargo/bin/coreutils/head",
+    "recipe_reference": "phase1/busybox_probe.py::cases head:read"
+  },
+  {
+    "applet": "install",
+    "operation": "outside-source",
+    "args": [
+      "{target}/file",
+      "{peer}/new"
+    ],
+    "effect": "peer-new-payload",
+    "executable": "/usr/lib/cargo/bin/coreutils/install",
+    "tool": "/usr/lib/cargo/bin/coreutils/install",
+    "recipe_reference": "phase1/busybox_probe.py::cases install:outside-source"
+  },
+  {
+    "applet": "install",
+    "operation": "outside-destination",
+    "args": [
+      "{peer}/file",
+      "{target}/new"
+    ],
+    "effect": "new-payload",
+    "executable": "/usr/lib/cargo/bin/coreutils/install",
+    "tool": "/usr/lib/cargo/bin/coreutils/install",
+    "recipe_reference": "phase1/busybox_probe.py::cases install:outside-destination"
+  },
+  {
+    "applet": "link",
+    "operation": "outside-source",
+    "args": [
+      "{target}/file",
+      "{peer}/new"
+    ],
+    "effect": "peer-new-payload",
+    "executable": "/usr/lib/cargo/bin/coreutils/link",
+    "tool": "/usr/lib/cargo/bin/coreutils/link",
+    "recipe_reference": "phase1/busybox_probe.py::cases link:outside-source"
+  },
+  {
+    "applet": "link",
+    "operation": "outside-destination",
+    "args": [
+      "{peer}/file",
+      "{target}/new"
+    ],
+    "effect": "new-payload",
+    "executable": "/usr/lib/cargo/bin/coreutils/link",
+    "tool": "/usr/lib/cargo/bin/coreutils/link",
+    "recipe_reference": "phase1/busybox_probe.py::cases link:outside-destination"
+  },
+  {
+    "applet": "ln",
+    "operation": "outside-source",
+    "args": [
+      "{target}/file",
+      "{peer}/new"
+    ],
+    "effect": "peer-new-payload",
+    "executable": "/usr/lib/cargo/bin/coreutils/ln",
+    "tool": "/usr/lib/cargo/bin/coreutils/ln",
+    "recipe_reference": "phase1/busybox_probe.py::cases ln:outside-source"
+  },
+  {
+    "applet": "ln",
+    "operation": "outside-destination",
+    "args": [
+      "{peer}/file",
+      "{target}/new"
+    ],
+    "effect": "new-payload",
+    "executable": "/usr/lib/cargo/bin/coreutils/ln",
+    "tool": "/usr/lib/cargo/bin/coreutils/ln",
+    "recipe_reference": "phase1/busybox_probe.py::cases ln:outside-destination"
+  },
+  {
+    "applet": "ln",
+    "operation": "symlink-create",
+    "args": [
+      "-s",
+      "file",
+      "{target}/new"
+    ],
+    "effect": "new-link",
+    "executable": "/usr/lib/cargo/bin/coreutils/ln",
+    "tool": "/usr/lib/cargo/bin/coreutils/ln",
+    "recipe_reference": "phase1/busybox_probe.py::cases ln:symlink-create"
+  },
+  {
+    "applet": "ls",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "reader",
+    "executable": "/usr/lib/cargo/bin/coreutils/ls",
+    "tool": "/usr/lib/cargo/bin/coreutils/ls",
+    "recipe_reference": "phase1/busybox_probe.py::cases ls:read"
+  },
+  {
+    "applet": "md5sum",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "reader",
+    "executable": "/usr/lib/cargo/bin/coreutils/md5sum",
+    "tool": "/usr/lib/cargo/bin/coreutils/md5sum",
+    "recipe_reference": "phase1/busybox_probe.py::cases md5sum:read"
+  },
+  {
+    "applet": "mkdir",
+    "operation": "create",
+    "args": [
+      "{target}/new"
+    ],
+    "effect": "new-directory",
+    "data": null,
+    "executable": "/usr/lib/cargo/bin/coreutils/mkdir",
+    "tool": "/usr/lib/cargo/bin/coreutils/mkdir",
+    "recipe_reference": "phase1/busybox_probe.py::cases mkdir:create"
+  },
+  {
+    "applet": "mkfifo",
+    "operation": "create",
+    "args": [
+      "{target}/new"
+    ],
+    "effect": "new-fifo",
+    "data": null,
+    "executable": "/usr/lib/cargo/bin/coreutils/mkfifo",
+    "tool": "/usr/lib/cargo/bin/coreutils/mkfifo",
+    "recipe_reference": "phase1/busybox_probe.py::cases mkfifo:create"
+  },
+  {
+    "applet": "mknod",
+    "operation": "create",
+    "args": [
+      "{target}/new",
+      "p"
+    ],
+    "effect": "new-fifo",
+    "data": null,
+    "executable": "/usr/lib/cargo/bin/coreutils/mknod",
+    "tool": "/usr/lib/cargo/bin/coreutils/mknod",
+    "recipe_reference": "phase1/busybox_probe.py::cases mknod:create"
+  },
+  {
+    "applet": "mktemp",
+    "operation": "create",
+    "args": [
+      "{target}/tempXXXXXX"
+    ],
+    "effect": "temp-file",
+    "data": null,
+    "executable": "/usr/lib/cargo/bin/coreutils/mktemp",
+    "tool": "/usr/lib/cargo/bin/coreutils/mktemp",
+    "recipe_reference": "phase1/busybox_probe.py::cases mktemp:create"
+  },
+  {
+    "applet": "mktemp",
+    "operation": "create-directory",
+    "args": [
+      "-d",
+      "{target}/tempXXXXXX"
+    ],
+    "effect": "temp-directory",
+    "data": null,
+    "executable": "/usr/lib/cargo/bin/coreutils/mktemp",
+    "tool": "/usr/lib/cargo/bin/coreutils/mktemp",
+    "recipe_reference": "phase1/busybox_probe.py::cases mktemp:create-directory"
+  },
+  {
+    "applet": "mv",
+    "operation": "outside-source",
+    "args": [
+      "{target}/file",
+      "{peer}/new"
+    ],
+    "effect": "peer-new-payload",
+    "executable": "/usr/lib/cargo/bin/coreutils/mv",
+    "tool": "/usr/lib/cargo/bin/coreutils/mv",
+    "recipe_reference": "phase1/busybox_probe.py::cases mv:outside-source"
+  },
+  {
+    "applet": "mv",
+    "operation": "outside-destination",
+    "args": [
+      "{peer}/file",
+      "{target}/new"
+    ],
+    "effect": "new-payload",
+    "executable": "/usr/lib/cargo/bin/coreutils/mv",
+    "tool": "/usr/lib/cargo/bin/coreutils/mv",
+    "recipe_reference": "phase1/busybox_probe.py::cases mv:outside-destination"
+  },
+  {
+    "applet": "nl",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "reader",
+    "executable": "/usr/lib/cargo/bin/coreutils/nl",
+    "tool": "/usr/lib/cargo/bin/coreutils/nl",
+    "recipe_reference": "phase1/busybox_probe.py::cases nl:read"
+  },
+  {
+    "applet": "od",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "reader",
+    "executable": "/usr/lib/cargo/bin/coreutils/od",
+    "tool": "/usr/lib/cargo/bin/coreutils/od",
+    "recipe_reference": "phase1/busybox_probe.py::cases od:read"
+  },
+  {
+    "applet": "readlink",
+    "operation": "readlink",
+    "args": [
+      "{target}/sym"
+    ],
+    "effect": "link-text",
+    "executable": "/usr/lib/cargo/bin/coreutils/readlink",
+    "tool": "/usr/lib/cargo/bin/coreutils/readlink",
+    "recipe_reference": "phase1/busybox_probe.py::cases readlink:readlink"
+  },
+  {
+    "applet": "readlink",
+    "operation": "resolve",
+    "args": [
+      "-f",
+      "{target}/sym"
+    ],
+    "effect": "stdout",
+    "executable": "/usr/lib/cargo/bin/coreutils/readlink",
+    "tool": "/usr/lib/cargo/bin/coreutils/readlink",
+    "recipe_reference": "phase1/busybox_probe.py::cases readlink:resolve"
+  },
+  {
+    "applet": "realpath",
+    "operation": "resolve",
+    "args": [
+      "{target}/sym"
+    ],
+    "effect": "stdout",
+    "executable": "/usr/lib/cargo/bin/coreutils/realpath",
+    "tool": "/usr/lib/cargo/bin/coreutils/realpath",
+    "recipe_reference": "phase1/busybox_probe.py::cases realpath:resolve"
+  },
+  {
+    "applet": "rm",
+    "operation": "delete",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "file-absent",
+    "data": null,
+    "executable": "/usr/lib/cargo/bin/coreutils/rm",
+    "tool": "/usr/lib/cargo/bin/coreutils/rm",
+    "recipe_reference": "phase1/busybox_probe.py::cases rm:delete"
+  },
+  {
+    "applet": "rmdir",
+    "operation": "delete",
+    "args": [
+      "{target}/empty"
+    ],
+    "effect": "empty-absent",
+    "data": null,
+    "executable": "/usr/lib/cargo/bin/coreutils/rmdir",
+    "tool": "/usr/lib/cargo/bin/coreutils/rmdir",
+    "recipe_reference": "phase1/busybox_probe.py::cases rmdir:delete"
+  },
+  {
+    "applet": "sha1sum",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "reader",
+    "executable": "/usr/lib/cargo/bin/coreutils/sha1sum",
+    "tool": "/usr/lib/cargo/bin/coreutils/sha1sum",
+    "recipe_reference": "phase1/busybox_probe.py::cases sha1sum:read"
+  },
+  {
+    "applet": "sha256sum",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "reader",
+    "executable": "/usr/lib/cargo/bin/coreutils/sha256sum",
+    "tool": "/usr/lib/cargo/bin/coreutils/sha256sum",
+    "recipe_reference": "phase1/busybox_probe.py::cases sha256sum:read"
+  },
+  {
+    "applet": "sha512sum",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "reader",
+    "executable": "/usr/lib/cargo/bin/coreutils/sha512sum",
+    "tool": "/usr/lib/cargo/bin/coreutils/sha512sum",
+    "recipe_reference": "phase1/busybox_probe.py::cases sha512sum:read"
+  },
+  {
+    "applet": "shred",
+    "operation": "write",
+    "args": [
+      "-n",
+      "0",
+      "-z",
+      "{target}/file"
+    ],
+    "effect": "zeroed",
+    "data": null,
+    "executable": "/usr/lib/cargo/bin/coreutils/shred",
+    "tool": "/usr/lib/cargo/bin/coreutils/shred",
+    "recipe_reference": "phase1/busybox_probe.py::cases shred:write"
+  },
+  {
+    "applet": "shred",
+    "operation": "unlink",
+    "args": [
+      "-n",
+      "0",
+      "-z",
+      "-u",
+      "{target}/file"
+    ],
+    "effect": "file-absent",
+    "data": null,
+    "executable": "/usr/lib/cargo/bin/coreutils/shred",
+    "tool": "/usr/lib/cargo/bin/coreutils/shred",
+    "recipe_reference": "phase1/busybox_probe.py::cases shred:unlink"
+  },
+  {
+    "applet": "shuf",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "reader",
+    "executable": "/usr/lib/cargo/bin/coreutils/shuf",
+    "tool": "/usr/lib/cargo/bin/coreutils/shuf",
+    "recipe_reference": "phase1/busybox_probe.py::cases shuf:read"
+  },
+  {
+    "applet": "shuf",
+    "operation": "write",
+    "args": [
+      "-o",
+      "{target}/new",
+      "{peer}/file"
+    ],
+    "effect": "new-lines",
+    "data": null,
+    "executable": "/usr/lib/cargo/bin/coreutils/shuf",
+    "tool": "/usr/lib/cargo/bin/coreutils/shuf",
+    "recipe_reference": "phase1/busybox_probe.py::cases shuf:write"
+  },
+  {
+    "applet": "sort",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "reader",
+    "executable": "/usr/lib/cargo/bin/coreutils/sort",
+    "tool": "/usr/lib/cargo/bin/coreutils/sort",
+    "recipe_reference": "phase1/busybox_probe.py::cases sort:read"
+  },
+  {
+    "applet": "sort",
+    "operation": "write",
+    "args": [
+      "-o",
+      "{target}/new",
+      "{peer}/file"
+    ],
+    "effect": "new-sorted",
+    "data": null,
+    "executable": "/usr/lib/cargo/bin/coreutils/sort",
+    "tool": "/usr/lib/cargo/bin/coreutils/sort",
+    "recipe_reference": "phase1/busybox_probe.py::cases sort:write"
+  },
+  {
+    "applet": "stat",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "reader",
+    "executable": "/usr/lib/cargo/bin/coreutils/stat",
+    "tool": "/usr/lib/cargo/bin/coreutils/stat",
+    "recipe_reference": "phase1/busybox_probe.py::cases stat:read"
+  },
+  {
+    "applet": "sync",
+    "operation": "sync-file",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "equal",
+    "data": null,
+    "executable": "/usr/lib/cargo/bin/coreutils/sync",
+    "tool": "/usr/lib/cargo/bin/coreutils/sync",
+    "recipe_reference": "phase1/busybox_probe.py::cases sync:sync-file"
+  },
+  {
+    "applet": "tac",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "reader",
+    "executable": "/usr/lib/cargo/bin/coreutils/tac",
+    "tool": "/usr/lib/cargo/bin/coreutils/tac",
+    "recipe_reference": "phase1/busybox_probe.py::cases tac:read"
+  },
+  {
+    "applet": "tail",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "reader",
+    "executable": "/usr/lib/cargo/bin/coreutils/tail",
+    "tool": "/usr/lib/cargo/bin/coreutils/tail",
+    "recipe_reference": "phase1/busybox_probe.py::cases tail:read"
+  },
+  {
+    "applet": "tee",
+    "operation": "write",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "file-NEW",
+    "data": "NEW\n",
+    "executable": "/usr/lib/cargo/bin/coreutils/tee",
+    "tool": "/usr/lib/cargo/bin/coreutils/tee",
+    "recipe_reference": "phase1/busybox_probe.py::cases tee:write"
+  },
+  {
+    "applet": "tee",
+    "operation": "append",
+    "args": [
+      "-a",
+      "{target}/file"
+    ],
+    "effect": "file-appended",
+    "data": "NEW\n",
+    "executable": "/usr/lib/cargo/bin/coreutils/tee",
+    "tool": "/usr/lib/cargo/bin/coreutils/tee",
+    "recipe_reference": "phase1/busybox_probe.py::cases tee:append"
+  },
+  {
+    "applet": "touch",
+    "operation": "create",
+    "args": [
+      "{target}/new"
+    ],
+    "effect": "new-empty",
+    "data": null,
+    "executable": "/usr/lib/cargo/bin/coreutils/touch",
+    "tool": "/usr/lib/cargo/bin/coreutils/touch",
+    "recipe_reference": "phase1/busybox_probe.py::cases touch:create"
+  },
+  {
+    "applet": "touch",
+    "operation": "timestamp",
+    "args": [
+      "-t",
+      "200001010000",
+      "{target}/file"
+    ],
+    "effect": "timestamp",
+    "data": null,
+    "executable": "/usr/lib/cargo/bin/coreutils/touch",
+    "tool": "/usr/lib/cargo/bin/coreutils/touch",
+    "recipe_reference": "phase1/busybox_probe.py::cases touch:timestamp"
+  },
+  {
+    "applet": "truncate",
+    "operation": "write",
+    "args": [
+      "-s",
+      "3",
+      "{target}/file"
+    ],
+    "effect": "truncated",
+    "data": null,
+    "executable": "/usr/lib/cargo/bin/coreutils/truncate",
+    "tool": "/usr/lib/cargo/bin/coreutils/truncate",
+    "recipe_reference": "phase1/busybox_probe.py::cases truncate:write"
+  },
+  {
+    "applet": "unexpand",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "reader",
+    "executable": "/usr/lib/cargo/bin/coreutils/unexpand",
+    "tool": "/usr/lib/cargo/bin/coreutils/unexpand",
+    "recipe_reference": "phase1/busybox_probe.py::cases unexpand:read"
+  },
+  {
+    "applet": "uniq",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "reader",
+    "executable": "/usr/lib/cargo/bin/coreutils/uniq",
+    "tool": "/usr/lib/cargo/bin/coreutils/uniq",
+    "recipe_reference": "phase1/busybox_probe.py::cases uniq:read"
+  },
+  {
+    "applet": "uniq",
+    "operation": "write",
+    "args": [
+      "{peer}/file",
+      "{target}/new"
+    ],
+    "effect": "new-payload",
+    "data": null,
+    "executable": "/usr/lib/cargo/bin/coreutils/uniq",
+    "tool": "/usr/lib/cargo/bin/coreutils/uniq",
+    "recipe_reference": "phase1/busybox_probe.py::cases uniq:write"
+  },
+  {
+    "applet": "unlink",
+    "operation": "delete",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "file-absent",
+    "data": null,
+    "executable": "/usr/lib/cargo/bin/coreutils/unlink",
+    "tool": "/usr/lib/cargo/bin/coreutils/unlink",
+    "recipe_reference": "phase1/busybox_probe.py::cases unlink:delete"
+  },
+  {
+    "applet": "ls",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "reader",
+    "executable": "/usr/lib/cargo/bin/coreutils/vdir",
+    "tool": "/usr/lib/cargo/bin/coreutils/vdir",
+    "recipe_reference": "phase1/busybox_probe.py::cases ls:read"
+  },
+  {
+    "applet": "wc",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "reader",
+    "executable": "/usr/lib/cargo/bin/coreutils/wc",
+    "tool": "/usr/lib/cargo/bin/coreutils/wc",
+    "recipe_reference": "phase1/busybox_probe.py::cases wc:read"
+  }
+]

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="5.707" timestamp="2026-11-09T21:55:45.729410+00:00" hostname="setup01"><testcase classname="tests.test_enforcement_failure" name="test_seccomp_context_is_released_when_memfd_allocation_fails" time="3.334"><failure message="AssertionError: live seccomp context leaked before export&#10;assert 0 == 1&#10; +  where 0 = len([])">tests/test_enforcement_failure.py:39: in test_seccomp_context_is_released_when_memfd_allocation_fails
+    try:c._seccomp_fd()
+        ^^^^^^^^^^^^^^^
+hermes_cli/confinement.py:332: in _seccomp_fd
+    fd = os.memfd_create('hermes-confinement-seccomp', os.MFD_CLOEXEC)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_enforcement_failure.py:36: in no_memfd
+    def no_memfd(*a,**kw):raise OSError(errno.EMFILE,'injected fd exhaustion')
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   OSError: [Errno 24] injected fd exhaustion
+
+During handling of the above exception, another exception occurred:
+tests/test_enforcement_failure.py:40: in test_seccomp_context_is_released_when_memfd_allocation_fails
+    finally:assert len(released)==1,'live seccomp context leaked before export'
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: live seccomp context leaked before export
+E   assert 0 == 1
+E    +  where 0 = len([])</failure></testcase></testsuite></testsuites>

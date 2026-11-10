@@ -1,0 +1,193 @@
+{
+  "task": "1.09",
+  "verdict": "PASS \u2014 bounded task1.09 authorization-boundary review and written human suite",
+  "blocking_findings": [],
+  "scope": "ONE independent source and test review of fail-closed confined-profile identity admission; no implementation edits, reviewer chain, card completion or whole-phase suite.",
+  "checkout": "/home/kris/Development/continuity-vm-phase1",
+  "base_commit": "3f4890efc5a593d8f700f7700c8ef498c8ab93b0",
+  "source_identity": {
+    "candidate_hashes_match": true,
+    "reviewed_source_before_after_unchanged": true,
+    "manifest": "phase1/evidence/task-1.09-review-execution.json",
+    "complete_runtime_source_manifest": "phase1/evidence/task-1.09-review-runtime-source.json",
+    "runtime_files_checked": 13914,
+    "runtime_mismatches": [],
+    "runtime_key": "065eb50619ed9af9ebfc97d6c7faa30cf97859c2ddbd3d8243a1583e6eaf8be1",
+    "runtime_receipt_sha256": "1f387eafb23b2ebce7c957aeac7d00f0590c0958fb02a4c75b631e6beeedb8b4"
+  },
+  "execution": [
+    {
+      "name": "prepare",
+      "argv": [
+        ".venv/bin/python",
+        "phase1/task109_prepare.py"
+      ],
+      "exit_status": 0,
+      "duration_seconds": 21.352,
+      "raw_output": "phase1/evidence/task-1.09-review-prepare.txt"
+    },
+    {
+      "name": "core-native",
+      "argv": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "tests/test_admission_identity.py",
+        "tests/test_admission_identity_edges.py",
+        "tests/test_admission_routes.py",
+        "tests/test_native_route_refusal.py",
+        "tests/test_admission_native.py",
+        "-v",
+        "--tb=short",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp=/home/kris/Development/continuity-vm-phase1/.task109/review-independent/pytest",
+        "--junitxml=/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.09-review-core-native.xml"
+      ],
+      "exit_status": 0,
+      "duration_seconds": 562.283,
+      "raw_output": "phase1/evidence/task-1.09-review-core-native.txt"
+    },
+    {
+      "name": "legacy",
+      "argv": [
+        ".venv/bin/python",
+        "phase1/task109_legacy_checks.py"
+      ],
+      "exit_status": 0,
+      "duration_seconds": 16.251,
+      "raw_output": "phase1/evidence/task-1.09-review-legacy.txt"
+    },
+    {
+      "name": "source-validator",
+      "argv": [
+        ".venv/bin/python",
+        "phase1/native_route_map.py"
+      ],
+      "exit_status": 0,
+      "duration_seconds": 25.591,
+      "raw_output": "phase1/evidence/task-1.09-review-source-validator.txt"
+    }
+  ],
+  "environment": {
+    "HERMES_DISABLE_LAZY_INSTALLS": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": ".",
+    "HOME": "/home/kris/Development/continuity-vm-phase1/.task109/review-independent/home",
+    "HERMES_HOME": "/home/kris/Development/continuity-vm-phase1/.task109/review-independent/hermes",
+    "TMPDIR": "/home/kris/Development/continuity-vm-phase1/.task109/review-independent/tmp",
+    "TMP": "/home/kris/Development/continuity-vm-phase1/.task109/review-independent/tmp",
+    "TEMP": "/home/kris/Development/continuity-vm-phase1/.task109/review-independent/tmp"
+  },
+  "observations": [
+    {
+      "human_command": 1,
+      "expected": "All core identity, edge, ASGI HTTP/WS/RPC, store, recall and route-seam cases pass without skip; deny before target data effects and retain ordinary request functionality.",
+      "actual": {
+        "passed": 107,
+        "failed": 0,
+        "skipped": 0,
+        "per_module": {
+          "tests.test_admission_identity": 46,
+          "tests.test_admission_identity_edges": 35,
+          "tests.test_admission_routes": 19,
+          "tests.test_native_route_refusal": 7
+        }
+      },
+      "met": true,
+      "evidence": [
+        "phase1/evidence/task-1.09-review-core-native.txt",
+        "phase1/evidence/task-1.09-review-core-native.xml"
+      ]
+    },
+    {
+      "human_command": 2,
+      "expected": "20 actual native cases pass, same one prepared view; selectors do useful confined work, malformed/missing/replaced identities refuse and recover, profile replacement before raw-shell exec refuses, foreign selectors/store refuse, output/status preserved.",
+      "actual": {
+        "passed": 20,
+        "failed": 0,
+        "skipped": 0,
+        "same_source_runtime_files_verified": 13914,
+        "runtime_source_mismatches": 0
+      },
+      "met": true,
+      "evidence": [
+        "phase1/evidence/task-1.09-review-core-native.txt",
+        "phase1/evidence/task-1.09-review-core-native.xml",
+        "phase1/evidence/task-1.09-review-runtime-source.json"
+      ]
+    },
+    {
+      "human_command": 3,
+      "expected": "Both original row 1.09 bodies pass with only task-local placement and trusted-installation fixture adaptation.",
+      "actual": {
+        "passed": 2,
+        "failed": 0,
+        "skipped": 0,
+        "exit_status": 0
+      },
+      "met": true,
+      "evidence": [
+        "phase1/evidence/task-1.09-review-legacy.txt"
+      ]
+    },
+    {
+      "human_command": 4,
+      "expected": "Source validator exit 0, mapping_complete true, no errors; not whole-phase behavioral acceptance.",
+      "actual": {
+        "task": "1.02",
+        "mapping_complete": true,
+        "behavioral_confinement_accepted": false,
+        "errors": [],
+        "route_count": 39,
+        "tool_module_count": 44,
+        "cli_parser_module_count": 62,
+        "console_script_count": 3
+      },
+      "met": true,
+      "evidence": [
+        "phase1/evidence/task-1.09-review-source-validator.txt"
+      ]
+    }
+  ],
+  "test_total": 129,
+  "tests_skipped": 0,
+  "reviewed_invariants": [
+    {
+      "invariant": "Root AND exact profile-object identity must be established by launcher receipt, not env or root-only receipt; every call revalidates.",
+      "source": "hermes_cli/confinement.py:37-91;568-617",
+      "review": "Receipt schema/root/profile/namespace checks and in-view gate precede arbitrary exec; a valid A receipt cannot authorize a different home. Native replaced-root and replaced-profile-state tests pass."
+    },
+    {
+      "invariant": "Damaged registration is not ordinary-profile fallback, and observed binding loss stays bound through aliases.",
+      "source": "hermes_cli/confinement.py:94-110;275-309;635-694; hermes_cli/main.py:11-24;533-567",
+      "review": "lstat detects dangling/special entries; nonfollowing/nonblocking metadata read and strict schema/root identity checks refuse; positive knowledge stores lexical/canonical paths. Shared selector scanner gates pre-bootstrap and ConfinementError bypasses legacy fallback."
+    },
+    {
+      "invariant": "No target config/secret/store access or served-set adoption before guard, including warm paths.",
+      "source": "hermes_cli/env_loader.py:173-201;670-675;925-933; agent/secret_scope.py:408-418; tui_gateway/server.py:299-325;354-364;460-486; hermes_cli/web_server_profiles.py:192-204; hermes_cli/web_server_cron.py:111-130; tui_gateway/methods_profiles.py:65-92; tools/session_search_tool.py:433-447",
+      "review": "Guards precede explicit dotenv and snapshot cache reads, scope construction, launch/warm store yields, secondary store and served-set insertion; actual ASGI HTTP/WS/RPC and recall tests assert refusal and target metadata preservation."
+    }
+  ],
+  "limitations": [
+    "ASGI integration runs the real app and HTTP/WS handlers in process; this is not TCP/TLS deployment, full app-lifespan, external-service or whole-phase acceptance.",
+    "Legacy test_native_route_refusal uses extracted-function seam scaffolding; additional test_admission_routes cases exercise actual imported ASGI and RPC paths. Unit receipt and selector tests use controlled dependency/receipt substitution; the 20 native cases use real binding, launcher receipts, bwrap and exec (only prepared runtime cache key pinned because staged install lacks Git).",
+    "Boundary assumes trusted host admission controller/registration and excludes an outside host actor concurrently injecting filesystem objects, mounts or descriptors, as declared in confinement.py:3-8.",
+    "Parent-managed CLI/bootstrap/secret/recall regressions and known GUI baseline comparison are not rerun here.",
+    "No exhaustive authorization audit of unrelated routes/tools/phase tasks is claimed."
+  ],
+  "cleanup": {
+    "review_owned_directory": "/home/kris/Development/continuity-vm-phase1/.task109/review-independent",
+    "review_owned_directory_removed": true,
+    "shared_native_and_legacy_fixtures": "Preserved for parent-managed final task-tree cleanup; no runtime rebuilt or removed."
+  },
+  "evidence_sha256": {
+    "phase1/evidence/task-1.09-review-prepare.txt": "5784856809741a91edce2b3d46686881b3ddc732bfb2d71df7a46321a3ceb9c3",
+    "phase1/evidence/task-1.09-review-core-native.txt": "81aeb57025a21f2b017a8968918c9a67efc523dd182f629155f9f897e9ce7590",
+    "phase1/evidence/task-1.09-review-core-native.xml": "4bc6bf86697a3018d9b20008b4ce3d8ad796d2b03e4e4815d83574d9c3158293",
+    "phase1/evidence/task-1.09-review-legacy.txt": "76d98708d633f9f66e91dbbf0ce437e4d97dd9be8895ccca2814b6b2b15d5ce5",
+    "phase1/evidence/task-1.09-review-source-validator.txt": "587cb5252a48d13f8685ecdc991db1076c10ddb199ad91802cb8c0b07db04c10",
+    "phase1/evidence/task-1.09-review-execution.json": "21912e1cc94158692d1a8885302f3475e5c5ca46bf0654830fcc5bd40ff66ad9",
+    "phase1/evidence/task-1.09-review-runtime-source.json": "2d74ffa7e4ad3af4ddfcc3660be1c50134ba213198d61ece9f6550798dd890bd"
+  }
+}

@@ -1,0 +1,11 @@
+........................................................................ [ 70%]
+..................F...........                                           [100%]
+=================================== FAILURES ===================================
+_________________ test_native_route_map_covers_current_sources _________________
+tests/test_native_route_map.py:35: in test_native_route_map_covers_current_sources
+    assert result['mapping_complete'], result['errors']
+E   AssertionError: ['changed boundary source: hermes_cli/confinement.py']
+E   assert False
+=========================== short test summary info ============================
+FAILED tests/test_native_route_map.py::test_native_route_map_covers_current_sources
+1 failed, 101 passed in 117.16s (0:01:57)
