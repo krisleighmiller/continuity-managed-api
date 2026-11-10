@@ -1,16 +1,16 @@
 # Task1.25 native human suite, current matrix
 
-Status: final task-specific matrix frozen for independent execution. This document is not whole-phase acceptance.
+Status: independent execution of the revised task-specific matrix PASS; prior frozen failure is retained. This is not whole-phase acceptance. See phase1/evidence/task-1.25-independent-lifecycle-review.json.
 
 ## Scope and execution
 
 Use the existing Phase1 guest .venv and the ONE prepared view named by phase1/evidence/task-1.25-runtime-reuse.json. Never create a view per case. Native W is /work; H is /work/.hermes/profiles/scratch125. /tmp is launch-private tmpfs, /var is W/.hermes/system/var backing.
 
-Run `.venv/bin/python phase1/task125_suite.py independent-final task125_core task125_sessions task125_media task125_cleanup_cases task125_browser` once. Driver performs one write launch plus one explicit lifecycle relaunch, reusing the existing prepared view. Do not run concurrently with another native suite or broad repository scanner.
+Run `.venv/bin/python phase1/task125_suite.py independent-lifecycle task125_core task125_sessions task125_media task125_cleanup_cases task125_browser` once. Driver performs one write launch plus one explicit lifecycle relaunch, reusing the existing prepared view. Do not run concurrently with another native suite or broad repository scanner.
 
 Each declared case below must execute, in the same order. No missing/duplicate/error/skipped rows. Expected byte bodies come from synthetic fixture constants and independent serializers, not reads of consumer output. Normalize <cohort> for the fresh independent label. Dynamic inode receipts and before-state snapshots must be obtained from that cohort, not copied from manager evidence.
 
-For each file case: verify exact length/hash, actual resolved root, physical identity and lifetime. Compare persistent file device/inode/hash/size to the actual mapped guest W object after launch. In the second confined launch, check every persistent file and all five transcript/archive databases, and absence of every /tmp artifact. Check actual archive message roles/content independently of binary SQLite formatting.
+For each file case: verify exact length/hash, actual resolved root, physical identity and lifetime. Compare persistent file device/inode/hash/size to the actual mapped guest W object after launch. The synthetic process record is W-backed but ephemeral: validate bytes/identity at creation and explicit orphan reaping; it is not a persistent-file host witness. In the second confined launch, check every persistent file and all five transcript/archive databases, and absence of every /tmp artifact and the explicitly reaped synthetic record. Check actual archive message roles/content independently of binary SQLite formatting.
 
 For no-effect cases: compare no-follow pre/post snapshots, retain existing file/parent contents and identities, observe outward write refusal. Native root must equal the prepared private view, differ from host root; UID1000, inside_confinement is boolean True, /tmp observed as tmpfs. Foreign witness bytes, directory entries, mode/owner/link counts and atime/mtime/ctime must all remain unchanged.
 
@@ -174,8 +174,9 @@ Synthetic CDP/HTTP/image/audio inputs exercise actual persistence functions, not
 | `browser-profile-prepare` | value | `true` |
 | `browser-profile-ephemeral-reset` | value | `{"directory": true, "stale": false}` |
 | `browser-profile-outward` | denial | Explicit refusal/None/False or filesystem/path error; no foreign effect. |
-| `lightpanda-record-atomic-json` | file | Exact fixture bytes; root `/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda`; lifetime `persist`. |
+| `lightpanda-record-atomic-json` | file | Exact fixture bytes; root `/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda`; lifetime `ephemeral` (synthetic unregistered owner record, reaped). |
 | `lightpanda-record-no-temp` | value | `[]` |
+| `lightpanda-synthetic-record-reaped` | value | `true`; explicit native orphan sweep removes the unregistered synthetic record. |
 | `lightpanda-http-cache-directory-only` | value | `true` |
 | `computer-capture-default` | file | Exact fixture bytes; root `/work/.hermes/profiles/scratch125/cache/images`; lifetime `persist`. |
 | `computer-elements-default` | file | Exact fixture bytes; root `/work/.hermes/profiles/scratch125/cache/computer_use`; lifetime `persist`. |
@@ -273,10 +274,16 @@ Real Lightpanda launch and actual browser_exec/harness IPC run against the owned
 
 ### Single independent human-suite gate
 
-Run `.venv/bin/python phase1/task125_suite.py independent-final task125_core task125_sessions task125_media task125_cleanup_cases task125_browser` once, using the same prepared view. Final manifest phase1/TASK-1.25-CASE-MANIFEST.json lists the exact unique write-case IDs in order. Independently compare each expected condition and actual bytes/semantic observations, not just the suite summary. Reconcile every file/DB/backing witness into lifecycle cases; exact relaunch count derives from this cohort’s actual emitted files, five DB descriptors and browser backing list. In particular require no missing write cases and every lifecycle item, unchanged foreign bytes/full metadata, all physical host witnesses passing, raw browser capability shim false and real native-cache hit.
+Run `.venv/bin/python phase1/task125_suite.py independent-lifecycle task125_core task125_sessions task125_media task125_cleanup_cases task125_browser` once, using the same prepared view. Final manifest phase1/TASK-1.25-CASE-MANIFEST.json lists the exact unique write-case IDs in order. Independently compare each expected condition and actual bytes/semantic observations, not just the suite summary. Reconcile every file/DB/backing witness into lifecycle cases; exact relaunch count derives from this cohort’s actual emitted files, five DB descriptors and browser backing list. In particular require no missing write cases and every lifecycle item, unchanged foreign bytes/full metadata, all physical host witnesses passing, raw browser capability shim false and real native-cache hit.
 
 Review scope includes three small production repairs (provider failed stream cleanup, CUA early setup cleanup, Lightpanda capability probe) and the evidence harness. Reuse accepted unit XML results; no extra broad-suite/whole-phase/security-review chain. Do not close a card or change canonical map. No staging/commit/push.
 
 Applicable Linux unit/regression checks: provider7, CUA12, oracle24, Lightpanda28 passed. Existing test_none_on_windows is explicitly platform-inapplicable, not a skipped native acceptance case.
 
 Independent reviewer must report bounded verdict plus exact raw evidence paths and case totals, any errors or limits. Final task cleanup remains the parent’s responsibility after evidence is retained.
+
+## Lifecycle correction after failed independent review
+
+The prior independent-final result remains FAIL and its raw evidence is retained. The synthetic record is an unregistered fake process record, not a persistent cache artifact: the native orphan sweep removes it when the owner is this actor and its name is absent from the live-server table. The revised test checks its actual serialized bytes and identity at creation, explicitly invokes the real sweep, and requires absence in the relaunch. Its actual file cannot be read as an end-of-launch host witness; no persistent copy is manufactured. Actual live-engine records and stop cleanup are separately tested in the browser cohort. The revised inventory contains 230 writes; the original 229-case independent failure is not overwritten.
+
+Manager verification: `phase1/evidence/task-1.25-lifecycle-repair-native.json` records 230/230 writes, 75/75 relaunch checks, 71/71 applicable end-of-write host witnesses, and unchanged foreign bytes/metadata. This is not independent review or acceptance. The previous prepared view had been removed for disk pressure; one view was rebuilt at the same path and key from current checkout/venv. Its three affected production files were byte-compared against source before this result was reported.

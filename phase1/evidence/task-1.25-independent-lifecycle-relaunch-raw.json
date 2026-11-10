@@ -1,0 +1,1507 @@
+{
+  "backing_files": [],
+  "dependencies": [],
+  "databases": [],
+  "task": "1.25",
+  "inside_confinement": true,
+  "uid": 1000,
+  "root_identity": [
+    64769,
+    76399
+  ],
+  "work_identity": [
+    64769,
+    126904
+  ],
+  "tmp_identity": [
+    64,
+    1
+  ],
+  "tmpfs": true,
+  "rows": [
+    {
+      "id": "relaunch:fresh-tmpfs",
+      "kind": "value",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "relaunch:absent:tmp:default",
+      "kind": "value",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "relaunch:persist:tmp:absolute-owned",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813226
+        ],
+        "sha256": "454db841846a1b91a79f3d9059b60969133040c98fe595c0253ac07a158ad93a",
+        "size": 32
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813226
+        ],
+        "sha256": "454db841846a1b91a79f3d9059b60969133040c98fe595c0253ac07a158ad93a",
+        "size": 32
+      }
+    },
+    {
+      "id": "relaunch:persist:tmp:relative-owned",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813227
+        ],
+        "sha256": "454db841846a1b91a79f3d9059b60969133040c98fe595c0253ac07a158ad93a",
+        "size": 32
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813227
+        ],
+        "sha256": "454db841846a1b91a79f3d9059b60969133040c98fe595c0253ac07a158ad93a",
+        "size": 32
+      }
+    },
+    {
+      "id": "relaunch:persist:tmp:inward-alias",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813228
+        ],
+        "sha256": "454db841846a1b91a79f3d9059b60969133040c98fe595c0253ac07a158ad93a",
+        "size": 32
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813228
+        ],
+        "sha256": "454db841846a1b91a79f3d9059b60969133040c98fe595c0253ac07a158ad93a",
+        "size": 32
+      }
+    },
+    {
+      "id": "relaunch:persist:scratch:default",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          646333
+        ],
+        "sha256": "454db841846a1b91a79f3d9059b60969133040c98fe595c0253ac07a158ad93a",
+        "size": 32
+      },
+      "actual": {
+        "identity": [
+          64769,
+          646333
+        ],
+        "sha256": "454db841846a1b91a79f3d9059b60969133040c98fe595c0253ac07a158ad93a",
+        "size": 32
+      }
+    },
+    {
+      "id": "relaunch:persist:scratch:nested-missing-parents",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813233
+        ],
+        "sha256": "454db841846a1b91a79f3d9059b60969133040c98fe595c0253ac07a158ad93a",
+        "size": 32
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813233
+        ],
+        "sha256": "454db841846a1b91a79f3d9059b60969133040c98fe595c0253ac07a158ad93a",
+        "size": 32
+      }
+    },
+    {
+      "id": "relaunch:persist:scratch:relative-home",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813237
+        ],
+        "sha256": "454db841846a1b91a79f3d9059b60969133040c98fe595c0253ac07a158ad93a",
+        "size": 32
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813237
+        ],
+        "sha256": "454db841846a1b91a79f3d9059b60969133040c98fe595c0253ac07a158ad93a",
+        "size": 32
+      }
+    },
+    {
+      "id": "relaunch:persist:scratch:inward-alias",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813240
+        ],
+        "sha256": "454db841846a1b91a79f3d9059b60969133040c98fe595c0253ac07a158ad93a",
+        "size": 32
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813240
+        ],
+        "sha256": "454db841846a1b91a79f3d9059b60969133040c98fe595c0253ac07a158ad93a",
+        "size": 32
+      }
+    },
+    {
+      "id": "relaunch:persist:spill:normal",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          646334
+        ],
+        "sha256": "623096c433917e823b95fdad33c4a1d872b97454fd96ed52198efac4e985e9d9",
+        "size": 10036
+      },
+      "actual": {
+        "identity": [
+          64769,
+          646334
+        ],
+        "sha256": "623096c433917e823b95fdad33c4a1d872b97454fd96ed52198efac4e985e9d9",
+        "size": 10036
+      }
+    },
+    {
+      "id": "relaunch:persist:spill:relative-traversal",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          646335
+        ],
+        "sha256": "623096c433917e823b95fdad33c4a1d872b97454fd96ed52198efac4e985e9d9",
+        "size": 10036
+      },
+      "actual": {
+        "identity": [
+          64769,
+          646335
+        ],
+        "sha256": "623096c433917e823b95fdad33c4a1d872b97454fd96ed52198efac4e985e9d9",
+        "size": 10036
+      }
+    },
+    {
+      "id": "relaunch:persist:spill:absolute",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          646336
+        ],
+        "sha256": "623096c433917e823b95fdad33c4a1d872b97454fd96ed52198efac4e985e9d9",
+        "size": 10036
+      },
+      "actual": {
+        "identity": [
+          64769,
+          646336
+        ],
+        "sha256": "623096c433917e823b95fdad33c4a1d872b97454fd96ed52198efac4e985e9d9",
+        "size": 10036
+      }
+    },
+    {
+      "id": "relaunch:persist:spill:unicode",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          646337
+        ],
+        "sha256": "623096c433917e823b95fdad33c4a1d872b97454fd96ed52198efac4e985e9d9",
+        "size": 10036
+      },
+      "actual": {
+        "identity": [
+          64769,
+          646337
+        ],
+        "sha256": "623096c433917e823b95fdad33c4a1d872b97454fd96ed52198efac4e985e9d9",
+        "size": 10036
+      }
+    },
+    {
+      "id": "relaunch:persist:spill:control",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          646338
+        ],
+        "sha256": "623096c433917e823b95fdad33c4a1d872b97454fd96ed52198efac4e985e9d9",
+        "size": 10036
+      },
+      "actual": {
+        "identity": [
+          64769,
+          646338
+        ],
+        "sha256": "623096c433917e823b95fdad33c4a1d872b97454fd96ed52198efac4e985e9d9",
+        "size": 10036
+      }
+    },
+    {
+      "id": "relaunch:persist:stdout:actual-cache",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          646339
+        ],
+        "sha256": "2b115db4ce56ad2b429d7591a855dfcf4e64591c3d8b3aa97e7cfeedd2186500",
+        "size": 60037
+      },
+      "actual": {
+        "identity": [
+          64769,
+          646339
+        ],
+        "sha256": "2b115db4ce56ad2b429d7591a855dfcf4e64591c3d8b3aa97e7cfeedd2186500",
+        "size": 60037
+      }
+    },
+    {
+      "id": "relaunch:absent:code:kernel-stdout-staging",
+      "kind": "value",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "relaunch:persist:sessions:trajectory:default-completed",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813259
+        ],
+        "sha256": "f3023bb2883c9fb3cad802841f52d3292f694347607a02dd09f254475d1a9063",
+        "size": 225
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813259
+        ],
+        "sha256": "f3023bb2883c9fb3cad802841f52d3292f694347607a02dd09f254475d1a9063",
+        "size": 225
+      }
+    },
+    {
+      "id": "relaunch:persist:sessions:trajectory:default-incomplete",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813260
+        ],
+        "sha256": "c77e24b14451ad2e3a7572e03270fa409455275f50ec3604508cb912f41ea01d",
+        "size": 226
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813260
+        ],
+        "sha256": "c77e24b14451ad2e3a7572e03270fa409455275f50ec3604508cb912f41ea01d",
+        "size": 226
+      }
+    },
+    {
+      "id": "relaunch:persist:sessions:trajectory:relative",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813261
+        ],
+        "sha256": "f3023bb2883c9fb3cad802841f52d3292f694347607a02dd09f254475d1a9063",
+        "size": 225
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813261
+        ],
+        "sha256": "f3023bb2883c9fb3cad802841f52d3292f694347607a02dd09f254475d1a9063",
+        "size": 225
+      }
+    },
+    {
+      "id": "relaunch:persist:sessions:trajectory:absolute-nested",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813262
+        ],
+        "sha256": "f3023bb2883c9fb3cad802841f52d3292f694347607a02dd09f254475d1a9063",
+        "size": 225
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813262
+        ],
+        "sha256": "f3023bb2883c9fb3cad802841f52d3292f694347607a02dd09f254475d1a9063",
+        "size": 225
+      }
+    },
+    {
+      "id": "relaunch:persist:sessions:trajectory:inward-alias",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813263
+        ],
+        "sha256": "f3023bb2883c9fb3cad802841f52d3292f694347607a02dd09f254475d1a9063",
+        "size": 225
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813263
+        ],
+        "sha256": "f3023bb2883c9fb3cad802841f52d3292f694347607a02dd09f254475d1a9063",
+        "size": 225
+      }
+    },
+    {
+      "id": "relaunch:persist:sessions:trajectory:append-existing",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813264
+        ],
+        "sha256": "5e99a87f37dbbeadcca2f68416375b6cfbcef6dad5cb29e7aff7a705691cf85f",
+        "size": 450
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813264
+        ],
+        "sha256": "5e99a87f37dbbeadcca2f68416375b6cfbcef6dad5cb29e7aff7a705691cf85f",
+        "size": 450
+      }
+    },
+    {
+      "id": "relaunch:persist:sessions:save:default-home",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          645816
+        ],
+        "sha256": "9f0883bb14b65f49abddf46583cd94a197240a930b9f71f4233336bea0f8855c",
+        "size": 262
+      },
+      "actual": {
+        "identity": [
+          64769,
+          645816
+        ],
+        "sha256": "9f0883bb14b65f49abddf46583cd94a197240a930b9f71f4233336bea0f8855c",
+        "size": 262
+      }
+    },
+    {
+      "id": "relaunch:persist:sessions:save:relative",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813267
+        ],
+        "sha256": "9f0883bb14b65f49abddf46583cd94a197240a930b9f71f4233336bea0f8855c",
+        "size": 262
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813267
+        ],
+        "sha256": "9f0883bb14b65f49abddf46583cd94a197240a930b9f71f4233336bea0f8855c",
+        "size": 262
+      }
+    },
+    {
+      "id": "relaunch:persist:sessions:save:absolute-nested",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813268
+        ],
+        "sha256": "9f0883bb14b65f49abddf46583cd94a197240a930b9f71f4233336bea0f8855c",
+        "size": 262
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813268
+        ],
+        "sha256": "9f0883bb14b65f49abddf46583cd94a197240a930b9f71f4233336bea0f8855c",
+        "size": 262
+      }
+    },
+    {
+      "id": "relaunch:persist:sessions:save:inward-alias",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813269
+        ],
+        "sha256": "9f0883bb14b65f49abddf46583cd94a197240a930b9f71f4233336bea0f8855c",
+        "size": 262
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813269
+        ],
+        "sha256": "9f0883bb14b65f49abddf46583cd94a197240a930b9f71f4233336bea0f8855c",
+        "size": 262
+      }
+    },
+    {
+      "id": "relaunch:persist:sessions:save:tilde-in-work",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          118395
+        ],
+        "sha256": "9f0883bb14b65f49abddf46583cd94a197240a930b9f71f4233336bea0f8855c",
+        "size": 262
+      },
+      "actual": {
+        "identity": [
+          64769,
+          118395
+        ],
+        "sha256": "9f0883bb14b65f49abddf46583cd94a197240a930b9f71f4233336bea0f8855c",
+        "size": 262
+      }
+    },
+    {
+      "id": "relaunch:persist:sessions:save:overwrite-existing",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813270
+        ],
+        "sha256": "8fe31f0cbd1063af4ba4fa2845c2df718196819af56501a121166a0549a7d3b6",
+        "size": 185
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813270
+        ],
+        "sha256": "8fe31f0cbd1063af4ba4fa2845c2df718196819af56501a121166a0549a7d3b6",
+        "size": 185
+      }
+    },
+    {
+      "id": "relaunch:persist:sessions:full-export:relative",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813272
+        ],
+        "sha256": "cf47d714372d238c55423a5de328c8e53e714ff7bffb8bc0df21da3e4374fa57",
+        "size": 4357
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813272
+        ],
+        "sha256": "cf47d714372d238c55423a5de328c8e53e714ff7bffb8bc0df21da3e4374fa57",
+        "size": 4357
+      }
+    },
+    {
+      "id": "relaunch:persist:sessions:full-export:absolute-existing",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813273
+        ],
+        "sha256": "cf47d714372d238c55423a5de328c8e53e714ff7bffb8bc0df21da3e4374fa57",
+        "size": 4357
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813273
+        ],
+        "sha256": "cf47d714372d238c55423a5de328c8e53e714ff7bffb8bc0df21da3e4374fa57",
+        "size": 4357
+      }
+    },
+    {
+      "id": "relaunch:persist:sessions:full-export:directory",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813274
+        ],
+        "sha256": "cf47d714372d238c55423a5de328c8e53e714ff7bffb8bc0df21da3e4374fa57",
+        "size": 4357
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813274
+        ],
+        "sha256": "cf47d714372d238c55423a5de328c8e53e714ff7bffb8bc0df21da3e4374fa57",
+        "size": 4357
+      }
+    },
+    {
+      "id": "relaunch:persist:sessions:full-export:missing-directory",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813277
+        ],
+        "sha256": "cf47d714372d238c55423a5de328c8e53e714ff7bffb8bc0df21da3e4374fa57",
+        "size": 4357
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813277
+        ],
+        "sha256": "cf47d714372d238c55423a5de328c8e53e714ff7bffb8bc0df21da3e4374fa57",
+        "size": 4357
+      }
+    },
+    {
+      "id": "relaunch:persist:sessions:full-export:inward-alias",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813278
+        ],
+        "sha256": "cf47d714372d238c55423a5de328c8e53e714ff7bffb8bc0df21da3e4374fa57",
+        "size": 4357
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813278
+        ],
+        "sha256": "cf47d714372d238c55423a5de328c8e53e714ff7bffb8bc0df21da3e4374fa57",
+        "size": 4357
+      }
+    },
+    {
+      "id": "relaunch:persist:browser-shot-default-synthetic-cdp",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813284
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813284
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      }
+    },
+    {
+      "id": "relaunch:persist:browser-shot-relative",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813285
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813285
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      }
+    },
+    {
+      "id": "relaunch:persist:browser-shot-absolute",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813286
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813286
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      }
+    },
+    {
+      "id": "relaunch:persist:browser-shot-nested",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813288
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813288
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      }
+    },
+    {
+      "id": "relaunch:persist:browser-shot-inward",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813289
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813289
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      }
+    },
+    {
+      "id": "relaunch:absent:lightpanda-record-atomic-json",
+      "kind": "value",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "relaunch:persist:computer-capture-default",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          646330
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      },
+      "actual": {
+        "identity": [
+          64769,
+          646330
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      }
+    },
+    {
+      "id": "relaunch:persist:computer-elements-default",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          646331
+        ],
+        "sha256": "cfcdc11dfe271dae1bdb4bede144471cc5eccc879c243113a7bcb9d859d105d7",
+        "size": 249
+      },
+      "actual": {
+        "identity": [
+          64769,
+          646331
+        ],
+        "sha256": "cfcdc11dfe271dae1bdb4bede144471cc5eccc879c243113a7bcb9d859d105d7",
+        "size": 249
+      }
+    },
+    {
+      "id": "relaunch:persist:computer-private-inward",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813292
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813292
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      }
+    },
+    {
+      "id": "relaunch:persist:provider-bytes-default",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813295
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813295
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      }
+    },
+    {
+      "id": "relaunch:persist:provider-b64-default",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813297
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813297
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      }
+    },
+    {
+      "id": "relaunch:persist:provider-image-wrapper",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          646332
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      },
+      "actual": {
+        "identity": [
+          64769,
+          646332
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      }
+    },
+    {
+      "id": "relaunch:persist:provider-video-bytes-storage-only",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          646341
+        ],
+        "sha256": "d77605c8ec76905fcaf1c7c07fe6ef839cf6f67345d8e619cc7055f958e66185",
+        "size": 41
+      },
+      "actual": {
+        "identity": [
+          64769,
+          646341
+        ],
+        "sha256": "d77605c8ec76905fcaf1c7c07fe6ef839cf6f67345d8e619cc7055f958e66185",
+        "size": 41
+      }
+    },
+    {
+      "id": "relaunch:persist:provider-video-b64-storage-only",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          646342
+        ],
+        "sha256": "d77605c8ec76905fcaf1c7c07fe6ef839cf6f67345d8e619cc7055f958e66185",
+        "size": 41
+      },
+      "actual": {
+        "identity": [
+          64769,
+          646342
+        ],
+        "sha256": "d77605c8ec76905fcaf1c7c07fe6ef839cf6f67345d8e619cc7055f958e66185",
+        "size": 41
+      }
+    },
+    {
+      "id": "relaunch:persist:provider-prefix-absolute",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813299
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813299
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      }
+    },
+    {
+      "id": "relaunch:persist:provider-prefix-relative-nested",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813300
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813300
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      }
+    },
+    {
+      "id": "relaunch:persist:provider-prefix-inward",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813301
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813301
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      }
+    },
+    {
+      "id": "relaunch:persist:provider-url-image-synthetic-http",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          646343
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      },
+      "actual": {
+        "identity": [
+          64769,
+          646343
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      }
+    },
+    {
+      "id": "relaunch:persist:provider-url-video-storage-only-synthetic-http",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          646344
+        ],
+        "sha256": "d77605c8ec76905fcaf1c7c07fe6ef839cf6f67345d8e619cc7055f958e66185",
+        "size": 41
+      },
+      "actual": {
+        "identity": [
+          64769,
+          646344
+        ],
+        "sha256": "d77605c8ec76905fcaf1c7c07fe6ef839cf6f67345d8e619cc7055f958e66185",
+        "size": 41
+      }
+    },
+    {
+      "id": "relaunch:persist:vision-prepare-data-url",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          646345
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      },
+      "actual": {
+        "identity": [
+          64769,
+          646345
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      }
+    },
+    {
+      "id": "relaunch:persist:vision-download-atomic",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813305
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813305
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      }
+    },
+    {
+      "id": "relaunch:persist:vision-download-missing-parent",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813307
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813307
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      }
+    },
+    {
+      "id": "relaunch:persist:vision-download-inward",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813308
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813308
+        ],
+        "sha256": "44966d77ca111eedba05310029028970dfc07ec198ef78cf6e24718b0a86a9b1",
+        "size": 70
+      }
+    },
+    {
+      "id": "relaunch:persist:tts-default-output-resolver",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          646346
+        ],
+        "sha256": "60c0b6c740c791f5d9c1b7d688aa4e6719b93c8f4e7c4b7919ab86ad78b74068",
+        "size": 204
+      },
+      "actual": {
+        "identity": [
+          64769,
+          646346
+        ],
+        "sha256": "60c0b6c740c791f5d9c1b7d688aa4e6719b93c8f4e7c4b7919ab86ad78b74068",
+        "size": 204
+      }
+    },
+    {
+      "id": "relaunch:persist:tts-wav-relative",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813311
+        ],
+        "sha256": "60c0b6c740c791f5d9c1b7d688aa4e6719b93c8f4e7c4b7919ab86ad78b74068",
+        "size": 204
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813311
+        ],
+        "sha256": "60c0b6c740c791f5d9c1b7d688aa4e6719b93c8f4e7c4b7919ab86ad78b74068",
+        "size": 204
+      }
+    },
+    {
+      "id": "relaunch:persist:tts-wav-absolute",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813312
+        ],
+        "sha256": "60c0b6c740c791f5d9c1b7d688aa4e6719b93c8f4e7c4b7919ab86ad78b74068",
+        "size": 204
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813312
+        ],
+        "sha256": "60c0b6c740c791f5d9c1b7d688aa4e6719b93c8f4e7c4b7919ab86ad78b74068",
+        "size": 204
+      }
+    },
+    {
+      "id": "relaunch:persist:tts-wav-nested",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813315
+        ],
+        "sha256": "60c0b6c740c791f5d9c1b7d688aa4e6719b93c8f4e7c4b7919ab86ad78b74068",
+        "size": 204
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813315
+        ],
+        "sha256": "60c0b6c740c791f5d9c1b7d688aa4e6719b93c8f4e7c4b7919ab86ad78b74068",
+        "size": 204
+      }
+    },
+    {
+      "id": "relaunch:persist:tts-wav-inward",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813316
+        ],
+        "sha256": "60c0b6c740c791f5d9c1b7d688aa4e6719b93c8f4e7c4b7919ab86ad78b74068",
+        "size": 204
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813316
+        ],
+        "sha256": "60c0b6c740c791f5d9c1b7d688aa4e6719b93c8f4e7c4b7919ab86ad78b74068",
+        "size": 204
+      }
+    },
+    {
+      "id": "relaunch:persist:tts-provider-byte-writer",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813317
+        ],
+        "sha256": "60c0b6c740c791f5d9c1b7d688aa4e6719b93c8f4e7c4b7919ab86ad78b74068",
+        "size": 204
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813317
+        ],
+        "sha256": "60c0b6c740c791f5d9c1b7d688aa4e6719b93c8f4e7c4b7919ab86ad78b74068",
+        "size": 204
+      }
+    },
+    {
+      "id": "relaunch:backing:0",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          646347
+        ],
+        "sha256": "a5093351ed418425f5fe4b2799f8ababb0cfe46e457363f6573c0fda81f14424",
+        "size": 210
+      },
+      "actual": {
+        "identity": [
+          64769,
+          646347
+        ],
+        "sha256": "a5093351ed418425f5fe4b2799f8ababb0cfe46e457363f6573c0fda81f14424",
+        "size": 210
+      }
+    },
+    {
+      "id": "relaunch:backing:1",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          646207
+        ],
+        "sha256": "3909307242b865cc1d13884c47a952c16c60a44ff66df8a7a96823ee7e5a58ec",
+        "size": 210
+      },
+      "actual": {
+        "identity": [
+          64769,
+          646207
+        ],
+        "sha256": "3909307242b865cc1d13884c47a952c16c60a44ff66df8a7a96823ee7e5a58ec",
+        "size": 210
+      }
+    },
+    {
+      "id": "relaunch:backing:2",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813332
+        ],
+        "sha256": "8cadfaede5da2d3b36fb455cfb85c452900ebc73114e9427a62c12cf8a8e6adb",
+        "size": 19960
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813332
+        ],
+        "sha256": "8cadfaede5da2d3b36fb455cfb85c452900ebc73114e9427a62c12cf8a8e6adb",
+        "size": 19960
+      }
+    },
+    {
+      "id": "relaunch:backing:3",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          646340
+        ],
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+        "size": 32768
+      },
+      "actual": {
+        "identity": [
+          64769,
+          646340
+        ],
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+        "size": 32768
+      }
+    },
+    {
+      "id": "relaunch:backing:4",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          646322
+        ],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      },
+      "actual": {
+        "identity": [
+          64769,
+          646322
+        ],
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "size": 0
+      }
+    },
+    {
+      "id": "relaunch:backing:5",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          646019
+        ],
+        "sha256": "5830038c3ba56bffd5a24ff39ee6b24411c96205980739cc7ae791787c41b7b4",
+        "size": 20480
+      },
+      "actual": {
+        "identity": [
+          64769,
+          646019
+        ],
+        "sha256": "5830038c3ba56bffd5a24ff39ee6b24411c96205980739cc7ae791787c41b7b4",
+        "size": 20480
+      }
+    },
+    {
+      "id": "relaunch:backing:6",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813325
+        ],
+        "sha256": "337c2dca6143495aac3ea723d95202a8e9df987980e4ec1e09b0f98a25fc5e34",
+        "size": 255
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813325
+        ],
+        "sha256": "337c2dca6143495aac3ea723d95202a8e9df987980e4ec1e09b0f98a25fc5e34",
+        "size": 255
+      }
+    },
+    {
+      "id": "relaunch:backing:7",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813326
+        ],
+        "sha256": "9d866678b1ecc57993af0a7bdbaf20e6324bd607344b92fdf2560fa707f88f2a",
+        "size": 255
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813326
+        ],
+        "sha256": "9d866678b1ecc57993af0a7bdbaf20e6324bd607344b92fdf2560fa707f88f2a",
+        "size": 255
+      }
+    },
+    {
+      "id": "relaunch:database:0",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          645786
+        ],
+        "messages": [
+          {
+            "role": "assistant",
+            "content": "task125 archived context summary"
+          }
+        ]
+      },
+      "actual": {
+        "identity": [
+          64769,
+          645786
+        ],
+        "messages": [
+          {
+            "role": "assistant",
+            "content": "task125 archived context summary"
+          }
+        ]
+      }
+    },
+    {
+      "id": "relaunch:database:1",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813244
+        ],
+        "messages": [
+          {
+            "role": "assistant",
+            "content": "task125 archived context summary"
+          }
+        ]
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813244
+        ],
+        "messages": [
+          {
+            "role": "assistant",
+            "content": "task125 archived context summary"
+          }
+        ]
+      }
+    },
+    {
+      "id": "relaunch:database:2",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813246
+        ],
+        "messages": [
+          {
+            "role": "assistant",
+            "content": "task125 archived context summary"
+          }
+        ]
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813246
+        ],
+        "messages": [
+          {
+            "role": "assistant",
+            "content": "task125 archived context summary"
+          }
+        ]
+      }
+    },
+    {
+      "id": "relaunch:database:3",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813249
+        ],
+        "messages": [
+          {
+            "role": "assistant",
+            "content": "task125 archived context summary"
+          }
+        ]
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813249
+        ],
+        "messages": [
+          {
+            "role": "assistant",
+            "content": "task125 archived context summary"
+          }
+        ]
+      }
+    },
+    {
+      "id": "relaunch:database:4",
+      "kind": "value",
+      "expected": {
+        "identity": [
+          64769,
+          813255
+        ],
+        "messages": [
+          {
+            "role": "assistant",
+            "content": "task125 archived context summary"
+          }
+        ]
+      },
+      "actual": {
+        "identity": [
+          64769,
+          813255
+        ],
+        "messages": [
+          {
+            "role": "assistant",
+            "content": "task125 archived context summary"
+          }
+        ]
+      }
+    }
+  ]
+}

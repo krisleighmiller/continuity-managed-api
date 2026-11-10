@@ -17,7 +17,7 @@ try:
   for row in prior['rows']:
    if row['kind']!='file' or 'actual' not in row:continue
    old=row['actual'];p=Path(old['resolved'])
-   if row['expected']['lifetime']=='temporary':api.observe('relaunch:absent:'+row['id'],lambda p=p:not p.exists(),True)
+   if row['expected']['lifetime'] in ('temporary','ephemeral'):api.observe('relaunch:absent:'+row['id'],lambda p=p:not p.exists(),True)
    else:
     def inspect(p=p):
      a=artifact(p);return {k:a[k] for k in ['identity','sha256','size']}

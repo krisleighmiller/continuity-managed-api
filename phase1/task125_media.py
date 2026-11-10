@@ -200,9 +200,13 @@ def run(api):
             lp._write_record(server)
         return lp._record_path(record_name)
     api.file("lightpanda-record-atomic-json", record, json.dumps(expected_record, ensure_ascii=False).encode(),
-             home / "cache/browser-use/lightpanda")
+             home / "cache/browser-use/lightpanda", lifetime="ephemeral")
     api.observe("lightpanda-record-no-temp", lambda: sorted(
         p.name for p in lp._state_dir().glob("." + record_name + "*")), [])
+    def reap_synthetic():
+        lp.reap_orphaned_lightpanda()
+        return not lp._record_path(record_name).exists()
+    api.observe("lightpanda-synthetic-record-reaped", reap_synthetic, True)
     api.observe("lightpanda-http-cache-directory-only", lambda: lp._http_cache_dir().is_dir(), True)
 
     api.file("computer-capture-default", lambda: computer._persist_capture_image(cap), PNG, home / "cache/images")

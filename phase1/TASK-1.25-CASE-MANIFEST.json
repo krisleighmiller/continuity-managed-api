@@ -164,6 +164,7 @@
     "browser-profile-outward",
     "lightpanda-record-atomic-json",
     "lightpanda-record-no-temp",
+    "lightpanda-synthetic-record-reaped",
     "lightpanda-http-cache-directory-only",
     "computer-capture-default",
     "computer-elements-default",
@@ -238,10 +239,10 @@
     "browser:all-engines-reaped",
     "browser:fixture-server-stopped"
   ],
-  "write_count": 229,
+  "write_count": 230,
   "required_native_checks": "root/W physical identity, uid1000, strict admitted boolean, tmpfs, all exact file bytes and semantic values/denials, all host backing witnesses, foreign bytes/full metadata, relaunch every persistent/temp/database/backing witness",
-  "independent_label": "independent-final",
-  "independent_command": ".venv/bin/python phase1/task125_suite.py independent-final task125_core task125_sessions task125_media task125_cleanup_cases task125_browser",
+  "independent_label": "independent-lifecycle",
+  "independent_command": ".venv/bin/python phase1/task125_suite.py independent-lifecycle task125_core task125_sessions task125_media task125_cleanup_cases task125_browser",
   "no_test_capability_shim": true,
   "windows_only_regression_not_applicable": "test_none_on_windows; host is Linux"
 }

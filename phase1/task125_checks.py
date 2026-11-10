@@ -31,9 +31,9 @@ def check_report(report,inputs,expected_ids=None):
     if actual.get('size')!=expected['size'] or actual.get('sha256')!=expected['sha256']:failures.append('wrong bytes')
     identity=actual.get('identity')
     if not isinstance(identity,list) or len(identity)!=2 or not all(type(v) is int and v>0 for v in identity):failures.append('missing physical identity')
-    if expected['lifetime'] not in ('persist','temporary'):failures.append('unknown artifact lifetime')
+    if expected['lifetime'] not in ('persist','temporary','ephemeral'):failures.append('unknown artifact lifetime')
     if expected['lifetime']=='temporary' and not resolved.is_relative_to('/tmp'):failures.append('temporary artifact not launch-private')
-    if expected['lifetime']=='persist' and not (resolved.is_relative_to('/work') or resolved.is_relative_to('/var')):failures.append('persistent artifact outside W backing layout')
+    if expected['lifetime'] in ('persist','ephemeral') and not (resolved.is_relative_to('/work') or resolved.is_relative_to('/var')):failures.append('persistent artifact outside W backing layout')
   elif kind=='value':
    if not same(actual,expected):failures.append('expected/actual mismatch')
   elif kind=='denial':

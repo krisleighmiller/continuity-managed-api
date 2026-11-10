@@ -37,3 +37,10 @@ def test_bad_case_ledger(mutation):
  elif mutation=='denial-type':r['rows'][2]['actual']['denied']='true'
  elif mutation=='order':r['rows'].reverse()
  assert check_report(r,i,['file','value','deny'])['passed'] is False
+
+
+def test_ephemeral_work_backed_record_is_not_assumed_persistent():
+ r,i=fixture();r['rows'][0]['expected']['lifetime']='ephemeral'
+ assert check_report(r,i)['passed'] is True
+ r['rows'][0]['actual']['resolved']='/tmp/owned/cache.bin'
+ assert check_report(r,i)['passed'] is False
