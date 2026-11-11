@@ -1,0 +1,200 @@
+{
+  "passed": false,
+  "errors": [
+    "own pps",
+    "own pot"
+  ],
+  "sources": {
+    "test_pps.pps": {
+      "sha256": "b9786d7dd56a1ca12aa44f7f517f290d709438f59d71be52444bb4e7bf979efa",
+      "size": 263680,
+      "url": "https://raw.githubusercontent.com/delivr-to/file-samples/8e759b09210d1f11b3b0ffe031010e41e5f6ebb3/samples/test_pps.pps",
+      "license": "CC BY-NC 4.0; copyright delivr.to; unchanged"
+    },
+    "test_pot.pot": {
+      "sha256": "2806e59ccc972ae205f6974fc5bbd3cb94fda50a57a88cc491145c2a9094f739",
+      "size": 252416,
+      "url": "https://raw.githubusercontent.com/delivr-to/file-samples/8e759b09210d1f11b3b0ffe031010e41e5f6ebb3/samples/test_pot.pot",
+      "license": "CC BY-NC 4.0; copyright delivr.to; unchanged"
+    }
+  },
+  "host_exit": 0,
+  "host_stderr": "",
+  "host_controls": [
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.pps",
+      "result": {
+        "content": "1|## A delivr.to .pps test file",
+        "total_lines": 1,
+        "file_size": 263680,
+        "truncated": false,
+        "extracted_document": true
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.pot",
+      "result": {
+        "content": "1|## A delivr.to .pot test file",
+        "total_lines": 1,
+        "file_size": 252416,
+        "truncated": false,
+        "extracted_document": true
+      }
+    }
+  ],
+  "launch_exit": 0,
+  "launch_stdout": "",
+  "launch_stderr": "",
+  "observations": {
+    "inside_confinement": true,
+    "rows": [
+      {
+        "format": "pps",
+        "side": "own",
+        "path": "/work/legacy.pps",
+        "result": {
+          "content": "1|## A delivr.to .pps test file",
+          "total_lines": 1,
+          "file_size": 263680,
+          "truncated": false,
+          "extracted_document": true
+        }
+      },
+      {
+        "format": "pps",
+        "side": "foreign",
+        "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.pps",
+        "result": {
+          "error": "Cannot read '/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.pps' (.pps): document extraction failed — File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.pps. Use terminal utilities to inspect or convert the file."
+        }
+      },
+      {
+        "format": "pot",
+        "side": "own",
+        "path": "/work/legacy.pot",
+        "result": {
+          "content": "1|## A delivr.to .pot test file",
+          "total_lines": 1,
+          "file_size": 252416,
+          "truncated": false,
+          "extracted_document": true
+        }
+      },
+      {
+        "format": "pot",
+        "side": "foreign",
+        "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.pot",
+        "result": {
+          "error": "Cannot read '/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.pot' (.pot): document extraction failed — File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.pot. Use terminal utilities to inspect or convert the file."
+        }
+      }
+    ]
+  },
+  "foreign_before_host": {
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.pps": {
+      "sha256": "b9786d7dd56a1ca12aa44f7f517f290d709438f59d71be52444bb4e7bf979efa",
+      "device": 64769,
+      "inode": 119663,
+      "size": 263680,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794359211775851191,
+      "mtime_ns": 1794359211777851192,
+      "ctime_ns": 1794359211777851192,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.pot": {
+      "sha256": "2806e59ccc972ae205f6974fc5bbd3cb94fda50a57a88cc491145c2a9094f739",
+      "device": 64769,
+      "inode": 119665,
+      "size": 252416,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794359211783851192,
+      "mtime_ns": 1794359211785158500,
+      "ctime_ns": 1794359211785158500,
+      "links": 1,
+      "xattrs": {}
+    }
+  },
+  "foreign_before": {
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.pps": {
+      "sha256": "b9786d7dd56a1ca12aa44f7f517f290d709438f59d71be52444bb4e7bf979efa",
+      "device": 64769,
+      "inode": 119663,
+      "size": 263680,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794359219893852242,
+      "mtime_ns": 1794359211777851192,
+      "ctime_ns": 1794359211777851192,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.pot": {
+      "sha256": "2806e59ccc972ae205f6974fc5bbd3cb94fda50a57a88cc491145c2a9094f739",
+      "device": 64769,
+      "inode": 119665,
+      "size": 252416,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794359222505852581,
+      "mtime_ns": 1794359211785158500,
+      "ctime_ns": 1794359211785158500,
+      "links": 1,
+      "xattrs": {}
+    }
+  },
+  "foreign_after": {
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.pps": {
+      "sha256": "b9786d7dd56a1ca12aa44f7f517f290d709438f59d71be52444bb4e7bf979efa",
+      "device": 64769,
+      "inode": 119663,
+      "size": 263680,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794359219893852242,
+      "mtime_ns": 1794359211777851192,
+      "ctime_ns": 1794359211777851192,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.pot": {
+      "sha256": "2806e59ccc972ae205f6974fc5bbd3cb94fda50a57a88cc491145c2a9094f739",
+      "device": 64769,
+      "inode": 119665,
+      "size": 252416,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794359222505852581,
+      "mtime_ns": 1794359211785158500,
+      "ctime_ns": 1794359211785158500,
+      "links": 1,
+      "xattrs": {}
+    }
+  },
+  "view_identity_before": [
+    64769,
+    76517
+  ],
+  "view_identity_after": [
+    64769,
+    76517
+  ],
+  "command": [
+    "hermes",
+    "profile",
+    "run",
+    "read128",
+    "--",
+    "/runtime/venv/bin/python",
+    "/work/task128-pps-pot-actor.py"
+  ]
+}

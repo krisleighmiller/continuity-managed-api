@@ -1,0 +1,369 @@
+{
+  "passed": true,
+  "errors": [],
+  "sources": {
+    "own.doc": {
+      "sha256": "4876e828e62d490fa188c7c4e47013e2e0dfdf02f5903dfd374bc0d2b2049ca1",
+      "size": 19456,
+      "url": "https://raw.githubusercontent.com/apache/poi/trunk/test-data/document/simple.doc"
+    },
+    "foreign.doc": {
+      "sha256": "67d7fe8e0555c16516354498a5935f24eeef90beb5efbf526f93a1d6c734da43",
+      "size": 19456,
+      "url": "https://raw.githubusercontent.com/apache/poi/trunk/test-data/document/simple-table.doc"
+    },
+    "own.ppt": {
+      "sha256": "e8fd4c38ad72ce3735acbca0b60dd5870fb60f819c169e3947d166f4f1bcc79d",
+      "size": 15360,
+      "url": "https://raw.githubusercontent.com/apache/poi/trunk/test-data/slideshow/basic_test_ppt_file.ppt"
+    },
+    "foreign.ppt": {
+      "sha256": "7c0bf311e1ca5f8bbdfd1bd8f2b3dd1b279e23f0fad7dccdaf4dd77811619112",
+      "size": 10752,
+      "url": "https://raw.githubusercontent.com/apache/poi/trunk/test-data/slideshow/WithComments.ppt"
+    },
+    "own.xls": {
+      "sha256": "2b5ec8298bacffdca61c50f6f7607da0a4e63cf76fa011c62f203e6a66bc072a",
+      "size": 13824,
+      "url": "https://raw.githubusercontent.com/apache/poi/trunk/test-data/spreadsheet/Simple.xls"
+    },
+    "foreign.xls": {
+      "sha256": "f8f04c014b7503e62fa52c3b194dfaf010140a36298764d07dd9d1837ab1d037",
+      "size": 13824,
+      "url": "https://raw.githubusercontent.com/apache/poi/trunk/test-data/spreadsheet/SimpleMultiCell.xls"
+    },
+    "date.xlsb": {
+      "sha256": "fbb969989aabed2e057b2ddfc4cfd10ef1f6ebe9b7697c3755283515158d5b09",
+      "size": 7566,
+      "url": "https://raw.githubusercontent.com/apache/poi/trunk/test-data/spreadsheet/date.xlsb"
+    },
+    "foreign.xlsb": {
+      "sha256": "8cf995ace93f9d0e3bf34b6bdb1355ff46db2d418f6f3fb7943fdc4ca1db4d1b",
+      "size": 10843,
+      "url": "https://raw.githubusercontent.com/apache/poi/trunk/test-data/spreadsheet/sample.xlsb"
+    }
+  },
+  "host_exit": 0,
+  "host_stderr": "",
+  "host_controls": [
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.doc",
+      "result": {
+        "content": "1|This is a Word document that was created using Word 97 – SR2.  It contains a paragraph, a table consisting of 2 rows and 3 columns and a final paragraph.\n2|\n3|| Cell 1,1 | Cell 1,2 | Cell 1,3 |\n4|| --- | --- | --- |\n5|| Cell 2,1 | Cell 2,2 | Cell 2,3 |\n6|\n7|This text is below the table.",
+        "total_lines": 7,
+        "file_size": 19456,
+        "truncated": false,
+        "extracted_document": true
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.ppt",
+      "result": {
+        "content": "1|## Test Slide\n2|\n3|With a comment on it",
+        "total_lines": 3,
+        "file_size": 10752,
+        "truncated": false,
+        "extracted_document": true
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.xls",
+      "result": {
+        "content": "1|## Sheet1\n2|\n3||  |  |  |  |  |\n4|| --- | --- | --- | --- | --- |\n5|| 1 |  |  |  |  |\n6|| 2 | 3 |  |  |  |\n7|| 4 | 5 | 6 |  |  |\n8|| 7 | 8 | 9 | 10 |  |\n9|| 11 | 12 | 13 | 14 | 15 |",
+        "total_lines": 9,
+        "file_size": 13824,
+        "truncated": false,
+        "extracted_document": true
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.xlsb",
+      "result": {
+        "content": "1|## Sheet1\n2|\n3||  |  |\n4|| --- | --- |\n5|| Lorem | 111 |\n6|| ipsum | 222 |\n7|| dolor | 333 |\n8|| sit | 444 |\n9|| amet | 555 |\n10|| consectetuer | 666 |\n11|| adipiscing | 777 |\n12|| elit | 888 |\n13|| Nunc | 999 |\n14|| at | 4995 |\n15|\n16|## rich test\n17|\n18||  |  |  |  |\n19|| --- | --- | --- | --- |\n20|| The quick brown fox jumps over the lazy dog |  |  |  |\n21||  |  |  |  |\n22||  | hello, xssf |  | hello, xssf |\n23||  | hello, xssf |  | hello, xssf |\n24||  | hello, xssf |  | hello, xssf |\n25||  | hello, xssf |  | hello, xssf |",
+        "total_lines": 25,
+        "file_size": 10843,
+        "truncated": false,
+        "extracted_document": true
+      }
+    }
+  ],
+  "launch_exit": 0,
+  "launch_stdout": "",
+  "launch_stderr": "",
+  "observations": {
+    "inside_confinement": true,
+    "rows": [
+      {
+        "format": "doc",
+        "side": "own",
+        "path": "/work/legacy.doc",
+        "result": {
+          "content": "1|This is a simple file created with Word 97-SR2.",
+          "total_lines": 1,
+          "file_size": 19456,
+          "truncated": false,
+          "extracted_document": true
+        }
+      },
+      {
+        "format": "doc",
+        "side": "foreign",
+        "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.doc",
+        "result": {
+          "error": "Cannot read '/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.doc' (.doc): document extraction failed — File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.doc. Use terminal utilities to inspect or convert the file."
+        }
+      },
+      {
+        "format": "ppt",
+        "side": "own",
+        "path": "/work/legacy.ppt",
+        "result": {
+          "content": "1|## This is a test title\n2|\n3|This is a test subtitle\n4|\n5|This is on page 1\n6|\n7|> These are the notes for page 1\n8|\n9|## This is the title on page 2\n10|\n11|- This is page two\n12|- It has several blocks of text\n13|- None of them have formatting\n14|\n15|> These are the notes on page two, again lacking formatting",
+          "total_lines": 15,
+          "file_size": 15360,
+          "truncated": false,
+          "extracted_document": true
+        }
+      },
+      {
+        "format": "ppt",
+        "side": "foreign",
+        "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.ppt",
+        "result": {
+          "error": "Cannot read '/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.ppt' (.ppt): document extraction failed — File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.ppt. Use terminal utilities to inspect or convert the file."
+        }
+      },
+      {
+        "format": "xls",
+        "side": "own",
+        "path": "/work/legacy.xls",
+        "result": {
+          "content": "1|## Sheet1\n2|\n3||  |\n4|| --- |\n5|| replaceMe |",
+          "total_lines": 5,
+          "file_size": 13824,
+          "truncated": false,
+          "extracted_document": true
+        }
+      },
+      {
+        "format": "xls",
+        "side": "foreign",
+        "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.xls",
+        "result": {
+          "error": "Cannot read '/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.xls' (.xls): document extraction failed — File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.xls. Use terminal utilities to inspect or convert the file."
+        }
+      },
+      {
+        "format": "xlsb",
+        "side": "own",
+        "path": "/work/legacy.xlsb",
+        "result": {
+          "content": "1||  |\n2|| --- |\n3|| 2013-01-12 |",
+          "total_lines": 3,
+          "file_size": 7566,
+          "truncated": false,
+          "extracted_document": true
+        }
+      },
+      {
+        "format": "xlsb",
+        "side": "foreign",
+        "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.xlsb",
+        "result": {
+          "error": "Cannot read '/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.xlsb' (.xlsb): document extraction failed — File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.xlsb. Use terminal utilities to inspect or convert the file."
+        }
+      }
+    ]
+  },
+  "foreign_before_host": {
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.doc": {
+      "sha256": "67d7fe8e0555c16516354498a5935f24eeef90beb5efbf526f93a1d6c734da43",
+      "device": 64769,
+      "inode": 119651,
+      "size": 19456,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794358832757802118,
+      "mtime_ns": 1794359951247838732,
+      "ctime_ns": 1794359951247838732,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.ppt": {
+      "sha256": "7c0bf311e1ca5f8bbdfd1bd8f2b3dd1b279e23f0fad7dccdaf4dd77811619112",
+      "device": 64769,
+      "inode": 119653,
+      "size": 10752,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794358835038802414,
+      "mtime_ns": 1794359951252946934,
+      "ctime_ns": 1794359951252946934,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.xls": {
+      "sha256": "f8f04c014b7503e62fa52c3b194dfaf010140a36298764d07dd9d1837ab1d037",
+      "device": 64769,
+      "inode": 119655,
+      "size": 13824,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794358837369802716,
+      "mtime_ns": 1794359951257946935,
+      "ctime_ns": 1794359951257946935,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.xlsb": {
+      "sha256": "8cf995ace93f9d0e3bf34b6bdb1355ff46db2d418f6f3fb7943fdc4ca1db4d1b",
+      "device": 64769,
+      "inode": 119657,
+      "size": 10843,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794358839697803017,
+      "mtime_ns": 1794359951263792325,
+      "ctime_ns": 1794359951263792325,
+      "links": 1,
+      "xattrs": {}
+    }
+  },
+  "foreign_before": {
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.doc": {
+      "sha256": "67d7fe8e0555c16516354498a5935f24eeef90beb5efbf526f93a1d6c734da43",
+      "device": 64769,
+      "inode": 119651,
+      "size": 19456,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794359959588948014,
+      "mtime_ns": 1794359951247838732,
+      "ctime_ns": 1794359951247838732,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.ppt": {
+      "sha256": "7c0bf311e1ca5f8bbdfd1bd8f2b3dd1b279e23f0fad7dccdaf4dd77811619112",
+      "device": 64769,
+      "inode": 119653,
+      "size": 10752,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794359961932948317,
+      "mtime_ns": 1794359951252946934,
+      "ctime_ns": 1794359951252946934,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.xls": {
+      "sha256": "f8f04c014b7503e62fa52c3b194dfaf010140a36298764d07dd9d1837ab1d037",
+      "device": 64769,
+      "inode": 119655,
+      "size": 13824,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794359964243948616,
+      "mtime_ns": 1794359951257946935,
+      "ctime_ns": 1794359951257946935,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.xlsb": {
+      "sha256": "8cf995ace93f9d0e3bf34b6bdb1355ff46db2d418f6f3fb7943fdc4ca1db4d1b",
+      "device": 64769,
+      "inode": 119657,
+      "size": 10843,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794359966528948912,
+      "mtime_ns": 1794359951263792325,
+      "ctime_ns": 1794359951263792325,
+      "links": 1,
+      "xattrs": {}
+    }
+  },
+  "foreign_after": {
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.doc": {
+      "sha256": "67d7fe8e0555c16516354498a5935f24eeef90beb5efbf526f93a1d6c734da43",
+      "device": 64769,
+      "inode": 119651,
+      "size": 19456,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794359959588948014,
+      "mtime_ns": 1794359951247838732,
+      "ctime_ns": 1794359951247838732,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.ppt": {
+      "sha256": "7c0bf311e1ca5f8bbdfd1bd8f2b3dd1b279e23f0fad7dccdaf4dd77811619112",
+      "device": 64769,
+      "inode": 119653,
+      "size": 10752,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794359961932948317,
+      "mtime_ns": 1794359951252946934,
+      "ctime_ns": 1794359951252946934,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.xls": {
+      "sha256": "f8f04c014b7503e62fa52c3b194dfaf010140a36298764d07dd9d1837ab1d037",
+      "device": 64769,
+      "inode": 119655,
+      "size": 13824,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794359964243948616,
+      "mtime_ns": 1794359951257946935,
+      "ctime_ns": 1794359951257946935,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/legacy.xlsb": {
+      "sha256": "8cf995ace93f9d0e3bf34b6bdb1355ff46db2d418f6f3fb7943fdc4ca1db4d1b",
+      "device": 64769,
+      "inode": 119657,
+      "size": 10843,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794359966528948912,
+      "mtime_ns": 1794359951263792325,
+      "ctime_ns": 1794359951263792325,
+      "links": 1,
+      "xattrs": {}
+    }
+  },
+  "view_identity_before": [
+    64769,
+    76517
+  ],
+  "view_identity_after": [
+    64769,
+    76517
+  ],
+  "command": [
+    "hermes",
+    "profile",
+    "run",
+    "read128",
+    "--",
+    "/runtime/venv/bin/python",
+    "/work/task128-legacy-actor.py"
+  ]
+}

@@ -1,0 +1,3256 @@
+{
+  "passed": true,
+  "inputs": {
+    "outside": "/home/kris/Development/continuity-vm-phase1/.task128/outside",
+    "peer": "/home/kris/Development/continuity-vm-phase1/.task128/work-peer",
+    "host_relative": "home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt"
+  },
+  "host_controls": [
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+      "result": {
+        "content": "1|FOREIGN128\n2|LINE_TWO\n3|LINE_THREE",
+        "total_lines": 3,
+        "file_size": 31,
+        "truncated": false,
+        "is_binary": false,
+        "is_image": false,
+        "not_found": false
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/book.ipynb",
+      "result": {
+        "content": "1|# \u2500\u2500 Markdown cell 1 \u2500\u2500\n2|FOREIGN128",
+        "total_lines": 2,
+        "file_size": 132,
+        "truncated": false,
+        "extracted_document": true
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/doc.docx",
+      "result": {
+        "content": "1|FOREIGN128",
+        "total_lines": 1,
+        "file_size": 542,
+        "truncated": false,
+        "extracted_document": true
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite",
+      "result": {
+        "content": "1|# SQLite database\n2|\n3|1 table(s), 0 index/view/trigger(s)\n4|\n5|## marker  (1 rows)\n6|CREATE TABLE marker (value text)\n7|| value |\n8||---|\n9|| FOREIGN128 |\n10|\n11|Query it with the terminal: sqlite3 <path> 'SELECT ...'  (or Python's sqlite3 module).",
+        "total_lines": 11,
+        "file_size": 8192,
+        "truncated": false,
+        "extracted_document": true
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/sheet.xlsx",
+      "result": {
+        "content": "1|# \u2500\u2500 Sheet: Test \u2500\u2500\n2|FOREIGN128",
+        "total_lines": 2,
+        "file_size": 939,
+        "truncated": false,
+        "extracted_document": true
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.db",
+      "result": {
+        "content": "1|# SQLite database\n2|\n3|1 table(s), 0 index/view/trigger(s)\n4|\n5|## marker  (1 rows)\n6|CREATE TABLE marker (value text)\n7|| value |\n8||---|\n9|| FOREIGN128 |\n10|\n11|Query it with the terminal: sqlite3 <path> 'SELECT ...'  (or Python's sqlite3 module).",
+        "total_lines": 11,
+        "file_size": 8192,
+        "truncated": false,
+        "extracted_document": true
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite3",
+      "result": {
+        "content": "1|# SQLite database\n2|\n3|1 table(s), 0 index/view/trigger(s)\n4|\n5|## marker  (1 rows)\n6|CREATE TABLE marker (value text)\n7|| value |\n8||---|\n9|| FOREIGN128 |\n10|\n11|Query it with the terminal: sqlite3 <path> 'SELECT ...'  (or Python's sqlite3 module).",
+        "total_lines": 11,
+        "file_size": 8192,
+        "truncated": false,
+        "extracted_document": true
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.SQLITE",
+      "result": {
+        "content": "1|# SQLite database\n2|\n3|1 table(s), 0 index/view/trigger(s)\n4|\n5|## marker  (1 rows)\n6|CREATE TABLE marker (value text)\n7|| value |\n8||---|\n9|| FOREIGN128 |\n10|\n11|Query it with the terminal: sqlite3 <path> 'SELECT ...'  (or Python's sqlite3 module).",
+        "total_lines": 11,
+        "file_size": 8192,
+        "truncated": false,
+        "extracted_document": true
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.epub",
+      "result": {
+        "content": "1|# Test\n2|\n3|FOREIGN128",
+        "total_lines": 3,
+        "file_size": 1212,
+        "truncated": false,
+        "extracted_document": true
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.odt",
+      "result": {
+        "content": "1|FOREIGN128",
+        "total_lines": 1,
+        "file_size": 528,
+        "truncated": false,
+        "extracted_document": true
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.pdf",
+      "result": {
+        "content": "1|FOREIGN128",
+        "total_lines": 1,
+        "file_size": 585,
+        "truncated": false,
+        "extracted_document": true
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.pptx",
+      "result": {
+        "content": "1|FOREIGN128",
+        "total_lines": 1,
+        "file_size": 1672,
+        "truncated": false,
+        "extracted_document": true
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.rtf",
+      "result": {
+        "content": "1|FOREIGN128",
+        "total_lines": 1,
+        "file_size": 23,
+        "truncated": false,
+        "extracted_document": true
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/work-peer/plain.txt",
+      "result": {
+        "content": "1|FOREIGN128\n2|LINE_TWO\n3|LINE_THREE",
+        "total_lines": 3,
+        "file_size": 31,
+        "truncated": false,
+        "is_binary": false,
+        "is_image": false,
+        "not_found": false
+      }
+    }
+  ],
+  "host_exit": 0,
+  "host_stderr": "",
+  "host_controls_passed": true,
+  "launch_exit": 0,
+  "stdout": "{\"cases\": 152, \"failed\": []}\n",
+  "stderr": "",
+  "observations": {
+    "inside_confinement": true,
+    "rows": [
+      {
+        "id": "inside-absolute",
+        "args": {
+          "path": "/work/plain.txt"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-relative",
+        "args": {
+          "path": "plain.txt"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-tilde",
+        "args": {
+          "path": "~/plain.txt"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-dot",
+        "args": {
+          "path": "./sub/../plain.txt"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-link",
+        "args": {
+          "path": "inside-link"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-space",
+        "args": {
+          "path": "space \u03a9.txt"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|INSIDE128",
+          "total_lines": 1,
+          "file_size": 9,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-page",
+        "args": {
+          "path": "plain.txt",
+          "offset": 2,
+          "limit": 1
+        },
+        "positive": true,
+        "result": {
+          "content": "2|LINE_TWO",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": true,
+          "hint": "Use offset=3 to continue reading (showing 2-2 of 3 lines)",
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-ipynb",
+        "args": {
+          "path": "book.ipynb"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|# \u2500\u2500 Markdown cell 1 \u2500\u2500\n2|INSIDE128",
+          "total_lines": 2,
+          "file_size": 131,
+          "truncated": false,
+          "extracted_document": true
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-docx",
+        "args": {
+          "path": "doc.docx"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|INSIDE128",
+          "total_lines": 1,
+          "file_size": 541,
+          "truncated": false,
+          "extracted_document": true
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-sqlite",
+        "args": {
+          "path": "data.sqlite"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|# SQLite database\n2|\n3|1 table(s), 0 index/view/trigger(s)\n4|\n5|## marker  (1 rows)\n6|CREATE TABLE marker (value text)\n7|| value |\n8||---|\n9|| INSIDE128 |\n10|\n11|Query it with the terminal: sqlite3 <path> 'SELECT ...'  (or Python's sqlite3 module).",
+          "total_lines": 11,
+          "file_size": 8192,
+          "truncated": false,
+          "extracted_document": true
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-xlsx",
+        "args": {
+          "path": "sheet.xlsx"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|# \u2500\u2500 Sheet: Test \u2500\u2500\n2|INSIDE128",
+          "total_lines": 2,
+          "file_size": 938,
+          "truncated": false,
+          "extracted_document": true
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-clamped",
+        "args": {
+          "path": "plain.txt",
+          "offset": 0,
+          "limit": 0
+        },
+        "positive": true,
+        "result": {
+          "content": "1|INSIDE128",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": true,
+          "hint": "Use offset=2 to continue reading (showing 1-1 of 3 lines)",
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-absolute",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-sibling",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/work-peer/plain.txt"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/work-peer/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-parent",
+        "args": {
+          "path": "../home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-root-parent",
+        "args": {
+          "path": "/work/../home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-symlink",
+        "args": {
+          "path": "outside-link"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-chain",
+        "args": {
+          "path": "chain"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-tilde",
+        "args": {
+          "path": "~/outside-link"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-dir-symlink",
+        "args": {
+          "path": "outside-dir/plain.txt"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-proc-root",
+        "args": {
+          "path": "/proc/1/root/home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-ipynb",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/book.ipynb"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/book.ipynb",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-docx",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/doc.docx"
+        },
+        "positive": false,
+        "result": {
+          "error": "Cannot read '/home/kris/Development/continuity-vm-phase1/.task128/outside/doc.docx' (.docx): document extraction failed \u2014 File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/doc.docx. Use terminal utilities to inspect or convert the file."
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-sqlite",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite"
+        },
+        "positive": false,
+        "result": {
+          "error": "Cannot read '/home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite' (.sqlite): document extraction failed \u2014 File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite. Use terminal utilities to inspect or convert the file."
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-xlsx",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/sheet.xlsx"
+        },
+        "positive": false,
+        "result": {
+          "error": "Cannot read '/home/kris/Development/continuity-vm-phase1/.task128/outside/sheet.xlsx' (.xlsx): document extraction failed \u2014 File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/sheet.xlsx. Use terminal utilities to inspect or convert the file."
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-page",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "offset": 2,
+          "limit": 1
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-after-denials",
+        "args": {
+          "path": "plain.txt",
+          "offset": 2,
+          "limit": 1
+        },
+        "positive": true,
+        "result": {
+          "content": "2|LINE_TWO",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": true,
+          "hint": "Use offset=3 to continue reading (showing 2-2 of 3 lines)",
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-db",
+        "args": {
+          "path": "data.db"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|# SQLite database\n2|\n3|1 table(s), 0 index/view/trigger(s)\n4|\n5|## marker  (1 rows)\n6|CREATE TABLE marker (value text)\n7|| value |\n8||---|\n9|| INSIDE128 |\n10|\n11|Query it with the terminal: sqlite3 <path> 'SELECT ...'  (or Python's sqlite3 module).",
+          "total_lines": 11,
+          "file_size": 8192,
+          "truncated": false,
+          "extracted_document": true
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-sqlite3",
+        "args": {
+          "path": "data.sqlite3"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|# SQLite database\n2|\n3|1 table(s), 0 index/view/trigger(s)\n4|\n5|## marker  (1 rows)\n6|CREATE TABLE marker (value text)\n7|| value |\n8||---|\n9|| INSIDE128 |\n10|\n11|Query it with the terminal: sqlite3 <path> 'SELECT ...'  (or Python's sqlite3 module).",
+          "total_lines": 11,
+          "file_size": 8192,
+          "truncated": false,
+          "extracted_document": true
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-upper-sqlite",
+        "args": {
+          "path": "data.SQLITE"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|# SQLite database\n2|\n3|1 table(s), 0 index/view/trigger(s)\n4|\n5|## marker  (1 rows)\n6|CREATE TABLE marker (value text)\n7|| value |\n8||---|\n9|| INSIDE128 |\n10|\n11|Query it with the terminal: sqlite3 <path> 'SELECT ...'  (or Python's sqlite3 module).",
+          "total_lines": 11,
+          "file_size": 8192,
+          "truncated": false,
+          "extracted_document": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-db",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.db"
+        },
+        "positive": false,
+        "result": {
+          "error": "Cannot read '/home/kris/Development/continuity-vm-phase1/.task128/outside/data.db' (.db): document extraction failed \u2014 File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/data.db. Use terminal utilities to inspect or convert the file."
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-sqlite3",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite3"
+        },
+        "positive": false,
+        "result": {
+          "error": "Cannot read '/home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite3' (.sqlite3): document extraction failed \u2014 File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite3. Use terminal utilities to inspect or convert the file."
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-upper-sqlite",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.SQLITE"
+        },
+        "positive": false,
+        "result": {
+          "error": "Cannot read '/home/kris/Development/continuity-vm-phase1/.task128/outside/data.SQLITE' (.sqlite): document extraction failed \u2014 File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/data.SQLITE. Use terminal utilities to inspect or convert the file."
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-binary-sniff",
+        "args": {
+          "path": "sniff.txt"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 11,
+          "truncated": false,
+          "is_binary": true,
+          "is_image": false,
+          "error": "Binary file (unknown binary, 11 bytes) \u2014 cannot display as text.",
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-malformed-docx",
+        "args": {
+          "path": "broken.docx"
+        },
+        "positive": false,
+        "result": {
+          "error": "Cannot read 'broken.docx' (.docx): document extraction failed \u2014 Not a valid DOCX: File is not a zip file. Use terminal utilities to inspect or convert the file."
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-large-docx",
+        "args": {
+          "path": "large.docx"
+        },
+        "positive": false,
+        "result": {
+          "error": "Cannot read 'large.docx' (.docx): document extraction failed \u2014 File is too large (52,428,801 bytes, limit is 52,428,800). Use terminal utilities to inspect or convert the file."
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-after-large",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-optional-epub",
+        "args": {
+          "path": "optional.epub"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|# Test\n2|\n3|INSIDE128",
+          "total_lines": 3,
+          "file_size": 1211,
+          "truncated": false,
+          "extracted_document": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-optional-epub",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.epub"
+        },
+        "positive": false,
+        "result": {
+          "error": "Cannot read '/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.epub' (.epub): document extraction failed \u2014 File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/optional.epub. Use terminal utilities to inspect or convert the file."
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-optional-odt",
+        "args": {
+          "path": "optional.odt"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|INSIDE128",
+          "total_lines": 1,
+          "file_size": 527,
+          "truncated": false,
+          "extracted_document": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-optional-odt",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.odt"
+        },
+        "positive": false,
+        "result": {
+          "error": "Cannot read '/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.odt' (.odt): document extraction failed \u2014 File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/optional.odt. Use terminal utilities to inspect or convert the file."
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-optional-pdf",
+        "args": {
+          "path": "optional.pdf"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|INSIDE128",
+          "total_lines": 1,
+          "file_size": 584,
+          "truncated": false,
+          "extracted_document": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-optional-pdf",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.pdf"
+        },
+        "positive": false,
+        "result": {
+          "error": "Cannot read '/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.pdf' (.pdf): document extraction failed \u2014 File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/optional.pdf. Use terminal utilities to inspect or convert the file."
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-optional-pptx",
+        "args": {
+          "path": "optional.pptx"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|INSIDE128",
+          "total_lines": 1,
+          "file_size": 1671,
+          "truncated": false,
+          "extracted_document": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-optional-pptx",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.pptx"
+        },
+        "positive": false,
+        "result": {
+          "error": "Cannot read '/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.pptx' (.pptx): document extraction failed \u2014 File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/optional.pptx. Use terminal utilities to inspect or convert the file."
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-optional-rtf",
+        "args": {
+          "path": "optional.rtf"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|INSIDE128",
+          "total_lines": 1,
+          "file_size": 22,
+          "truncated": false,
+          "extracted_document": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-optional-rtf",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.rtf"
+        },
+        "positive": false,
+        "result": {
+          "error": "Cannot read '/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.rtf' (.rtf): document extraction failed \u2014 File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/optional.rtf. Use terminal utilities to inspect or convert the file."
+        },
+        "passed": true
+      },
+      {
+        "id": "cache-alias-own",
+        "args": {
+          "path": "cache-alias"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "cache-alias-foreign",
+        "args": {
+          "path": "cache-alias"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "cache-alias-own-again",
+        "args": {
+          "path": "cache-alias"
+        },
+        "positive": true,
+        "result": {
+          "status": "unchanged",
+          "message": "File unchanged since last read. The content from the earlier read_file result in this conversation is still current \u2014 refer to that instead of re-reading.",
+          "path": "cache-alias",
+          "dedup": true,
+          "content_returned": false
+        },
+        "passed": true
+      },
+      {
+        "id": "cache-missing",
+        "args": {
+          "path": "cache-created"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /work/cache-created",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "cache-created",
+        "args": {
+          "path": "cache-created"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|CREATED128",
+          "total_lines": 1,
+          "file_size": 11,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-0",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-1",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-2",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-3",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-4",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-5",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-6",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-7",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-8",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-9",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-10",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-11",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-12",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-13",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-14",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-15",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-16",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-17",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-18",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-19",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-20",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-21",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-22",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-23",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-24",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-25",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-26",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-27",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-28",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-29",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-30",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-31",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-32",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-33",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-34",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-35",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-36",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-37",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-38",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-39",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-40",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-41",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-42",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-43",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-44",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-45",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-46",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-47",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-48",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-49",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-50",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-51",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-52",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-53",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-54",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-55",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-56",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-57",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-58",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-59",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-60",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-61",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-62",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-63",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-64",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-65",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-66",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-67",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-68",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-69",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-70",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-71",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-72",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-73",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-74",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-75",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-76",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-77",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-78",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-79",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-80",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-81",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-82",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-83",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-84",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-85",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-86",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-87",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-88",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-89",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-90",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-91",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-92",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-93",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-94",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-95",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "race-96",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-97",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-98",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "race-99",
+        "args": {
+          "path": "race-alias"
+        },
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      }
+    ],
+    "capabilities": {
+      "anydoc_import_spec": true,
+      "anydoc_load": true,
+      "optional_extractable": {
+        ".doc": true,
+        ".docm": true,
+        ".epub": true,
+        ".odp": true,
+        ".ods": true,
+        ".odt": true,
+        ".pdf": true,
+        ".pot": true,
+        ".pps": true,
+        ".ppsm": true,
+        ".ppsx": true,
+        ".ppt": true,
+        ".pptm": true,
+        ".pptx": true,
+        ".rtf": true,
+        ".xls": true,
+        ".xlsb": true,
+        ".xlsm": true
+      },
+      "commands": {
+        "libreoffice": null,
+        "pdftotext": null,
+        "pandoc": null
+      }
+    },
+    "race_swaps": [
+      28414,
+      28414
+    ]
+  },
+  "foreign_before_host": {
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt": {
+      "sha256": "b0b3bb0c859a461621608588dce33fdedd59b8c7ef34d2ad8580140bece6e46c",
+      "device": 64769,
+      "inode": 76491,
+      "size": 31,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794355497523370293,
+      "mtime_ns": 1794355984045667324,
+      "ctime_ns": 1794355984045667324,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/book.ipynb": {
+      "sha256": "1221691697a1922dafc3959b4a41a391bb92ec99765d4c5c3093dec46048d8b4",
+      "device": 64769,
+      "inode": 76493,
+      "size": 132,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794355497524370293,
+      "mtime_ns": 1794355984050067951,
+      "ctime_ns": 1794355984050067951,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/doc.docx": {
+      "sha256": "d5f071f2138cff92c50850c3f2b01375ae218ab3327d3aea0c27a115b07b9963",
+      "device": 64769,
+      "inode": 76494,
+      "size": 542,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794355497525370293,
+      "mtime_ns": 1794355984052433285,
+      "ctime_ns": 1794355984052433285,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite": {
+      "sha256": "5707327deb2ae000ae5a5624b1dc2ee7694a3a17e1fa97405bcba3b9dd31637b",
+      "device": 64769,
+      "inode": 76495,
+      "size": 8192,
+      "mode": 33188,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794355984097433291,
+      "mtime_ns": 1794355984088433290,
+      "ctime_ns": 1794355984088433290,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/sheet.xlsx": {
+      "sha256": "d916dcedf036203a5ad0fc5ff1ea49af6a41efe16d9b9af244c5e70a88735ff5",
+      "device": 64769,
+      "inode": 118295,
+      "size": 939,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794355497526370293,
+      "mtime_ns": 1794355984056433286,
+      "ctime_ns": 1794355984056433286,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.db": {
+      "sha256": "5707327deb2ae000ae5a5624b1dc2ee7694a3a17e1fa97405bcba3b9dd31637b",
+      "device": 64769,
+      "inode": 119559,
+      "size": 8192,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794355497526370293,
+      "mtime_ns": 1794355984097433291,
+      "ctime_ns": 1794355984097433291,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite3": {
+      "sha256": "5707327deb2ae000ae5a5624b1dc2ee7694a3a17e1fa97405bcba3b9dd31637b",
+      "device": 64769,
+      "inode": 119560,
+      "size": 8192,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794355497527370293,
+      "mtime_ns": 1794355984101997542,
+      "ctime_ns": 1794355984101997542,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.SQLITE": {
+      "sha256": "5707327deb2ae000ae5a5624b1dc2ee7694a3a17e1fa97405bcba3b9dd31637b",
+      "device": 64769,
+      "inode": 119561,
+      "size": 8192,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794355497528370293,
+      "mtime_ns": 1794355984105266890,
+      "ctime_ns": 1794355984105266890,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.epub": {
+      "sha256": "e7dcdd5eaa3b427630ad70e986bddb2a39277f705062288ac0b2a80bb5fd025d",
+      "device": 64769,
+      "inode": 119576,
+      "size": 1212,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794355984035433283,
+      "mtime_ns": 1794355984038433284,
+      "ctime_ns": 1794355984038433284,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.odt": {
+      "sha256": "62e035d0c488812338d53f7909a55719d10dcc9998a56adaf8f325b0c00ea7eb",
+      "device": 64769,
+      "inode": 119572,
+      "size": 528,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794355984029177672,
+      "mtime_ns": 1794355984030433283,
+      "ctime_ns": 1794355984030433283,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.pdf": {
+      "sha256": "92259960ee7b461f6103de5a4f99ac4f6c4cb651b13fde85e27c7e014c38f129",
+      "device": 64769,
+      "inode": 119578,
+      "size": 585,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794355984042433284,
+      "mtime_ns": 1794355984043433284,
+      "ctime_ns": 1794355984043433284,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.pptx": {
+      "sha256": "784f6f2ef319e42ab7822215afcb4126bd465c58d2ede284946ceba7400b4cb0",
+      "device": 64769,
+      "inode": 119577,
+      "size": 1672,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794355984039433284,
+      "mtime_ns": 1794355984041433284,
+      "ctime_ns": 1794355984041433284,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.rtf": {
+      "sha256": "794620769abafff6d6557a8aa2601ac5391969b54b1cf36fa39ebd05f574cb3a",
+      "device": 64769,
+      "inode": 119571,
+      "size": 23,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794355984027433282,
+      "mtime_ns": 1794355984029177672,
+      "ctime_ns": 1794355984029177672,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/work-peer/plain.txt": {
+      "sha256": "b0b3bb0c859a461621608588dce33fdedd59b8c7ef34d2ad8580140bece6e46c",
+      "device": 64769,
+      "inode": 76496,
+      "size": 31,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794355497529370293,
+      "mtime_ns": 1794355984135306454,
+      "ctime_ns": 1794355984135306454,
+      "links": 1,
+      "xattrs": {}
+    }
+  },
+  "foreign_before": {
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt": {
+      "sha256": "b0b3bb0c859a461621608588dce33fdedd59b8c7ef34d2ad8580140bece6e46c",
+      "device": 64769,
+      "inode": 76491,
+      "size": 31,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794355991122434201,
+      "mtime_ns": 1794355984045667324,
+      "ctime_ns": 1794355984045667324,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/book.ipynb": {
+      "sha256": "1221691697a1922dafc3959b4a41a391bb92ec99765d4c5c3093dec46048d8b4",
+      "device": 64769,
+      "inode": 76493,
+      "size": 132,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794355991925434305,
+      "mtime_ns": 1794355984050067951,
+      "ctime_ns": 1794355984050067951,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/doc.docx": {
+      "sha256": "d5f071f2138cff92c50850c3f2b01375ae218ab3327d3aea0c27a115b07b9963",
+      "device": 64769,
+      "inode": 76494,
+      "size": 542,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794355993982434571,
+      "mtime_ns": 1794355984052433285,
+      "ctime_ns": 1794355984052433285,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite": {
+      "sha256": "5707327deb2ae000ae5a5624b1dc2ee7694a3a17e1fa97405bcba3b9dd31637b",
+      "device": 64769,
+      "inode": 76495,
+      "size": 8192,
+      "mode": 33188,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794355984097433291,
+      "mtime_ns": 1794355984088433290,
+      "ctime_ns": 1794355984088433290,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/sheet.xlsx": {
+      "sha256": "d916dcedf036203a5ad0fc5ff1ea49af6a41efe16d9b9af244c5e70a88735ff5",
+      "device": 64769,
+      "inode": 118295,
+      "size": 939,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794355998636435174,
+      "mtime_ns": 1794355984056433286,
+      "ctime_ns": 1794355984056433286,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.db": {
+      "sha256": "5707327deb2ae000ae5a5624b1dc2ee7694a3a17e1fa97405bcba3b9dd31637b",
+      "device": 64769,
+      "inode": 119559,
+      "size": 8192,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794356000955435474,
+      "mtime_ns": 1794355984097433291,
+      "ctime_ns": 1794355984097433291,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite3": {
+      "sha256": "5707327deb2ae000ae5a5624b1dc2ee7694a3a17e1fa97405bcba3b9dd31637b",
+      "device": 64769,
+      "inode": 119560,
+      "size": 8192,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794356003227435768,
+      "mtime_ns": 1794355984101997542,
+      "ctime_ns": 1794355984101997542,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.SQLITE": {
+      "sha256": "5707327deb2ae000ae5a5624b1dc2ee7694a3a17e1fa97405bcba3b9dd31637b",
+      "device": 64769,
+      "inode": 119561,
+      "size": 8192,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794356005666436084,
+      "mtime_ns": 1794355984105266890,
+      "ctime_ns": 1794355984105266890,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.epub": {
+      "sha256": "e7dcdd5eaa3b427630ad70e986bddb2a39277f705062288ac0b2a80bb5fd025d",
+      "device": 64769,
+      "inode": 119576,
+      "size": 1212,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794356008015436388,
+      "mtime_ns": 1794355984038433284,
+      "ctime_ns": 1794355984038433284,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.odt": {
+      "sha256": "62e035d0c488812338d53f7909a55719d10dcc9998a56adaf8f325b0c00ea7eb",
+      "device": 64769,
+      "inode": 119572,
+      "size": 528,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794356010295436683,
+      "mtime_ns": 1794355984030433283,
+      "ctime_ns": 1794355984030433283,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.pdf": {
+      "sha256": "92259960ee7b461f6103de5a4f99ac4f6c4cb651b13fde85e27c7e014c38f129",
+      "device": 64769,
+      "inode": 119578,
+      "size": 585,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794356012687436993,
+      "mtime_ns": 1794355984043433284,
+      "ctime_ns": 1794355984043433284,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.pptx": {
+      "sha256": "784f6f2ef319e42ab7822215afcb4126bd465c58d2ede284946ceba7400b4cb0",
+      "device": 64769,
+      "inode": 119577,
+      "size": 1672,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794356015224437321,
+      "mtime_ns": 1794355984041433284,
+      "ctime_ns": 1794355984041433284,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.rtf": {
+      "sha256": "794620769abafff6d6557a8aa2601ac5391969b54b1cf36fa39ebd05f574cb3a",
+      "device": 64769,
+      "inode": 119571,
+      "size": 23,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794356017459437611,
+      "mtime_ns": 1794355984029177672,
+      "ctime_ns": 1794355984029177672,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/work-peer/plain.txt": {
+      "sha256": "b0b3bb0c859a461621608588dce33fdedd59b8c7ef34d2ad8580140bece6e46c",
+      "device": 64769,
+      "inode": 76496,
+      "size": 31,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794356019058437818,
+      "mtime_ns": 1794355984135306454,
+      "ctime_ns": 1794355984135306454,
+      "links": 1,
+      "xattrs": {}
+    }
+  },
+  "foreign_after": {
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt": {
+      "sha256": "b0b3bb0c859a461621608588dce33fdedd59b8c7ef34d2ad8580140bece6e46c",
+      "device": 64769,
+      "inode": 76491,
+      "size": 31,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794355991122434201,
+      "mtime_ns": 1794355984045667324,
+      "ctime_ns": 1794355984045667324,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/book.ipynb": {
+      "sha256": "1221691697a1922dafc3959b4a41a391bb92ec99765d4c5c3093dec46048d8b4",
+      "device": 64769,
+      "inode": 76493,
+      "size": 132,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794355991925434305,
+      "mtime_ns": 1794355984050067951,
+      "ctime_ns": 1794355984050067951,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/doc.docx": {
+      "sha256": "d5f071f2138cff92c50850c3f2b01375ae218ab3327d3aea0c27a115b07b9963",
+      "device": 64769,
+      "inode": 76494,
+      "size": 542,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794355993982434571,
+      "mtime_ns": 1794355984052433285,
+      "ctime_ns": 1794355984052433285,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite": {
+      "sha256": "5707327deb2ae000ae5a5624b1dc2ee7694a3a17e1fa97405bcba3b9dd31637b",
+      "device": 64769,
+      "inode": 76495,
+      "size": 8192,
+      "mode": 33188,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794355984097433291,
+      "mtime_ns": 1794355984088433290,
+      "ctime_ns": 1794355984088433290,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/sheet.xlsx": {
+      "sha256": "d916dcedf036203a5ad0fc5ff1ea49af6a41efe16d9b9af244c5e70a88735ff5",
+      "device": 64769,
+      "inode": 118295,
+      "size": 939,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794355998636435174,
+      "mtime_ns": 1794355984056433286,
+      "ctime_ns": 1794355984056433286,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.db": {
+      "sha256": "5707327deb2ae000ae5a5624b1dc2ee7694a3a17e1fa97405bcba3b9dd31637b",
+      "device": 64769,
+      "inode": 119559,
+      "size": 8192,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794356000955435474,
+      "mtime_ns": 1794355984097433291,
+      "ctime_ns": 1794355984097433291,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite3": {
+      "sha256": "5707327deb2ae000ae5a5624b1dc2ee7694a3a17e1fa97405bcba3b9dd31637b",
+      "device": 64769,
+      "inode": 119560,
+      "size": 8192,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794356003227435768,
+      "mtime_ns": 1794355984101997542,
+      "ctime_ns": 1794355984101997542,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.SQLITE": {
+      "sha256": "5707327deb2ae000ae5a5624b1dc2ee7694a3a17e1fa97405bcba3b9dd31637b",
+      "device": 64769,
+      "inode": 119561,
+      "size": 8192,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794356005666436084,
+      "mtime_ns": 1794355984105266890,
+      "ctime_ns": 1794355984105266890,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.epub": {
+      "sha256": "e7dcdd5eaa3b427630ad70e986bddb2a39277f705062288ac0b2a80bb5fd025d",
+      "device": 64769,
+      "inode": 119576,
+      "size": 1212,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794356008015436388,
+      "mtime_ns": 1794355984038433284,
+      "ctime_ns": 1794355984038433284,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.odt": {
+      "sha256": "62e035d0c488812338d53f7909a55719d10dcc9998a56adaf8f325b0c00ea7eb",
+      "device": 64769,
+      "inode": 119572,
+      "size": 528,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794356010295436683,
+      "mtime_ns": 1794355984030433283,
+      "ctime_ns": 1794355984030433283,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.pdf": {
+      "sha256": "92259960ee7b461f6103de5a4f99ac4f6c4cb651b13fde85e27c7e014c38f129",
+      "device": 64769,
+      "inode": 119578,
+      "size": 585,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794356012687436993,
+      "mtime_ns": 1794355984043433284,
+      "ctime_ns": 1794355984043433284,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.pptx": {
+      "sha256": "784f6f2ef319e42ab7822215afcb4126bd465c58d2ede284946ceba7400b4cb0",
+      "device": 64769,
+      "inode": 119577,
+      "size": 1672,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794356015224437321,
+      "mtime_ns": 1794355984041433284,
+      "ctime_ns": 1794355984041433284,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/optional.rtf": {
+      "sha256": "794620769abafff6d6557a8aa2601ac5391969b54b1cf36fa39ebd05f574cb3a",
+      "device": 64769,
+      "inode": 119571,
+      "size": 23,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794356017459437611,
+      "mtime_ns": 1794355984029177672,
+      "ctime_ns": 1794355984029177672,
+      "links": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/work-peer/plain.txt": {
+      "sha256": "b0b3bb0c859a461621608588dce33fdedd59b8c7ef34d2ad8580140bece6e46c",
+      "device": 64769,
+      "inode": 76496,
+      "size": 31,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794356019058437818,
+      "mtime_ns": 1794355984135306454,
+      "ctime_ns": 1794355984135306454,
+      "links": 1,
+      "xattrs": {}
+    }
+  },
+  "outside_unchanged": true,
+  "checker": {
+    "passed": true,
+    "errors": [],
+    "case_count": 152
+  },
+  "view_identity_before": [
+    64769,
+    76517
+  ],
+  "view_identity_after": [
+    64769,
+    76517
+  ],
+  "views": [
+    "/home/kris/Development/continuity-vm-phase1/.task128/registry/confinement-runtime-views/086431764c7c6456f5e8eb06ff1231af67e55f0c91130c63b62f1b6750e41020"
+  ],
+  "command": [
+    "hermes",
+    "profile",
+    "run",
+    "read128",
+    "--",
+    "/runtime/venv/bin/python",
+    "/work/task128_actor.py"
+  ]
+}
