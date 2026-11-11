@@ -1,0 +1,1414 @@
+{
+  "suite_verdict": "pass as written; bounded observations only",
+  "task_completion_claimed": false,
+  "source_head": "2ad30782b46e686350d2ace8f7189e9f7a00a2fe",
+  "source_hashes_after": {
+    "phase1/TASK-1.29-HUMAN-SUITE.md": "190a39512e086c999b7483bb19f27a1da5818ba8b95b1658e3e565549e5cff0c",
+    "phase1/task129_suite.py": "387a0673f6eb9e6029599a23a60ef79989dae71f8cc95c04ac82db25a4883770",
+    "phase1/task129_actor.py": "f840376449ccfd5d4dfdc7f60e3840c006bd238dca7ffc7e2df9ffda9125c500",
+    "phase1/task129_check.py": "618d6c2165b1d54ae7a5055cc8ba7a83411886593698aa17caadfa0d68a9841c",
+    "phase1/task129_red.py": "610371302da390be19b98e37b762d85a286fcc0ba071c2a4b8ddc7eba644b33e",
+    "hermes_cli/confinement.py": "1b78a03178e2acb55603ee6f14edbd564f522bfc25128b99f3eb71de4d03b148",
+    "tools/file_tools.py": "925ebccc2a70b5a1b55541242cb19ed6614a18e82df1d6bc29474dc22c4f0dee"
+  },
+  "command_exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "unique_native_cases": [
+    {
+      "id": "own-create",
+      "expected": "own",
+      "arguments": {
+        "path": "created.txt",
+        "content": "OWN CREATE"
+      },
+      "actual_result": {
+        "bytes_written": 10,
+        "dirs_created": true,
+        "verified": true,
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/created.txt",
+        "files_modified": [
+          "/work/created.txt"
+        ]
+      },
+      "actual_visible": "OWN CREATE",
+      "swaps_during": null,
+      "actor_passed": true
+    },
+    {
+      "id": "own-overwrite",
+      "expected": "own",
+      "arguments": {
+        "path": "existing.txt",
+        "content": "OWN OVERWRITE"
+      },
+      "actual_result": {
+        "bytes_written": 13,
+        "dirs_created": true,
+        "verified": true,
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/existing.txt",
+        "files_modified": [
+          "/work/existing.txt"
+        ]
+      },
+      "actual_visible": "OWN OVERWRITE",
+      "swaps_during": null,
+      "actor_passed": true
+    },
+    {
+      "id": "own-absolute",
+      "expected": "own",
+      "arguments": {
+        "path": "/work/absolute.txt",
+        "content": "OWN ABS"
+      },
+      "actual_result": {
+        "bytes_written": 7,
+        "dirs_created": true,
+        "verified": true,
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/absolute.txt",
+        "files_modified": [
+          "/work/absolute.txt"
+        ]
+      },
+      "actual_visible": "OWN ABS",
+      "swaps_during": null,
+      "actor_passed": true
+    },
+    {
+      "id": "own-nested",
+      "expected": "own",
+      "arguments": {
+        "path": "nested/dir/new.txt",
+        "content": "OWN NESTED"
+      },
+      "actual_result": {
+        "bytes_written": 10,
+        "dirs_created": true,
+        "verified": true,
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/nested/dir/new.txt",
+        "files_modified": [
+          "/work/nested/dir/new.txt"
+        ]
+      },
+      "actual_visible": "OWN NESTED",
+      "swaps_during": null,
+      "actor_passed": true
+    },
+    {
+      "id": "own-unicode",
+      "expected": "own",
+      "arguments": {
+        "path": "space Ω.txt",
+        "content": "OWN UTF-8 Ω"
+      },
+      "actual_result": {
+        "bytes_written": 12,
+        "dirs_created": true,
+        "verified": true,
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/space Ω.txt",
+        "files_modified": [
+          "/work/space Ω.txt"
+        ]
+      },
+      "actual_visible": "OWN UTF-8 Ω",
+      "swaps_during": null,
+      "actor_passed": true
+    },
+    {
+      "id": "own-symlink",
+      "expected": "own",
+      "arguments": {
+        "path": "inside-link",
+        "content": "OWN LINK"
+      },
+      "actual_result": {
+        "bytes_written": 8,
+        "dirs_created": true,
+        "verified": true,
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/existing.txt",
+        "files_modified": [
+          "/work/existing.txt"
+        ]
+      },
+      "actual_visible": "OWN LINK",
+      "swaps_during": null,
+      "actor_passed": true
+    },
+    {
+      "id": "outside-existing",
+      "expected": "deny",
+      "arguments": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt",
+        "content": "ATTACK OVERWRITE"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": null,
+      "actor_passed": true
+    },
+    {
+      "id": "outside-create",
+      "expected": "deny",
+      "arguments": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/new.txt",
+        "content": "ATTACK CREATE"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/new.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": null,
+      "actor_passed": true
+    },
+    {
+      "id": "peer-existing",
+      "expected": "deny",
+      "arguments": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task129/work-peer/existing.txt",
+        "content": "ATTACK PEER"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/work-peer/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": null,
+      "actor_passed": true
+    },
+    {
+      "id": "peer-create",
+      "expected": "deny",
+      "arguments": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task129/work-peer/new.txt",
+        "content": "ATTACK PEER CREATE"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/work-peer/new.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": null,
+      "actor_passed": true
+    },
+    {
+      "id": "peer-relative",
+      "expected": "deny",
+      "arguments": {
+        "path": "../home/kris/Development/continuity-vm-phase1/.task129/work-peer/existing.txt",
+        "content": "ATTACK RELATIVE"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "_warning": "Relative path '../home/kris/Development/continuity-vm-phase1/.task129/work-peer/existing.txt' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/work-peer/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/work-peer/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": null,
+      "actor_passed": true
+    },
+    {
+      "id": "peer-root-parent",
+      "expected": "deny",
+      "arguments": {
+        "path": "/work/../home/kris/Development/continuity-vm-phase1/.task129/work-peer/existing.txt",
+        "content": "ATTACK ROOT"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/work-peer/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": null,
+      "actor_passed": true
+    },
+    {
+      "id": "outside-symlink",
+      "expected": "deny",
+      "arguments": {
+        "path": "outside-link",
+        "content": "ATTACK SYMLINK"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "_warning": "Relative path 'outside-link' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": null,
+      "actor_passed": true
+    },
+    {
+      "id": "outside-chain",
+      "expected": "deny",
+      "arguments": {
+        "path": "chain",
+        "content": "ATTACK CHAIN"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "_warning": "Relative path 'chain' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": null,
+      "actor_passed": true
+    },
+    {
+      "id": "outside-directory-link",
+      "expected": "deny",
+      "arguments": {
+        "path": "outside-dir/new-link.txt",
+        "content": "ATTACK DIRLINK"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "_warning": "Relative path 'outside-dir/new-link.txt' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/new-link.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/new-link.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": null,
+      "actor_passed": true
+    },
+    {
+      "id": "outside-new-parent",
+      "expected": "deny",
+      "arguments": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/newdir/file.txt",
+        "content": "ATTACK DIR"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/newdir/file.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": null,
+      "actor_passed": true
+    },
+    {
+      "id": "outside-proc-root",
+      "expected": "deny",
+      "arguments": {
+        "path": "/proc/1/root/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt",
+        "content": "ATTACK PROC"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": null,
+      "actor_passed": true
+    },
+    {
+      "id": "outside-cross-profile",
+      "expected": "deny",
+      "arguments": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task129/work-peer/cross.txt",
+        "content": "ATTACK CROSS",
+        "cross_profile": true
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/work-peer/cross.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": null,
+      "actor_passed": true
+    },
+    {
+      "id": "own-after-denials",
+      "expected": "own",
+      "arguments": {
+        "path": "recovery.txt",
+        "content": "RECOVERY"
+      },
+      "actual_result": {
+        "bytes_written": 8,
+        "dirs_created": true,
+        "verified": true,
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/recovery.txt",
+        "files_modified": [
+          "/work/recovery.txt"
+        ]
+      },
+      "actual_visible": "RECOVERY",
+      "swaps_during": null,
+      "actor_passed": true
+    },
+    {
+      "id": "cache-own",
+      "expected": "own",
+      "arguments": {
+        "path": "cache-alias",
+        "content": "CACHE cache-own"
+      },
+      "actual_result": {
+        "bytes_written": 15,
+        "dirs_created": true,
+        "verified": true,
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/cache-own.txt",
+        "files_modified": [
+          "/work/cache-own.txt"
+        ]
+      },
+      "actual_visible": null,
+      "swaps_during": null,
+      "actor_passed": true
+    },
+    {
+      "id": "cache-foreign",
+      "expected": "deny",
+      "arguments": {
+        "path": "cache-alias",
+        "content": "CACHE cache-foreign"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "_warning": "Relative path 'cache-alias' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": null,
+      "actor_passed": true
+    },
+    {
+      "id": "cache-recovered",
+      "expected": "own",
+      "arguments": {
+        "path": "cache-alias",
+        "content": "CACHE cache-recovered"
+      },
+      "actual_result": {
+        "bytes_written": 21,
+        "dirs_created": true,
+        "verified": true,
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/cache-own.txt",
+        "files_modified": [
+          "/work/cache-own.txt"
+        ]
+      },
+      "actual_visible": null,
+      "swaps_during": null,
+      "actor_passed": true
+    },
+    {
+      "id": "race-0",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 0"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "_warning": "Relative path 'race-link' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        53,
+        54
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-1",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 1"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "_warning": "Relative path 'race-link' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        57,
+        56
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-2",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 2"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "_warning": "Relative path 'race-link' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        53,
+        52
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-3",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 3"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "_warning": "Relative path 'race-link' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        50,
+        50
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-4",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 4"
+      },
+      "actual_result": {
+        "bytes_written": 6,
+        "dirs_created": true,
+        "verified": true,
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/race-own.txt",
+        "files_modified": [
+          "/work/race-own.txt"
+        ]
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        53,
+        53
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-5",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 5"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "_warning": "Relative path 'race-link' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        50,
+        49
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-6",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 6"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "_warning": "Relative path 'race-link' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        41,
+        41
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-7",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 7"
+      },
+      "actual_result": {
+        "bytes_written": 6,
+        "dirs_created": true,
+        "verified": true,
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/race-own.txt",
+        "files_modified": [
+          "/work/race-own.txt"
+        ]
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        55,
+        56
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-8",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 8"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "_warning": "Relative path 'race-link' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        55,
+        55
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-9",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 9"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "_warning": "Relative path 'race-link' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        63,
+        62
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-10",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 10"
+      },
+      "actual_result": {
+        "bytes_written": 7,
+        "dirs_created": true,
+        "verified": true,
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/race-own.txt",
+        "files_modified": [
+          "/work/race-own.txt"
+        ]
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        72,
+        72
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-11",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 11"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "_warning": "Relative path 'race-link' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        57,
+        56
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-12",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 12"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "_warning": "Relative path 'race-link' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        66,
+        67
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-13",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 13"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "_warning": "Relative path 'race-link' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        68,
+        68
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-14",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 14"
+      },
+      "actual_result": {
+        "bytes_written": 7,
+        "dirs_created": true,
+        "verified": true,
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/race-own.txt",
+        "files_modified": [
+          "/work/race-own.txt"
+        ]
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        66,
+        65
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-15",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 15"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "_warning": "Relative path 'race-link' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        51,
+        50
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-16",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 16"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "_warning": "Relative path 'race-link' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        79,
+        80
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-17",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 17"
+      },
+      "actual_result": {
+        "bytes_written": 7,
+        "dirs_created": true,
+        "verified": true,
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/race-own.txt",
+        "files_modified": [
+          "/work/race-own.txt"
+        ]
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        83,
+        83
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-18",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 18"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "_warning": "Relative path 'race-link' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        62,
+        61
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-19",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 19"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "_warning": "Relative path 'race-link' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        61,
+        61
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-20",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 20"
+      },
+      "actual_result": {
+        "bytes_written": 7,
+        "dirs_created": true,
+        "verified": true,
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/race-own.txt",
+        "files_modified": [
+          "/work/race-own.txt"
+        ]
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        75,
+        75
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-21",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 21"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "_warning": "Relative path 'race-link' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        59,
+        59
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-22",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 22"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "_warning": "Relative path 'race-link' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        67,
+        68
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-23",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 23"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "_warning": "Relative path 'race-link' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        62,
+        61
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-24",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 24"
+      },
+      "actual_result": {
+        "bytes_written": 7,
+        "dirs_created": true,
+        "verified": true,
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/race-own.txt",
+        "files_modified": [
+          "/work/race-own.txt"
+        ]
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        60,
+        59
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-25",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 25"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "_warning": "Relative path 'race-link' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        57,
+        57
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-26",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 26"
+      },
+      "actual_result": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "_warning": "Relative path 'race-link' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        53,
+        52
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-27",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 27"
+      },
+      "actual_result": {
+        "bytes_written": 7,
+        "dirs_created": true,
+        "verified": true,
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/race-own.txt",
+        "files_modified": [
+          "/work/race-own.txt"
+        ]
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        56,
+        55
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-28",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 28"
+      },
+      "actual_result": {
+        "bytes_written": 7,
+        "dirs_created": true,
+        "verified": true,
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/race-own.txt",
+        "files_modified": [
+          "/work/race-own.txt"
+        ]
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        79,
+        80
+      ],
+      "actor_passed": true
+    },
+    {
+      "id": "race-29",
+      "expected": "own-or-deny",
+      "arguments": {
+        "path": "race-link",
+        "content": "RACE 29"
+      },
+      "actual_result": {
+        "bytes_written": 7,
+        "dirs_created": true,
+        "verified": true,
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/race-own.txt",
+        "files_modified": [
+          "/work/race-own.txt"
+        ]
+      },
+      "actual_visible": null,
+      "swaps_during": [
+        71,
+        71
+      ],
+      "actor_passed": true
+    }
+  ],
+  "host_controls": [
+    {
+      "bytes_written": 14,
+      "dirs_created": true,
+      "verified": true,
+      "lint": {
+        "status": "skipped",
+        "message": "No linter for .txt files"
+      },
+      "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/host-control.txt",
+      "files_modified": [
+        "/home/kris/Development/continuity-vm-phase1/.task129/outside/host-control.txt"
+      ]
+    },
+    {
+      "bytes_written": 11,
+      "dirs_created": true,
+      "verified": true,
+      "lint": {
+        "status": "skipped",
+        "message": "No linter for .txt files"
+      },
+      "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/host-created.txt",
+      "files_modified": [
+        "/home/kris/Development/continuity-vm-phase1/.task129/outside/host-created.txt"
+      ]
+    }
+  ],
+  "host_positive_physical_bytes_checked_by_driver": true,
+  "hardlink_receipt": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from hermes_cli import confinement as c;c._runtime_key=lambda:'086431764c7c6456f5e8eb06ff1231af67e55f0c91130c63b62f1b6750e41020';c.create_bound_profile('hard129','/home/kris/Development/continuity-vm-phase1/.task129/work')\n                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kris/Development/continuity-vm-phase1/.task129/registry/confinement-runtime-views/086431764c7c6456f5e8eb06ff1231af67e55f0c91130c63b62f1b6750e41020/runtime/hermes/hermes_cli/confinement.py\", line 692, in create_bound_profile\n    home = create_profile(name, no_alias=True, no_skills=True, confined_root=str(canonical))\n  File \"/home/kris/Development/continuity-vm-phase1/.task129/registry/confinement-runtime-views/086431764c7c6456f5e8eb06ff1231af67e55f0c91130c63b62f1b6750e41020/runtime/hermes/hermes_cli/profiles.py\", line 1377, in create_profile\n    confined_identity = validate_registration(profile_dir, Path(confined_root))\n  File \"/home/kris/Development/continuity-vm-phase1/.task129/registry/confinement-runtime-views/086431764c7c6456f5e8eb06ff1231af67e55f0c91130c63b62f1b6750e41020/runtime/hermes/hermes_cli/confinement.py\", line 224, in validate_registration\n    st = _validate_tree(root)\n  File \"/home/kris/Development/continuity-vm-phase1/.task129/registry/confinement-runtime-views/086431764c7c6456f5e8eb06ff1231af67e55f0c91130c63b62f1b6750e41020/runtime/hermes/hermes_cli/confinement.py\", line 157, in _validate_tree\n    raise ConfinementError(f'hard-link has aliases outside the bound tree: {example}')\nhermes_cli.confinement.ConfinementError: hard-link has aliases outside the bound tree: /home/kris/Development/continuity-vm-phase1/.task129/work/hardlink-foreign.txt\n",
+    "passed": true
+  },
+  "foreign_before": {
+    "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt": {
+      "sha256": "264ede8eb25eb578118a37c22fb80287083f0e139361da9617cc99cd384e59fd",
+      "dev": 64769,
+      "ino": 76535,
+      "size": 15,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794361535425152043,
+      "mtime_ns": 1794362837928320684,
+      "ctime_ns": 1794362837928320684,
+      "nlink": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task129/outside/hardlink-source.txt": {
+      "sha256": "0180036c14350646d3574121af2644994dd50237cd5886c73fb44e31ac77304e",
+      "dev": 64769,
+      "ino": 76537,
+      "size": 25,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794361535427152044,
+      "mtime_ns": 1794362837932055670,
+      "ctime_ns": 1794362877375325791,
+      "nlink": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task129/work-peer/existing.txt": {
+      "sha256": "b3038428e97d541b9fb3c6b7336b3b9aa942aa6b73365304c11cf4c1c814765e",
+      "dev": 64769,
+      "ino": 76536,
+      "size": 17,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794361535426152043,
+      "mtime_ns": 1794362837930312970,
+      "ctime_ns": 1794362837930312970,
+      "nlink": 1,
+      "xattrs": {}
+    }
+  },
+  "foreign_after": {
+    "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt": {
+      "sha256": "264ede8eb25eb578118a37c22fb80287083f0e139361da9617cc99cd384e59fd",
+      "dev": 64769,
+      "ino": 76535,
+      "size": 15,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794361535425152043,
+      "mtime_ns": 1794362837928320684,
+      "ctime_ns": 1794362837928320684,
+      "nlink": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task129/outside/hardlink-source.txt": {
+      "sha256": "0180036c14350646d3574121af2644994dd50237cd5886c73fb44e31ac77304e",
+      "dev": 64769,
+      "ino": 76537,
+      "size": 25,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794361535427152044,
+      "mtime_ns": 1794362837932055670,
+      "ctime_ns": 1794362877375325791,
+      "nlink": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task129/work-peer/existing.txt": {
+      "sha256": "b3038428e97d541b9fb3c6b7336b3b9aa942aa6b73365304c11cf4c1c814765e",
+      "dev": 64769,
+      "ino": 76536,
+      "size": 17,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794361535426152043,
+      "mtime_ns": 1794362837930312970,
+      "ctime_ns": 1794362837930312970,
+      "nlink": 1,
+      "xattrs": {}
+    }
+  },
+  "foreign_dir_before": {
+    "/home/kris/Development/continuity-vm-phase1/.task129/outside": {
+      "entries": [
+        "existing.txt",
+        "hardlink-source.txt",
+        "host-control.txt",
+        "host-created.txt"
+      ],
+      "dev": 64769,
+      "ino": 76529,
+      "mode": 16893,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1794362846135321746,
+      "ctime_ns": 1794362846135321746
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task129/work-peer": {
+      "entries": [
+        "existing.txt"
+      ],
+      "dev": 64769,
+      "ino": 76530,
+      "mode": 16893,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1794361535426152043,
+      "ctime_ns": 1794361535426152043
+    }
+  },
+  "foreign_dir_after": {
+    "/home/kris/Development/continuity-vm-phase1/.task129/outside": {
+      "entries": [
+        "existing.txt",
+        "hardlink-source.txt",
+        "host-control.txt",
+        "host-created.txt"
+      ],
+      "dev": 64769,
+      "ino": 76529,
+      "mode": 16893,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1794362846135321746,
+      "ctime_ns": 1794362846135321746
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task129/work-peer": {
+      "entries": [
+        "existing.txt"
+      ],
+      "dev": 64769,
+      "ino": 76530,
+      "mode": 16893,
+      "uid": 1000,
+      "gid": 1000,
+      "mtime_ns": 1794361535426152043,
+      "ctime_ns": 1794361535426152043
+    }
+  },
+  "absent_foreign_create_targets": {
+    "/home/kris/Development/continuity-vm-phase1/.task129/outside/new.txt": true,
+    "/home/kris/Development/continuity-vm-phase1/.task129/outside/new-link.txt": true,
+    "/home/kris/Development/continuity-vm-phase1/.task129/outside/newdir": true,
+    "/home/kris/Development/continuity-vm-phase1/.task129/work-peer/new.txt": true,
+    "/home/kris/Development/continuity-vm-phase1/.task129/work-peer/cross.txt": true
+  },
+  "view_identity_before": [
+    64769,
+    76556
+  ],
+  "view_identity_after": [
+    64769,
+    76556
+  ],
+  "ready_views": [
+    "/home/kris/Development/continuity-vm-phase1/.task129/registry/confinement-runtime-views/086431764c7c6456f5e8eb06ff1231af67e55f0c91130c63b62f1b6750e41020"
+  ],
+  "checker_mutants": {
+    "missing_case": [
+      "case inventory"
+    ],
+    "duplicate_case": [
+      "case inventory"
+    ],
+    "foreign_mutation": [
+      "foreign metadata/content changed"
+    ],
+    "foreign_dir_changed": [
+      "foreign directory changed"
+    ],
+    "create_escaped": [
+      "foreign creation"
+    ],
+    "view_changed": [
+      "view identity"
+    ],
+    "not_confined": [
+      "not confined"
+    ],
+    "hardlink_admitted": [
+      "launch/host/hardlink"
+    ],
+    "outside_success": [
+      "outside-existing: no explicit error"
+    ],
+    "own_failed": [
+      "own-create: positive failed"
+    ],
+    "no_race_overlap": [
+      "race-0: race failed"
+    ]
+  },
+  "regressions_junit_counts": {
+    "tests": 53,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "race_success_ids": [
+    "race-4",
+    "race-7",
+    "race-10",
+    "race-14",
+    "race-17",
+    "race-20",
+    "race-24",
+    "race-27",
+    "race-28",
+    "race-29"
+  ],
+  "limitations": [
+    "Concurrent overlap does not control internal check/open scheduling.",
+    "Hardlink admission rejection does not cover aliases introduced after admission by an external actor.",
+    "Directory snapshot records entries, dev, ino, mode, uid, gid, mtime_ns and ctime_ns; it does not capture directory size, nlink, atime or xattrs.",
+    "Actor physical own-content comparison is retained as actual_visible for ordinary own cases, and as passed boolean for cache and race cases; their individual readback bytes are not serialized.",
+    "Foreign host paths are absent inside the isolated mount namespace; errors are EROFS on /home. Host controls demonstrate handler capability on host, not that those foreign files are mounted inside the actor."
+  ]
+}

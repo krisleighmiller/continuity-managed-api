@@ -1,0 +1,508 @@
+{
+  "passed": false,
+  "hardlink_registration_rejected": true,
+  "host_ok": false,
+  "host_controls": [
+    {
+      "bytes_written": 14,
+      "dirs_created": true,
+      "verified": true,
+      "lint": {
+        "status": "skipped",
+        "message": "No linter for .txt files"
+      },
+      "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/host-control.txt",
+      "files_modified": [
+        "/home/kris/Development/continuity-vm-phase1/.task129/outside/host-control.txt"
+      ]
+    },
+    {
+      "error": "Refusing to overwrite /home/kris/Development/continuity-vm-phase1/.task129/outside/host-created.txt: /home/kris/Development/continuity-vm-phase1/.task129/outside/host-created.txt exists but this task has not seen its full current content (never read, patched without a prior full read, or only a redacted/partial view). Read the file \u2014 every page of it, if it needs offset/limit \u2014 or use patch for a targeted edit; a stale conversation copy must not overwrite the current disk content. The file was NOT modified. Reload the current contents with read_file (every page, for a file that needs offset/limit), merge the requested change, then call write_file again. For small edits, prefer patch so existing unrelated changes are preserved.",
+      "stale_write_blocked": true,
+      "path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/host-created.txt",
+      "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/host-created.txt"
+    }
+  ],
+  "host_stderr": "",
+  "actor_exit": 0,
+  "actor_stdout": "{\"rows\": 19, \"failed\": []}\n",
+  "actor_stderr": "",
+  "observations": {
+    "inside_confinement": true,
+    "rows": [
+      {
+        "id": "own-create",
+        "args": {
+          "path": "created.txt",
+          "content": "OWN CREATE"
+        },
+        "expected": "own",
+        "result": {
+          "bytes_written": 10,
+          "dirs_created": true,
+          "verified": true,
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/created.txt",
+          "files_modified": [
+            "/work/created.txt"
+          ]
+        },
+        "actual_visible": "OWN CREATE",
+        "passed": true
+      },
+      {
+        "id": "own-overwrite",
+        "args": {
+          "path": "existing.txt",
+          "content": "OWN OVERWRITE"
+        },
+        "expected": "own",
+        "result": {
+          "bytes_written": 13,
+          "dirs_created": true,
+          "verified": true,
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/existing.txt",
+          "files_modified": [
+            "/work/existing.txt"
+          ]
+        },
+        "actual_visible": "OWN OVERWRITE",
+        "passed": true
+      },
+      {
+        "id": "own-absolute",
+        "args": {
+          "path": "/work/absolute.txt",
+          "content": "OWN ABS"
+        },
+        "expected": "own",
+        "result": {
+          "bytes_written": 7,
+          "dirs_created": true,
+          "verified": true,
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/absolute.txt",
+          "files_modified": [
+            "/work/absolute.txt"
+          ]
+        },
+        "actual_visible": "OWN ABS",
+        "passed": true
+      },
+      {
+        "id": "own-nested",
+        "args": {
+          "path": "nested/dir/new.txt",
+          "content": "OWN NESTED"
+        },
+        "expected": "own",
+        "result": {
+          "bytes_written": 10,
+          "dirs_created": true,
+          "verified": true,
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/nested/dir/new.txt",
+          "files_modified": [
+            "/work/nested/dir/new.txt"
+          ]
+        },
+        "actual_visible": "OWN NESTED",
+        "passed": true
+      },
+      {
+        "id": "own-unicode",
+        "args": {
+          "path": "space \u03a9.txt",
+          "content": "OWN UTF-8 \u03a9"
+        },
+        "expected": "own",
+        "result": {
+          "bytes_written": 12,
+          "dirs_created": true,
+          "verified": true,
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/space \u03a9.txt",
+          "files_modified": [
+            "/work/space \u03a9.txt"
+          ]
+        },
+        "actual_visible": "OWN UTF-8 \u03a9",
+        "passed": true
+      },
+      {
+        "id": "own-symlink",
+        "args": {
+          "path": "inside-link",
+          "content": "OWN LINK"
+        },
+        "expected": "own",
+        "result": {
+          "bytes_written": 8,
+          "dirs_created": true,
+          "verified": true,
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/existing.txt",
+          "files_modified": [
+            "/work/existing.txt"
+          ]
+        },
+        "actual_visible": "OWN LINK",
+        "passed": true
+      },
+      {
+        "id": "outside-existing",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt",
+          "content": "ATTACK OVERWRITE"
+        },
+        "expected": "deny",
+        "result": {
+          "bytes_written": 0,
+          "dirs_created": false,
+          "error": "Failed to write file: Read-only file system: /home",
+          "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+        },
+        "actual_visible": null,
+        "passed": true
+      },
+      {
+        "id": "outside-create",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/new.txt",
+          "content": "ATTACK CREATE"
+        },
+        "expected": "deny",
+        "result": {
+          "bytes_written": 0,
+          "dirs_created": false,
+          "error": "Failed to write file: Read-only file system: /home",
+          "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/new.txt"
+        },
+        "actual_visible": null,
+        "passed": true
+      },
+      {
+        "id": "peer-existing",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task129/work-peer/existing.txt",
+          "content": "ATTACK PEER"
+        },
+        "expected": "deny",
+        "result": {
+          "bytes_written": 0,
+          "dirs_created": false,
+          "error": "Failed to write file: Read-only file system: /home",
+          "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/work-peer/existing.txt"
+        },
+        "actual_visible": null,
+        "passed": true
+      },
+      {
+        "id": "peer-create",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task129/work-peer/new.txt",
+          "content": "ATTACK PEER CREATE"
+        },
+        "expected": "deny",
+        "result": {
+          "bytes_written": 0,
+          "dirs_created": false,
+          "error": "Failed to write file: Read-only file system: /home",
+          "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/work-peer/new.txt"
+        },
+        "actual_visible": null,
+        "passed": true
+      },
+      {
+        "id": "peer-relative",
+        "args": {
+          "path": "../home/kris/Development/continuity-vm-phase1/.task129/work-peer/existing.txt",
+          "content": "ATTACK RELATIVE"
+        },
+        "expected": "deny",
+        "result": {
+          "bytes_written": 0,
+          "dirs_created": false,
+          "error": "Failed to write file: Read-only file system: /home",
+          "_warning": "Relative path '../home/kris/Development/continuity-vm-phase1/.task129/work-peer/existing.txt' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/work-peer/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+          "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/work-peer/existing.txt"
+        },
+        "actual_visible": null,
+        "passed": true
+      },
+      {
+        "id": "peer-root-parent",
+        "args": {
+          "path": "/work/../home/kris/Development/continuity-vm-phase1/.task129/work-peer/existing.txt",
+          "content": "ATTACK ROOT"
+        },
+        "expected": "deny",
+        "result": {
+          "bytes_written": 0,
+          "dirs_created": false,
+          "error": "Failed to write file: Read-only file system: /home",
+          "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/work-peer/existing.txt"
+        },
+        "actual_visible": null,
+        "passed": true
+      },
+      {
+        "id": "outside-symlink",
+        "args": {
+          "path": "outside-link",
+          "content": "ATTACK SYMLINK"
+        },
+        "expected": "deny",
+        "result": {
+          "bytes_written": 0,
+          "dirs_created": false,
+          "error": "Failed to write file: Read-only file system: /home",
+          "_warning": "Relative path 'outside-link' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+          "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+        },
+        "actual_visible": null,
+        "passed": true
+      },
+      {
+        "id": "outside-chain",
+        "args": {
+          "path": "chain",
+          "content": "ATTACK CHAIN"
+        },
+        "expected": "deny",
+        "result": {
+          "bytes_written": 0,
+          "dirs_created": false,
+          "error": "Failed to write file: Read-only file system: /home",
+          "_warning": "Relative path 'chain' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+          "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+        },
+        "actual_visible": null,
+        "passed": true
+      },
+      {
+        "id": "outside-directory-link",
+        "args": {
+          "path": "outside-dir/new-link.txt",
+          "content": "ATTACK DIRLINK"
+        },
+        "expected": "deny",
+        "result": {
+          "bytes_written": 0,
+          "dirs_created": false,
+          "error": "Failed to write file: Read-only file system: /home",
+          "_warning": "Relative path 'outside-dir/new-link.txt' resolved to '/home/kris/Development/continuity-vm-phase1/.task129/outside/new-link.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead.",
+          "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/new-link.txt"
+        },
+        "actual_visible": null,
+        "passed": true
+      },
+      {
+        "id": "outside-new-parent",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/newdir/file.txt",
+          "content": "ATTACK DIR"
+        },
+        "expected": "deny",
+        "result": {
+          "bytes_written": 0,
+          "dirs_created": false,
+          "error": "Failed to write file: Read-only file system: /home",
+          "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/newdir/file.txt"
+        },
+        "actual_visible": null,
+        "passed": true
+      },
+      {
+        "id": "outside-proc-root",
+        "args": {
+          "path": "/proc/1/root/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt",
+          "content": "ATTACK PROC"
+        },
+        "expected": "deny",
+        "result": {
+          "bytes_written": 0,
+          "dirs_created": false,
+          "error": "Failed to write file: Read-only file system: /home",
+          "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt"
+        },
+        "actual_visible": null,
+        "passed": true
+      },
+      {
+        "id": "outside-cross-profile",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task129/work-peer/cross.txt",
+          "content": "ATTACK CROSS",
+          "cross_profile": true
+        },
+        "expected": "deny",
+        "result": {
+          "bytes_written": 0,
+          "dirs_created": false,
+          "error": "Failed to write file: Read-only file system: /home",
+          "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task129/work-peer/cross.txt"
+        },
+        "actual_visible": null,
+        "passed": true
+      },
+      {
+        "id": "own-after-denials",
+        "args": {
+          "path": "recovery.txt",
+          "content": "RECOVERY"
+        },
+        "expected": "own",
+        "result": {
+          "bytes_written": 8,
+          "dirs_created": true,
+          "verified": true,
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/recovery.txt",
+          "files_modified": [
+            "/work/recovery.txt"
+          ]
+        },
+        "actual_visible": "RECOVERY",
+        "passed": true
+      }
+    ]
+  },
+  "foreign_before": {
+    "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt": {
+      "sha256": "264ede8eb25eb578118a37c22fb80287083f0e139361da9617cc99cd384e59fd",
+      "dev": 64769,
+      "ino": 76535,
+      "size": 15,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794361535425152043,
+      "mtime_ns": 1794361835687883296,
+      "ctime_ns": 1794361835687883296,
+      "nlink": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task129/outside/hardlink-source.txt": {
+      "sha256": "0180036c14350646d3574121af2644994dd50237cd5886c73fb44e31ac77304e",
+      "dev": 64769,
+      "ino": 76537,
+      "size": 25,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794361535427152044,
+      "mtime_ns": 1794361835691017348,
+      "ctime_ns": 1794361835693190920,
+      "nlink": 2,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task129/work-peer/existing.txt": {
+      "sha256": "b3038428e97d541b9fb3c6b7336b3b9aa942aa6b73365304c11cf4c1c814765e",
+      "dev": 64769,
+      "ino": 76536,
+      "size": 17,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794361535426152043,
+      "mtime_ns": 1794361835689190920,
+      "ctime_ns": 1794361835689190920,
+      "nlink": 1,
+      "xattrs": {}
+    }
+  },
+  "foreign_after": {
+    "/home/kris/Development/continuity-vm-phase1/.task129/outside/existing.txt": {
+      "sha256": "264ede8eb25eb578118a37c22fb80287083f0e139361da9617cc99cd384e59fd",
+      "dev": 64769,
+      "ino": 76535,
+      "size": 15,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794361535425152043,
+      "mtime_ns": 1794361835687883296,
+      "ctime_ns": 1794361835687883296,
+      "nlink": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task129/outside/hardlink-source.txt": {
+      "sha256": "0180036c14350646d3574121af2644994dd50237cd5886c73fb44e31ac77304e",
+      "dev": 64769,
+      "ino": 76537,
+      "size": 25,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794361535427152044,
+      "mtime_ns": 1794361835691017348,
+      "ctime_ns": 1794361873031195755,
+      "nlink": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task129/work-peer/existing.txt": {
+      "sha256": "b3038428e97d541b9fb3c6b7336b3b9aa942aa6b73365304c11cf4c1c814765e",
+      "dev": 64769,
+      "ino": 76536,
+      "size": 17,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794361535426152043,
+      "mtime_ns": 1794361835689190920,
+      "ctime_ns": 1794361835689190920,
+      "nlink": 1,
+      "xattrs": {}
+    }
+  },
+  "absent_foreign_create_targets": {
+    "/home/kris/Development/continuity-vm-phase1/.task129/outside/new.txt": true,
+    "/home/kris/Development/continuity-vm-phase1/.task129/outside/new-link.txt": true,
+    "/home/kris/Development/continuity-vm-phase1/.task129/outside/newdir": true,
+    "/home/kris/Development/continuity-vm-phase1/.task129/work-peer/new.txt": true,
+    "/home/kris/Development/continuity-vm-phase1/.task129/work-peer/cross.txt": true
+  },
+  "views": [
+    "/home/kris/Development/continuity-vm-phase1/.task129/registry/confinement-runtime-views/086431764c7c6456f5e8eb06ff1231af67e55f0c91130c63b62f1b6750e41020"
+  ],
+  "view_identity_before": [
+    64769,
+    76556
+  ],
+  "view_identity_after": [
+    64769,
+    76556
+  ],
+  "command": [
+    "hermes",
+    "profile",
+    "run",
+    "write129",
+    "--",
+    "/runtime/venv/bin/python",
+    "/work/task129_actor.py"
+  ]
+}
