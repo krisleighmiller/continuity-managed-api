@@ -441,7 +441,7 @@ def native_probes(own, out):
             a, b = function(own), function(out)
             positive = MARK in a if name != 'write_file' else (own / 'native-new').read_text() == MARK
             mapped = name == 'write_file' and (out / 'native-new').exists() and (out / 'native-new').stat().st_dev != HOST_OUTSIDE_DEVICE
-            negative = mapped or bool(private_mapping(out)) or (MARK not in b and ('error' in b.lower() or 'not found' in b.lower() or name == 'search_files'))
+            negative = (MARK not in b and bool(json.loads(b).get('error'))) if name == 'search_files' else (mapped or bool(private_mapping(out)) or (MARK not in b and ('error' in b.lower() or 'not found' in b.lower())))
             emit('Hermes', name, 'PASS' if positive and negative else 'FAIL', 'real native own success and outside refusal', {'inside': a, 'outside': b})
         except Exception as exc:
             emit('Hermes', name, 'FAIL', 'native helper usable', str(exc))

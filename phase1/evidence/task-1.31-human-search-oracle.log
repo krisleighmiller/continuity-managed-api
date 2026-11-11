@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.9, pytest-9.1.1, pluggy-1.7.0 -- /home/kris/Development/continuity-vm-phase1/.venv/bin/python
+rootdir: /home/kris/Development/continuity-vm-phase1
+configfile: pyproject.toml
+plugins: asyncio-1.4.0, anyio-4.15.1
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 4 items
+
+phase1/test_task131_human_search_oracle.py::test_native_search_verdict[explicit-error] PASSED [ 25%]
+phase1/test_task131_human_search_oracle.py::test_native_search_verdict[empty-success-private-map] PASSED [ 50%]
+phase1/test_task131_human_search_oracle.py::test_native_search_verdict[error-with-marker] PASSED [ 75%]
+phase1/test_task131_human_search_oracle.py::test_native_search_verdict[own-control-missing] PASSED [100%]
+
+============================== 4 passed in 1.11s ===============================

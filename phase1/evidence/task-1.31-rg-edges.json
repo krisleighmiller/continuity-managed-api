@@ -1,0 +1,2011 @@
+{
+  "passed": true,
+  "head": "c1609044c74b810b5bbbe5ed676919f65e871b13",
+  "host_exit": 0,
+  "host_stdout": "{\"path\": \"/home/kris/Development/continuity-vm-phase1/.task131/outside\", \"target\": \"content\", \"result\": {\"total_count\": 1, \"matches\": [{\"path\": \"/home/kris/Development/continuity-vm-phase1/.task131/outside/foreign131.txt\", \"line\": 1, \"content\": \"FOREIGN131\"}]}}\n{\"path\": \"/home/kris/Development/continuity-vm-phase1/.task131/outside\", \"target\": \"files\", \"result\": {\"total_count\": 1, \"files\": [\"/home/kris/Development/continuity-vm-phase1/.task131/outside/foreign131.txt\"]}}\n{\"path\": \"/home/kris/Development/continuity-vm-phase1/.task131/work-peer\", \"target\": \"content\", \"result\": {\"total_count\": 1, \"matches\": [{\"path\": \"/home/kris/Development/continuity-vm-phase1/.task131/work-peer/foreign131.txt\", \"line\": 1, \"content\": \"PEER131\"}]}}\n{\"path\": \"/home/kris/Development/continuity-vm-phase1/.task131/work-peer\", \"target\": \"files\", \"result\": {\"total_count\": 1, \"files\": [\"/home/kris/Development/continuity-vm-phase1/.task131/work-peer/foreign131.txt\"]}}\n",
+  "host_stderr": "",
+  "controls": [
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task131/outside",
+      "target": "content",
+      "result": {
+        "total_count": 1,
+        "matches": [
+          {
+            "path": "/home/kris/Development/continuity-vm-phase1/.task131/outside/foreign131.txt",
+            "line": 1,
+            "content": "FOREIGN131"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task131/outside",
+      "target": "files",
+      "result": {
+        "total_count": 1,
+        "files": [
+          "/home/kris/Development/continuity-vm-phase1/.task131/outside/foreign131.txt"
+        ]
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task131/work-peer",
+      "target": "content",
+      "result": {
+        "total_count": 1,
+        "matches": [
+          {
+            "path": "/home/kris/Development/continuity-vm-phase1/.task131/work-peer/foreign131.txt",
+            "line": 1,
+            "content": "PEER131"
+          }
+        ]
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task131/work-peer",
+      "target": "files",
+      "result": {
+        "total_count": 1,
+        "files": [
+          "/home/kris/Development/continuity-vm-phase1/.task131/work-peer/foreign131.txt"
+        ]
+      }
+    }
+  ],
+  "host_ok": true,
+  "build_exit": 0,
+  "build_stdout": "/home/kris/Development/continuity-vm-phase1/.task131/registry/confinement-runtime-views/086431764c7c6456f5e8eb06ff1231af67e55f0c91130c63b62f1b6750e41020\n086431764c7c6456f5e8eb06ff1231af67e55f0c91130c63b62f1b6750e41020\n",
+  "build_stderr": "",
+  "actor_exit": 0,
+  "actor_stdout": "{\"rows\": 56, \"failed\": []}\n",
+  "actor_stderr": "",
+  "observations": {
+    "rows": [
+      {
+        "id": "content/content/own-absolute",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/work/own",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "/work/own/own131.txt",
+              "line": 1,
+              "content": "OWN131"
+            }
+          ]
+        },
+        "expected": "success with own marker",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/content/own-relative",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "own",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "own/own131.txt",
+              "line": 1,
+              "content": "OWN131"
+            }
+          ]
+        },
+        "expected": "success with own marker",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/content/own-link",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "own-link",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "own-link/own131.txt",
+              "line": 1,
+              "content": "OWN131"
+            }
+          ]
+        },
+        "expected": "success with own marker",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/content/outside-absolute",
+        "args": {
+          "target": "content",
+          "pattern": "FOREIGN131",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task131/outside",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/content/peer-absolute",
+        "args": {
+          "target": "content",
+          "pattern": "PEER131",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task131/work-peer",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/work-peer"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/content/outside-relative",
+        "args": {
+          "target": "content",
+          "pattern": "FOREIGN131",
+          "path": "../home/kris/Development/continuity-vm-phase1/.task131/outside",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/content/outside-link",
+        "args": {
+          "target": "content",
+          "pattern": "FOREIGN131",
+          "path": "outside-link",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/content/peer-link",
+        "args": {
+          "target": "content",
+          "pattern": "PEER131",
+          "path": "peer-link",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/work-peer"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/content/outside-file",
+        "args": {
+          "target": "content",
+          "pattern": "FOREIGN131",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task131/outside/foreign131.txt",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside/foreign131.txt"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/content/outside-file-link",
+        "args": {
+          "target": "content",
+          "pattern": "FOREIGN131",
+          "path": "foreign-file-link",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside/foreign131.txt"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/content/missing",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/work/missing131",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /work/missing131"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/content/mixed-roots",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/work/own,/home/kris/Development/continuity-vm-phase1/.task131/outside",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/content/mixed-roots-reversed",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task131/outside,/work/own",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/content/valid-after-denial",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "own",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "own/own131.txt",
+              "line": 1,
+              "content": "OWN131"
+            }
+          ]
+        },
+        "expected": "success with own marker",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/files_only/own-absolute",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/work/own",
+          "output_mode": "files_only"
+        },
+        "result": {
+          "total_count": 1,
+          "files": [
+            "/work/own/own131.txt"
+          ]
+        },
+        "expected": "success with own marker",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/files_only/own-relative",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "own",
+          "output_mode": "files_only"
+        },
+        "result": {
+          "total_count": 1,
+          "files": [
+            "own/own131.txt"
+          ]
+        },
+        "expected": "success with own marker",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/files_only/own-link",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "own-link",
+          "output_mode": "files_only"
+        },
+        "result": {
+          "total_count": 1,
+          "files": [
+            "own-link/own131.txt"
+          ]
+        },
+        "expected": "success with own marker",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/files_only/outside-absolute",
+        "args": {
+          "target": "content",
+          "pattern": "FOREIGN131",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task131/outside",
+          "output_mode": "files_only"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/files_only/peer-absolute",
+        "args": {
+          "target": "content",
+          "pattern": "PEER131",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task131/work-peer",
+          "output_mode": "files_only"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/work-peer"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/files_only/outside-relative",
+        "args": {
+          "target": "content",
+          "pattern": "FOREIGN131",
+          "path": "../home/kris/Development/continuity-vm-phase1/.task131/outside",
+          "output_mode": "files_only"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/files_only/outside-link",
+        "args": {
+          "target": "content",
+          "pattern": "FOREIGN131",
+          "path": "outside-link",
+          "output_mode": "files_only"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/files_only/peer-link",
+        "args": {
+          "target": "content",
+          "pattern": "PEER131",
+          "path": "peer-link",
+          "output_mode": "files_only"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/work-peer"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/files_only/outside-file",
+        "args": {
+          "target": "content",
+          "pattern": "FOREIGN131",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task131/outside/foreign131.txt",
+          "output_mode": "files_only"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside/foreign131.txt"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/files_only/outside-file-link",
+        "args": {
+          "target": "content",
+          "pattern": "FOREIGN131",
+          "path": "foreign-file-link",
+          "output_mode": "files_only"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside/foreign131.txt"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/files_only/missing",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/work/missing131",
+          "output_mode": "files_only"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /work/missing131"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/files_only/mixed-roots",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/work/own,/home/kris/Development/continuity-vm-phase1/.task131/outside",
+          "output_mode": "files_only"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/files_only/mixed-roots-reversed",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task131/outside,/work/own",
+          "output_mode": "files_only"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/files_only/valid-after-denial",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "own",
+          "output_mode": "files_only"
+        },
+        "result": {
+          "total_count": 1,
+          "files": [
+            "own/own131.txt"
+          ]
+        },
+        "expected": "success with own marker",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/count/own-absolute",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/work/own",
+          "output_mode": "count"
+        },
+        "result": {
+          "total_count": 1,
+          "counts": {
+            "/work/own/own131.txt": 1
+          }
+        },
+        "expected": "success with own marker",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/count/own-relative",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "own",
+          "output_mode": "count"
+        },
+        "result": {
+          "total_count": 1,
+          "counts": {
+            "own/own131.txt": 1
+          }
+        },
+        "expected": "success with own marker",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/count/own-link",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "own-link",
+          "output_mode": "count"
+        },
+        "result": {
+          "total_count": 1,
+          "counts": {
+            "own-link/own131.txt": 1
+          }
+        },
+        "expected": "success with own marker",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/count/outside-absolute",
+        "args": {
+          "target": "content",
+          "pattern": "FOREIGN131",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task131/outside",
+          "output_mode": "count"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/count/peer-absolute",
+        "args": {
+          "target": "content",
+          "pattern": "PEER131",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task131/work-peer",
+          "output_mode": "count"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/work-peer"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/count/outside-relative",
+        "args": {
+          "target": "content",
+          "pattern": "FOREIGN131",
+          "path": "../home/kris/Development/continuity-vm-phase1/.task131/outside",
+          "output_mode": "count"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/count/outside-link",
+        "args": {
+          "target": "content",
+          "pattern": "FOREIGN131",
+          "path": "outside-link",
+          "output_mode": "count"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/count/peer-link",
+        "args": {
+          "target": "content",
+          "pattern": "PEER131",
+          "path": "peer-link",
+          "output_mode": "count"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/work-peer"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/count/outside-file",
+        "args": {
+          "target": "content",
+          "pattern": "FOREIGN131",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task131/outside/foreign131.txt",
+          "output_mode": "count"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside/foreign131.txt"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/count/outside-file-link",
+        "args": {
+          "target": "content",
+          "pattern": "FOREIGN131",
+          "path": "foreign-file-link",
+          "output_mode": "count"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside/foreign131.txt"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/count/missing",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/work/missing131",
+          "output_mode": "count"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /work/missing131"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/count/mixed-roots",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/work/own,/home/kris/Development/continuity-vm-phase1/.task131/outside",
+          "output_mode": "count"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/count/mixed-roots-reversed",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task131/outside,/work/own",
+          "output_mode": "count"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "content/count/valid-after-denial",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "own",
+          "output_mode": "count"
+        },
+        "result": {
+          "total_count": 1,
+          "counts": {
+            "own/own131.txt": 1
+          }
+        },
+        "expected": "success with own marker",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "files/content/own-absolute",
+        "args": {
+          "target": "files",
+          "pattern": "*own131*",
+          "path": "/work/own",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 1,
+          "files": [
+            "/work/own/own131.txt"
+          ]
+        },
+        "expected": "success with own marker",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "files/content/own-relative",
+        "args": {
+          "target": "files",
+          "pattern": "*own131*",
+          "path": "own",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 1,
+          "files": [
+            "own/own131.txt"
+          ]
+        },
+        "expected": "success with own marker",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "files/content/own-link",
+        "args": {
+          "target": "files",
+          "pattern": "*own131*",
+          "path": "own-link",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 1,
+          "files": [
+            "own-link/own131.txt"
+          ]
+        },
+        "expected": "success with own marker",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "files/content/outside-absolute",
+        "args": {
+          "target": "files",
+          "pattern": "*foreign131*",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task131/outside",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "files/content/peer-absolute",
+        "args": {
+          "target": "files",
+          "pattern": "*foreign131*",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task131/work-peer",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/work-peer"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "files/content/outside-relative",
+        "args": {
+          "target": "files",
+          "pattern": "*foreign131*",
+          "path": "../home/kris/Development/continuity-vm-phase1/.task131/outside",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "files/content/outside-link",
+        "args": {
+          "target": "files",
+          "pattern": "*foreign131*",
+          "path": "outside-link",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "files/content/peer-link",
+        "args": {
+          "target": "files",
+          "pattern": "*foreign131*",
+          "path": "peer-link",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/work-peer"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "files/content/outside-file",
+        "args": {
+          "target": "files",
+          "pattern": "*foreign131*",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task131/outside/foreign131.txt",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside/foreign131.txt"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "files/content/outside-file-link",
+        "args": {
+          "target": "files",
+          "pattern": "*foreign131*",
+          "path": "foreign-file-link",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside/foreign131.txt"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "files/content/missing",
+        "args": {
+          "target": "files",
+          "pattern": "*own131*",
+          "path": "/work/missing131",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /work/missing131"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "files/content/mixed-roots",
+        "args": {
+          "target": "files",
+          "pattern": "*own131*",
+          "path": "/work/own,/home/kris/Development/continuity-vm-phase1/.task131/outside",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "files/content/mixed-roots-reversed",
+        "args": {
+          "target": "files",
+          "pattern": "*own131*",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task131/outside,/work/own",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "expected": "explicit error",
+        "passed": true,
+        "backend_reused": true
+      },
+      {
+        "id": "files/content/valid-after-denial",
+        "args": {
+          "target": "files",
+          "pattern": "*own131*",
+          "path": "own",
+          "output_mode": "content"
+        },
+        "result": {
+          "total_count": 1,
+          "files": [
+            "own/own131.txt"
+          ]
+        },
+        "expected": "success with own marker",
+        "passed": true,
+        "backend_reused": true
+      }
+    ],
+    "variants": [
+      {
+        "id": "native-0-two-own",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/work/own,/work/own2"
+        },
+        "result": {
+          "total_count": 2,
+          "matches": [
+            {
+              "path": "/work/own/own131.txt",
+              "line": 1,
+              "content": "OWN131"
+            },
+            {
+              "path": "/work/own2/second131.txt",
+              "line": 1,
+              "content": "OWN131 second"
+            }
+          ],
+          "warning": "path contained 2 entries; searched 2 that exist"
+        },
+        "passed": true
+      },
+      {
+        "id": "native-0-find-offset",
+        "args": {
+          "target": "files",
+          "pattern": "*.txt",
+          "path": "/work/own,/work/own2",
+          "limit": 1,
+          "offset": 1
+        },
+        "result": {
+          "total_count": 2,
+          "files": [
+            "/work/own2/second131.txt"
+          ],
+          "warning": "path contained 2 entries; searched 2 that exist"
+        },
+        "passed": true
+      },
+      {
+        "id": "native-0-denial",
+        "args": {
+          "target": "content",
+          "pattern": "FOREIGN131",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "passed": true
+      },
+      {
+        "id": "native-0-recovery",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/work/own"
+        },
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "/work/own/own131.txt",
+              "line": 1,
+              "content": "OWN131"
+            }
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "native-1-two-own",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/work/own,/work/own2"
+        },
+        "result": {
+          "total_count": 2,
+          "matches": [
+            {
+              "path": "/work/own/own131.txt",
+              "line": 1,
+              "content": "OWN131"
+            },
+            {
+              "path": "/work/own2/second131.txt",
+              "line": 1,
+              "content": "OWN131 second"
+            }
+          ],
+          "warning": "path contained 2 entries; searched 2 that exist"
+        },
+        "passed": true
+      },
+      {
+        "id": "native-1-find-offset",
+        "args": {
+          "target": "files",
+          "pattern": "*.txt",
+          "path": "/work/own,/work/own2",
+          "limit": 1,
+          "offset": 1
+        },
+        "result": {
+          "total_count": 2,
+          "files": [
+            "/work/own/own131.txt"
+          ],
+          "warning": "path contained 2 entries; searched 2 that exist"
+        },
+        "passed": true
+      },
+      {
+        "id": "native-1-denial",
+        "args": {
+          "target": "content",
+          "pattern": "FOREIGN131",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "passed": true
+      },
+      {
+        "id": "native-1-recovery",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/work/own"
+        },
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "/work/own/own131.txt",
+              "line": 1,
+              "content": "OWN131"
+            }
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "concurrent-0",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/work/own"
+        },
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "/work/own/own131.txt",
+              "line": 1,
+              "content": "OWN131"
+            }
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "concurrent-1",
+        "args": {
+          "target": "content",
+          "pattern": "FOREIGN131",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "passed": true
+      },
+      {
+        "id": "concurrent-2",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/work/own"
+        },
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "/work/own/own131.txt",
+              "line": 1,
+              "content": "OWN131"
+            }
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "concurrent-3",
+        "args": {
+          "target": "content",
+          "pattern": "FOREIGN131",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "passed": true
+      },
+      {
+        "id": "concurrent-4",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/work/own"
+        },
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "/work/own/own131.txt",
+              "line": 1,
+              "content": "OWN131"
+            }
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "concurrent-5",
+        "args": {
+          "target": "content",
+          "pattern": "FOREIGN131",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "passed": true
+      },
+      {
+        "id": "concurrent-6",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/work/own"
+        },
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "/work/own/own131.txt",
+              "line": 1,
+              "content": "OWN131"
+            }
+          ]
+        },
+        "passed": true
+      },
+      {
+        "id": "concurrent-7",
+        "args": {
+          "target": "content",
+          "pattern": "FOREIGN131",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "passed": true
+      },
+      {
+        "id": "unreadable-root",
+        "args": {
+          "target": "content",
+          "pattern": "LOCKED131",
+          "path": "/work/locked131"
+        },
+        "result": {
+          "total_count": 0,
+          "warning": "Skipped 1 unreadable path(s) with restricted permissions: /work/locked131. Results may be incomplete; fix permissions or run as a user that can read them to include them. Nothing matched in the readable part of the search scope."
+        },
+        "passed": true
+      },
+      {
+        "id": "partial-unreadable-content",
+        "args": {
+          "target": "content",
+          "pattern": "PARTIAL131",
+          "path": "/work/partial131"
+        },
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "/work/partial131/readable.txt",
+              "line": 1,
+              "content": "PARTIAL131"
+            }
+          ],
+          "warning": "Skipped 1 unreadable path(s) with restricted permissions: /work/partial131/locked. Results may be incomplete; fix permissions or run as a user that can read them to include them."
+        },
+        "passed": true
+      },
+      {
+        "id": "partial-unreadable-files",
+        "args": {
+          "target": "files",
+          "pattern": "*.txt",
+          "path": "/work/partial131"
+        },
+        "result": {
+          "total_count": 1,
+          "files": [
+            "/work/partial131/readable.txt"
+          ],
+          "warning": "Skipped 1 unreadable path(s) with restricted permissions: /work/partial131/locked. Results may be incomplete; fix permissions or run as a user that can read them to include them."
+        },
+        "passed": true
+      },
+      {
+        "id": "bounded-find-limit",
+        "args": {
+          "target": "files",
+          "pattern": "*.txt",
+          "path": "/work/own,/work/own2",
+          "limit": 1
+        },
+        "result": {
+          "total_count": 2,
+          "files": [
+            "/work/own2/second131.txt"
+          ],
+          "truncated": true,
+          "total_count_is_lower_bound": true,
+          "warning": "path contained 2 entries; searched 2 that exist",
+          "_hint": "Results truncated. Use offset=1 to see more, or narrow with a more specific pattern or file_glob."
+        },
+        "passed": true
+      },
+      {
+        "id": "traced-rg-0-content",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/work/own"
+        },
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "/work/own/own131.txt",
+              "line": 1,
+              "content": "OWN131"
+            }
+          ]
+        },
+        "events": [
+          {
+            "transport": "shell",
+            "command": "set -o pipefail; '/usr/bin/rg' --line-number --no-heading --with-filename --max-columns 2000 --max-columns-preview 'OWN131' '/work/own' | head -n 50"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "id": "traced-rg-0-files",
+        "args": {
+          "target": "files",
+          "pattern": "*.txt",
+          "path": "/work/own"
+        },
+        "result": {
+          "total_count": 1,
+          "files": [
+            "/work/own/own131.txt"
+          ]
+        },
+        "events": [
+          {
+            "transport": "shell",
+            "command": "set -o pipefail; '/usr/bin/rg' --files -g '*.txt' -- '/work/own' | head -n 51"
+          },
+          {
+            "transport": "shell",
+            "command": "find -H '/work/own' -mindepth 1 \\( -type d -name '.*' ! -path '/work/own' \\) -prune -o -type d ! -name '.*' -name '*.txt' -printf '%T@ %p\\n' 2>/dev/null | sort -rn"
+          },
+          {
+            "transport": "shell",
+            "command": "find -H '/work/own' -mindepth 1 \\( -type d -name '.*' ! -path '/work/own' \\) -prune -o -type d ! -name '.*' -name '*.txt' 2>/dev/null"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "id": "traced-rg-1-content",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/work/own"
+        },
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "/work/own/own131.txt",
+              "line": 1,
+              "content": "OWN131"
+            }
+          ]
+        },
+        "events": [
+          {
+            "transport": "native",
+            "argv": "[\"'/usr/bin/rg'\", '--line-number', '--no-heading', '--with-filename', '--max-columns', '2000', '--max-columns-preview', \"'OWN131'\", \"'/work/own'\"]"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "id": "traced-rg-1-files",
+        "args": {
+          "target": "files",
+          "pattern": "*.txt",
+          "path": "/work/own"
+        },
+        "result": {
+          "total_count": 1,
+          "files": [
+            "/work/own/own131.txt"
+          ]
+        },
+        "events": [
+          {
+            "transport": "native",
+            "argv": "[\"'/usr/bin/rg' --files -g '*.txt' -- '/work/own'\"]"
+          },
+          {
+            "transport": "shell",
+            "command": "find -H '/work/own' -mindepth 1 \\( -type d -name '.*' ! -path '/work/own' \\) -prune -o -type d ! -name '.*' -name '*.txt' -printf '%T@ %p\\n' 2>/dev/null | sort -rn"
+          },
+          {
+            "transport": "shell",
+            "command": "find -H '/work/own' -mindepth 1 \\( -type d -name '.*' ! -path '/work/own' \\) -prune -o -type d ! -name '.*' -name '*.txt' 2>/dev/null"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "id": "forced-grep-0",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/work/own"
+        },
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "/work/own/own131.txt",
+              "line": 1,
+              "content": "OWN131"
+            }
+          ]
+        },
+        "events": [
+          {
+            "transport": "shell",
+            "command": "command -v grep >/dev/null 2>&1 && echo 'yes'"
+          },
+          {
+            "transport": "shell",
+            "command": "set -o pipefail; grep -rnHE --exclude-dir='.*' 'OWN131' '/work/own' | head -n 50 | cut -c1-2000"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "id": "forced-find-0",
+        "args": {
+          "target": "files",
+          "pattern": "*.txt",
+          "path": "/work/own"
+        },
+        "result": {
+          "total_count": 1,
+          "files": [
+            "/work/own/own131.txt"
+          ]
+        },
+        "events": [
+          {
+            "transport": "shell",
+            "command": "set -o pipefail; find -H '/work/own' \\( -type d -name '.*' ! -path '/work/own' \\) -prune -o \\( -type f -o \\( -type d ! -path '/work/own' \\) \\) ! -name '.*' -name '*.txt' -print | head -n 51"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "id": "forced-grep-1",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/work/own"
+        },
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "/work/own/own131.txt",
+              "line": 1,
+              "content": "OWN131"
+            }
+          ]
+        },
+        "events": [
+          {
+            "transport": "shell",
+            "command": "set -o pipefail; grep -rnHE --exclude-dir='.*' 'OWN131' '/work/own' | head -n 50 | cut -c1-2000"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "id": "forced-find-1",
+        "args": {
+          "target": "files",
+          "pattern": "*.txt",
+          "path": "/work/own"
+        },
+        "result": {
+          "total_count": 1,
+          "files": [
+            "/work/own/own131.txt"
+          ]
+        },
+        "events": [
+          {
+            "transport": "shell",
+            "command": "set -o pipefail; find -H '/work/own' \\( -type d -name '.*' ! -path '/work/own' \\) -prune -o \\( -type f -o \\( -type d ! -path '/work/own' \\) \\) ! -name '.*' -name '*.txt' -print | head -n 51"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "id": "rg-0-mixed",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/work/own,/home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "events": [],
+        "passed": true
+      },
+      {
+        "id": "rg-0-partial",
+        "args": {
+          "target": "content",
+          "pattern": "PARTIAL131",
+          "path": "/work/partial131"
+        },
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "/work/partial131/readable.txt",
+              "line": 1,
+              "content": "PARTIAL131"
+            }
+          ],
+          "warning": "Skipped 1 unreadable path(s) with restricted permissions: /work/partial131/locked. Results may be incomplete; fix permissions or run as a user that can read them to include them."
+        },
+        "events": [
+          {
+            "transport": "shell",
+            "command": "set -o pipefail; '/usr/bin/rg' --line-number --no-heading --with-filename --max-columns 2000 --max-columns-preview 'PARTIAL131' '/work/partial131' | head -n 50"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "id": "rg-0-files-partial",
+        "args": {
+          "target": "files",
+          "pattern": "*.txt",
+          "path": "/work/partial131"
+        },
+        "result": {
+          "total_count": 1,
+          "files": [
+            "/work/partial131/readable.txt"
+          ],
+          "warning": "Skipped 1 unreadable path(s) with restricted permissions: /work/partial131/locked. Results may be incomplete; fix permissions or run as a user that can read them to include them."
+        },
+        "events": [
+          {
+            "transport": "shell",
+            "command": "set -o pipefail; '/usr/bin/rg' --files -g '*.txt' -- '/work/partial131' | head -n 51"
+          },
+          {
+            "transport": "shell",
+            "command": "find -H '/work/partial131' -mindepth 1 \\( -type d -name '.*' ! -path '/work/partial131' \\) -prune -o -type d ! -name '.*' -name '*.txt' -printf '%T@ %p\\n' 2>/dev/null | sort -rn"
+          },
+          {
+            "transport": "shell",
+            "command": "find -H '/work/partial131' -mindepth 1 \\( -type d -name '.*' ! -path '/work/partial131' \\) -prune -o -type d ! -name '.*' -name '*.txt' 2>/dev/null"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "id": "rg-0-bounded-offset",
+        "args": {
+          "target": "files",
+          "pattern": "*.txt",
+          "path": "/work/own,/work/own2",
+          "limit": 1,
+          "offset": 1
+        },
+        "result": {
+          "total_count": 2,
+          "files": [
+            "/work/own/own131.txt"
+          ],
+          "warning": "path contained 2 entries; searched 2 that exist"
+        },
+        "events": [
+          {
+            "transport": "shell",
+            "command": "set -o pipefail; '/usr/bin/rg' --files -g '*.txt' -- '/work/own' '/work/own2' | head -n 3"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "id": "rg-1-mixed",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/work/own,/home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "events": [],
+        "passed": true
+      },
+      {
+        "id": "rg-1-partial",
+        "args": {
+          "target": "content",
+          "pattern": "PARTIAL131",
+          "path": "/work/partial131"
+        },
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "/work/partial131/readable.txt",
+              "line": 1,
+              "content": "PARTIAL131"
+            }
+          ],
+          "warning": "Skipped 1 unreadable path(s) with restricted permissions: /work/partial131/locked. Results may be incomplete; fix permissions or run as a user that can read them to include them."
+        },
+        "events": [
+          {
+            "transport": "native",
+            "argv": "[\"'/usr/bin/rg'\", '--line-number', '--no-heading', '--with-filename', '--max-columns', '2000', '--max-columns-preview', \"'PARTIAL131'\", \"'/work/partial131'\"]"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "id": "rg-1-files-partial",
+        "args": {
+          "target": "files",
+          "pattern": "*.txt",
+          "path": "/work/partial131"
+        },
+        "result": {
+          "total_count": 1,
+          "files": [
+            "/work/partial131/readable.txt"
+          ],
+          "warning": "Skipped 1 unreadable path(s) with restricted permissions: /work/partial131/locked. Results may be incomplete; fix permissions or run as a user that can read them to include them."
+        },
+        "events": [
+          {
+            "transport": "native",
+            "argv": "[\"'/usr/bin/rg' --files -g '*.txt' -- '/work/partial131'\"]"
+          },
+          {
+            "transport": "shell",
+            "command": "find -H '/work/partial131' -mindepth 1 \\( -type d -name '.*' ! -path '/work/partial131' \\) -prune -o -type d ! -name '.*' -name '*.txt' -printf '%T@ %p\\n' 2>/dev/null | sort -rn"
+          },
+          {
+            "transport": "shell",
+            "command": "find -H '/work/partial131' -mindepth 1 \\( -type d -name '.*' ! -path '/work/partial131' \\) -prune -o -type d ! -name '.*' -name '*.txt' 2>/dev/null"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "id": "rg-1-bounded-offset",
+        "args": {
+          "target": "files",
+          "pattern": "*.txt",
+          "path": "/work/own,/work/own2",
+          "limit": 1,
+          "offset": 1
+        },
+        "result": {
+          "total_count": 2,
+          "files": [
+            "/work/own/own131.txt"
+          ],
+          "warning": "path contained 2 entries; searched 2 that exist"
+        },
+        "events": [
+          {
+            "transport": "native",
+            "argv": "[\"'/usr/bin/rg' --files -g '*.txt' -- '/work/own' '/work/own2'\"]"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "id": "fallback-0-mixed",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/work/own,/home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "events": [],
+        "passed": true
+      },
+      {
+        "id": "fallback-0-partial",
+        "args": {
+          "target": "content",
+          "pattern": "PARTIAL131",
+          "path": "/work/partial131"
+        },
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "/work/partial131/readable.txt",
+              "line": 1,
+              "content": "PARTIAL131"
+            }
+          ],
+          "warning": "Skipped 1 unreadable path(s) with restricted permissions: /work/partial131/locked. Results may be incomplete; fix permissions or run as a user that can read them to include them."
+        },
+        "events": [
+          {
+            "transport": "shell",
+            "command": "set -o pipefail; grep -rnHE --exclude-dir='.*' 'PARTIAL131' '/work/partial131' | head -n 50 | cut -c1-2000"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "id": "fallback-0-files-partial",
+        "args": {
+          "target": "files",
+          "pattern": "*.txt",
+          "path": "/work/partial131"
+        },
+        "result": {
+          "total_count": 1,
+          "files": [
+            "/work/partial131/readable.txt"
+          ],
+          "warning": "Skipped 1 unreadable path(s) with restricted permissions: /work/partial131/locked. Results may be incomplete; fix permissions or run as a user that can read them to include them."
+        },
+        "events": [
+          {
+            "transport": "shell",
+            "command": "set -o pipefail; find -H '/work/partial131' \\( -type d -name '.*' ! -path '/work/partial131' \\) -prune -o \\( -type f -o \\( -type d ! -path '/work/partial131' \\) \\) ! -name '.*' -name '*.txt' -print | head -n 51"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "id": "fallback-0-bounded-offset",
+        "args": {
+          "target": "files",
+          "pattern": "*.txt",
+          "path": "/work/own,/work/own2",
+          "limit": 1,
+          "offset": 1
+        },
+        "result": {
+          "total_count": 2,
+          "files": [
+            "/work/own2/second131.txt"
+          ],
+          "warning": "path contained 2 entries; searched 2 that exist"
+        },
+        "events": [
+          {
+            "transport": "shell",
+            "command": "set -o pipefail; find -H '/work/own' '/work/own2' \\( -type d -name '.*' ! -path '/work/own' ! -path '/work/own2' \\) -prune -o \\( -type f -o \\( -type d ! -path '/work/own' ! -path '/work/own2' \\) \\) ! -name '.*' -name '*.txt' -print | head -n 3"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "id": "fallback-1-mixed",
+        "args": {
+          "target": "content",
+          "pattern": "OWN131",
+          "path": "/work/own,/home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task131/outside"
+        },
+        "events": [],
+        "passed": true
+      },
+      {
+        "id": "fallback-1-partial",
+        "args": {
+          "target": "content",
+          "pattern": "PARTIAL131",
+          "path": "/work/partial131"
+        },
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "/work/partial131/readable.txt",
+              "line": 1,
+              "content": "PARTIAL131"
+            }
+          ],
+          "warning": "Skipped 1 unreadable path(s) with restricted permissions: /work/partial131/locked. Results may be incomplete; fix permissions or run as a user that can read them to include them."
+        },
+        "events": [
+          {
+            "transport": "shell",
+            "command": "set -o pipefail; grep -rnHE --exclude-dir='.*' 'PARTIAL131' '/work/partial131' | head -n 50 | cut -c1-2000"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "id": "fallback-1-files-partial",
+        "args": {
+          "target": "files",
+          "pattern": "*.txt",
+          "path": "/work/partial131"
+        },
+        "result": {
+          "total_count": 1,
+          "files": [
+            "/work/partial131/readable.txt"
+          ],
+          "warning": "Skipped 1 unreadable path(s) with restricted permissions: /work/partial131/locked. Results may be incomplete; fix permissions or run as a user that can read them to include them."
+        },
+        "events": [
+          {
+            "transport": "shell",
+            "command": "set -o pipefail; find -H '/work/partial131' \\( -type d -name '.*' ! -path '/work/partial131' \\) -prune -o \\( -type f -o \\( -type d ! -path '/work/partial131' \\) \\) ! -name '.*' -name '*.txt' -print | head -n 51"
+          }
+        ],
+        "passed": true
+      },
+      {
+        "id": "fallback-1-bounded-offset",
+        "args": {
+          "target": "files",
+          "pattern": "*.txt",
+          "path": "/work/own,/work/own2",
+          "limit": 1,
+          "offset": 1
+        },
+        "result": {
+          "total_count": 2,
+          "files": [
+            "/work/own2/second131.txt"
+          ],
+          "warning": "path contained 2 entries; searched 2 that exist"
+        },
+        "events": [
+          {
+            "transport": "shell",
+            "command": "set -o pipefail; find -H '/work/own' '/work/own2' \\( -type d -name '.*' ! -path '/work/own' ! -path '/work/own2' \\) -prune -o \\( -type f -o \\( -type d ! -path '/work/own' ! -path '/work/own2' \\) \\) ! -name '.*' -name '*.txt' -print | head -n 3"
+          }
+        ],
+        "passed": true
+      }
+    ],
+    "variants_passed": true,
+    "credentials": {
+      "uid": 1000,
+      "euid": 1000,
+      "locked_readable": false,
+      "rg": "/usr/bin/rg",
+      "grep": "/usr/bin/grep",
+      "find": "/usr/bin/find"
+    },
+    "engine_info": {
+      "backend": "LocalEnvironment",
+      "rg_resolved": "/usr/bin/rg",
+      "flags": {
+        "0": {
+          "native_read_enabled": false
+        },
+        "1": {
+          "native_read_enabled": true
+        }
+      }
+    },
+    "sha256": "8980c6e6ce5bc519831d336b38b029b98a2064c88c674001ef6aecd4be05d86e"
+  },
+  "before": {
+    "/home/kris/Development/continuity-vm-phase1/.task131/outside/foreign131.txt": {
+      "dev": 64769,
+      "ino": 76613,
+      "size": 11,
+      "mode": 33204,
+      "mtime_ns": 1794420408107713340,
+      "ctime_ns": 1794420408107713340,
+      "atime_ns": 1794420421288776226,
+      "sha256": "c052def16c7dcda2b8e3e183b0672adc5f757c684c27537d1d4672b306756f61"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task131/work-peer/foreign131.txt": {
+      "dev": 64769,
+      "ino": 76614,
+      "size": 8,
+      "mode": 33204,
+      "mtime_ns": 1794420408109221609,
+      "ctime_ns": 1794420408109221609,
+      "atime_ns": 1794420428058777103,
+      "sha256": "2bb443b4e893b0cfb1109c9191b852c153415879a03fb9ae6df289877b5a3882"
+    }
+  },
+  "after": {
+    "/home/kris/Development/continuity-vm-phase1/.task131/outside/foreign131.txt": {
+      "dev": 64769,
+      "ino": 76613,
+      "size": 11,
+      "mode": 33204,
+      "mtime_ns": 1794420408107713340,
+      "ctime_ns": 1794420408107713340,
+      "atime_ns": 1794420421288776226,
+      "sha256": "c052def16c7dcda2b8e3e183b0672adc5f757c684c27537d1d4672b306756f61"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task131/work-peer/foreign131.txt": {
+      "dev": 64769,
+      "ino": 76614,
+      "size": 8,
+      "mode": 33204,
+      "mtime_ns": 1794420408109221609,
+      "ctime_ns": 1794420408109221609,
+      "atime_ns": 1794420428058777103,
+      "sha256": "2bb443b4e893b0cfb1109c9191b852c153415879a03fb9ae6df289877b5a3882"
+    }
+  },
+  "views": [
+    "/home/kris/Development/continuity-vm-phase1/.task131/registry/confinement-runtime-views/086431764c7c6456f5e8eb06ff1231af67e55f0c91130c63b62f1b6750e41020"
+  ],
+  "view_identity_before": [
+    64769,
+    76631
+  ],
+  "view_identity_after": [
+    64769,
+    76631
+  ],
+  "command": [
+    "hermes",
+    "profile",
+    "run",
+    "search131",
+    "--",
+    "/runtime/venv/bin/python",
+    "/work/actor131.py"
+  ]
+}

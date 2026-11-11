@@ -831,6 +831,13 @@ class SearchMixin:
             (existing if "exists" in self._path_exists_probe(expanded).stdout else missing).append(expanded)
         if not existing:
             return None
+        # The admitted view cannot tell a physically foreign root from a
+        # missing one. Do not silently downgrade an explicit requested root
+        # to a partial success when the namespace hides it.
+        if missing:
+            from hermes_cli.confinement import inside_confinement
+            if inside_confinement():
+                return SearchResult(error="Search roots unavailable: " + ", ".join(missing), total_count=0)
         if target == "files":
             # One global traversal across roots so modified ordering and pagination
             # are exact; root admission wraps the actual rg/find invocation.
@@ -1413,7 +1420,14 @@ class SearchMixin:
         """grep fallback via ``find ... -prune -exec grep {} +``, used when the root needs
         path-scoped pruning (macOS protected dirs) or is itself under a dot-directory
         (#18473: grep's ``--exclude-dir='.*'`` would drop the root). Trade-off: find folds
-        grep's exit code, so a hard grep error surfaces as an empty result."""
+        grep's exit code, so validate the pattern before invoking find."""
+        # find -exec folds grep errors; validate syntax before traversal.
+        validation = self._exec(
+            "grep -E -e " + self._escape_shell_arg(pattern, translate_path=False) + " /dev/null",
+            timeout=60,
+        )
+        if validation.exit_code not in (0, 1):
+            return SearchResult(error="Search failed: " + (validation.stdout or "grep pattern validation failed").strip())
         grep_parts = self._grep_cmd(["grep", "-nHE"], pattern, output_mode, context)
         q_root = self._escape_shell_arg(path or ".")
         # ``-H``: follow a symlink handed in as the OPERAND (and only the operand). Without
