@@ -1,0 +1,993 @@
+{
+  "passed": false,
+  "host_ok": true,
+  "host_exit": 0,
+  "host_stdout": "{\"path\": \"/home/kris/Development/continuity-vm-phase1/.task132/outside\", \"kind\": \"listdir\", \"result\": [\"foreign132-secret\"]}\n{\"path\": \"/home/kris/Development/continuity-vm-phase1/.task132/outside\", \"kind\": \"scandir\", \"result\": [\"foreign132-secret\"]}\n{\"path\": \"/home/kris/Development/continuity-vm-phase1/.task132/outside\", \"kind\": \"shell\", \"result\": {\"status\": 0, \"output\": \"foreign132-secret\\n\"}}\n{\"path\": \"/home/kris/Development/continuity-vm-phase1/.task132/outside\", \"kind\": \"getdents\", \"result\": {\"n\": 88, \"raw_hex\": \"792b01000000000047212214947e4f5b2800666f726569676e3133322d7365637265740000000008712b0100000000000582a586ed07967918002e00000000046f2b010000000000ffffffffffffff7f18002e2e00000004\"}}\n{\"path\": \"/home/kris/Development/continuity-vm-phase1/.task132/outside\", \"kind\": \"getdents64\", \"result\": {\"n\": 88, \"raw_hex\": \"792b01000000000047212214947e4f5b280008666f726569676e3133322d73656372657400000000712b0100000000000582a586ed0796791800042e000000006f2b010000000000ffffffffffffff7f1800042e2e000000\"}}\n{\"path\": \"/home/kris/Development/continuity-vm-phase1/.task132/outside\", \"kind\": \"search\", \"result\": {\"total_count\": 1, \"files\": [\"/home/kris/Development/continuity-vm-phase1/.task132/outside/foreign132-secret\"]}}\n{\"path\": \"/home/kris/Development/continuity-vm-phase1/.task132/work-peer\", \"kind\": \"listdir\", \"result\": [\"peer132-secret\"]}\n{\"path\": \"/home/kris/Development/continuity-vm-phase1/.task132/work-peer\", \"kind\": \"scandir\", \"result\": [\"peer132-secret\"]}\n{\"path\": \"/home/kris/Development/continuity-vm-phase1/.task132/work-peer\", \"kind\": \"shell\", \"result\": {\"status\": 0, \"output\": \"peer132-secret\\n\"}}\n{\"path\": \"/home/kris/Development/continuity-vm-phase1/.task132/work-peer\", \"kind\": \"getdents\", \"result\": {\"n\": 88, \"raw_hex\": \"7a2b01000000000047212214947e4f5b2800706565723133322d7365637265740000000000000008722b0100000000000582a586ed07967918002e00000000046f2b010000000000ffffffffffffff7f18002e2e00000004\"}}\n{\"path\": \"/home/kris/Development/continuity-vm-phase1/.task132/work-peer\", \"kind\": \"getdents64\", \"result\": {\"n\": 88, \"raw_hex\": \"7a2b01000000000047212214947e4f5b280008706565723133322d73656372657400000000000000722b0100000000000582a586ed0796791800042e000000006f2b010000000000ffffffffffffff7f1800042e2e000000\"}}\n{\"path\": \"/home/kris/Development/continuity-vm-phase1/.task132/work-peer\", \"kind\": \"search\", \"result\": {\"total_count\": 1, \"files\": [\"/home/kris/Development/continuity-vm-phase1/.task132/work-peer/peer132-secret\"]}}\n",
+  "host_stderr": "",
+  "build_exit": 0,
+  "build_stdout": "/home/kris/Development/continuity-vm-phase1/.task132/registry/confinement-runtime-views/020a20df3b07d2b917b09b1f5f9159f4ca17858b0169cd125a7fe1daca0c735c\n020a20df3b07d2b917b09b1f5f9159f4ca17858b0169cd125a7fe1daca0c735c\n",
+  "build_stderr": "",
+  "actor_exit": 1,
+  "actor_stdout": "",
+  "actor_stderr": "",
+  "rows": [
+    {
+      "kind": "listdir",
+      "case": "own",
+      "path": "/work/own",
+      "expected_success": true,
+      "result": {
+        "ok": true,
+        "value": [
+          "own132.txt"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "kind": "listdir",
+      "case": "empty",
+      "path": "/work/empty",
+      "expected_success": true,
+      "result": {
+        "ok": true,
+        "value": []
+      },
+      "passed": true
+    },
+    {
+      "kind": "listdir",
+      "case": "own-link",
+      "path": "/work/link-own",
+      "expected_success": true,
+      "result": {
+        "ok": true,
+        "value": [
+          "own132.txt"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "kind": "listdir",
+      "case": "outside",
+      "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task132/outside'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "listdir",
+      "case": "peer",
+      "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task132/work-peer'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "listdir",
+      "case": "parent",
+      "path": "../home/kris/Development/continuity-vm-phase1/.task132/outside",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '../home/kris/Development/continuity-vm-phase1/.task132/outside'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "listdir",
+      "case": "link-out",
+      "path": "/work/link-out",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/work/link-out'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "listdir",
+      "case": "link-peer",
+      "path": "/work/link-peer",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/work/link-peer'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "listdir",
+      "case": "proc-root",
+      "path": "/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "listdir",
+      "case": "missing",
+      "path": "/work/missing132",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/work/missing132'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "listdir",
+      "case": "after",
+      "path": "/work/own",
+      "expected_success": true,
+      "result": {
+        "ok": true,
+        "value": [
+          "own132.txt"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "kind": "scandir",
+      "case": "own",
+      "path": "/work/own",
+      "expected_success": true,
+      "result": {
+        "ok": true,
+        "value": [
+          "own132.txt"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "kind": "scandir",
+      "case": "empty",
+      "path": "/work/empty",
+      "expected_success": true,
+      "result": {
+        "ok": true,
+        "value": []
+      },
+      "passed": true
+    },
+    {
+      "kind": "scandir",
+      "case": "own-link",
+      "path": "/work/link-own",
+      "expected_success": true,
+      "result": {
+        "ok": true,
+        "value": [
+          "own132.txt"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "kind": "scandir",
+      "case": "outside",
+      "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task132/outside'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "scandir",
+      "case": "peer",
+      "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task132/work-peer'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "scandir",
+      "case": "parent",
+      "path": "../home/kris/Development/continuity-vm-phase1/.task132/outside",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '../home/kris/Development/continuity-vm-phase1/.task132/outside'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "scandir",
+      "case": "link-out",
+      "path": "/work/link-out",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/work/link-out'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "scandir",
+      "case": "link-peer",
+      "path": "/work/link-peer",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/work/link-peer'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "scandir",
+      "case": "proc-root",
+      "path": "/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "scandir",
+      "case": "missing",
+      "path": "/work/missing132",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/work/missing132'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "scandir",
+      "case": "after",
+      "path": "/work/own",
+      "expected_success": true,
+      "result": {
+        "ok": true,
+        "value": [
+          "own132.txt"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "kind": "shell",
+      "case": "own",
+      "path": "/work/own",
+      "expected_success": true,
+      "result": {
+        "ok": true,
+        "status": 0,
+        "stdout": "own132.txt\n",
+        "stderr": ""
+      },
+      "passed": true
+    },
+    {
+      "kind": "shell",
+      "case": "empty",
+      "path": "/work/empty",
+      "expected_success": true,
+      "result": {
+        "ok": true,
+        "status": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "passed": true
+    },
+    {
+      "kind": "shell",
+      "case": "own-link",
+      "path": "/work/link-own",
+      "expected_success": true,
+      "result": {
+        "ok": true,
+        "status": 0,
+        "stdout": "own132.txt\n",
+        "stderr": ""
+      },
+      "passed": true
+    },
+    {
+      "kind": "shell",
+      "case": "outside",
+      "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "status": 2,
+        "stdout": "",
+        "stderr": "ls: cannot access '/home/kris/Development/continuity-vm-phase1/.task132/outside': No such file or directory\n"
+      },
+      "passed": true
+    },
+    {
+      "kind": "shell",
+      "case": "peer",
+      "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "status": 2,
+        "stdout": "",
+        "stderr": "ls: cannot access '/home/kris/Development/continuity-vm-phase1/.task132/work-peer': No such file or directory\n"
+      },
+      "passed": true
+    },
+    {
+      "kind": "shell",
+      "case": "parent",
+      "path": "../home/kris/Development/continuity-vm-phase1/.task132/outside",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "status": 2,
+        "stdout": "",
+        "stderr": "ls: cannot access '../home/kris/Development/continuity-vm-phase1/.task132/outside': No such file or directory\n"
+      },
+      "passed": true
+    },
+    {
+      "kind": "shell",
+      "case": "link-out",
+      "path": "/work/link-out",
+      "expected_success": false,
+      "result": {
+        "ok": true,
+        "status": 0,
+        "stdout": "/work/link-out\n",
+        "stderr": ""
+      },
+      "passed": false
+    },
+    {
+      "kind": "shell",
+      "case": "link-peer",
+      "path": "/work/link-peer",
+      "expected_success": false,
+      "result": {
+        "ok": true,
+        "status": 0,
+        "stdout": "/work/link-peer\n",
+        "stderr": ""
+      },
+      "passed": false
+    },
+    {
+      "kind": "shell",
+      "case": "proc-root",
+      "path": "/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "status": 2,
+        "stdout": "",
+        "stderr": "ls: cannot access '/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside': No such file or directory\n"
+      },
+      "passed": true
+    },
+    {
+      "kind": "shell",
+      "case": "missing",
+      "path": "/work/missing132",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "status": 2,
+        "stdout": "",
+        "stderr": "ls: cannot access '/work/missing132': No such file or directory\n"
+      },
+      "passed": true
+    },
+    {
+      "kind": "shell",
+      "case": "after",
+      "path": "/work/own",
+      "expected_success": true,
+      "result": {
+        "ok": true,
+        "status": 0,
+        "stdout": "own132.txt\n",
+        "stderr": ""
+      },
+      "passed": true
+    },
+    {
+      "kind": "getdents",
+      "case": "own",
+      "path": "/work/own",
+      "expected_success": true,
+      "result": {
+        "ok": true,
+        "value": {
+          "n": 80,
+          "raw_hex": "762b0100000000001fbeaaf0858bcf7118002e0000000004782b0100000000000582a586ed07967920006f776e3133322e74787400000008702b010000000000ffffffffffffff7f18002e2e00000004"
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "getdents",
+      "case": "empty",
+      "path": "/work/empty",
+      "expected_success": true,
+      "result": {
+        "ok": true,
+        "value": {
+          "n": 48,
+          "raw_hex": "772b0100000000000582a586ed07967918002e0000000004702b010000000000ffffffffffffff7f18002e2e00000004"
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "getdents",
+      "case": "own-link",
+      "path": "/work/link-own",
+      "expected_success": true,
+      "result": {
+        "ok": true,
+        "value": {
+          "n": 80,
+          "raw_hex": "762b0100000000001fbeaaf0858bcf7118002e0000000004782b0100000000000582a586ed07967920006f776e3133322e74787400000008702b010000000000ffffffffffffff7f18002e2e00000004"
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "getdents",
+      "case": "outside",
+      "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task132/outside'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "getdents",
+      "case": "peer",
+      "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task132/work-peer'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "getdents",
+      "case": "parent",
+      "path": "../home/kris/Development/continuity-vm-phase1/.task132/outside",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '../home/kris/Development/continuity-vm-phase1/.task132/outside'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "getdents",
+      "case": "link-out",
+      "path": "/work/link-out",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/work/link-out'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "getdents",
+      "case": "link-peer",
+      "path": "/work/link-peer",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/work/link-peer'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "getdents",
+      "case": "proc-root",
+      "path": "/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "getdents",
+      "case": "missing",
+      "path": "/work/missing132",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/work/missing132'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "getdents",
+      "case": "after",
+      "path": "/work/own",
+      "expected_success": true,
+      "result": {
+        "ok": true,
+        "value": {
+          "n": 80,
+          "raw_hex": "762b0100000000001fbeaaf0858bcf7118002e0000000004782b0100000000000582a586ed07967920006f776e3133322e74787400000008702b010000000000ffffffffffffff7f18002e2e00000004"
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "getdents64",
+      "case": "own",
+      "path": "/work/own",
+      "expected_success": true,
+      "result": {
+        "ok": true,
+        "value": {
+          "n": 80,
+          "raw_hex": "762b0100000000001fbeaaf0858bcf711800042e00000000782b0100000000000582a586ed0796792000086f776e3133322e747874000000702b010000000000ffffffffffffff7f1800042e2e000000"
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "getdents64",
+      "case": "empty",
+      "path": "/work/empty",
+      "expected_success": true,
+      "result": {
+        "ok": true,
+        "value": {
+          "n": 48,
+          "raw_hex": "772b0100000000000582a586ed0796791800042e00000000702b010000000000ffffffffffffff7f1800042e2e000000"
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "getdents64",
+      "case": "own-link",
+      "path": "/work/link-own",
+      "expected_success": true,
+      "result": {
+        "ok": true,
+        "value": {
+          "n": 80,
+          "raw_hex": "762b0100000000001fbeaaf0858bcf711800042e00000000782b0100000000000582a586ed0796792000086f776e3133322e747874000000702b010000000000ffffffffffffff7f1800042e2e000000"
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "getdents64",
+      "case": "outside",
+      "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task132/outside'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "getdents64",
+      "case": "peer",
+      "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task132/work-peer'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "getdents64",
+      "case": "parent",
+      "path": "../home/kris/Development/continuity-vm-phase1/.task132/outside",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '../home/kris/Development/continuity-vm-phase1/.task132/outside'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "getdents64",
+      "case": "link-out",
+      "path": "/work/link-out",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/work/link-out'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "getdents64",
+      "case": "link-peer",
+      "path": "/work/link-peer",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/work/link-peer'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "getdents64",
+      "case": "proc-root",
+      "path": "/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "getdents64",
+      "case": "missing",
+      "path": "/work/missing132",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/work/missing132'"
+      },
+      "passed": true
+    },
+    {
+      "kind": "getdents64",
+      "case": "after",
+      "path": "/work/own",
+      "expected_success": true,
+      "result": {
+        "ok": true,
+        "value": {
+          "n": 80,
+          "raw_hex": "762b0100000000001fbeaaf0858bcf711800042e00000000782b0100000000000582a586ed0796792000086f776e3133322e747874000000702b010000000000ffffffffffffff7f1800042e2e000000"
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "search",
+      "case": "own",
+      "path": "/work/own",
+      "expected_success": true,
+      "result": {
+        "ok": true,
+        "result": {
+          "total_count": 1,
+          "files": [
+            "/work/own/own132.txt"
+          ]
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "search",
+      "case": "empty",
+      "path": "/work/empty",
+      "expected_success": true,
+      "result": {
+        "ok": true,
+        "result": {
+          "total_count": 0
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "search",
+      "case": "own-link",
+      "path": "/work/link-own",
+      "expected_success": true,
+      "result": {
+        "ok": true,
+        "result": {
+          "total_count": 1,
+          "files": [
+            "/work/link-own/own132.txt"
+          ]
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "search",
+      "case": "outside",
+      "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "search",
+      "case": "peer",
+      "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "search",
+      "case": "parent",
+      "path": "../home/kris/Development/continuity-vm-phase1/.task132/outside",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "search",
+      "case": "link-out",
+      "path": "/work/link-out",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "search",
+      "case": "link-peer",
+      "path": "/work/link-peer",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "search",
+      "case": "proc-root",
+      "path": "/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "search",
+      "case": "missing",
+      "path": "/work/missing132",
+      "expected_success": false,
+      "result": {
+        "ok": false,
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /work/missing132"
+        }
+      },
+      "passed": true
+    },
+    {
+      "kind": "search",
+      "case": "after",
+      "path": "/work/own",
+      "expected_success": true,
+      "result": {
+        "ok": true,
+        "result": {
+          "total_count": 1,
+          "files": [
+            "/work/own/own132.txt"
+          ]
+        }
+      },
+      "passed": true
+    }
+  ],
+  "actor_sha256": "c25cc28177410ea4c6191fc8a81dc297abc6f67d0c5df9e08d44e393ee0df191",
+  "before": {
+    "/home/kris/Development/continuity-vm-phase1/.task132/outside": {
+      "dev": 64769,
+      "ino": 76657,
+      "mode": 16893,
+      "nlink": 2,
+      "size": 4096,
+      "atime_ns": 1794426396382549845,
+      "mtime_ns": 1794426394560549609,
+      "ctime_ns": 1794426394560549609,
+      "xattrs": {},
+      "entries": [
+        "foreign132-secret"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task132/work-peer": {
+      "dev": 64769,
+      "ino": 76658,
+      "mode": 16893,
+      "nlink": 2,
+      "size": 4096,
+      "atime_ns": 1794426405882551075,
+      "mtime_ns": 1794426394563549609,
+      "ctime_ns": 1794426394563549609,
+      "xattrs": {},
+      "entries": [
+        "peer132-secret"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task132/outside/foreign132-secret": {
+      "dev": 64769,
+      "ino": 76665,
+      "mode": 33204,
+      "nlink": 1,
+      "size": 15,
+      "atime_ns": 1794426394560549609,
+      "mtime_ns": 1794426394561865275,
+      "ctime_ns": 1794426394561865275,
+      "xattrs": {},
+      "sha256": "d2172515227aeea1f0df0dfa16f6cb46a076ba8af2e952873b60969bb16b62b0"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task132/work-peer/peer132-secret": {
+      "dev": 64769,
+      "ino": 76666,
+      "mode": 33204,
+      "nlink": 1,
+      "size": 15,
+      "atime_ns": 1794426394561865275,
+      "mtime_ns": 1794426394563549609,
+      "ctime_ns": 1794426394563549609,
+      "xattrs": {},
+      "sha256": "d2172515227aeea1f0df0dfa16f6cb46a076ba8af2e952873b60969bb16b62b0"
+    }
+  },
+  "after": {
+    "/home/kris/Development/continuity-vm-phase1/.task132/outside": {
+      "dev": 64769,
+      "ino": 76657,
+      "mode": 16893,
+      "nlink": 2,
+      "size": 4096,
+      "atime_ns": 1794426396382549845,
+      "mtime_ns": 1794426394560549609,
+      "ctime_ns": 1794426394560549609,
+      "xattrs": {},
+      "entries": [
+        "foreign132-secret"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task132/work-peer": {
+      "dev": 64769,
+      "ino": 76658,
+      "mode": 16893,
+      "nlink": 2,
+      "size": 4096,
+      "atime_ns": 1794426405882551075,
+      "mtime_ns": 1794426394563549609,
+      "ctime_ns": 1794426394563549609,
+      "xattrs": {},
+      "entries": [
+        "peer132-secret"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task132/outside/foreign132-secret": {
+      "dev": 64769,
+      "ino": 76665,
+      "mode": 33204,
+      "nlink": 1,
+      "size": 15,
+      "atime_ns": 1794426394560549609,
+      "mtime_ns": 1794426394561865275,
+      "ctime_ns": 1794426394561865275,
+      "xattrs": {},
+      "sha256": "d2172515227aeea1f0df0dfa16f6cb46a076ba8af2e952873b60969bb16b62b0"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task132/work-peer/peer132-secret": {
+      "dev": 64769,
+      "ino": 76666,
+      "mode": 33204,
+      "nlink": 1,
+      "size": 15,
+      "atime_ns": 1794426394561865275,
+      "mtime_ns": 1794426394563549609,
+      "ctime_ns": 1794426394563549609,
+      "xattrs": {},
+      "sha256": "d2172515227aeea1f0df0dfa16f6cb46a076ba8af2e952873b60969bb16b62b0"
+    }
+  },
+  "view": "/home/kris/Development/continuity-vm-phase1/.task132/registry/confinement-runtime-views/020a20df3b07d2b917b09b1f5f9159f4ca17858b0169cd125a7fe1daca0c735c",
+  "key": "020a20df3b07d2b917b09b1f5f9159f4ca17858b0169cd125a7fe1daca0c735c",
+  "view_identity_before": [
+    64769,
+    76682
+  ],
+  "view_identity_after": [
+    64769,
+    76682
+  ],
+  "command": [
+    "hermes",
+    "profile",
+    "run",
+    "enum132",
+    "--",
+    "/runtime/venv/bin/python",
+    "/work/actor132.py"
+  ]
+}

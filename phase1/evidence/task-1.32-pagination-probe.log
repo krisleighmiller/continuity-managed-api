@@ -1,0 +1,45 @@
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.32-pagination-probe.py", line 21, in <module>
+    result=registry.dispatch('search_files',args,task_id='pageprobe',session_id='pageprobe')
+  File "/home/kris/Development/continuity-vm-phase1/tools/registry.py", line 988, in dispatch
+    result = entry.handler(args, **kwargs)
+  File "/home/kris/Development/continuity-vm-phase1/tools/file_tools.py", line 1382, in _handle_search_files
+    return search_tool(
+        pattern=args.get("pattern", ""), target=target, path=path,
+        file_glob=args.get("file_glob"), limit=args.get("limit", 50), offset=args.get("offset", 0),
+        output_mode=args.get("output_mode", "content"), context=args.get("context", 0),
+        order=args.get("order", "discovery"), task_id=tid)
+  File "/home/kris/Development/continuity-vm-phase1/tools/file_tools.py", line 1102, in search_tool
+    result = _get_file_ops(task_id).search(
+        pattern=pattern, path=path, target=target, file_glob=file_glob,
+        limit=limit, offset=offset, output_mode=output_mode, context=context, order=order)
+  File "/home/kris/Development/continuity-vm-phase1/tools/file_operations.py", line 1708, in search
+    result = self._dispatch_search(pattern, path, target, file_glob, limit, offset,
+                                   output_mode, context, order)
+  File "/home/kris/Development/continuity-vm-phase1/tools/file_operations_search.py", line 794, in _dispatch_search
+    return self._search_files(pattern, path, limit, offset, order)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kris/Development/continuity-vm-phase1/tools/file_operations_search.py", line 1107, in _search_files
+    return self._search_files_rg(search_pattern, path, limit, offset, order,
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                 rg_executable=rg_executable)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kris/Development/continuity-vm-phase1/tools/file_operations_search.py", line 1276, in _search_files_rg
+    dirs, directory_limit_reason = self._search_directories_with_find(glob_pattern, path, fetch_limit)
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kris/Development/continuity-vm-phase1/tools/file_operations_search.py", line 1053, in _search_directories_with_find
+    result = self._exec(cmd, timeout=30)
+  File "/home/kris/Development/continuity-vm-phase1/tools/file_operations.py", line 239, in _exec
+    result = self.env.execute(command, cwd=effective_cwd, **kwargs)
+  File "/home/kris/Development/continuity-vm-phase1/tools/environments/base.py", line 763, in execute
+    bounded = run_bounded_sync(
+        _spawn_and_wait, bound_s, label=f"terminal.wait:{type(self).__name__}", on_timeout=_on_timeout)
+  File "/home/kris/Development/continuity-vm-phase1/agent/deadline.py", line 367, in run_bounded_sync
+    done.wait(min(_BOUNDED_SYNC_WAIT_SLICE_S, remaining))
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/threading.py", line 670, in wait
+    signaled = self._cond.wait(timeout)
+  File "/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/threading.py", line 373, in wait
+    gotit = waiter.acquire(True, timeout)
+KeyboardInterrupt
+exit=130

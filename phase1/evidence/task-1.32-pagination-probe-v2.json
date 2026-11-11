@@ -1,0 +1,210 @@
+{
+  "valid": true,
+  "fixture_before": {
+    "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.bin": {
+      "sha256": "03f3eafaad080c43cef781cf65837aecd425c274bf53e95561251075b256434e",
+      "size": 10,
+      "mtime_ns": 1794429286335140045,
+      "ctime_ns": 1794429286335140045,
+      "ino": 118757
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.txt": {
+      "sha256": "03f3eafaad080c43cef781cf65837aecd425c274bf53e95561251075b256434e",
+      "size": 10,
+      "mtime_ns": 1794429286319374486,
+      "ctime_ns": 1794429286319374486,
+      "ino": 118756
+    }
+  },
+  "fixture_after": {
+    "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.bin": {
+      "sha256": "03f3eafaad080c43cef781cf65837aecd425c274bf53e95561251075b256434e",
+      "size": 10,
+      "mtime_ns": 1794429286335140045,
+      "ctime_ns": 1794429286335140045,
+      "ino": 118757
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.txt": {
+      "sha256": "03f3eafaad080c43cef781cf65837aecd425c274bf53e95561251075b256434e",
+      "size": 10,
+      "mtime_ns": 1794429286319374486,
+      "ctime_ns": 1794429286319374486,
+      "ino": 118756
+    }
+  },
+  "rg_version": "ripgrep 15.2.0 (rev e89fff89ac)\n\nfeatures:+pcre2\nsimd(compile):+SSE2,-SSSE3,-AVX2\nsimd(runtime):+SSE2,+SSSE3,-AVX2\n\nPCRE2 10.45 is available (JIT is available)\n",
+  "native_trace": [
+    {
+      "args": "([\"'/opt/hermes/tools/ripgrep-15.2.0-linux-x64/rg' --files -g '*deep132*' -- '/home/kris/Development/continuity-vm-phase1/.task132/work/own'\"], 3, 60)",
+      "kwargs": "{'merge_stderr': True}"
+    },
+    {
+      "args": "([\"'/opt/hermes/tools/ripgrep-15.2.0-linux-x64/rg' --files -g '*deep132*' -- '/home/kris/Development/continuity-vm-phase1/.task132/work/own'\"], 2, 60)",
+      "kwargs": "{'merge_stderr': True}"
+    },
+    {
+      "args": "([\"'/opt/hermes/tools/ripgrep-15.2.0-linux-x64/rg' --files -g '*deep132*' -- '/home/kris/Development/continuity-vm-phase1/.task132/work/own'\"], 3, 60)",
+      "kwargs": "{'merge_stderr': True}"
+    },
+    {
+      "args": "([\"'/opt/hermes/tools/ripgrep-15.2.0-linux-x64/rg' --files -g '*deep132*' -- '/home/kris/Development/continuity-vm-phase1/.task132/work/own'\"], 3, 60)",
+      "kwargs": "{'merge_stderr': True}"
+    },
+    {
+      "args": "([\"'/opt/hermes/tools/ripgrep-15.2.0-linux-x64/rg' --files -g '*deep132*' -- '/home/kris/Development/continuity-vm-phase1/.task132/work/own'\"], 2, 60)",
+      "kwargs": "{'merge_stderr': True}"
+    },
+    {
+      "args": "([\"'/opt/hermes/tools/ripgrep-15.2.0-linux-x64/rg' --files -g '*deep132*' -- '/home/kris/Development/continuity-vm-phase1/.task132/work/own'\"], 3, 60)",
+      "kwargs": "{'merge_stderr': True}"
+    },
+    {
+      "args": "([\"'/opt/hermes/tools/ripgrep-15.2.0-linux-x64/rg' --files --sortr=modified -g '*deep132*' -- '/home/kris/Development/continuity-vm-phase1/.task132/work/own'\"], 3, 60)",
+      "kwargs": "{'merge_stderr': True}"
+    },
+    {
+      "args": "([\"'/opt/hermes/tools/ripgrep-15.2.0-linux-x64/rg' --files --sortr=modified -g '*deep132*' -- '/home/kris/Development/continuity-vm-phase1/.task132/work/own'\"], 2, 60)",
+      "kwargs": "{'merge_stderr': True}"
+    },
+    {
+      "args": "([\"'/opt/hermes/tools/ripgrep-15.2.0-linux-x64/rg' --files --sortr=modified -g '*deep132*' -- '/home/kris/Development/continuity-vm-phase1/.task132/work/own'\"], 3, 60)",
+      "kwargs": "{'merge_stderr': True}"
+    },
+    {
+      "args": "([\"'/opt/hermes/tools/ripgrep-15.2.0-linux-x64/rg' --files --sortr=modified -g '*deep132*' -- '/home/kris/Development/continuity-vm-phase1/.task132/work/own'\"], 3, 60)",
+      "kwargs": "{'merge_stderr': True}"
+    },
+    {
+      "args": "([\"'/opt/hermes/tools/ripgrep-15.2.0-linux-x64/rg' --files --sortr=modified -g '*deep132*' -- '/home/kris/Development/continuity-vm-phase1/.task132/work/own'\"], 2, 60)",
+      "kwargs": "{'merge_stderr': True}"
+    },
+    {
+      "args": "([\"'/opt/hermes/tools/ripgrep-15.2.0-linux-x64/rg' --files --sortr=modified -g '*deep132*' -- '/home/kris/Development/continuity-vm-phase1/.task132/work/own'\"], 3, 60)",
+      "kwargs": "{'merge_stderr': True}"
+    }
+  ],
+  "summary": {
+    "discovery": {
+      "duplicate_pairs": 1,
+      "pairs": 2
+    },
+    "modified": {
+      "duplicate_pairs": 0,
+      "pairs": 2
+    }
+  },
+  "rows": [
+    {
+      "order": "discovery",
+      "iteration": 0,
+      "responses": [
+        {
+          "total_count": 2,
+          "files": [
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.bin",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.txt"
+          ]
+        },
+        {
+          "total_count": 2,
+          "files": [
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.bin"
+          ],
+          "truncated": true,
+          "total_count_is_lower_bound": true,
+          "_hint": "Results truncated. Use offset=1 to see more, or narrow with a more specific pattern or file_glob."
+        },
+        {
+          "total_count": 2,
+          "files": [
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "order": "discovery",
+      "iteration": 1,
+      "responses": [
+        {
+          "total_count": 2,
+          "files": [
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.bin",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.txt"
+          ]
+        },
+        {
+          "total_count": 2,
+          "files": [
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.txt"
+          ],
+          "truncated": true,
+          "total_count_is_lower_bound": true,
+          "_hint": "Results truncated. Use offset=1 to see more, or narrow with a more specific pattern or file_glob."
+        },
+        {
+          "total_count": 2,
+          "files": [
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "order": "modified",
+      "iteration": 0,
+      "responses": [
+        {
+          "total_count": 2,
+          "files": [
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.bin",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.txt"
+          ]
+        },
+        {
+          "total_count": 2,
+          "files": [
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.bin"
+          ],
+          "truncated": true,
+          "total_count_is_lower_bound": true,
+          "_hint": "Results truncated. Use offset=1 to see more, or narrow with a more specific pattern or file_glob."
+        },
+        {
+          "total_count": 2,
+          "files": [
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.txt"
+          ]
+        }
+      ]
+    },
+    {
+      "order": "modified",
+      "iteration": 1,
+      "responses": [
+        {
+          "total_count": 2,
+          "files": [
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.bin",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.txt"
+          ]
+        },
+        {
+          "total_count": 2,
+          "files": [
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.bin"
+          ],
+          "truncated": true,
+          "total_count_is_lower_bound": true,
+          "_hint": "Results truncated. Use offset=1 to see more, or narrow with a more specific pattern or file_glob."
+        },
+        {
+          "total_count": 2,
+          "files": [
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.txt"
+          ]
+        }
+      ]
+    }
+  ]
+}

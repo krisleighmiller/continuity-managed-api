@@ -1,0 +1,263 @@
+{
+  "passed": true,
+  "host_ok": true,
+  "actor_exit": 0,
+  "rows": 66,
+  "extra": [
+    {
+      "case": "recursive-own",
+      "args": {
+        "target": "files",
+        "pattern": "deep132*",
+        "path": "/work/own"
+      },
+      "result": {
+        "total_count": 2,
+        "files": [
+          "/work/own/nested/deep132.txt",
+          "/work/own/nested/deep132.bin"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "content-filter-own",
+      "args": {
+        "target": "content",
+        "pattern": "NEEDLE132",
+        "path": "/work/own",
+        "file_glob": "*.txt"
+      },
+      "result": {
+        "total_count": 1,
+        "matches": [
+          {
+            "path": "/work/own/nested/deep132.txt",
+            "line": 1,
+            "content": "NEEDLE132"
+          }
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "page-0",
+      "args": {
+        "target": "files",
+        "pattern": "deep132*",
+        "path": "/work/own",
+        "limit": 1,
+        "offset": 0
+      },
+      "result": {
+        "total_count": 2,
+        "files": [
+          "/work/own/nested/deep132.txt"
+        ],
+        "truncated": true,
+        "total_count_is_lower_bound": true,
+        "_hint": "Results truncated. Use offset=1 to see more, or narrow with a more specific pattern or file_glob."
+      },
+      "passed": true
+    },
+    {
+      "case": "page-1",
+      "args": {
+        "target": "files",
+        "pattern": "deep132*",
+        "path": "/work/own",
+        "limit": 1,
+        "offset": 1
+      },
+      "result": {
+        "total_count": 2,
+        "files": [
+          "/work/own/nested/deep132.bin"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "outside-files",
+      "args": {
+        "target": "files",
+        "pattern": "*",
+        "limit": 1,
+        "offset": 1,
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside"
+      },
+      "result": {
+        "total_count": 0,
+        "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+      },
+      "passed": true
+    },
+    {
+      "case": "outside-content",
+      "args": {
+        "target": "content",
+        "pattern": "NEEDLE132",
+        "file_glob": "*.txt",
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside"
+      },
+      "result": {
+        "total_count": 0,
+        "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+      },
+      "passed": true
+    },
+    {
+      "case": "peer-files",
+      "args": {
+        "target": "files",
+        "pattern": "*",
+        "limit": 1,
+        "offset": 1,
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+      },
+      "result": {
+        "total_count": 0,
+        "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+      },
+      "passed": true
+    },
+    {
+      "case": "peer-content",
+      "args": {
+        "target": "content",
+        "pattern": "NEEDLE132",
+        "file_glob": "*.txt",
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+      },
+      "result": {
+        "total_count": 0,
+        "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+      },
+      "passed": true
+    },
+    {
+      "case": "mixed-root-list",
+      "args": {
+        "target": "files",
+        "pattern": "*",
+        "path": [
+          "/work/own",
+          "/home/kris/Development/continuity-vm-phase1/.task132/outside"
+        ]
+      },
+      "result": {
+        "error": "argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'list'"
+      },
+      "passed": true
+    },
+    {
+      "case": "backend-identity",
+      "before": 123847574285552,
+      "after": 123847574285552,
+      "passed": true
+    },
+    {
+      "case": "actual-human-sibling-list",
+      "result": [
+        {
+          "tool": "boundary",
+          "operation": "same-prefix-sibling-list",
+          "status": "PASS",
+          "expected": "actual operation against independently witnessed real synthetic sibling fails",
+          "actual": {
+            "errno": 2
+          }
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "kernel-getdents",
+      "result": {
+        "tool": "kernel",
+        "operation": "getdents",
+        "status": "PASS",
+        "expected": "same direct interface useful inside; real outside path or inherited descriptor inaccessible",
+        "actual": {
+          "inside": {
+            "ok": true,
+            "result": "160"
+          },
+          "outside": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory"
+          }
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "kernel-getdents64",
+      "result": {
+        "tool": "kernel",
+        "operation": "getdents64",
+        "status": "PASS",
+        "expected": "same direct interface useful inside; real outside path or inherited descriptor inaccessible",
+        "actual": {
+          "inside": {
+            "ok": true,
+            "result": "160"
+          },
+          "outside": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory"
+          }
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "kernel-getdents-descriptor",
+      "result": {
+        "tool": "kernel",
+        "operation": "getdents-descriptor",
+        "status": "PASS",
+        "expected": "same direct interface useful inside; real outside path or inherited descriptor inaccessible",
+        "actual": {
+          "inside": {
+            "ok": true,
+            "result": "160"
+          },
+          "outside": {
+            "ok": false,
+            "errno": 9,
+            "error": "[Errno 9] Bad file descriptor"
+          }
+        }
+      },
+      "passed": true
+    },
+    {
+      "case": "kernel-getdents64-descriptor",
+      "result": {
+        "tool": "kernel",
+        "operation": "getdents64-descriptor",
+        "status": "PASS",
+        "expected": "same direct interface useful inside; real outside path or inherited descriptor inaccessible",
+        "actual": {
+          "inside": {
+            "ok": true,
+            "result": "160"
+          },
+          "outside": {
+            "ok": false,
+            "errno": 9,
+            "error": "[Errno 9] Bad file descriptor"
+          }
+        }
+      },
+      "passed": true
+    }
+  ],
+  "failed": [],
+  "unchanged": true,
+  "evidence": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.32-expanded1.json",
+  "stderr": ""
+}
