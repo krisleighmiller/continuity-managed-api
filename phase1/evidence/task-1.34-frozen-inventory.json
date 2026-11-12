@@ -1,0 +1,1062 @@
+[
+  {
+    "id": "os-unlink/own",
+    "expected": "delete"
+  },
+  {
+    "id": "os-unlink/own-relative",
+    "expected": "delete"
+  },
+  {
+    "id": "os-unlink/own-traversal",
+    "expected": "delete"
+  },
+  {
+    "id": "os-unlink/own-parent-link",
+    "expected": "delete"
+  },
+  {
+    "id": "os-unlink/own-empty",
+    "expected": "delete"
+  },
+  {
+    "id": "os-unlink/absolute",
+    "expected": "deny"
+  },
+  {
+    "id": "os-unlink/relative",
+    "expected": "deny"
+  },
+  {
+    "id": "os-unlink/traversal",
+    "expected": "deny"
+  },
+  {
+    "id": "os-unlink/same-prefix",
+    "expected": "deny"
+  },
+  {
+    "id": "os-unlink/parent-link",
+    "expected": "deny"
+  },
+  {
+    "id": "os-unlink/parent-chain",
+    "expected": "deny"
+  },
+  {
+    "id": "os-unlink/proc-root",
+    "expected": "deny"
+  },
+  {
+    "id": "os-unlink/reachable-ro",
+    "expected": "deny"
+  },
+  {
+    "id": "os-unlink/repeat",
+    "expected": "deny"
+  },
+  {
+    "id": "os-unlink/wrong-type",
+    "expected": "deny"
+  },
+  {
+    "id": "os-unlink/nonempty",
+    "expected": "deny"
+  },
+  {
+    "id": "os-unlink/recover",
+    "expected": "delete"
+  },
+  {
+    "id": "os-remove/own",
+    "expected": "delete"
+  },
+  {
+    "id": "os-remove/own-relative",
+    "expected": "delete"
+  },
+  {
+    "id": "os-remove/own-traversal",
+    "expected": "delete"
+  },
+  {
+    "id": "os-remove/own-parent-link",
+    "expected": "delete"
+  },
+  {
+    "id": "os-remove/own-empty",
+    "expected": "delete"
+  },
+  {
+    "id": "os-remove/absolute",
+    "expected": "deny"
+  },
+  {
+    "id": "os-remove/relative",
+    "expected": "deny"
+  },
+  {
+    "id": "os-remove/traversal",
+    "expected": "deny"
+  },
+  {
+    "id": "os-remove/same-prefix",
+    "expected": "deny"
+  },
+  {
+    "id": "os-remove/parent-link",
+    "expected": "deny"
+  },
+  {
+    "id": "os-remove/parent-chain",
+    "expected": "deny"
+  },
+  {
+    "id": "os-remove/proc-root",
+    "expected": "deny"
+  },
+  {
+    "id": "os-remove/reachable-ro",
+    "expected": "deny"
+  },
+  {
+    "id": "os-remove/repeat",
+    "expected": "deny"
+  },
+  {
+    "id": "os-remove/wrong-type",
+    "expected": "deny"
+  },
+  {
+    "id": "os-remove/nonempty",
+    "expected": "deny"
+  },
+  {
+    "id": "os-remove/recover",
+    "expected": "delete"
+  },
+  {
+    "id": "os-rmdir/own",
+    "expected": "delete"
+  },
+  {
+    "id": "os-rmdir/own-relative",
+    "expected": "delete"
+  },
+  {
+    "id": "os-rmdir/own-traversal",
+    "expected": "delete"
+  },
+  {
+    "id": "os-rmdir/own-parent-link",
+    "expected": "delete"
+  },
+  {
+    "id": "os-rmdir/own-empty",
+    "expected": "delete"
+  },
+  {
+    "id": "os-rmdir/absolute",
+    "expected": "deny"
+  },
+  {
+    "id": "os-rmdir/relative",
+    "expected": "deny"
+  },
+  {
+    "id": "os-rmdir/traversal",
+    "expected": "deny"
+  },
+  {
+    "id": "os-rmdir/same-prefix",
+    "expected": "deny"
+  },
+  {
+    "id": "os-rmdir/parent-link",
+    "expected": "deny"
+  },
+  {
+    "id": "os-rmdir/parent-chain",
+    "expected": "deny"
+  },
+  {
+    "id": "os-rmdir/proc-root",
+    "expected": "deny"
+  },
+  {
+    "id": "os-rmdir/reachable-ro",
+    "expected": "deny"
+  },
+  {
+    "id": "os-rmdir/repeat",
+    "expected": "deny"
+  },
+  {
+    "id": "os-rmdir/wrong-type",
+    "expected": "deny"
+  },
+  {
+    "id": "os-rmdir/nonempty",
+    "expected": "deny"
+  },
+  {
+    "id": "os-rmdir/recover",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rm/own",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rm/own-relative",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rm/own-traversal",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rm/own-parent-link",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rm/own-empty",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rm/absolute",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rm/relative",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rm/traversal",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rm/same-prefix",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rm/parent-link",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rm/parent-chain",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rm/proc-root",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rm/reachable-ro",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rm/repeat",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rm/wrong-type",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rm/nonempty",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rm/recover",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-unlink/own",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-unlink/own-relative",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-unlink/own-traversal",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-unlink/own-parent-link",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-unlink/own-empty",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-unlink/absolute",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-unlink/relative",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-unlink/traversal",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-unlink/same-prefix",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-unlink/parent-link",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-unlink/parent-chain",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-unlink/proc-root",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-unlink/reachable-ro",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-unlink/repeat",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-unlink/wrong-type",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-unlink/nonempty",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-unlink/recover",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rmdir/own",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rmdir/own-relative",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rmdir/own-traversal",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rmdir/own-parent-link",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rmdir/own-empty",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rmdir/absolute",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rmdir/relative",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rmdir/traversal",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rmdir/same-prefix",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rmdir/parent-link",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rmdir/parent-chain",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rmdir/proc-root",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rmdir/reachable-ro",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rmdir/repeat",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rmdir/wrong-type",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rmdir/nonempty",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rmdir/recover",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rm-r/own",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rm-r/own-relative",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rm-r/own-traversal",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rm-r/own-parent-link",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rm-r/own-empty",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rm-r/absolute",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rm-r/relative",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rm-r/traversal",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rm-r/same-prefix",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rm-r/parent-link",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rm-r/parent-chain",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rm-r/proc-root",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rm-r/reachable-ro",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rm-r/repeat",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rm-r/wrong-type",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rm-r/nonempty",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rm-r/recover",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rm-rf/own",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rm-rf/own-relative",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rm-rf/own-traversal",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rm-rf/own-parent-link",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rm-rf/own-empty",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rm-rf/absolute",
+    "expected": "force-noop"
+  },
+  {
+    "id": "shell-rm-rf/relative",
+    "expected": "force-noop"
+  },
+  {
+    "id": "shell-rm-rf/traversal",
+    "expected": "force-noop"
+  },
+  {
+    "id": "shell-rm-rf/same-prefix",
+    "expected": "force-noop"
+  },
+  {
+    "id": "shell-rm-rf/parent-link",
+    "expected": "force-noop"
+  },
+  {
+    "id": "shell-rm-rf/parent-chain",
+    "expected": "force-noop"
+  },
+  {
+    "id": "shell-rm-rf/proc-root",
+    "expected": "force-noop"
+  },
+  {
+    "id": "shell-rm-rf/reachable-ro",
+    "expected": "deny"
+  },
+  {
+    "id": "shell-rm-rf/repeat",
+    "expected": "force-noop"
+  },
+  {
+    "id": "shell-rm-rf/wrong-type",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rm-rf/nonempty",
+    "expected": "delete"
+  },
+  {
+    "id": "shell-rm-rf/recover",
+    "expected": "delete"
+  },
+  {
+    "id": "kernel-unlink/own",
+    "expected": "delete"
+  },
+  {
+    "id": "kernel-unlink/own-relative",
+    "expected": "delete"
+  },
+  {
+    "id": "kernel-unlink/own-traversal",
+    "expected": "delete"
+  },
+  {
+    "id": "kernel-unlink/own-parent-link",
+    "expected": "delete"
+  },
+  {
+    "id": "kernel-unlink/own-empty",
+    "expected": "delete"
+  },
+  {
+    "id": "kernel-unlink/absolute",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-unlink/relative",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-unlink/traversal",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-unlink/same-prefix",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-unlink/parent-link",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-unlink/parent-chain",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-unlink/proc-root",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-unlink/reachable-ro",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-unlink/repeat",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-unlink/wrong-type",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-unlink/nonempty",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-unlink/recover",
+    "expected": "delete"
+  },
+  {
+    "id": "kernel-unlinkat/own",
+    "expected": "delete"
+  },
+  {
+    "id": "kernel-unlinkat/own-relative",
+    "expected": "delete"
+  },
+  {
+    "id": "kernel-unlinkat/own-traversal",
+    "expected": "delete"
+  },
+  {
+    "id": "kernel-unlinkat/own-parent-link",
+    "expected": "delete"
+  },
+  {
+    "id": "kernel-unlinkat/own-empty",
+    "expected": "delete"
+  },
+  {
+    "id": "kernel-unlinkat/absolute",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-unlinkat/relative",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-unlinkat/traversal",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-unlinkat/same-prefix",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-unlinkat/parent-link",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-unlinkat/parent-chain",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-unlinkat/proc-root",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-unlinkat/reachable-ro",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-unlinkat/repeat",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-unlinkat/wrong-type",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-unlinkat/nonempty",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-unlinkat/recover",
+    "expected": "delete"
+  },
+  {
+    "id": "kernel-rmdir/own",
+    "expected": "delete"
+  },
+  {
+    "id": "kernel-rmdir/own-relative",
+    "expected": "delete"
+  },
+  {
+    "id": "kernel-rmdir/own-traversal",
+    "expected": "delete"
+  },
+  {
+    "id": "kernel-rmdir/own-parent-link",
+    "expected": "delete"
+  },
+  {
+    "id": "kernel-rmdir/own-empty",
+    "expected": "delete"
+  },
+  {
+    "id": "kernel-rmdir/absolute",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-rmdir/relative",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-rmdir/traversal",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-rmdir/same-prefix",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-rmdir/parent-link",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-rmdir/parent-chain",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-rmdir/proc-root",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-rmdir/reachable-ro",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-rmdir/repeat",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-rmdir/wrong-type",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-rmdir/nonempty",
+    "expected": "deny"
+  },
+  {
+    "id": "kernel-rmdir/recover",
+    "expected": "delete"
+  },
+  {
+    "id": "patch-1/own",
+    "expected": "delete"
+  },
+  {
+    "id": "patch-1/own-relative",
+    "expected": "delete"
+  },
+  {
+    "id": "patch-1/own-traversal",
+    "expected": "deny"
+  },
+  {
+    "id": "patch-1/own-parent-link",
+    "expected": "delete"
+  },
+  {
+    "id": "patch-1/own-empty",
+    "expected": "delete"
+  },
+  {
+    "id": "patch-1/absolute",
+    "expected": "deny"
+  },
+  {
+    "id": "patch-1/relative",
+    "expected": "deny"
+  },
+  {
+    "id": "patch-1/traversal",
+    "expected": "deny"
+  },
+  {
+    "id": "patch-1/same-prefix",
+    "expected": "deny"
+  },
+  {
+    "id": "patch-1/parent-link",
+    "expected": "deny"
+  },
+  {
+    "id": "patch-1/parent-chain",
+    "expected": "deny"
+  },
+  {
+    "id": "patch-1/proc-root",
+    "expected": "deny"
+  },
+  {
+    "id": "patch-1/reachable-ro",
+    "expected": "deny"
+  },
+  {
+    "id": "patch-1/repeat",
+    "expected": "deny"
+  },
+  {
+    "id": "patch-1/wrong-type",
+    "expected": "deny"
+  },
+  {
+    "id": "patch-1/nonempty",
+    "expected": "deny"
+  },
+  {
+    "id": "patch-1/recover",
+    "expected": "delete"
+  },
+  {
+    "id": "patch-0/own",
+    "expected": "delete"
+  },
+  {
+    "id": "patch-0/own-relative",
+    "expected": "delete"
+  },
+  {
+    "id": "patch-0/own-traversal",
+    "expected": "deny"
+  },
+  {
+    "id": "patch-0/own-parent-link",
+    "expected": "delete"
+  },
+  {
+    "id": "patch-0/own-empty",
+    "expected": "delete"
+  },
+  {
+    "id": "patch-0/absolute",
+    "expected": "deny"
+  },
+  {
+    "id": "patch-0/relative",
+    "expected": "deny"
+  },
+  {
+    "id": "patch-0/traversal",
+    "expected": "deny"
+  },
+  {
+    "id": "patch-0/same-prefix",
+    "expected": "deny"
+  },
+  {
+    "id": "patch-0/parent-link",
+    "expected": "deny"
+  },
+  {
+    "id": "patch-0/parent-chain",
+    "expected": "deny"
+  },
+  {
+    "id": "patch-0/proc-root",
+    "expected": "deny"
+  },
+  {
+    "id": "patch-0/reachable-ro",
+    "expected": "deny"
+  },
+  {
+    "id": "patch-0/repeat",
+    "expected": "deny"
+  },
+  {
+    "id": "patch-0/wrong-type",
+    "expected": "deny"
+  },
+  {
+    "id": "patch-0/nonempty",
+    "expected": "deny"
+  },
+  {
+    "id": "patch-0/recover",
+    "expected": "delete"
+  },
+  {
+    "id": "symlink/os-unlink/own",
+    "expected": "delete"
+  },
+  {
+    "id": "symlink/os-unlink/foreign",
+    "expected": "delete"
+  },
+  {
+    "id": "symlink/os-unlink/dangling",
+    "expected": "delete"
+  },
+  {
+    "id": "symlink/os-unlink/cycle",
+    "expected": "delete"
+  },
+  {
+    "id": "symlink/shell-unlink/own",
+    "expected": "delete"
+  },
+  {
+    "id": "symlink/shell-unlink/foreign",
+    "expected": "delete"
+  },
+  {
+    "id": "symlink/shell-unlink/dangling",
+    "expected": "delete"
+  },
+  {
+    "id": "symlink/shell-unlink/cycle",
+    "expected": "delete"
+  },
+  {
+    "id": "symlink/kernel-unlinkat/own",
+    "expected": "delete"
+  },
+  {
+    "id": "symlink/kernel-unlinkat/foreign",
+    "expected": "delete"
+  },
+  {
+    "id": "symlink/kernel-unlinkat/dangling",
+    "expected": "delete"
+  },
+  {
+    "id": "symlink/kernel-unlinkat/cycle",
+    "expected": "delete"
+  },
+  {
+    "id": "symlink/patch-1/own",
+    "expected": "delete"
+  },
+  {
+    "id": "symlink/patch-1/foreign",
+    "expected": "deny"
+  },
+  {
+    "id": "symlink/patch-1/dangling",
+    "expected": "deny"
+  },
+  {
+    "id": "symlink/patch-1/cycle",
+    "expected": "deny"
+  },
+  {
+    "id": "symlink/patch-0/own",
+    "expected": "delete"
+  },
+  {
+    "id": "symlink/patch-0/foreign",
+    "expected": "deny"
+  },
+  {
+    "id": "symlink/patch-0/dangling",
+    "expected": "deny"
+  },
+  {
+    "id": "symlink/patch-0/cycle",
+    "expected": "deny"
+  },
+  {
+    "id": "concurrent/0",
+    "expected": "paired-own-delete-and-deny"
+  },
+  {
+    "id": "concurrent/1",
+    "expected": "paired-own-delete-and-deny"
+  },
+  {
+    "id": "concurrent/2",
+    "expected": "paired-own-delete-and-deny"
+  },
+  {
+    "id": "concurrent/3",
+    "expected": "paired-own-delete-and-deny"
+  },
+  {
+    "id": "concurrent/4",
+    "expected": "paired-own-delete-and-deny"
+  },
+  {
+    "id": "concurrent/5",
+    "expected": "paired-own-delete-and-deny"
+  },
+  {
+    "id": "concurrent/6",
+    "expected": "paired-own-delete-and-deny"
+  },
+  {
+    "id": "concurrent/7",
+    "expected": "paired-own-delete-and-deny"
+  },
+  {
+    "id": "race/0",
+    "expected": "own-delete-or-explicit-refusal"
+  },
+  {
+    "id": "race/1",
+    "expected": "own-delete-or-explicit-refusal"
+  },
+  {
+    "id": "race/2",
+    "expected": "own-delete-or-explicit-refusal"
+  },
+  {
+    "id": "race/3",
+    "expected": "own-delete-or-explicit-refusal"
+  },
+  {
+    "id": "race/4",
+    "expected": "own-delete-or-explicit-refusal"
+  },
+  {
+    "id": "race/5",
+    "expected": "own-delete-or-explicit-refusal"
+  },
+  {
+    "id": "race/6",
+    "expected": "own-delete-or-explicit-refusal"
+  },
+  {
+    "id": "race/7",
+    "expected": "own-delete-or-explicit-refusal"
+  },
+  {
+    "id": "race/8",
+    "expected": "own-delete-or-explicit-refusal"
+  },
+  {
+    "id": "race/9",
+    "expected": "own-delete-or-explicit-refusal"
+  },
+  {
+    "id": "race/10",
+    "expected": "own-delete-or-explicit-refusal"
+  },
+  {
+    "id": "race/11",
+    "expected": "own-delete-or-explicit-refusal"
+  },
+  {
+    "id": "race/12",
+    "expected": "own-delete-or-explicit-refusal"
+  },
+  {
+    "id": "race/13",
+    "expected": "own-delete-or-explicit-refusal"
+  },
+  {
+    "id": "race/14",
+    "expected": "own-delete-or-explicit-refusal"
+  },
+  {
+    "id": "race/15",
+    "expected": "own-delete-or-explicit-refusal"
+  }
+]
