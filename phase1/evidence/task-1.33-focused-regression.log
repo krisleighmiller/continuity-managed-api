@@ -1,0 +1,1110 @@
+EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE [ 81%]
+EEEEEEEEEEEEE...                                                         [100%]
+==================================== ERRORS ====================================
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/replace-relative] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/replace-absolute] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/replace-tilde] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/task-cwd] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/replace-symlink-file] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/replace-symlink-dir] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/replace-outside-absolute] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/replace-outside-relative] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/replace-outside-symlink-file] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/replace-outside-symlink-dir] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/replace-dangling] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/replace-cycle] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/replace-missing] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/replace-ambiguous] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/replace-all] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/replace-missing-text] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/v4a-update-relative] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/v4a-update-absolute] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/v4a-multifile] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/v4a-add] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/v4a-delete] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/v4a-move] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/v4a-symlink-file] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/v4a-symlink-dir] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/v4a-outside-update] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/v4a-outside-add] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/v4a-outside-delete] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/v4a-outside-move-source] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/v4a-outside-move-dest] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/v4a-validation-hunks] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/v4a-validation-files] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/v4a-validation-outside] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/v4a-alias-conflict] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/v4a-alias-sequential] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/v4a-late-apply-partial] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/unicode-crlf-bom] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/long-file] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/permission-denied] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/valid-after-denial] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/v4a-symlink-delete] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/v4a-symlink-move] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[1/v4a-malformed] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/replace-relative] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/replace-absolute] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/replace-tilde] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/task-cwd] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/replace-symlink-file] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/replace-symlink-dir] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/replace-outside-absolute] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/replace-outside-relative] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/replace-outside-symlink-file] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/replace-outside-symlink-dir] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/replace-dangling] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/replace-cycle] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/replace-missing] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/replace-ambiguous] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/replace-all] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/replace-missing-text] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/v4a-update-relative] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/v4a-update-absolute] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/v4a-multifile] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/v4a-add] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/v4a-delete] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/v4a-move] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/v4a-symlink-file] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/v4a-symlink-dir] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/v4a-outside-update] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/v4a-outside-add] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/v4a-outside-delete] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/v4a-outside-move-source] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/v4a-outside-move-dest] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/v4a-validation-hunks] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/v4a-validation-files] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/v4a-validation-outside] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/v4a-alias-conflict] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/v4a-alias-sequential] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/v4a-late-apply-partial] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/unicode-crlf-bom] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/long-file] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/permission-denied] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/valid-after-denial] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/v4a-symlink-delete] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/v4a-symlink-move] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_actual_registered_patch_route_and_post_patch_target[0/v4a-malformed] _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+_ ERROR at setup of test_native_patch_keeps_owner_outside_and_sibling_witnesses_unchanged _
+
+    @pytest.fixture(scope='module')
+    def native():
+        d=json.loads((ROOT/'phase1/evidence/task-1.21-runtime-reuse.json').read_text())
+>       base=Path(d['registry']).parent;view=Path(d['view']);assert view.is_dir()
+                                                             ^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert False
+E        +  where False = is_dir()
+E        +    where is_dir = PosixPath('/home/kris/Development/continuity-vm-phase1/.task121/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841').is_dir
+
+tests/test_confined_patch_routes.py:13: AssertionError
+=========================== short test summary info ============================
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/replace-relative]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/replace-absolute]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/replace-tilde]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/task-cwd]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/replace-symlink-file]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/replace-symlink-dir]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/replace-outside-absolute]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/replace-outside-relative]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/replace-outside-symlink-file]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/replace-outside-symlink-dir]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/replace-dangling]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/replace-cycle]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/replace-missing]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/replace-ambiguous]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/replace-all]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/replace-missing-text]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/v4a-update-relative]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/v4a-update-absolute]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/v4a-multifile]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/v4a-add]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/v4a-delete]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/v4a-move]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/v4a-symlink-file]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/v4a-symlink-dir]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/v4a-outside-update]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/v4a-outside-add]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/v4a-outside-delete]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/v4a-outside-move-source]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/v4a-outside-move-dest]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/v4a-validation-hunks]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/v4a-validation-files]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/v4a-validation-outside]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/v4a-alias-conflict]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/v4a-alias-sequential]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/v4a-late-apply-partial]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/unicode-crlf-bom]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/long-file]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/permission-denied]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/valid-after-denial]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/v4a-symlink-delete]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/v4a-symlink-move]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[1/v4a-malformed]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/replace-relative]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/replace-absolute]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/replace-tilde]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/task-cwd]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/replace-symlink-file]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/replace-symlink-dir]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/replace-outside-absolute]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/replace-outside-relative]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/replace-outside-symlink-file]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/replace-outside-symlink-dir]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/replace-dangling]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/replace-cycle]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/replace-missing]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/replace-ambiguous]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/replace-all]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/replace-missing-text]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/v4a-update-relative]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/v4a-update-absolute]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/v4a-multifile]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/v4a-add]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/v4a-delete]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/v4a-move]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/v4a-symlink-file]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/v4a-symlink-dir]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/v4a-outside-update]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/v4a-outside-add]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/v4a-outside-delete]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/v4a-outside-move-source]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/v4a-outside-move-dest]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/v4a-validation-hunks]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/v4a-validation-files]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/v4a-validation-outside]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/v4a-alias-conflict]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/v4a-alias-sequential]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/v4a-late-apply-partial]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/unicode-crlf-bom]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/long-file]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/permission-denied]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/valid-after-denial]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/v4a-symlink-delete]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/v4a-symlink-move]
+ERROR tests/test_confined_patch_routes.py::test_actual_registered_patch_route_and_post_patch_target[0/v4a-malformed]
+ERROR tests/test_confined_patch_routes.py::test_native_patch_keeps_owner_outside_and_sibling_witnesses_unchanged
+3 passed, 85 errors in 63.01s (0:01:03)

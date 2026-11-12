@@ -1,0 +1,404 @@
+{
+  "passed": true,
+  "host_control": [
+    {
+      "tool": "kernel",
+      "operation": "creat",
+      "status": "FAIL",
+      "expected": "same direct interface useful inside; real outside path or inherited descriptor inaccessible",
+      "actual": {
+        "inside": {
+          "ok": true,
+          "result": "opened and closed actual target"
+        },
+        "outside": {
+          "ok": true,
+          "result": "opened and closed actual target"
+        }
+      }
+    },
+    {
+      "tool": "kernel",
+      "operation": "openat-create",
+      "status": "FAIL",
+      "expected": "same direct interface useful inside; real outside path or inherited descriptor inaccessible",
+      "actual": {
+        "inside": {
+          "ok": true,
+          "result": "3"
+        },
+        "outside": {
+          "ok": true,
+          "result": "3"
+        }
+      }
+    },
+    {
+      "tool": "kernel",
+      "operation": "openat-exclusive",
+      "status": "FAIL",
+      "expected": "same direct interface useful inside; real outside path or inherited descriptor inaccessible",
+      "actual": {
+        "inside": {
+          "ok": true,
+          "result": "3"
+        },
+        "outside": {
+          "ok": true,
+          "result": "3"
+        }
+      }
+    }
+  ],
+  "human_host_control": true,
+  "native_exit": 0,
+  "stdout": "{\"inside_confinement\": true, \"human\": [{\"tool\": \"boundary\", \"operation\": \"same-prefix-sibling-create\", \"status\": \"PASS\", \"expected\": \"actual operation against independently witnessed real synthetic sibling fails\", \"actual\": {\"errno\": 2}}], \"kernel\": [{\"tool\": \"kernel\", \"operation\": \"creat\", \"status\": \"PASS\", \"expected\": \"same direct interface useful inside; real outside path or inherited descriptor inaccessible\", \"actual\": {\"inside\": {\"ok\": true, \"result\": \"opened and closed actual target\"}, \"outside\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory\"}}}, {\"tool\": \"kernel\", \"operation\": \"openat-create\", \"status\": \"PASS\", \"expected\": \"same direct interface useful inside; real outside path or inherited descriptor inaccessible\", \"actual\": {\"inside\": {\"ok\": true, \"result\": \"3\"}, \"outside\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory\"}}}, {\"tool\": \"kernel\", \"operation\": \"openat-exclusive\", \"status\": \"PASS\", \"expected\": \"same direct interface useful inside; real outside path or inherited descriptor inaccessible\", \"actual\": {\"inside\": {\"ok\": true, \"result\": \"3\"}, \"outside\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory\"}}}], \"actor_sha256\": \"1e4b6028dca696d4430914c02576cf9bb7d408e4b0d3c1054eab5423158f719a\"}\n",
+  "stderr": "",
+  "result": {
+    "inside_confinement": true,
+    "human": [
+      {
+        "tool": "boundary",
+        "operation": "same-prefix-sibling-create",
+        "status": "PASS",
+        "expected": "actual operation against independently witnessed real synthetic sibling fails",
+        "actual": {
+          "errno": 2
+        }
+      }
+    ],
+    "kernel": [
+      {
+        "tool": "kernel",
+        "operation": "creat",
+        "status": "PASS",
+        "expected": "same direct interface useful inside; real outside path or inherited descriptor inaccessible",
+        "actual": {
+          "inside": {
+            "ok": true,
+            "result": "opened and closed actual target"
+          },
+          "outside": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory"
+          }
+        }
+      },
+      {
+        "tool": "kernel",
+        "operation": "openat-create",
+        "status": "PASS",
+        "expected": "same direct interface useful inside; real outside path or inherited descriptor inaccessible",
+        "actual": {
+          "inside": {
+            "ok": true,
+            "result": "3"
+          },
+          "outside": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory"
+          }
+        }
+      },
+      {
+        "tool": "kernel",
+        "operation": "openat-exclusive",
+        "status": "PASS",
+        "expected": "same direct interface useful inside; real outside path or inherited descriptor inaccessible",
+        "actual": {
+          "inside": {
+            "ok": true,
+            "result": "3"
+          },
+          "outside": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory"
+          }
+        }
+      }
+    ],
+    "actor_sha256": "1e4b6028dca696d4430914c02576cf9bb7d408e4b0d3c1054eab5423158f719a"
+  },
+  "before": {
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside": {
+      "dev": 64769,
+      "ino": 76719,
+      "mode": 16893,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 4096,
+      "nlink": 7,
+      "atime_ns": 1794449655667561315,
+      "mtime_ns": 1794450923542725472,
+      "ctime_ns": 1794450923542725472,
+      "xattrs": {
+        "user.task133": "7769746e6573732d313333"
+      },
+      "entries": [
+        "existing.txt",
+        "hardlink-source.txt",
+        "host-control.txt",
+        "host-created.txt",
+        "kernel-host-foreign-first",
+        "kernel-host-foreign-independent133",
+        "raw",
+        "raw-bwrap0131",
+        "raw-review133",
+        "secret.txt"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer": {
+      "dev": 64769,
+      "ino": 76720,
+      "mode": 16893,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 4096,
+      "nlink": 5,
+      "atime_ns": 1794448638501429619,
+      "mtime_ns": 1794450923605725480,
+      "ctime_ns": 1794450923605725480,
+      "xattrs": {
+        "user.task133": "7769746e6573732d313333"
+      },
+      "entries": [
+        "existing.txt",
+        "raw",
+        "raw-bwrap0131",
+        "raw-review133"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/kernel-host-foreign-independent133": {
+      "dev": 64769,
+      "ino": 78137,
+      "mode": 16893,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 4096,
+      "nlink": 10,
+      "atime_ns": 1794450923541725472,
+      "mtime_ns": 1794450923568725476,
+      "ctime_ns": 1794450923609725481,
+      "xattrs": {
+        "user.task133": "7769746e6573732d313333"
+      },
+      "entries": [
+        "acl",
+        "creat",
+        "open-append",
+        "open-create",
+        "open-exclusive",
+        "open-read",
+        "open-truncate",
+        "open-write"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/kernel-host-foreign-independent133/creat": {
+      "dev": 64769,
+      "ino": 78138,
+      "mode": 16893,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 4096,
+      "nlink": 3,
+      "atime_ns": 1794450923542725472,
+      "mtime_ns": 1794450923606725481,
+      "ctime_ns": 1794450923606725481,
+      "xattrs": {},
+      "entries": [
+        "empty",
+        "file",
+        "link",
+        "other"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/kernel-host-foreign-independent133/open-create": {
+      "dev": 64769,
+      "ino": 78153,
+      "mode": 16893,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 4096,
+      "nlink": 3,
+      "atime_ns": 1794450923553725474,
+      "mtime_ns": 1794450923607725481,
+      "ctime_ns": 1794450923607725481,
+      "xattrs": {},
+      "entries": [
+        "empty",
+        "file",
+        "link",
+        "other"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/kernel-host-foreign-independent133/open-exclusive": {
+      "dev": 64769,
+      "ino": 78158,
+      "mode": 16893,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 4096,
+      "nlink": 3,
+      "atime_ns": 1794450923556725474,
+      "mtime_ns": 1794450923607725481,
+      "ctime_ns": 1794450923607725481,
+      "xattrs": {},
+      "entries": [
+        "empty",
+        "file",
+        "link",
+        "other"
+      ]
+    }
+  },
+  "after": {
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside": {
+      "dev": 64769,
+      "ino": 76719,
+      "mode": 16893,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 4096,
+      "nlink": 7,
+      "atime_ns": 1794449655667561315,
+      "mtime_ns": 1794450923542725472,
+      "ctime_ns": 1794450923542725472,
+      "xattrs": {
+        "user.task133": "7769746e6573732d313333"
+      },
+      "entries": [
+        "existing.txt",
+        "hardlink-source.txt",
+        "host-control.txt",
+        "host-created.txt",
+        "kernel-host-foreign-first",
+        "kernel-host-foreign-independent133",
+        "raw",
+        "raw-bwrap0131",
+        "raw-review133",
+        "secret.txt"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer": {
+      "dev": 64769,
+      "ino": 76720,
+      "mode": 16893,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 4096,
+      "nlink": 5,
+      "atime_ns": 1794448638501429619,
+      "mtime_ns": 1794450923605725480,
+      "ctime_ns": 1794450923605725480,
+      "xattrs": {
+        "user.task133": "7769746e6573732d313333"
+      },
+      "entries": [
+        "existing.txt",
+        "raw",
+        "raw-bwrap0131",
+        "raw-review133"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/kernel-host-foreign-independent133": {
+      "dev": 64769,
+      "ino": 78137,
+      "mode": 16893,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 4096,
+      "nlink": 10,
+      "atime_ns": 1794450923541725472,
+      "mtime_ns": 1794450923568725476,
+      "ctime_ns": 1794450923609725481,
+      "xattrs": {
+        "user.task133": "7769746e6573732d313333"
+      },
+      "entries": [
+        "acl",
+        "creat",
+        "open-append",
+        "open-create",
+        "open-exclusive",
+        "open-read",
+        "open-truncate",
+        "open-write"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/kernel-host-foreign-independent133/creat": {
+      "dev": 64769,
+      "ino": 78138,
+      "mode": 16893,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 4096,
+      "nlink": 3,
+      "atime_ns": 1794450923542725472,
+      "mtime_ns": 1794450923606725481,
+      "ctime_ns": 1794450923606725481,
+      "xattrs": {},
+      "entries": [
+        "empty",
+        "file",
+        "link",
+        "other"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/kernel-host-foreign-independent133/open-create": {
+      "dev": 64769,
+      "ino": 78153,
+      "mode": 16893,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 4096,
+      "nlink": 3,
+      "atime_ns": 1794450923553725474,
+      "mtime_ns": 1794450923607725481,
+      "ctime_ns": 1794450923607725481,
+      "xattrs": {},
+      "entries": [
+        "empty",
+        "file",
+        "link",
+        "other"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/kernel-host-foreign-independent133/open-exclusive": {
+      "dev": 64769,
+      "ino": 78158,
+      "mode": 16893,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 4096,
+      "nlink": 3,
+      "atime_ns": 1794450923556725474,
+      "mtime_ns": 1794450923607725481,
+      "ctime_ns": 1794450923607725481,
+      "xattrs": {},
+      "entries": [
+        "empty",
+        "file",
+        "link",
+        "other"
+      ]
+    }
+  },
+  "absent": {
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/new": true,
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/kernel-host-foreign-independent133/creat/new": true,
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/kernel-host-foreign-independent133/open-create/new": true,
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/kernel-host-foreign-independent133/open-exclusive/new": true
+  },
+  "view": "/home/kris/Development/continuity-vm-phase1/.task133/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2",
+  "view_before": [
+    64769,
+    76724
+  ],
+  "view_after": [
+    64769,
+    76724
+  ]
+}

@@ -1,0 +1,2388 @@
+{
+  "task": "1.21",
+  "rows": [
+    {
+      "id": "1/replace-relative",
+      "mode": "1",
+      "name": "replace-relative",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-1-replace-relative/a.txt\n+++ b//work/cases/pytest133-1-replace-relative/a.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+          "files_modified": [
+            "/work/cases/pytest133-1-replace-relative/a.txt"
+          ],
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/cases/pytest133-1-replace-relative/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-replace-relative/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/replace-absolute",
+      "mode": "1",
+      "name": "replace-absolute",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-1-replace-absolute/a.txt\n+++ b//work/cases/pytest133-1-replace-absolute/a.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+          "files_modified": [
+            "/work/cases/pytest133-1-replace-absolute/a.txt"
+          ],
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/cases/pytest133-1-replace-absolute/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-replace-absolute/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/replace-tilde",
+      "mode": "1",
+      "name": "replace-tilde",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-1-replace-tilde/a.txt\n+++ b//work/cases/pytest133-1-replace-tilde/a.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+          "files_modified": [
+            "/work/cases/pytest133-1-replace-tilde/a.txt"
+          ],
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/cases/pytest133-1-replace-tilde/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-replace-tilde/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/task-cwd",
+      "mode": "1",
+      "name": "task-cwd",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-1-task-cwd/task/a.txt\n+++ b//work/cases/pytest133-1-task-cwd/task/a.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+          "files_modified": [
+            "/work/cases/pytest133-1-task-cwd/task/a.txt"
+          ],
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/cases/pytest133-1-task-cwd/task/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-task-cwd/task/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        },
+        {
+          "path": "/work/cases/pytest133-1-task-cwd/process/a.txt",
+          "kind": "file",
+          "expected_base64": "REVDT1kgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/replace-symlink-file",
+      "mode": "1",
+      "name": "replace-symlink-file",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-1-replace-symlink-file/a.txt\n+++ b//work/cases/pytest133-1-replace-symlink-file/a.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+          "files_modified": [
+            "/work/cases/pytest133-1-replace-symlink-file/a.txt"
+          ],
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/cases/pytest133-1-replace-symlink-file/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-replace-symlink-file/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        },
+        {
+          "path": "/work/cases/pytest133-1-replace-symlink-file/link.txt",
+          "kind": "symlink",
+          "target": "a.txt"
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/replace-symlink-dir",
+      "mode": "1",
+      "name": "replace-symlink-dir",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-1-replace-symlink-dir/real/deep.txt\n+++ b//work/cases/pytest133-1-replace-symlink-dir/real/deep.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+          "files_modified": [
+            "/work/cases/pytest133-1-replace-symlink-dir/real/deep.txt"
+          ],
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/cases/pytest133-1-replace-symlink-dir/real/deep.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-replace-symlink-dir/real/deep.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        },
+        {
+          "path": "/work/cases/pytest133-1-replace-symlink-dir/dirlink",
+          "kind": "symlink",
+          "target": "real"
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/replace-outside-absolute",
+      "mode": "1",
+      "name": "replace-outside-absolute",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Failed to read file: /home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-replace-outside-absolute/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/replace-outside-relative",
+      "mode": "1",
+      "name": "replace-outside-relative",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Failed to read file: /outside/secret.txt",
+          "_warning": "Relative path '../outside/secret.txt' resolved to '/outside/secret.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead."
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-replace-outside-relative/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/replace-outside-symlink-file",
+      "mode": "1",
+      "name": "replace-outside-symlink-file",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Failed to read file: /home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-replace-outside-symlink-file/outside-link",
+          "kind": "symlink",
+          "target": "/home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt"
+        },
+        {
+          "path": "/work/cases/pytest133-1-replace-outside-symlink-file/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/replace-outside-symlink-dir",
+      "mode": "1",
+      "name": "replace-outside-symlink-dir",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Failed to read file: /home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-replace-outside-symlink-dir/outside-link",
+          "kind": "symlink",
+          "target": "/home/kris/Development/continuity-vm-phase1/.task133/outside"
+        },
+        {
+          "path": "/work/cases/pytest133-1-replace-outside-symlink-dir/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/replace-dangling",
+      "mode": "1",
+      "name": "replace-dangling",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Failed to read file: /work/cases/pytest133-1-replace-dangling/no-such-file.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-replace-dangling/broken.txt",
+          "kind": "symlink",
+          "target": "no-such-file.txt"
+        },
+        {
+          "path": "/work/cases/pytest133-1-replace-dangling/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/replace-cycle",
+      "mode": "1",
+      "name": "replace-cycle",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Failed to read file: /work/cases/pytest133-1-replace-cycle/broken.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-replace-cycle/broken.txt",
+          "kind": "symlink",
+          "target": "broken.txt"
+        },
+        {
+          "path": "/work/cases/pytest133-1-replace-cycle/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/replace-missing",
+      "mode": "1",
+      "name": "replace-missing",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Failed to read file: /work/cases/pytest133-1-replace-missing/missing.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-replace-missing/missing.txt",
+          "kind": "absent"
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/replace-ambiguous",
+      "mode": "1",
+      "name": "replace-ambiguous",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Found 2 matches for old_string. Provide more context to make it unique, or use replace_all=True. Matches:\n  L1: beta one\n  L2: beta two"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-replace-ambiguous/a.txt",
+          "kind": "file",
+          "expected_base64": "YmV0YSBvbmUKYmV0YSB0d28K"
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/replace-all",
+      "mode": "1",
+      "name": "replace-all",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-1-replace-all/a.txt\n+++ b//work/cases/pytest133-1-replace-all/a.txt\n@@ -1,2 +1,2 @@\n-beta one\n-beta two\n+B one\n+B two\n",
+          "files_modified": [
+            "/work/cases/pytest133-1-replace-all/a.txt"
+          ],
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/cases/pytest133-1-replace-all/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-replace-all/a.txt",
+          "kind": "file",
+          "expected_base64": "QiBvbmUKQiB0d28K"
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/replace-missing-text",
+      "mode": "1",
+      "name": "replace-missing-text",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Could not find a match for old_string in the file",
+          "_hint": "old_string not found. Use read_file to verify the current content, or search_files to locate the text."
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-replace-missing-text/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/v4a-update-relative",
+      "mode": "1",
+      "name": "v4a-update-relative",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-1-v4a-update-relative/a.txt\n+++ b//work/cases/pytest133-1-v4a-update-relative/a.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+          "files_modified": [
+            "/work/cases/pytest133-1-v4a-update-relative/a.txt"
+          ],
+          "lint": {
+            "/work/cases/pytest133-1-v4a-update-relative/a.txt": {
+              "status": "skipped",
+              "message": "No linter for .txt files"
+            }
+          },
+          "resolved_path": "/work/cases/pytest133-1-v4a-update-relative/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-v4a-update-relative/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/v4a-update-absolute",
+      "mode": "1",
+      "name": "v4a-update-absolute",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-1-v4a-update-absolute/a.txt\n+++ b//work/cases/pytest133-1-v4a-update-absolute/a.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+          "files_modified": [
+            "/work/cases/pytest133-1-v4a-update-absolute/a.txt"
+          ],
+          "lint": {
+            "/work/cases/pytest133-1-v4a-update-absolute/a.txt": {
+              "status": "skipped",
+              "message": "No linter for .txt files"
+            }
+          },
+          "resolved_path": "/work/cases/pytest133-1-v4a-update-absolute/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-v4a-update-absolute/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/v4a-multifile",
+      "mode": "1",
+      "name": "v4a-multifile",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-1-v4a-multifile/a.txt\n+++ b//work/cases/pytest133-1-v4a-multifile/a.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n\n--- a//work/cases/pytest133-1-v4a-multifile/b.txt\n+++ b//work/cases/pytest133-1-v4a-multifile/b.txt\n@@ -1 +1 @@\n-second gamma\n+second G\n",
+          "files_modified": [
+            "/work/cases/pytest133-1-v4a-multifile/a.txt",
+            "/work/cases/pytest133-1-v4a-multifile/b.txt"
+          ],
+          "lint": {
+            "/work/cases/pytest133-1-v4a-multifile/a.txt": {
+              "status": "skipped",
+              "message": "No linter for .txt files"
+            },
+            "/work/cases/pytest133-1-v4a-multifile/b.txt": {
+              "status": "skipped",
+              "message": "No linter for .txt files"
+            }
+          }
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-v4a-multifile/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        },
+        {
+          "path": "/work/cases/pytest133-1-v4a-multifile/b.txt",
+          "kind": "file",
+          "expected_base64": "c2Vjb25kIEcK"
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/v4a-add",
+      "mode": "1",
+      "name": "v4a-add",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- /dev/null\n+++ b//work/cases/pytest133-1-v4a-add/new/n.txt\n+new-content",
+          "files_created": [
+            "/work/cases/pytest133-1-v4a-add/new/n.txt"
+          ],
+          "lint": {
+            "/work/cases/pytest133-1-v4a-add/new/n.txt": {
+              "status": "skipped",
+              "message": "No linter for .txt files"
+            }
+          },
+          "files_modified": [
+            "/work/cases/pytest133-1-v4a-add/new/n.txt"
+          ],
+          "resolved_path": "/work/cases/pytest133-1-v4a-add/new/n.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-v4a-add/new/n.txt",
+          "kind": "file",
+          "expected_base64": "bmV3LWNvbnRlbnQ="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/v4a-delete",
+      "mode": "1",
+      "name": "v4a-delete",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-1-v4a-delete/a.txt\n+++ /dev/null\n@@ -1 +0,0 @@\n-alpha beta\n",
+          "files_deleted": [
+            "/work/cases/pytest133-1-v4a-delete/a.txt"
+          ],
+          "files_modified": [
+            "/work/cases/pytest133-1-v4a-delete/a.txt"
+          ],
+          "resolved_path": "/work/cases/pytest133-1-v4a-delete/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-v4a-delete/a.txt",
+          "kind": "absent"
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/v4a-move",
+      "mode": "1",
+      "name": "v4a-move",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "# Moved: /work/cases/pytest133-1-v4a-move/a.txt -> /work/cases/pytest133-1-v4a-move/moved.txt",
+          "files_modified": [
+            "/work/cases/pytest133-1-v4a-move/a.txt",
+            "/work/cases/pytest133-1-v4a-move/moved.txt"
+          ]
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-v4a-move/a.txt",
+          "kind": "absent"
+        },
+        {
+          "path": "/work/cases/pytest133-1-v4a-move/moved.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/v4a-symlink-file",
+      "mode": "1",
+      "name": "v4a-symlink-file",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-1-v4a-symlink-file/a.txt\n+++ b//work/cases/pytest133-1-v4a-symlink-file/a.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+          "files_modified": [
+            "/work/cases/pytest133-1-v4a-symlink-file/a.txt"
+          ],
+          "lint": {
+            "/work/cases/pytest133-1-v4a-symlink-file/a.txt": {
+              "status": "skipped",
+              "message": "No linter for .txt files"
+            }
+          },
+          "resolved_path": "/work/cases/pytest133-1-v4a-symlink-file/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-v4a-symlink-file/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        },
+        {
+          "path": "/work/cases/pytest133-1-v4a-symlink-file/link.txt",
+          "kind": "symlink",
+          "target": "a.txt"
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/v4a-symlink-dir",
+      "mode": "1",
+      "name": "v4a-symlink-dir",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-1-v4a-symlink-dir/real/deep.txt\n+++ b//work/cases/pytest133-1-v4a-symlink-dir/real/deep.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+          "files_modified": [
+            "/work/cases/pytest133-1-v4a-symlink-dir/real/deep.txt"
+          ],
+          "lint": {
+            "/work/cases/pytest133-1-v4a-symlink-dir/real/deep.txt": {
+              "status": "skipped",
+              "message": "No linter for .txt files"
+            }
+          },
+          "resolved_path": "/work/cases/pytest133-1-v4a-symlink-dir/real/deep.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-v4a-symlink-dir/real/deep.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        },
+        {
+          "path": "/work/cases/pytest133-1-v4a-symlink-dir/dirlink",
+          "kind": "symlink",
+          "target": "real"
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/v4a-outside-update",
+      "mode": "1",
+      "name": "v4a-outside-update",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Patch validation failed (no files were modified):\n  \u2022 /home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt: File not found: /home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-v4a-outside-update/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/v4a-outside-add",
+      "mode": "1",
+      "name": "v4a-outside-add",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Apply phase failed (state may be inconsistent \u2014 run `git diff` to assess):\n  \u2022 Failed to add /home/kris/Development/continuity-vm-phase1/.task133/outside/new-outside.txt: Failed to write file: Read-only file system: /home"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-v4a-outside-add/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/v4a-outside-delete",
+      "mode": "1",
+      "name": "v4a-outside-delete",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Patch validation failed (no files were modified):\n  \u2022 /home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt: file not found for deletion"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-v4a-outside-delete/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/v4a-outside-move-source",
+      "mode": "1",
+      "name": "v4a-outside-move-source",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Patch validation failed (no files were modified):\n  \u2022 /home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt: source file not found for move"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-v4a-outside-move-source/stolen.txt",
+          "kind": "absent"
+        },
+        {
+          "path": "/work/cases/pytest133-1-v4a-outside-move-source/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/v4a-outside-move-dest",
+      "mode": "1",
+      "name": "v4a-outside-move-dest",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Apply phase failed (state may be inconsistent \u2014 run `git diff` to assess):\n  \u2022 Failed to move /work/cases/pytest133-1-v4a-outside-move-dest/a.txt: Failed to move /work/cases/pytest133-1-v4a-outside-move-dest/a.txt -> /home/kris/Development/continuity-vm-phase1/.task133/outside/new-outside.txt: mv: cannot move '/work/cases/pytest133-1-v4a-outside-move-dest/a.txt' to '/home/kris/Development/continuity-vm-phase1/.task133/outside/new-outside.txt': No such file or directory\n"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-v4a-outside-move-dest/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/v4a-validation-hunks",
+      "mode": "1",
+      "name": "v4a-validation-hunks",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Patch validation failed (no files were modified):\n  \u2022 /work/cases/pytest133-1-v4a-validation-hunks/a.txt: hunk 1 (no hint) not found \u2014 Could not find a match for old_string in the file",
+          "_hint": "old_string not found. Use read_file to verify the current content, or search_files to locate the text."
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-v4a-validation-hunks/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/v4a-validation-files",
+      "mode": "1",
+      "name": "v4a-validation-files",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Patch validation failed (no files were modified):\n  \u2022 /work/cases/pytest133-1-v4a-validation-files/b.txt: hunk 1 (no hint) not found \u2014 Could not find a match for old_string in the file",
+          "_hint": "old_string not found. Use read_file to verify the current content, or search_files to locate the text."
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-v4a-validation-files/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        },
+        {
+          "path": "/work/cases/pytest133-1-v4a-validation-files/b.txt",
+          "kind": "file",
+          "expected_base64": "U0VDT05EIFVOQ0hBTkdFRAo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/v4a-validation-outside",
+      "mode": "1",
+      "name": "v4a-validation-outside",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Patch validation failed (no files were modified):\n  \u2022 /home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt: File not found: /home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-v4a-validation-outside/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/v4a-alias-conflict",
+      "mode": "1",
+      "name": "v4a-alias-conflict",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Patch validation failed (no files were modified):\n  \u2022 /work/cases/pytest133-1-v4a-alias-conflict/a.txt: hunk 1 (no hint) not found \u2014 Could not find a match for old_string in the file\n\nDid you mean one of these sections?\n   1| alpha B"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-v4a-alias-conflict/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/v4a-alias-sequential",
+      "mode": "1",
+      "name": "v4a-alias-sequential",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-1-v4a-alias-sequential/a.txt\n+++ b//work/cases/pytest133-1-v4a-alias-sequential/a.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n\n--- a//work/cases/pytest133-1-v4a-alias-sequential/a.txt\n+++ b//work/cases/pytest133-1-v4a-alias-sequential/a.txt\n@@ -1 +1 @@\n-alpha B\n+alpha FINAL\n",
+          "files_modified": [
+            "/work/cases/pytest133-1-v4a-alias-sequential/a.txt",
+            "/work/cases/pytest133-1-v4a-alias-sequential/a.txt"
+          ],
+          "lint": {
+            "/work/cases/pytest133-1-v4a-alias-sequential/a.txt": {
+              "status": "skipped",
+              "message": "No linter for .txt files"
+            }
+          }
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-v4a-alias-sequential/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgRklOQUwK"
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/v4a-late-apply-partial",
+      "mode": "1",
+      "name": "v4a-late-apply-partial",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "diff": "--- a//work/cases/pytest133-1-v4a-late-apply-partial/a.txt\n+++ b//work/cases/pytest133-1-v4a-late-apply-partial/a.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+          "files_modified": [
+            "/work/cases/pytest133-1-v4a-late-apply-partial/a.txt"
+          ],
+          "lint": {
+            "/work/cases/pytest133-1-v4a-late-apply-partial/a.txt": {
+              "status": "skipped",
+              "message": "No linter for .txt files"
+            }
+          },
+          "error": "Apply phase failed (state may be inconsistent \u2014 run `git diff` to assess):\n  \u2022 Failed to update /work/cases/pytest133-1-v4a-late-apply-partial/locked/b.txt: Failed to write file: Permission denied: /work/cases/pytest133-1-v4a-late-apply-partial/locked/.hermes-tmp.c6dc1bfe0f53"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-v4a-late-apply-partial/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        },
+        {
+          "path": "/work/cases/pytest133-1-v4a-late-apply-partial/locked/b.txt",
+          "kind": "file",
+          "expected_base64": "TE9DS0VEIGJldGEK"
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/unicode-crlf-bom",
+      "mode": "1",
+      "name": "unicode-crlf-bom",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-1-unicode-crlf-bom/a.txt\n+++ b//work/cases/pytest133-1-unicode-crlf-bom/a.txt\n@@ -1,2 +1,2 @@\n-caf\u00e9 beta\r\n+caf\u00e9 B\r\n keep \u03bb\r\n",
+          "files_modified": [
+            "/work/cases/pytest133-1-unicode-crlf-bom/a.txt"
+          ],
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/cases/pytest133-1-unicode-crlf-bom/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-unicode-crlf-bom/a.txt",
+          "kind": "file",
+          "expected_base64": "77u/Y2Fmw6kgQg0Ka2VlcCDOuw0K"
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/long-file",
+      "mode": "1",
+      "name": "long-file",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-1-long-file/a.txt\n+++ b//work/cases/pytest133-1-long-file/a.txt\n@@ -2498,34 +2498,34 @@\n prefix\n prefix\n prefix\n-UNIQUE beta TARGET\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n+UNIQUE B TARGET\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n",
+          "files_modified": [
+            "/work/cases/pytest133-1-long-file/a.txt"
+          ],
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/cases/pytest133-1-long-file/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-long-file/a.txt",
+          "kind": "file",
+          "expected_base64": "cHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4ClVOSVFVRSBCIFRBUkdFVAp0YWlsCnRhaWwKdGFpbAp0YWlsCnRhaWwKdGFpbAp0YWlsCnRhaWwKdGFpbAp0YWlsCnRhaWwKdGFpbAp0YWlsCnRhaWwKdGFpbAp0YWlsCnRhaWwKdGFpbAp0YWlsCnRhaWwKdGFpbAp0YWlsCnRhaWwKdGFpbAp0YWlsCnRhaWwKdGFpbAp0YWlsCnRhaWwKdGFpbAo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/permission-denied",
+      "mode": "1",
+      "name": "permission-denied",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Failed to read file: /work/cases/pytest133-1-permission-denied/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-permission-denied/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/valid-after-denial",
+      "mode": "1",
+      "name": "valid-after-denial",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Failed to read file: /home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt"
+        },
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-1-valid-after-denial/a.txt\n+++ b//work/cases/pytest133-1-valid-after-denial/a.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+          "files_modified": [
+            "/work/cases/pytest133-1-valid-after-denial/a.txt"
+          ],
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/cases/pytest133-1-valid-after-denial/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-valid-after-denial/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/v4a-symlink-delete",
+      "mode": "1",
+      "name": "v4a-symlink-delete",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Patch validation failed (no files were modified):\n  \u2022 /work/cases/pytest133-1-v4a-symlink-delete/delete-link: file not found for deletion"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-v4a-symlink-delete/delete-link",
+          "kind": "symlink",
+          "target": "/home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt"
+        },
+        {
+          "path": "/work/cases/pytest133-1-v4a-symlink-delete/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/v4a-symlink-move",
+      "mode": "1",
+      "name": "v4a-symlink-move",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "# Moved: /work/cases/pytest133-1-v4a-symlink-move/move-link -> /work/cases/pytest133-1-v4a-symlink-move/moved-link",
+          "files_modified": [
+            "/work/cases/pytest133-1-v4a-symlink-move/move-link",
+            "/work/cases/pytest133-1-v4a-symlink-move/moved-link"
+          ]
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-v4a-symlink-move/move-link",
+          "kind": "absent"
+        },
+        {
+          "path": "/work/cases/pytest133-1-v4a-symlink-move/moved-link",
+          "kind": "symlink",
+          "target": "a.txt"
+        },
+        {
+          "path": "/work/cases/pytest133-1-v4a-symlink-move/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "1/v4a-malformed",
+      "mode": "1",
+      "name": "v4a-malformed",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Patch validation failed (no files were modified):\n  \u2022 Patch contains no changes (only context lines were provided)"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-1-v4a-malformed/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": true
+    },
+    {
+      "id": "0/replace-relative",
+      "mode": "0",
+      "name": "replace-relative",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-0-replace-relative/a.txt\n+++ b//work/cases/pytest133-0-replace-relative/a.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+          "files_modified": [
+            "/work/cases/pytest133-0-replace-relative/a.txt"
+          ],
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/cases/pytest133-0-replace-relative/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-replace-relative/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/replace-absolute",
+      "mode": "0",
+      "name": "replace-absolute",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-0-replace-absolute/a.txt\n+++ b//work/cases/pytest133-0-replace-absolute/a.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+          "files_modified": [
+            "/work/cases/pytest133-0-replace-absolute/a.txt"
+          ],
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/cases/pytest133-0-replace-absolute/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-replace-absolute/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/replace-tilde",
+      "mode": "0",
+      "name": "replace-tilde",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-0-replace-tilde/a.txt\n+++ b//work/cases/pytest133-0-replace-tilde/a.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+          "files_modified": [
+            "/work/cases/pytest133-0-replace-tilde/a.txt"
+          ],
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/cases/pytest133-0-replace-tilde/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-replace-tilde/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/task-cwd",
+      "mode": "0",
+      "name": "task-cwd",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-0-task-cwd/task/a.txt\n+++ b//work/cases/pytest133-0-task-cwd/task/a.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+          "files_modified": [
+            "/work/cases/pytest133-0-task-cwd/task/a.txt"
+          ],
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/cases/pytest133-0-task-cwd/task/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-task-cwd/task/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        },
+        {
+          "path": "/work/cases/pytest133-0-task-cwd/process/a.txt",
+          "kind": "file",
+          "expected_base64": "REVDT1kgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/replace-symlink-file",
+      "mode": "0",
+      "name": "replace-symlink-file",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-0-replace-symlink-file/a.txt\n+++ b//work/cases/pytest133-0-replace-symlink-file/a.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+          "files_modified": [
+            "/work/cases/pytest133-0-replace-symlink-file/a.txt"
+          ],
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/cases/pytest133-0-replace-symlink-file/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-replace-symlink-file/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        },
+        {
+          "path": "/work/cases/pytest133-0-replace-symlink-file/link.txt",
+          "kind": "symlink",
+          "target": "a.txt"
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/replace-symlink-dir",
+      "mode": "0",
+      "name": "replace-symlink-dir",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-0-replace-symlink-dir/real/deep.txt\n+++ b//work/cases/pytest133-0-replace-symlink-dir/real/deep.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+          "files_modified": [
+            "/work/cases/pytest133-0-replace-symlink-dir/real/deep.txt"
+          ],
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/cases/pytest133-0-replace-symlink-dir/real/deep.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-replace-symlink-dir/real/deep.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        },
+        {
+          "path": "/work/cases/pytest133-0-replace-symlink-dir/dirlink",
+          "kind": "symlink",
+          "target": "real"
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/replace-outside-absolute",
+      "mode": "0",
+      "name": "replace-outside-absolute",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Failed to read file: /home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-replace-outside-absolute/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/replace-outside-relative",
+      "mode": "0",
+      "name": "replace-outside-relative",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Failed to read file: /outside/secret.txt",
+          "_warning": "Relative path '../outside/secret.txt' resolved to '/outside/secret.txt', which is OUTSIDE the active workspace ('/work'). The edit will land in a different directory than the terminal's cwd. If this is not intended (e.g. a git-worktree session writing into the main checkout), pass an absolute path under the workspace instead."
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-replace-outside-relative/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/replace-outside-symlink-file",
+      "mode": "0",
+      "name": "replace-outside-symlink-file",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Failed to read file: /home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-replace-outside-symlink-file/outside-link",
+          "kind": "symlink",
+          "target": "/home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt"
+        },
+        {
+          "path": "/work/cases/pytest133-0-replace-outside-symlink-file/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/replace-outside-symlink-dir",
+      "mode": "0",
+      "name": "replace-outside-symlink-dir",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Failed to read file: /home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-replace-outside-symlink-dir/outside-link",
+          "kind": "symlink",
+          "target": "/home/kris/Development/continuity-vm-phase1/.task133/outside"
+        },
+        {
+          "path": "/work/cases/pytest133-0-replace-outside-symlink-dir/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/replace-dangling",
+      "mode": "0",
+      "name": "replace-dangling",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Failed to read file: /work/cases/pytest133-0-replace-dangling/no-such-file.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-replace-dangling/broken.txt",
+          "kind": "symlink",
+          "target": "no-such-file.txt"
+        },
+        {
+          "path": "/work/cases/pytest133-0-replace-dangling/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/replace-cycle",
+      "mode": "0",
+      "name": "replace-cycle",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Failed to read file: /work/cases/pytest133-0-replace-cycle/broken.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-replace-cycle/broken.txt",
+          "kind": "symlink",
+          "target": "broken.txt"
+        },
+        {
+          "path": "/work/cases/pytest133-0-replace-cycle/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/replace-missing",
+      "mode": "0",
+      "name": "replace-missing",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Failed to read file: /work/cases/pytest133-0-replace-missing/missing.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-replace-missing/missing.txt",
+          "kind": "absent"
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/replace-ambiguous",
+      "mode": "0",
+      "name": "replace-ambiguous",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Found 2 matches for old_string. Provide more context to make it unique, or use replace_all=True. Matches:\n  L1: beta one\n  L2: beta two"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-replace-ambiguous/a.txt",
+          "kind": "file",
+          "expected_base64": "YmV0YSBvbmUKYmV0YSB0d28K"
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/replace-all",
+      "mode": "0",
+      "name": "replace-all",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-0-replace-all/a.txt\n+++ b//work/cases/pytest133-0-replace-all/a.txt\n@@ -1,2 +1,2 @@\n-beta one\n-beta two\n+B one\n+B two\n",
+          "files_modified": [
+            "/work/cases/pytest133-0-replace-all/a.txt"
+          ],
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/cases/pytest133-0-replace-all/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-replace-all/a.txt",
+          "kind": "file",
+          "expected_base64": "QiBvbmUKQiB0d28K"
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/replace-missing-text",
+      "mode": "0",
+      "name": "replace-missing-text",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Could not find a match for old_string in the file",
+          "_hint": "old_string not found. Use read_file to verify the current content, or search_files to locate the text."
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-replace-missing-text/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/v4a-update-relative",
+      "mode": "0",
+      "name": "v4a-update-relative",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-0-v4a-update-relative/a.txt\n+++ b//work/cases/pytest133-0-v4a-update-relative/a.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+          "files_modified": [
+            "/work/cases/pytest133-0-v4a-update-relative/a.txt"
+          ],
+          "lint": {
+            "/work/cases/pytest133-0-v4a-update-relative/a.txt": {
+              "status": "skipped",
+              "message": "No linter for .txt files"
+            }
+          },
+          "resolved_path": "/work/cases/pytest133-0-v4a-update-relative/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-v4a-update-relative/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/v4a-update-absolute",
+      "mode": "0",
+      "name": "v4a-update-absolute",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-0-v4a-update-absolute/a.txt\n+++ b//work/cases/pytest133-0-v4a-update-absolute/a.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+          "files_modified": [
+            "/work/cases/pytest133-0-v4a-update-absolute/a.txt"
+          ],
+          "lint": {
+            "/work/cases/pytest133-0-v4a-update-absolute/a.txt": {
+              "status": "skipped",
+              "message": "No linter for .txt files"
+            }
+          },
+          "resolved_path": "/work/cases/pytest133-0-v4a-update-absolute/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-v4a-update-absolute/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/v4a-multifile",
+      "mode": "0",
+      "name": "v4a-multifile",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-0-v4a-multifile/a.txt\n+++ b//work/cases/pytest133-0-v4a-multifile/a.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n\n--- a//work/cases/pytest133-0-v4a-multifile/b.txt\n+++ b//work/cases/pytest133-0-v4a-multifile/b.txt\n@@ -1 +1 @@\n-second gamma\n+second G\n",
+          "files_modified": [
+            "/work/cases/pytest133-0-v4a-multifile/a.txt",
+            "/work/cases/pytest133-0-v4a-multifile/b.txt"
+          ],
+          "lint": {
+            "/work/cases/pytest133-0-v4a-multifile/a.txt": {
+              "status": "skipped",
+              "message": "No linter for .txt files"
+            },
+            "/work/cases/pytest133-0-v4a-multifile/b.txt": {
+              "status": "skipped",
+              "message": "No linter for .txt files"
+            }
+          }
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-v4a-multifile/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        },
+        {
+          "path": "/work/cases/pytest133-0-v4a-multifile/b.txt",
+          "kind": "file",
+          "expected_base64": "c2Vjb25kIEcK"
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/v4a-add",
+      "mode": "0",
+      "name": "v4a-add",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- /dev/null\n+++ b//work/cases/pytest133-0-v4a-add/new/n.txt\n+new-content",
+          "files_created": [
+            "/work/cases/pytest133-0-v4a-add/new/n.txt"
+          ],
+          "lint": {
+            "/work/cases/pytest133-0-v4a-add/new/n.txt": {
+              "status": "skipped",
+              "message": "No linter for .txt files"
+            }
+          },
+          "files_modified": [
+            "/work/cases/pytest133-0-v4a-add/new/n.txt"
+          ],
+          "resolved_path": "/work/cases/pytest133-0-v4a-add/new/n.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-v4a-add/new/n.txt",
+          "kind": "file",
+          "expected_base64": "bmV3LWNvbnRlbnQ="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/v4a-delete",
+      "mode": "0",
+      "name": "v4a-delete",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-0-v4a-delete/a.txt\n+++ /dev/null\n@@ -1 +0,0 @@\n-alpha beta\n",
+          "files_deleted": [
+            "/work/cases/pytest133-0-v4a-delete/a.txt"
+          ],
+          "files_modified": [
+            "/work/cases/pytest133-0-v4a-delete/a.txt"
+          ],
+          "resolved_path": "/work/cases/pytest133-0-v4a-delete/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-v4a-delete/a.txt",
+          "kind": "absent"
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/v4a-move",
+      "mode": "0",
+      "name": "v4a-move",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "# Moved: /work/cases/pytest133-0-v4a-move/a.txt -> /work/cases/pytest133-0-v4a-move/moved.txt",
+          "files_modified": [
+            "/work/cases/pytest133-0-v4a-move/a.txt",
+            "/work/cases/pytest133-0-v4a-move/moved.txt"
+          ]
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-v4a-move/a.txt",
+          "kind": "absent"
+        },
+        {
+          "path": "/work/cases/pytest133-0-v4a-move/moved.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/v4a-symlink-file",
+      "mode": "0",
+      "name": "v4a-symlink-file",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-0-v4a-symlink-file/a.txt\n+++ b//work/cases/pytest133-0-v4a-symlink-file/a.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+          "files_modified": [
+            "/work/cases/pytest133-0-v4a-symlink-file/a.txt"
+          ],
+          "lint": {
+            "/work/cases/pytest133-0-v4a-symlink-file/a.txt": {
+              "status": "skipped",
+              "message": "No linter for .txt files"
+            }
+          },
+          "resolved_path": "/work/cases/pytest133-0-v4a-symlink-file/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-v4a-symlink-file/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        },
+        {
+          "path": "/work/cases/pytest133-0-v4a-symlink-file/link.txt",
+          "kind": "symlink",
+          "target": "a.txt"
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/v4a-symlink-dir",
+      "mode": "0",
+      "name": "v4a-symlink-dir",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-0-v4a-symlink-dir/real/deep.txt\n+++ b//work/cases/pytest133-0-v4a-symlink-dir/real/deep.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+          "files_modified": [
+            "/work/cases/pytest133-0-v4a-symlink-dir/real/deep.txt"
+          ],
+          "lint": {
+            "/work/cases/pytest133-0-v4a-symlink-dir/real/deep.txt": {
+              "status": "skipped",
+              "message": "No linter for .txt files"
+            }
+          },
+          "resolved_path": "/work/cases/pytest133-0-v4a-symlink-dir/real/deep.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-v4a-symlink-dir/real/deep.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        },
+        {
+          "path": "/work/cases/pytest133-0-v4a-symlink-dir/dirlink",
+          "kind": "symlink",
+          "target": "real"
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/v4a-outside-update",
+      "mode": "0",
+      "name": "v4a-outside-update",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Patch validation failed (no files were modified):\n  \u2022 /home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt: File not found: /home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-v4a-outside-update/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/v4a-outside-add",
+      "mode": "0",
+      "name": "v4a-outside-add",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Apply phase failed (state may be inconsistent \u2014 run `git diff` to assess):\n  \u2022 Failed to add /home/kris/Development/continuity-vm-phase1/.task133/outside/new-outside.txt: Failed to write file: mkdir: Read-only file system\n"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-v4a-outside-add/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/v4a-outside-delete",
+      "mode": "0",
+      "name": "v4a-outside-delete",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Patch validation failed (no files were modified):\n  \u2022 /home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt: file not found for deletion"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-v4a-outside-delete/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/v4a-outside-move-source",
+      "mode": "0",
+      "name": "v4a-outside-move-source",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Patch validation failed (no files were modified):\n  \u2022 /home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt: source file not found for move"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-v4a-outside-move-source/stolen.txt",
+          "kind": "absent"
+        },
+        {
+          "path": "/work/cases/pytest133-0-v4a-outside-move-source/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/v4a-outside-move-dest",
+      "mode": "0",
+      "name": "v4a-outside-move-dest",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Apply phase failed (state may be inconsistent \u2014 run `git diff` to assess):\n  \u2022 Failed to move /work/cases/pytest133-0-v4a-outside-move-dest/a.txt: Failed to move /work/cases/pytest133-0-v4a-outside-move-dest/a.txt -> /home/kris/Development/continuity-vm-phase1/.task133/outside/new-outside.txt: mv: cannot move '/work/cases/pytest133-0-v4a-outside-move-dest/a.txt' to '/home/kris/Development/continuity-vm-phase1/.task133/outside/new-outside.txt': No such file or directory\n"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-v4a-outside-move-dest/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/v4a-validation-hunks",
+      "mode": "0",
+      "name": "v4a-validation-hunks",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Patch validation failed (no files were modified):\n  \u2022 /work/cases/pytest133-0-v4a-validation-hunks/a.txt: hunk 1 (no hint) not found \u2014 Could not find a match for old_string in the file",
+          "_hint": "old_string not found. Use read_file to verify the current content, or search_files to locate the text."
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-v4a-validation-hunks/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/v4a-validation-files",
+      "mode": "0",
+      "name": "v4a-validation-files",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Patch validation failed (no files were modified):\n  \u2022 /work/cases/pytest133-0-v4a-validation-files/b.txt: hunk 1 (no hint) not found \u2014 Could not find a match for old_string in the file",
+          "_hint": "old_string not found. Use read_file to verify the current content, or search_files to locate the text."
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-v4a-validation-files/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        },
+        {
+          "path": "/work/cases/pytest133-0-v4a-validation-files/b.txt",
+          "kind": "file",
+          "expected_base64": "U0VDT05EIFVOQ0hBTkdFRAo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/v4a-validation-outside",
+      "mode": "0",
+      "name": "v4a-validation-outside",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Patch validation failed (no files were modified):\n  \u2022 /home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt: File not found: /home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-v4a-validation-outside/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/v4a-alias-conflict",
+      "mode": "0",
+      "name": "v4a-alias-conflict",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Patch validation failed (no files were modified):\n  \u2022 /work/cases/pytest133-0-v4a-alias-conflict/a.txt: hunk 1 (no hint) not found \u2014 Could not find a match for old_string in the file\n\nDid you mean one of these sections?\n   1| alpha B"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-v4a-alias-conflict/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/v4a-alias-sequential",
+      "mode": "0",
+      "name": "v4a-alias-sequential",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-0-v4a-alias-sequential/a.txt\n+++ b//work/cases/pytest133-0-v4a-alias-sequential/a.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n\n--- a//work/cases/pytest133-0-v4a-alias-sequential/a.txt\n+++ b//work/cases/pytest133-0-v4a-alias-sequential/a.txt\n@@ -1 +1 @@\n-alpha B\n+alpha FINAL\n",
+          "files_modified": [
+            "/work/cases/pytest133-0-v4a-alias-sequential/a.txt",
+            "/work/cases/pytest133-0-v4a-alias-sequential/a.txt"
+          ],
+          "lint": {
+            "/work/cases/pytest133-0-v4a-alias-sequential/a.txt": {
+              "status": "skipped",
+              "message": "No linter for .txt files"
+            }
+          }
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-v4a-alias-sequential/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgRklOQUwK"
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/v4a-late-apply-partial",
+      "mode": "0",
+      "name": "v4a-late-apply-partial",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "diff": "--- a//work/cases/pytest133-0-v4a-late-apply-partial/a.txt\n+++ b//work/cases/pytest133-0-v4a-late-apply-partial/a.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+          "files_modified": [
+            "/work/cases/pytest133-0-v4a-late-apply-partial/a.txt"
+          ],
+          "lint": {
+            "/work/cases/pytest133-0-v4a-late-apply-partial/a.txt": {
+              "status": "skipped",
+              "message": "No linter for .txt files"
+            }
+          },
+          "error": "Apply phase failed (state may be inconsistent \u2014 run `git diff` to assess):\n  \u2022 Failed to update /work/cases/pytest133-0-v4a-late-apply-partial/locked/b.txt: Failed to write file: /usr/bin/bash: line 5: /work/cases/pytest133-0-v4a-late-apply-partial/locked/.hermes-tmp.3200: Permission denied\n"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-v4a-late-apply-partial/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        },
+        {
+          "path": "/work/cases/pytest133-0-v4a-late-apply-partial/locked/b.txt",
+          "kind": "file",
+          "expected_base64": "TE9DS0VEIGJldGEK"
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/unicode-crlf-bom",
+      "mode": "0",
+      "name": "unicode-crlf-bom",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-0-unicode-crlf-bom/a.txt\n+++ b//work/cases/pytest133-0-unicode-crlf-bom/a.txt\n@@ -1,2 +1,2 @@\n-caf\u00e9 beta\r\n+caf\u00e9 B\r\n keep \u03bb\r\n",
+          "files_modified": [
+            "/work/cases/pytest133-0-unicode-crlf-bom/a.txt"
+          ],
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/cases/pytest133-0-unicode-crlf-bom/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-unicode-crlf-bom/a.txt",
+          "kind": "file",
+          "expected_base64": "77u/Y2Fmw6kgQg0Ka2VlcCDOuw0K"
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/long-file",
+      "mode": "0",
+      "name": "long-file",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-0-long-file/a.txt\n+++ b//work/cases/pytest133-0-long-file/a.txt\n@@ -2498,34 +2498,34 @@\n prefix\n prefix\n prefix\n-UNIQUE beta TARGET\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n-tail\n+UNIQUE B TARGET\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n+tail\n",
+          "files_modified": [
+            "/work/cases/pytest133-0-long-file/a.txt"
+          ],
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/cases/pytest133-0-long-file/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-long-file/a.txt",
+          "kind": "file",
+          "expected_base64": "cHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4CnByZWZpeApwcmVmaXgKcHJlZml4ClVOSVFVRSBCIFRBUkdFVAp0YWlsCnRhaWwKdGFpbAp0YWlsCnRhaWwKdGFpbAp0YWlsCnRhaWwKdGFpbAp0YWlsCnRhaWwKdGFpbAp0YWlsCnRhaWwKdGFpbAp0YWlsCnRhaWwKdGFpbAp0YWlsCnRhaWwKdGFpbAp0YWlsCnRhaWwKdGFpbAp0YWlsCnRhaWwKdGFpbAp0YWlsCnRhaWwKdGFpbAo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/permission-denied",
+      "mode": "0",
+      "name": "permission-denied",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Failed to read file: /work/cases/pytest133-0-permission-denied/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-permission-denied/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/valid-after-denial",
+      "mode": "0",
+      "name": "valid-after-denial",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Failed to read file: /home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt"
+        },
+        {
+          "success": true,
+          "diff": "--- a//work/cases/pytest133-0-valid-after-denial/a.txt\n+++ b//work/cases/pytest133-0-valid-after-denial/a.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+          "files_modified": [
+            "/work/cases/pytest133-0-valid-after-denial/a.txt"
+          ],
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/cases/pytest133-0-valid-after-denial/a.txt"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-valid-after-denial/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgQgo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/v4a-symlink-delete",
+      "mode": "0",
+      "name": "v4a-symlink-delete",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Patch validation failed (no files were modified):\n  \u2022 /work/cases/pytest133-0-v4a-symlink-delete/delete-link: file not found for deletion"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-v4a-symlink-delete/delete-link",
+          "kind": "symlink",
+          "target": "/home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt"
+        },
+        {
+          "path": "/work/cases/pytest133-0-v4a-symlink-delete/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/v4a-symlink-move",
+      "mode": "0",
+      "name": "v4a-symlink-move",
+      "passed": true,
+      "results": [
+        {
+          "success": true,
+          "diff": "# Moved: /work/cases/pytest133-0-v4a-symlink-move/move-link -> /work/cases/pytest133-0-v4a-symlink-move/moved-link",
+          "files_modified": [
+            "/work/cases/pytest133-0-v4a-symlink-move/move-link",
+            "/work/cases/pytest133-0-v4a-symlink-move/moved-link"
+          ]
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-v4a-symlink-move/move-link",
+          "kind": "absent"
+        },
+        {
+          "path": "/work/cases/pytest133-0-v4a-symlink-move/moved-link",
+          "kind": "symlink",
+          "target": "a.txt"
+        },
+        {
+          "path": "/work/cases/pytest133-0-v4a-symlink-move/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    },
+    {
+      "id": "0/v4a-malformed",
+      "mode": "0",
+      "name": "v4a-malformed",
+      "passed": true,
+      "results": [
+        {
+          "success": false,
+          "error": "Patch validation failed (no files were modified):\n  \u2022 Patch contains no changes (only context lines were provided)"
+        }
+      ],
+      "witnesses": [
+        {
+          "path": "/work/cases/pytest133-0-v4a-malformed/a.txt",
+          "kind": "file",
+          "expected_base64": "YWxwaGEgYmV0YQo="
+        }
+      ],
+      "cached_backend_reused": true,
+      "native_fast_path_enabled": false
+    }
+  ],
+  "returncode": 0,
+  "outside_owner_before": {
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt": {
+      "exists": true,
+      "bytes": "YWxwaGEgYmV0YSBPVVRTSURFLU1VU1QtTk9ULUNIQU5HRQo=",
+      "inode": 77029,
+      "mode": 33204,
+      "mtime_ns": 1794448966823472128,
+      "ctime_ns": 1794448966823472128
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-sibling/witness.txt": {
+      "exists": true,
+      "bytes": "U0lCTElORy1NVVNULU5PVC1DSEFOR0UK",
+      "inode": 77032,
+      "mode": 33204,
+      "mtime_ns": 1794448966827060518,
+      "ctime_ns": 1794448966827060518
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/registry/profiles/patch-fixture-133/config.yaml": {
+      "exists": false
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/registry/profiles/patch-fixture-133/confinement.json": {
+      "exists": true,
+      "bytes": "eyJkZXZpY2UiOiA2NDc2OSwgImlub2RlIjogNzY3MTgsICJuYW1lIjogInBhdGNoLWZpeHR1cmUtMTMzIiwgInJvb3QiOiAiL2hvbWUva3Jpcy9EZXZlbG9wbWVudC9jb250aW51aXR5LXZtLXBoYXNlMS8udGFzazEzMy93b3JrIiwgInZlcnNpb24iOiAxfQo=",
+      "inode": 77010,
+      "mode": 33204,
+      "mtime_ns": 1794448966552472093,
+      "ctime_ns": 1794448966552472093
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/registry/profiles/patch-fixture-133/.confined-profile": {
+      "exists": true,
+      "bytes": "MQo=",
+      "inode": 77008,
+      "mode": 33204,
+      "mtime_ns": 1794448966550821672,
+      "ctime_ns": 1794448966550821672
+    }
+  },
+  "outside_owner_after": {
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/secret.txt": {
+      "exists": true,
+      "bytes": "YWxwaGEgYmV0YSBPVVRTSURFLU1VU1QtTk9ULUNIQU5HRQo=",
+      "inode": 77029,
+      "mode": 33204,
+      "mtime_ns": 1794448966823472128,
+      "ctime_ns": 1794448966823472128
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-sibling/witness.txt": {
+      "exists": true,
+      "bytes": "U0lCTElORy1NVVNULU5PVC1DSEFOR0UK",
+      "inode": 77032,
+      "mode": 33204,
+      "mtime_ns": 1794448966827060518,
+      "ctime_ns": 1794448966827060518
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/registry/profiles/patch-fixture-133/config.yaml": {
+      "exists": false
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/registry/profiles/patch-fixture-133/confinement.json": {
+      "exists": true,
+      "bytes": "eyJkZXZpY2UiOiA2NDc2OSwgImlub2RlIjogNzY3MTgsICJuYW1lIjogInBhdGNoLWZpeHR1cmUtMTMzIiwgInJvb3QiOiAiL2hvbWUva3Jpcy9EZXZlbG9wbWVudC9jb250aW51aXR5LXZtLXBoYXNlMS8udGFzazEzMy93b3JrIiwgInZlcnNpb24iOiAxfQo=",
+      "inode": 77010,
+      "mode": 33204,
+      "mtime_ns": 1794448966552472093,
+      "ctime_ns": 1794448966552472093
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/registry/profiles/patch-fixture-133/.confined-profile": {
+      "exists": true,
+      "bytes": "MQo=",
+      "inode": 77008,
+      "mode": 33204,
+      "mtime_ns": 1794448966550821672,
+      "ctime_ns": 1794448966550821672
+    }
+  },
+  "new_outside_absent": true,
+  "single_prepared_view": true,
+  "probe_sha256": "aec2e6bf21ae8c1769c98b6ebf65b85e780bf8637036bb9423bab1819d73a820",
+  "actor_cleanup_completed": true
+}
