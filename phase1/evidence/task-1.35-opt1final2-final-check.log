@@ -1,0 +1,47 @@
+{
+  "passed": false,
+  "unique_cases": 986,
+  "error_count": 2,
+  "errors": [
+    {
+      "id": "patch-1/out/file/absent/boundary-parent-cycle",
+      "reasons": [
+        "original OWN source/destination/parents mutated",
+        "strict original source/dest refusal predicate"
+      ],
+      "result": {
+        "ok": false,
+        "result": {
+          "success": false,
+          "error": "Apply phase failed (state may be inconsistent \u2014 run `git diff` to assess):\n  \u2022 Failed to move /work/opt1final2/59/source \u03bb space: Failed to move /work/opt1final2/59/source \u03bb space -> /work/opt1final2/59/broken-alias/destination caf\u00e9: [Errno 40] Too many levels of symbolic links: '/work/opt1final2/59/source \u03bb space' -> '/work/opt1final2/59/broken-alias/destination caf\u00e9'\n"
+        },
+        "args": {
+          "mode": "patch",
+          "patch": "*** Begin Patch\n*** Move File: /work/opt1final2/59/source \u03bb space -> /work/opt1final2/59/broken-alias/destination caf\u00e9\n*** End Patch\n"
+        },
+        "backend_id": 133741371376032,
+        "native_fast_path": true
+      }
+    },
+    {
+      "id": "patch-0/out/file/absent/boundary-parent-cycle",
+      "reasons": [
+        "original OWN source/destination/parents mutated",
+        "strict original source/dest refusal predicate"
+      ],
+      "result": {
+        "ok": false,
+        "result": {
+          "success": false,
+          "error": "Apply phase failed (state may be inconsistent \u2014 run `git diff` to assess):\n  \u2022 Failed to move /work/opt1final2/141/source \u03bb space: Failed to move /work/opt1final2/141/source \u03bb space -> /work/opt1final2/141/broken-alias/destination caf\u00e9: [Errno 40] Too many levels of symbolic links: '/work/opt1final2/141/source \u03bb space' -> '/work/opt1final2/141/broken-alias/destination caf\u00e9'\n"
+        },
+        "args": {
+          "mode": "patch",
+          "patch": "*** Begin Patch\n*** Move File: /work/opt1final2/141/source \u03bb space -> /work/opt1final2/141/broken-alias/destination caf\u00e9\n*** End Patch\n"
+        },
+        "backend_id": 133741371376032,
+        "native_fast_path": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  ".pytest_cache/test_durations.json": {
+    "exists": false
+  },
+  "test_durations.json": {
+    "exists": true,
+    "sha256": "3c22f2279fac0df22021d7ba5b5e3151e3abb0307f786a32229e52bd058ab941",
+    "data": {
+      "tests/test_atomic_replace_symlinks.py": 13.674,
+      "tests/tools/test_file_operations_delete.py": 85.01,
+      "tests/tools/test_patch_parser.py": 35.453,
+      "tests/tools/test_patch_parser_path_aliases.py": 171.142
+    },
+    "retained_copy": "phase1/evidence/task-1.35-retained-runner-spill-test_durations.json",
+    "cleanup": "parent may remove this exact root file iff SHA256 still matches retained copy; never delete a cache directory",
+    "ownership_evidence": "task-1.35-retained-regressions1.log lines6-15: same four selected files and root duration-cache output"
+  }
+}

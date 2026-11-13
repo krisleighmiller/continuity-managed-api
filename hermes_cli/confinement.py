@@ -120,10 +120,10 @@ def _validate_tree(root: Path, root_fd: int | None = None):
         first = os.open(root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
     else:
         first = os.open('.', os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC, dir_fd=root_fd)
-    root_stat = os.fstat(first)
-    stack = [(first, root)]
+    stack = [(first, root, None)]
     links = {}
     try:
+        root_stat = os.fstat(first)
         for line in Path('/proc/self/mountinfo').read_text().splitlines():
             raw = line.split()[4]
             for encoded, decoded in (('\\040',' '),('\\011','\t'),('\\012','\n'),('\\134','\\')):
@@ -132,32 +132,39 @@ def _validate_tree(root: Path, root_fd: int | None = None):
             if mount == root or root in mount.parents:
                 raise ConfinementError(f'nested/root mount is not admitted: {mount}')
         while stack:
-            directory_fd, label = stack.pop()
-            try:
+            directory_fd, label, names = stack[-1]
+            if names is None:
+                # Close the scandir iterator before descent; only pinned ancestors
+                # retain FDs, never the unopened siblings of a wide directory.
                 with os.scandir(directory_fd) as entries:
-                    for entry in entries:
-                        st = os.stat(entry.name, dir_fd=directory_fd, follow_symlinks=False)
-                        p = label / entry.name  # diagnostic only, never used for I/O
-                        if stat.S_ISREG(st.st_mode):
-                            identity = (st.st_dev, st.st_ino)
-                            count, expected, example = links.get(identity, (0, st.st_nlink, p))
-                            links[identity] = (count + 1, expected, example)
-                        elif stat.S_ISDIR(st.st_mode):
-                            child = os.open(entry.name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=directory_fd)
-                            stack.append((child,p))
-                            child_stat = os.fstat(child)
-                            if (child_stat.st_dev, child_stat.st_ino) != (st.st_dev,st.st_ino):
-                                raise ConfinementError(f'directory changed during admission: {p}')
-                        elif not stat.S_ISLNK(st.st_mode):
-                            raise ConfinementError(f'special file/socket is not admitted: {p}')
-            finally:
+                    names = iter([entry.name for entry in entries])
+                stack[-1] = (directory_fd, label, names)
+            try:
+                name = next(names)
+            except StopIteration:
+                stack.pop()
                 os.close(directory_fd)
+                continue
+            st = os.stat(name, dir_fd=directory_fd, follow_symlinks=False)
+            p = label / name  # diagnostic only, never used for I/O
+            if stat.S_ISREG(st.st_mode):
+                identity = (st.st_dev, st.st_ino)
+                count, expected, example = links.get(identity, (0, st.st_nlink, p))
+                links[identity] = (count + 1, expected, example)
+            elif stat.S_ISDIR(st.st_mode):
+                child = os.open(name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=directory_fd)
+                stack.append((child, p, None))
+                child_stat = os.fstat(child)
+                if (child_stat.st_dev, child_stat.st_ino) != (st.st_dev,st.st_ino):
+                    raise ConfinementError(f'directory changed during admission: {p}')
+            elif not stat.S_ISLNK(st.st_mode):
+                raise ConfinementError(f'special file/socket is not admitted: {p}')
         for count, expected, example in links.values():
             if count != expected:
                 raise ConfinementError(f'hard-link has aliases outside the bound tree: {example}')
         return root_stat
     finally:
-        for fd, _ in stack:
+        for fd, _, _ in stack:
             os.close(fd)
 
 

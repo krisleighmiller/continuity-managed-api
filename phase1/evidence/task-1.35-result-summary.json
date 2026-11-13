@@ -1,0 +1,51 @@
+{
+  "task": "1.35",
+  "status": "BLOCKED_NOT_READY_FOR_INDEPENDENT_ACCEPTANCE",
+  "main_cases": 654,
+  "main_passed": 636,
+  "main_failed": 18,
+  "main_failures_by_interface": {
+    "mv": 9,
+    "shutil": 9
+  },
+  "main_host_positive_controls": 58,
+  "main_actor_exit": 0,
+  "main_foreign_all_unchanged": true,
+  "strict_check_exit": 1,
+  "full_original_patch_tests_passed": 85,
+  "donor_actor_cases": 84,
+  "donor_actor_all_passed": true,
+  "affected_regression_tests_passed": 71,
+  "affected_regression_windows_skipped": 11,
+  "supplement_rows": 13,
+  "supplement_failed_ids": [
+    "patch-0/repeat-recovery",
+    "patch-1/repeat-recovery"
+  ],
+  "supplement_actor_exit": 0,
+  "relaunch_exit": 0,
+  "supplement_foreign_all_unchanged": true,
+  "flags_rows": 36,
+  "flags_host_controls": 12,
+  "flags_failed_ids": [
+    "raw-renameat2-4/own/nonempty/existing"
+  ],
+  "flags_foreign_all_unchanged": true,
+  "limits": [
+    "native mv/shutil copy-unlink errors can leave own destination mutations",
+    "registered patch repeated missing-source validation updates own parent/destination atimes",
+    "own WHITEOUT rename-over-nonempty failure changes parent mtime/ctime",
+    "same-foreign-path repeated denial is not separately isolated; repeat/recovery covers own moves and cached backend, and relaunch probes one foreign refusal",
+    "source missing-parent spelling is not separately isolated; destination missing-parent, absent repeated source, dangling/cyclic aliases are exercised",
+    "sampled alias swaps do not establish deterministic internal interleaving",
+    "no post-admission foreign hardlink injection or global compound-operation transaction broker claimed",
+    "no independent execution, final cleanup, staging, commit or push performed"
+  ],
+  "relaunch_source_inode_preserved": true,
+  "host_inherited_fd_source_absences": {
+    ".task135/fd-candidate3/host-source": true,
+    ".task135/work/supp-candidate3/host-own-source": true
+  },
+  "strict_check_artifact": "task-1.35-candidate3-reconciled1-check.json",
+  "parallel_baseline_reconciliation": "8 original checker errors were admission directory-atime setup differences; captured operation-local before/after equal and independently match physical final; no ignored operation atime mutation"
+}

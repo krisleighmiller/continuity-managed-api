@@ -1,0 +1,20 @@
+▶ not activated — using HERMES_PYTHON: /home/kris/Development/continuity-vm-phase1/.venv/bin/python
+▶ running per-file parallel test suite via run_tests_parallel.py
+  (TZ=UTC LANG=C.UTF-8 PYTHONHASHSEED=0; clean env)
+▶ pre-compiling bytecode cache
+▶ launching test runner
+Discovered 2 test files (~9 tests) under ['tests/hermes_cli/test_confinement_admission_fds.py', 'phase1/task135_admission_regression.py']; running with -j 1
+[ 88.9% |     8/~9 | ✓15 | ✗ 0] ✓ tests/hermes_cli/test_confinement_admission_fds.py (15✓, 22.0s)
+[100.0% |     9/~9 | ✓21 | ✗ 0] ✓ phase1/task135_admission_regression.py (6✓, 16.0s)
+
+=== Summary: 2 files, 21 tests passed, 0 failed (100% complete) in 38.3s (1 workers) ===
+  Durations cached to /home/kris/Development/continuity-vm-phase1/.task135/test_durations.json (2 files)
+
+=== Per-file subprocess time distribution ===
+  Files:   2
+  Total subprocess CPU-wall: 37.9s  (runner wall: 38.3s, parallelism: 1x)
+  P50: 21.99s  P90: 21.99s  P95: 21.99s  P99: 21.99s  Max: 21.99s
+  <1s: 0 files (0%)  <2s: 0 files (0%)
+  Top 10 slowest:
+     21.99s  tests/hermes_cli/test_confinement_admission_fds.py
+     15.96s  phase1/task135_admission_regression.py

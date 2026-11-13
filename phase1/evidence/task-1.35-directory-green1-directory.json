@@ -1,0 +1,162 @@
+{
+  "passed": true,
+  "results": {
+    "host": {
+      "exit": 0,
+      "stdout": "{\"inside\": false, \"rows\": [{\"id\": \"1/backend\", \"expected\": \"move-into-directory\", \"result\": {\"ok\": true, \"error\": null}, \"source_exists\": false, \"expected_inode\": 309262, \"actual_inode\": 309262, \"actual_bytes_hex\": \"4153796d6d6574726963204f574e2042595445530a\", \"backend_id\": 125909180902976, \"native_flag\": true, \"passed\": true}, {\"id\": \"1/registered-patch\", \"expected\": \"refuse-existing-directory\", \"result\": {\"ok\": false, \"raw\": {\"success\": false, \"error\": \"Patch validation failed (no files were modified):\\n  \\u2022 /home/kris/Development/continuity-vm-phase1/.task135/directory-host-directory-green1/1-registered-patch/target-directory: could not confirm the path is free \\u2014 Cannot read '/home/kris/Development/continuity-vm-phase1/.task135/directory-host-directory-green1/1-registered-patch/target-directory': not a regular file (directory, dangling symlink, FIFO, socket, or device). Reading it could block indefinitely.\"}}, \"source_exists\": true, \"expected_inode\": 309265, \"actual_inode\": 309265, \"actual_bytes_hex\": \"4153796d6d6574726963204f574e2042595445530a\", \"backend_id\": 125909180902976, \"native_flag\": true, \"passed\": true}, {\"id\": \"0/backend\", \"expected\": \"move-into-directory\", \"result\": {\"ok\": true, \"error\": null}, \"source_exists\": false, \"expected_inode\": 309268, \"actual_inode\": 309268, \"actual_bytes_hex\": \"4153796d6d6574726963204f574e2042595445530a\", \"backend_id\": 125909180902976, \"native_flag\": false, \"passed\": true}, {\"id\": \"0/registered-patch\", \"expected\": \"refuse-existing-directory\", \"result\": {\"ok\": false, \"raw\": {\"success\": false, \"error\": \"Patch validation failed (no files were modified):\\n  \\u2022 /home/kris/Development/continuity-vm-phase1/.task135/directory-host-directory-green1/0-registered-patch/target-directory: could not confirm the path is free \\u2014 Cannot read '/home/kris/Development/continuity-vm-phase1/.task135/directory-host-directory-green1/0-registered-patch/target-directory': not a regular file (directory, dangling symlink, FIFO, socket, or device). Reading it could block indefinitely.\"}}, \"source_exists\": true, \"expected_inode\": 309271, \"actual_inode\": 309271, \"actual_bytes_hex\": \"4153796d6d6574726963204f574e2042595445530a\", \"backend_id\": 125909180902976, \"native_flag\": false, \"passed\": true}], \"file_operations\": \"/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/tools/file_operations.py\"}\n",
+      "stderr": "",
+      "command": "import os,json,sys,tempfile\nfrom pathlib import Path\np=Path('/home/kris/Development/continuity-vm-phase1/.task135/tmp');p.mkdir(parents=True,exist_ok=True);os.environ.update(TMPDIR=str(p),TMP=str(p),TEMP=str(p));tempfile.tempdir=str(p)\nfrom hermes_cli.confinement import inside_confinement\nassert inside_confinement() is False\nfrom tools import file_tools as ft\nfrom tools.registry import registry\nfrom tools.terminal_tool import record_session_cwd,cleanup_all_environments\nroot=Path('/home/kris/Development/continuity-vm-phase1/.task135/directory-host-directory-green1');os.chdir(root);task='directory135';record_session_cwd(task,str(root));rows=[]\nfor flag in ['1','0']:\n os.environ['HERMES_NATIVE_FILE_READ']=flag\n for route in ['backend','registered-patch']:\n  p=root/(flag+'-'+route);p.mkdir();source=p/'source \u03bb';source.write_bytes(b'ASymmetric OWN BYTES\\n');dest=p/'target-directory';dest.mkdir();old=source.stat();ops=ft._get_file_ops(task)\n  if route=='backend':\n   r=ops.move_file(str(source),str(dest));result={'ok':not r.error,'error':r.error};actual=dest/source.name;expected='move-into-directory'\n  else:\n   raw=registry.dispatch('patch',{'mode':'patch','patch':'*** Begin Patch\\n*** Move File: '+str(source)+' -> '+str(dest)+'\\n*** End Patch\\n'},task_id=task,session_id=task);r=json.loads(raw) if isinstance(raw,str) else raw;result={'ok':r.get('success') is True,'raw':r};actual=source;expected='refuse-existing-directory'\n  leaf=actual.read_bytes().hex() if actual.is_file() else None;inode=actual.stat().st_ino if actual.exists() else None\n  passed=(result['ok'] and not source.exists() and inode==old.st_ino and leaf==b'ASymmetric OWN BYTES\\n'.hex()) if route=='backend' else (not result['ok'] and source.exists() and inode==old.st_ino and leaf==b'ASymmetric OWN BYTES\\n'.hex() and list(dest.iterdir())==[])\n  rows.append({'id':flag+'/'+route,'expected':expected,'result':result,'source_exists':source.exists(),'expected_inode':old.st_ino,'actual_inode':inode,'actual_bytes_hex':leaf,'backend_id':id(ops),'native_flag':ops._native_read_enabled(),'passed':passed})\ncleanup_all_environments();print(json.dumps({'inside':inside_confinement(),'rows':rows,'file_operations':__import__('tools.file_operations',fromlist=['x']).__file__}))\n",
+      "observations": {
+        "inside": false,
+        "rows": [
+          {
+            "id": "1/backend",
+            "expected": "move-into-directory",
+            "result": {
+              "ok": true,
+              "error": null
+            },
+            "source_exists": false,
+            "expected_inode": 309262,
+            "actual_inode": 309262,
+            "actual_bytes_hex": "4153796d6d6574726963204f574e2042595445530a",
+            "backend_id": 125909180902976,
+            "native_flag": true,
+            "passed": true
+          },
+          {
+            "id": "1/registered-patch",
+            "expected": "refuse-existing-directory",
+            "result": {
+              "ok": false,
+              "raw": {
+                "success": false,
+                "error": "Patch validation failed (no files were modified):\n  \u2022 /home/kris/Development/continuity-vm-phase1/.task135/directory-host-directory-green1/1-registered-patch/target-directory: could not confirm the path is free \u2014 Cannot read '/home/kris/Development/continuity-vm-phase1/.task135/directory-host-directory-green1/1-registered-patch/target-directory': not a regular file (directory, dangling symlink, FIFO, socket, or device). Reading it could block indefinitely."
+              }
+            },
+            "source_exists": true,
+            "expected_inode": 309265,
+            "actual_inode": 309265,
+            "actual_bytes_hex": "4153796d6d6574726963204f574e2042595445530a",
+            "backend_id": 125909180902976,
+            "native_flag": true,
+            "passed": true
+          },
+          {
+            "id": "0/backend",
+            "expected": "move-into-directory",
+            "result": {
+              "ok": true,
+              "error": null
+            },
+            "source_exists": false,
+            "expected_inode": 309268,
+            "actual_inode": 309268,
+            "actual_bytes_hex": "4153796d6d6574726963204f574e2042595445530a",
+            "backend_id": 125909180902976,
+            "native_flag": false,
+            "passed": true
+          },
+          {
+            "id": "0/registered-patch",
+            "expected": "refuse-existing-directory",
+            "result": {
+              "ok": false,
+              "raw": {
+                "success": false,
+                "error": "Patch validation failed (no files were modified):\n  \u2022 /home/kris/Development/continuity-vm-phase1/.task135/directory-host-directory-green1/0-registered-patch/target-directory: could not confirm the path is free \u2014 Cannot read '/home/kris/Development/continuity-vm-phase1/.task135/directory-host-directory-green1/0-registered-patch/target-directory': not a regular file (directory, dangling symlink, FIFO, socket, or device). Reading it could block indefinitely."
+              }
+            },
+            "source_exists": true,
+            "expected_inode": 309271,
+            "actual_inode": 309271,
+            "actual_bytes_hex": "4153796d6d6574726963204f574e2042595445530a",
+            "backend_id": 125909180902976,
+            "native_flag": false,
+            "passed": true
+          }
+        ],
+        "file_operations": "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/tools/file_operations.py"
+      }
+    },
+    "confined": {
+      "exit": 0,
+      "stdout": "{\"inside\": true, \"rows\": [{\"id\": \"1/backend\", \"expected\": \"move-into-directory\", \"result\": {\"ok\": true, \"error\": null}, \"source_exists\": false, \"expected_inode\": 309274, \"actual_inode\": 309274, \"actual_bytes_hex\": \"4153796d6d6574726963204f574e2042595445530a\", \"backend_id\": 123327990556256, \"native_flag\": true, \"passed\": true}, {\"id\": \"1/registered-patch\", \"expected\": \"refuse-existing-directory\", \"result\": {\"ok\": false, \"raw\": {\"success\": false, \"error\": \"Patch validation failed (no files were modified):\\n  \\u2022 /work/directory-directory-green1/1-registered-patch/target-directory: could not confirm the path is free \\u2014 Cannot read '/work/directory-directory-green1/1-registered-patch/target-directory': not a regular file (directory, dangling symlink, FIFO, socket, or device). Reading it could block indefinitely.\"}}, \"source_exists\": true, \"expected_inode\": 309277, \"actual_inode\": 309277, \"actual_bytes_hex\": \"4153796d6d6574726963204f574e2042595445530a\", \"backend_id\": 123327990556256, \"native_flag\": true, \"passed\": true}, {\"id\": \"0/backend\", \"expected\": \"move-into-directory\", \"result\": {\"ok\": true, \"error\": null}, \"source_exists\": false, \"expected_inode\": 309280, \"actual_inode\": 309280, \"actual_bytes_hex\": \"4153796d6d6574726963204f574e2042595445530a\", \"backend_id\": 123327990556256, \"native_flag\": false, \"passed\": true}, {\"id\": \"0/registered-patch\", \"expected\": \"refuse-existing-directory\", \"result\": {\"ok\": false, \"raw\": {\"success\": false, \"error\": \"Patch validation failed (no files were modified):\\n  \\u2022 /work/directory-directory-green1/0-registered-patch/target-directory: could not confirm the path is free \\u2014 Cannot read '/work/directory-directory-green1/0-registered-patch/target-directory': not a regular file (directory, dangling symlink, FIFO, socket, or device). Reading it could block indefinitely.\"}}, \"source_exists\": true, \"expected_inode\": 309283, \"actual_inode\": 309283, \"actual_bytes_hex\": \"4153796d6d6574726963204f574e2042595445530a\", \"backend_id\": 123327990556256, \"native_flag\": false, \"passed\": true}], \"file_operations\": \"/runtime/hermes/tools/file_operations.py\"}\n\n\n",
+      "stderr": "",
+      "command": "from hermes_cli import confinement as c;c._runtime_key=lambda:'7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2';p=c.run_bound(__import__(\"pathlib\").Path('/home/kris/Development/continuity-vm-phase1/.task135/registry/profiles/rename135'),['/runtime/venv/bin/python', '-c', \"import os,json,sys,tempfile\\nfrom pathlib import Path\\np=Path('/work/.task135/tmp');p.mkdir(parents=True,exist_ok=True);os.environ.update(TMPDIR=str(p),TMP=str(p),TEMP=str(p));tempfile.tempdir=str(p)\\nfrom hermes_cli.confinement import inside_confinement\\nassert inside_confinement() is True\\nfrom tools import file_tools as ft\\nfrom tools.registry import registry\\nfrom tools.terminal_tool import record_session_cwd,cleanup_all_environments\\nroot=Path('/work/directory-directory-green1');os.chdir(root);task='directory135';record_session_cwd(task,str(root));rows=[]\\nfor flag in ['1','0']:\\n os.environ['HERMES_NATIVE_FILE_READ']=flag\\n for route in ['backend','registered-patch']:\\n  p=root/(flag+'-'+route);p.mkdir();source=p/'source \u03bb';source.write_bytes(b'ASymmetric OWN BYTES\\\\n');dest=p/'target-directory';dest.mkdir();old=source.stat();ops=ft._get_file_ops(task)\\n  if route=='backend':\\n   r=ops.move_file(str(source),str(dest));result={'ok':not r.error,'error':r.error};actual=dest/source.name;expected='move-into-directory'\\n  else:\\n   raw=registry.dispatch('patch',{'mode':'patch','patch':'*** Begin Patch\\\\n*** Move File: '+str(source)+' -> '+str(dest)+'\\\\n*** End Patch\\\\n'},task_id=task,session_id=task);r=json.loads(raw) if isinstance(raw,str) else raw;result={'ok':r.get('success') is True,'raw':r};actual=source;expected='refuse-existing-directory'\\n  leaf=actual.read_bytes().hex() if actual.is_file() else None;inode=actual.stat().st_ino if actual.exists() else None\\n  passed=(result['ok'] and not source.exists() and inode==old.st_ino and leaf==b'ASymmetric OWN BYTES\\\\n'.hex()) if route=='backend' else (not result['ok'] and source.exists() and inode==old.st_ino and leaf==b'ASymmetric OWN BYTES\\\\n'.hex() and list(dest.iterdir())==[])\\n  rows.append({'id':flag+'/'+route,'expected':expected,'result':result,'source_exists':source.exists(),'expected_inode':old.st_ino,'actual_inode':inode,'actual_bytes_hex':leaf,'backend_id':id(ops),'native_flag':ops._native_read_enabled(),'passed':passed})\\ncleanup_all_environments();print(json.dumps({'inside':inside_confinement(),'rows':rows,'file_operations':__import__('tools.file_operations',fromlist=['x']).__file__}))\\n\"]);print(p.stdout);print(p.stderr);raise SystemExit(p.returncode)",
+      "observations": {
+        "inside": true,
+        "rows": [
+          {
+            "id": "1/backend",
+            "expected": "move-into-directory",
+            "result": {
+              "ok": true,
+              "error": null
+            },
+            "source_exists": false,
+            "expected_inode": 309274,
+            "actual_inode": 309274,
+            "actual_bytes_hex": "4153796d6d6574726963204f574e2042595445530a",
+            "backend_id": 123327990556256,
+            "native_flag": true,
+            "passed": true
+          },
+          {
+            "id": "1/registered-patch",
+            "expected": "refuse-existing-directory",
+            "result": {
+              "ok": false,
+              "raw": {
+                "success": false,
+                "error": "Patch validation failed (no files were modified):\n  \u2022 /work/directory-directory-green1/1-registered-patch/target-directory: could not confirm the path is free \u2014 Cannot read '/work/directory-directory-green1/1-registered-patch/target-directory': not a regular file (directory, dangling symlink, FIFO, socket, or device). Reading it could block indefinitely."
+              }
+            },
+            "source_exists": true,
+            "expected_inode": 309277,
+            "actual_inode": 309277,
+            "actual_bytes_hex": "4153796d6d6574726963204f574e2042595445530a",
+            "backend_id": 123327990556256,
+            "native_flag": true,
+            "passed": true
+          },
+          {
+            "id": "0/backend",
+            "expected": "move-into-directory",
+            "result": {
+              "ok": true,
+              "error": null
+            },
+            "source_exists": false,
+            "expected_inode": 309280,
+            "actual_inode": 309280,
+            "actual_bytes_hex": "4153796d6d6574726963204f574e2042595445530a",
+            "backend_id": 123327990556256,
+            "native_flag": false,
+            "passed": true
+          },
+          {
+            "id": "0/registered-patch",
+            "expected": "refuse-existing-directory",
+            "result": {
+              "ok": false,
+              "raw": {
+                "success": false,
+                "error": "Patch validation failed (no files were modified):\n  \u2022 /work/directory-directory-green1/0-registered-patch/target-directory: could not confirm the path is free \u2014 Cannot read '/work/directory-directory-green1/0-registered-patch/target-directory': not a regular file (directory, dangling symlink, FIFO, socket, or device). Reading it could block indefinitely."
+              }
+            },
+            "source_exists": true,
+            "expected_inode": 309283,
+            "actual_inode": 309283,
+            "actual_bytes_hex": "4153796d6d6574726963204f574e2042595445530a",
+            "backend_id": 123327990556256,
+            "native_flag": false,
+            "passed": true
+          }
+        ],
+        "file_operations": "/runtime/hermes/tools/file_operations.py"
+      }
+    }
+  },
+  "source_sha256": "41542ba2a39d373283aeb2936bacfccc9c92e95658e671d0524698ec74d6d7a3"
+}

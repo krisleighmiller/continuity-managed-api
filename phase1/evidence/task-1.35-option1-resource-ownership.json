@@ -1,0 +1,42 @@
+{
+  "cleanup_authority": "parent AFTER independent execution only",
+  "exact_task_root": "/home/kris/Development/continuity-vm-phase1/.task135",
+  "dedicated_contents": [
+    "one registry/confinement-runtime-views/<key> with public runtime and task-only RO fixture additions",
+    "task-only registry/profiles rename135, patch-fixture and rejected-admission controls",
+    "work all task fixture generations, actors, allowed OWN copies, backend temp",
+    "quarantine exact generated WHITEOUT inodes, with retained transitions",
+    "home tmp pytest-* run-tests.sh run_tests_parallel.py and task-local durations",
+    "original launcher prompt and task research scratch"
+  ],
+  "before_remove": [
+    "identify actual owned processes/descriptors/mounts and stop only task-owned resources",
+    "preserve all durable phase1 sources/evidence including original failures",
+    "remove .task135 only after independent execution; never delete a cache tree"
+  ],
+  "root_duration_spill": {
+    ".pytest_cache/test_durations.json": {
+      "exists": false
+    },
+    "test_durations.json": {
+      "exists": true,
+      "sha256": "3c22f2279fac0df22021d7ba5b5e3151e3abb0307f786a32229e52bd058ab941",
+      "data": {
+        "tests/test_atomic_replace_symlinks.py": 13.674,
+        "tests/tools/test_file_operations_delete.py": 85.01,
+        "tests/tools/test_patch_parser.py": 35.453,
+        "tests/tools/test_patch_parser_path_aliases.py": 171.142
+      },
+      "retained_copy": "phase1/evidence/task-1.35-retained-runner-spill-test_durations.json",
+      "cleanup": "parent may remove this exact root file iff SHA256 still matches retained copy; never delete a cache directory",
+      "ownership_evidence": "task-1.35-retained-regressions1.log lines6-15: same four selected files and root duration-cache output"
+    }
+  },
+  "not_owned": [
+    "other .task* directories",
+    "other profiles",
+    "Vault/board",
+    "unrelated ignored caches/work"
+  ],
+  "implementer_final_cleanup_performed": false
+}

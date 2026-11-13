@@ -1,0 +1,22 @@
+▶ not activated — using HERMES_PYTHON: /home/kris/Development/continuity-vm-phase1/.venv/bin/python
+▶ running per-file parallel test suite via run_tests_parallel.py
+  (TZ=UTC LANG=C.UTF-8 PYTHONHASHSEED=0; clean env)
+▶ pre-compiling bytecode cache
+▶ launching test runner
+Discovered 3 test files (~43 tests) under ['tests/tools/test_patch_move_source_validation.py', 'tests/tools/test_patch_parser.py', 'tests/tools/test_patch_parser_path_aliases.py']; running with -j 1
+[  4.7% |     2/~43 | ✓2 | ✗0] ✓ tests/tools/test_patch_move_source_validation.py (2✓, 19.2s)
+[ 86.0% |    37/~43 | ✓6 | ✗0] ✓ tests/tools/test_patch_parser.py (4✓, 21.4s)
+[100.0% |    43/~43 | ✓6 | ✗0] ✓ tests/tools/test_patch_parser_path_aliases.py (6 tests, 6.4s)
+
+=== Summary: 3 files, 6 tests passed, 0 failed (100% complete) in 47.5s (1 workers) ===
+  Durations cached to /home/kris/Development/continuity-vm-phase1/.task135/test_durations.json (3 files)
+
+=== Per-file subprocess time distribution ===
+  Files:   3
+  Total subprocess CPU-wall: 47.1s  (runner wall: 47.5s, parallelism: 1x)
+  P50: 19.22s  P90: 21.45s  P95: 21.45s  P99: 21.45s  Max: 21.45s
+  <1s: 0 files (0%)  <2s: 0 files (0%)
+  Top 10 slowest:
+     21.45s  tests/tools/test_patch_parser.py
+     19.22s  tests/tools/test_patch_move_source_validation.py
+      6.43s  tests/tools/test_patch_parser_path_aliases.py

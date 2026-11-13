@@ -1341,6 +1341,33 @@ class ShellFileOperations(LintMixin, SearchMixin, FileOperations):
             return WriteResult(error=f"Failed to delete {path}: {(result.stdout or '').strip() or 'unknown error'}")
         return WriteResult()
 
+    def validate_move_paths(self, src: str, dst: str) -> Optional[str]:
+        """Reject inadmissible native moves before validation reads either payload.
+
+        This is an early diagnostic, not authority: parents may change afterward,
+        so the confined backend still uses the kernel's single, no-fallback rename.
+        Inspect parents, not final symlink targets: moving a link moves the entry.
+        """
+        from hermes_cli.confinement import inside_confinement
+        if not inside_confinement():
+            return None
+        cwd = getattr(self.env, "cwd", None) or self.cwd
+        for path in (src, dst):
+            expanded = self._expand_path(path)
+            full = Path(expanded if os.path.isabs(expanded) else os.path.join(cwd, expanded))
+            try:
+                try:
+                    parent = full.parent.resolve(strict=True)
+                except FileNotFoundError:
+                    # Earlier Add operations may create missing OWN parents.
+                    # Unlike a missing parent, a cycle must fail before reads.
+                    parent = full.parent.resolve(strict=False)
+            except (OSError, RuntimeError) as exc:
+                return f"Move denied: invalid parent for {path}: {exc}"
+            if not parent.is_relative_to('/work'):
+                return f"Move denied: {path} is outside the bound workspace"
+        return None
+
     def move_file(self, src: str, dst: str) -> WriteResult:
         src = self._expand_path(src)
         dst = self._expand_path(dst)
@@ -1349,7 +1376,24 @@ class ShellFileOperations(LintMixin, SearchMixin, FileOperations):
             denied = get_write_denied_error(p, verb="Move", entry=True)
             if denied:
                 return WriteResult(error=denied)
-        result = self._exec(f"mv {self._escape_shell_arg(src)} {self._escape_shell_arg(dst)}")
+        from hermes_cli.confinement import inside_confinement
+        if inside_confinement():
+            # mv can copy into W before unlinking a readable RO foreign source fails.
+            # A confined move must remain a single rename, with no EXDEV fallback.
+            snippet = (
+                "import os, sys\n"
+                f"source = {src!r}\n"
+                f"destination = {dst!r}\n"
+                "if os.path.isdir(destination):\n"
+                "    destination = os.path.join(destination, os.path.basename(source.rstrip(os.sep)))\n"
+                "try:\n"
+                "    os.rename(source, destination)\n"
+                "except OSError as exc:\n"
+                "    print(str(exc), file=sys.stderr); sys.exit(1)\n"
+            )
+            result = self._exec_python_snippet(snippet)
+        else:
+            result = self._exec(f"mv {self._escape_shell_arg(src)} {self._escape_shell_arg(dst)}")
         if result.exit_code != 0:
             return WriteResult(error=f"Failed to move {src} -> {dst}: {result.stdout}")
         return WriteResult()

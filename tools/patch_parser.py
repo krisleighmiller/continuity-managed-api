@@ -276,9 +276,18 @@ def _validate_operations(operations: list[PatchOperation], file_ops: Any) -> lis
             if not op.new_path:
                 errors.append(f"{op.file_path}: MOVE operation missing destination path")
                 continue
+            preflight = getattr(file_ops, "validate_move_paths", None)
+            if preflight:
+                move_error = preflight(op.file_path, op.new_path)
+                if move_error:
+                    errors.append(move_error)
+                    continue
             src_content, src_err = _read(op.file_path)
             if src_err:
                 errors.append(f"{op.file_path}: source file not found for move")
+                # No move can apply; avoid changing an unrelated destination's
+                # read metadata merely to collect a second validation error.
+                continue
             dst_taken = _occupied(op.new_path)
             if dst_taken == "exists":
                 errors.append(f"{op.new_path}: destination already exists — move would overwrite")

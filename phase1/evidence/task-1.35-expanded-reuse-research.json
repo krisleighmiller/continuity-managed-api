@@ -1,0 +1,48 @@
+{
+  "actual_primary_retrievals": [
+    {
+      "url": "https://raw.githubusercontent.com/torvalds/linux/v6.8/Documentation/userspace-api/landlock.rst",
+      "task_path": ".task135/research/linux-v6.8-landlock.rst",
+      "sha256": "79c043fdccad572ee0c97f56731ae447852c740925e1ded38021adbfaa5504e8",
+      "transport": "host HTTPS streamed directly into guest task path, tool exit 0"
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man7/landlock.7.html",
+      "task_path": ".task135/research/landlock.7.html",
+      "sha256": "15335f85cdf9041e89073a664483b9463cbc24aa5a5334a3907212e9cb3df557",
+      "transport": "host HTTPS streamed directly into guest task path, tool exit 0"
+    },
+    {
+      "url": "https://man7.org/linux/man-pages/man2/rename.2.html",
+      "task_path": ".task135/research/rename.2.html",
+      "sha256": "8772946a809a0db54f4854f200908f10bee758ea452e8df5efd955bc3b8e6e57",
+      "transport": "host HTTPS streamed directly into guest task path, tool exit 0"
+    }
+  ],
+  "guest_shutil": {
+    "path": "/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/shutil.py",
+    "move_function_sha256": "84ee00020ac422b8c979035812d5277d0d92dd2326032f2e8dfaa9b798aec7d2",
+    "primary": "https://raw.githubusercontent.com/python/cpython/3.14/Lib/shutil.py",
+    "observed": "except OSError catches any rename OSError then invokes copy_function/copytree before unlink/rmtree"
+  },
+  "parent_public_reuse": [
+    {
+      "url": "https://raw.githubusercontent.com/safedep/pmg/main/docs/sandbox-landlock.md",
+      "inspected": "Landlock allow-list, seccomp-notify path mediation, explicit TOCTOU/metadata/temp limitations",
+      "gap": "no operation transaction or rollback for an allowed copy prefix"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/anthropics/sandbox-runtime/main/src/sandbox/linux-sandbox-utils.ts",
+      "inspected": "ro-bind reads, bind writes, optional USER_NOTIF observation",
+      "gap": "rights isolation, not a compound move transaction"
+    }
+  ],
+  "parent_snapshot_hashes": "task-1.35-expanded-parent-source-hashes.txt",
+  "issue_limit": "https://github.com/python/cpython/issues/109503 parent extraction 403; primary CPython and actual inspect used instead",
+  "guest_direct_retrieval_failure": {
+    "exit": 6,
+    "reason": "guest DNS; host-to-guest source retrieval succeeded"
+  },
+  "donor_code_adopted": false,
+  "revision_license_gate": "No implementation donor copied or installed. Revision/license pin required before future actual adoption; parent main snapshots are reference-only content-hashed receipts."
+}

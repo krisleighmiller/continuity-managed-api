@@ -1,0 +1,18 @@
+▶ not activated — using HERMES_PYTHON: /home/kris/Development/continuity-vm-phase1/.venv/bin/python
+▶ running per-file parallel test suite via run_tests_parallel.py
+  (TZ=UTC LANG=C.UTF-8 PYTHONHASHSEED=0; clean env)
+▶ pre-compiling bytecode cache
+▶ launching test runner
+Discovered 1 test files (~6 tests) under ['tests/tools/test_patch_parser_path_aliases.py']; running with -j 1
+[100.0% |     6/~6 | ✓10 | ✗ 0] ✓ tests/tools/test_patch_parser_path_aliases.py (10✓, 145.2s)
+
+=== Summary: 1 files, 10 tests passed, 0 failed (100% complete) in 145.5s (1 workers) ===
+  Durations cached to /home/kris/Development/continuity-vm-phase1/.task135/test_durations.json (1 files)
+
+=== Per-file subprocess time distribution ===
+  Files:   1
+  Total subprocess CPU-wall: 145.2s  (runner wall: 145.5s, parallelism: 1x)
+  P50: 145.24s  P90: 145.24s  P95: 145.24s  P99: 145.24s  Max: 145.24s
+  <1s: 0 files (0%)  <2s: 0 files (0%)
+  Top 10 slowest:
+    145.24s  tests/tools/test_patch_parser_path_aliases.py

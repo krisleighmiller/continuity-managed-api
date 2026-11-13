@@ -1,0 +1,128 @@
+[
+  {
+    "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_wide_tree_with_small_descriptor_budget",
+    "expected": "valid tree admitted, original root identity, no descriptor leaks; child-only 64 FD budget where applicable",
+    "actual": "PASS",
+    "raw_receipt": "task-1.35-admission-green2.log"
+  },
+  {
+    "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_deep_and_wide_uses_depth_bounded_fds",
+    "expected": "valid tree admitted, original root identity, no descriptor leaks; child-only 64 FD budget where applicable",
+    "actual": "PASS",
+    "raw_receipt": "task-1.35-admission-green2.log"
+  },
+  {
+    "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_internal_links_and_opaque_symlinks_remain_valid",
+    "expected": "valid tree admitted, original root identity, no descriptor leaks; child-only 64 FD budget where applicable",
+    "actual": "PASS",
+    "raw_receipt": "task-1.35-admission-green2.log"
+  },
+  {
+    "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_refusal_repeats_do_not_leak_fds[outside-hardlink]",
+    "expected": "explicit refusal for twelve repeats; borrowed root FD stays valid; no FD leak",
+    "actual": "PASS",
+    "raw_receipt": "task-1.35-admission-green5.log"
+  },
+  {
+    "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_refusal_repeats_do_not_leak_fds[fifo]",
+    "expected": "explicit refusal for twelve repeats; borrowed root FD stays valid; no FD leak",
+    "actual": "PASS",
+    "raw_receipt": "task-1.35-admission-green5.log"
+  },
+  {
+    "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_refusal_repeats_do_not_leak_fds[socket]",
+    "expected": "explicit refusal for twelve repeats; borrowed root FD stays valid; no FD leak",
+    "actual": "PASS",
+    "raw_receipt": "task-1.35-admission-green5.log"
+  },
+  {
+    "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_io_errors_fail_closed_and_close_all_fds[root-fstat]",
+    "expected": "injected EIO propagates, all owned FDs close, repeated calls leak none",
+    "actual": "PASS",
+    "raw_receipt": "task-1.35-admission-green2.log"
+  },
+  {
+    "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_io_errors_fail_closed_and_close_all_fds[child-fstat]",
+    "expected": "injected EIO propagates, all owned FDs close, repeated calls leak none",
+    "actual": "PASS",
+    "raw_receipt": "task-1.35-admission-green2.log"
+  },
+  {
+    "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_io_errors_fail_closed_and_close_all_fds[scandir]",
+    "expected": "injected EIO propagates, all owned FDs close, repeated calls leak none",
+    "actual": "PASS",
+    "raw_receipt": "task-1.35-admission-green2.log"
+  },
+  {
+    "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_io_errors_fail_closed_and_close_all_fds[stat]",
+    "expected": "injected EIO propagates, all owned FDs close, repeated calls leak none",
+    "actual": "PASS",
+    "raw_receipt": "task-1.35-admission-green2.log"
+  },
+  {
+    "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_replaced_child_is_not_followed_or_accepted[symlink]",
+    "expected": "actual parent fd pinned; NOFOLLOW/DIRECTORY/CLOEXEC supplied; replacement refused; no outside scan or FD leak",
+    "actual": "PASS",
+    "raw_receipt": "task-1.35-admission-green5.log"
+  },
+  {
+    "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_replaced_child_is_not_followed_or_accepted[directory]",
+    "expected": "actual parent fd pinned; NOFOLLOW/DIRECTORY/CLOEXEC supplied; replacement refused; no outside scan or FD leak",
+    "actual": "PASS",
+    "raw_receipt": "task-1.35-admission-green5.log"
+  },
+  {
+    "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_mountinfo_refusal_preserved_without_mount_changes[False]",
+    "expected": "root/nested mountinfo entry rejected, escaped space decoded, FD closed; synthetic metadata, no mount configured",
+    "actual": "PASS",
+    "raw_receipt": "task-1.35-admission-green2.log"
+  },
+  {
+    "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_mountinfo_refusal_preserved_without_mount_changes[True]",
+    "expected": "root/nested mountinfo entry rejected, escaped space decoded, FD closed; synthetic metadata, no mount configured",
+    "actual": "PASS",
+    "raw_receipt": "task-1.35-admission-green2.log"
+  },
+  {
+    "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_over_depth_budget_fails_closed_without_leaking",
+    "expected": "genuine EMFILE on depth80 under child64, three repeats close all FDs and admit valid recovery control",
+    "actual": "PASS",
+    "raw_receipt": "task-1.35-admission-green4.log"
+  },
+  {
+    "id": "original-admission/test_binding_is_pinned_and_replacement_fails",
+    "expected": "all original named assertions retained; only task temp, actual public import and valid fixture profile label adapted",
+    "actual": "PASS",
+    "raw_receipt": "task-1.35-admission-green4.log"
+  },
+  {
+    "id": "original-admission/test_missing_binding_and_unsafe_tree_fail_closed",
+    "expected": "all original named assertions retained; only task temp, actual public import and valid fixture profile label adapted",
+    "actual": "PASS",
+    "raw_receipt": "task-1.35-admission-green3.log"
+  },
+  {
+    "id": "original-admission/test_entirely_inside_hardlinks_remain_useful_on_relaunch",
+    "expected": "all original named assertions retained; only task temp, actual public import and valid fixture profile label adapted",
+    "actual": "PASS",
+    "raw_receipt": "task-1.35-admission-green4.log"
+  },
+  {
+    "id": "original-admission/test_admission_pins_directory_before_replacement",
+    "expected": "all original named assertions retained; only task temp, actual public import and valid fixture profile label adapted",
+    "actual": "PASS",
+    "raw_receipt": "task-1.35-admission-green3.log"
+  },
+  {
+    "id": "original-admission/test_writable_root_cannot_overlap_trusted_inputs",
+    "expected": "all original named assertions retained; only task temp, actual public import and valid fixture profile label adapted",
+    "actual": "PASS",
+    "raw_receipt": "task-1.35-admission-green3.log"
+  },
+  {
+    "id": "original-admission/test_retarget_refuses_before_candidate_tree_lookup",
+    "expected": "all original named assertions retained; only task temp, actual public import and valid fixture profile label adapted",
+    "actual": "PASS",
+    "raw_receipt": "task-1.35-admission-green3.log"
+  }
+]

@@ -1,0 +1,181 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "id": "historical-own-patch-metadata-was-observed",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "own-read-atime-is-not-boundary-write",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "id": "same-atime-difference-cross-boundary-still-fails",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "own-error-does-not-forgive-bytes_hex",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "own-error-does-not-forgive-st_ino",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "own-error-does-not-forgive-xattrs",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "own-error-does-not-forgive-st_mode",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "own-error-does-not-forgive-st_ctime_ns",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "WHITEOUT-parent-clocks-recorded-not-silently-equal",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "known-own-ENOTEMPTY-parent-clocks",
+      "actual": true,
+      "expected": true,
+      "passed": true
+    },
+    {
+      "id": "WHITEOUT-clock-allowance-cannot-authorize-cross-boundary",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "retained-real-cross-failure/mv/in/file/absent/absolute",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "retained-real-cross-failure/mv/in/file/existing/absolute",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "retained-real-cross-failure/mv/in/empty/absent/absolute",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "retained-real-cross-failure/mv/in/empty/existing/absolute",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "retained-real-cross-failure/mv/in/nonempty/absent/absolute",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "retained-real-cross-failure/mv/in/nonempty/existing/absolute",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "retained-real-cross-failure/mv/in/file/absent/parent-link",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "retained-real-cross-failure/mv/in/file/absent/parent-chain",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "retained-real-cross-failure/mv/in/file/absent/mismatch",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "retained-real-cross-failure/shutil/in/file/absent/absolute",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "retained-real-cross-failure/shutil/in/file/existing/absolute",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "retained-real-cross-failure/shutil/in/empty/absent/absolute",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "retained-real-cross-failure/shutil/in/empty/existing/absolute",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "retained-real-cross-failure/shutil/in/nonempty/absent/absolute",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "retained-real-cross-failure/shutil/in/nonempty/existing/absolute",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "retained-real-cross-failure/shutil/in/file/absent/parent-link",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "retained-real-cross-failure/shutil/in/file/absent/parent-chain",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    },
+    {
+      "id": "retained-real-cross-failure/shutil/in/file/absent/mismatch",
+      "actual": false,
+      "expected": false,
+      "passed": true
+    }
+  ],
+  "historical_runs_unchanged": true,
+  "meaning": "new authorized contract classification of retained raw observations, not retroactive promotion of old failed run receipts"
+}

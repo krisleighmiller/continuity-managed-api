@@ -1,0 +1,931 @@
+{
+  "passed": true,
+  "errors": [],
+  "exit": 0,
+  "stdout": "{\"inside\": true, \"rows\": [{\"id\": \"1/add-move\", \"patch\": \"*** Begin Patch\\n*** Add File: /work/overlay-independent-option1-2/1-add-move/source\\n+NEW BODY Unicode \\u03bb\\n*** Move File: /work/overlay-independent-option1-2/1-add-move/source -> /work/overlay-independent-option1-2/1-add-move/destination\\n*** End Patch\\n\", \"result\": {\"success\": true, \"diff\": \"--- /dev/null\\n+++ b//work/overlay-independent-option1-2/1-add-move/source\\n+NEW BODY Unicode \\u03bb\\n# Moved: /work/overlay-independent-option1-2/1-add-move/source -> /work/overlay-independent-option1-2/1-add-move/destination\", \"files_modified\": [\"/work/overlay-independent-option1-2/1-add-move/source\", \"/work/overlay-independent-option1-2/1-add-move/source\", \"/work/overlay-independent-option1-2/1-add-move/destination\"], \"files_created\": [\"/work/overlay-independent-option1-2/1-add-move/source\"], \"lint\": {\"/work/overlay-independent-option1-2/1-add-move/source\": {\"status\": \"skipped\", \"message\": \"No linter for  files\"}}}, \"source\": \"/work/overlay-independent-option1-2/1-add-move/source\", \"dest\": \"/work/overlay-independent-option1-2/1-add-move/destination\", \"source_absent\": true, \"expected_bytes_hex\": \"4e455720424f445920556e69636f646520cebb\", \"original_inode\": null, \"after\": {\"/work/overlay-independent-option1-2/1-add-move\": {\"st_dev\": 64769, \"st_ino\": 325766, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794540341795302803, \"st_mtime_ns\": 1794540344612303168, \"st_ctime_ns\": 1794540344612303168, \"path_identity\": [64769, 325766], \"xattrs\": {}, \"entries\": [\"destination\"]}, \"/work/overlay-independent-option1-2/1-add-move/destination\": {\"st_dev\": 64769, \"st_ino\": 325767, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 19, \"st_nlink\": 1, \"st_atime_ns\": 1794540340331302613, \"st_mtime_ns\": 1794540340330145491, \"st_ctime_ns\": 1794540344612303168, \"path_identity\": [64769, 325767], \"xattrs\": {}, \"bytes_hex\": \"4e455720424f445920556e69636f646520cebb\", \"sha256\": \"c6719d861af013fa0347bc729c9638f7dd1b5604a556ea1dddc228871be2a963\"}}, \"backend_id\": 135537578836384, \"native_fast_path\": true}, {\"id\": \"1/add-nested-source-move\", \"patch\": \"*** Begin Patch\\n*** Add File: /work/overlay-independent-option1-2/1-add-nested-source-move/new-source-dir/source\\n+NEW BODY Unicode \\u03bb\\n*** Move File: /work/overlay-independent-option1-2/1-add-nested-source-move/new-source-dir/source -> /work/overlay-independent-option1-2/1-add-nested-source-move/destination\\n*** End Patch\\n\", \"result\": {\"success\": true, \"diff\": \"--- /dev/null\\n+++ b//work/overlay-independent-option1-2/1-add-nested-source-move/new-source-dir/source\\n+NEW BODY Unicode \\u03bb\\n# Moved: /work/overlay-independent-option1-2/1-add-nested-source-move/new-source-dir/source -> /work/overlay-independent-option1-2/1-add-nested-source-move/destination\", \"files_modified\": [\"/work/overlay-independent-option1-2/1-add-nested-source-move/new-source-dir/source\", \"/work/overlay-independent-option1-2/1-add-nested-source-move/new-source-dir/source\", \"/work/overlay-independent-option1-2/1-add-nested-source-move/destination\"], \"files_created\": [\"/work/overlay-independent-option1-2/1-add-nested-source-move/new-source-dir/source\"], \"lint\": {\"/work/overlay-independent-option1-2/1-add-nested-source-move/new-source-dir/source\": {\"status\": \"skipped\", \"message\": \"No linter for  files\"}}}, \"source\": \"/work/overlay-independent-option1-2/1-add-nested-source-move/new-source-dir/source\", \"dest\": \"/work/overlay-independent-option1-2/1-add-nested-source-move/destination\", \"source_absent\": true, \"expected_bytes_hex\": \"4e455720424f445920556e69636f646520cebb\", \"original_inode\": null, \"after\": {\"/work/overlay-independent-option1-2/1-add-nested-source-move\": {\"st_dev\": 64769, \"st_ino\": 325768, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 3, \"st_atime_ns\": 1794540353516304320, \"st_mtime_ns\": 1794540355131304530, \"st_ctime_ns\": 1794540355131304530, \"path_identity\": [64769, 325768], \"xattrs\": {}, \"entries\": [\"destination\", \"new-source-dir\"]}, \"/work/overlay-independent-option1-2/1-add-nested-source-move/destination\": {\"st_dev\": 64769, \"st_ino\": 326087, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 19, \"st_nlink\": 1, \"st_atime_ns\": 1794540352002304124, \"st_mtime_ns\": 1794540352000965869, \"st_ctime_ns\": 1794540355131304530, \"path_identity\": [64769, 326087], \"xattrs\": {}, \"bytes_hex\": \"4e455720424f445920556e69636f646520cebb\", \"sha256\": \"c6719d861af013fa0347bc729c9638f7dd1b5604a556ea1dddc228871be2a963\"}, \"/work/overlay-independent-option1-2/1-add-nested-source-move/new-source-dir\": {\"st_dev\": 64769, \"st_ino\": 326086, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794540351998304124, \"st_mtime_ns\": 1794540355131304530, \"st_ctime_ns\": 1794540355131304530, \"path_identity\": [64769, 326086], \"xattrs\": {}, \"entries\": []}}, \"backend_id\": 135537578836384, \"native_fast_path\": true}, {\"id\": \"1/add-parent-then-move-existing\", \"patch\": \"*** Begin Patch\\n*** Add File: /work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir/marker\\n+MARKER BODY\\n*** Move File: /work/overlay-independent-option1-2/1-add-parent-then-move-existing/source -> /work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir/destination\\n*** End Patch\\n\", \"result\": {\"success\": true, \"diff\": \"--- /dev/null\\n+++ b//work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir/marker\\n+MARKER BODY\\n# Moved: /work/overlay-independent-option1-2/1-add-parent-then-move-existing/source -> /work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir/destination\", \"files_modified\": [\"/work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir/marker\", \"/work/overlay-independent-option1-2/1-add-parent-then-move-existing/source\", \"/work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir/destination\"], \"files_created\": [\"/work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir/marker\"], \"lint\": {\"/work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir/marker\": {\"status\": \"skipped\", \"message\": \"No linter for  files\"}}}, \"source\": \"/work/overlay-independent-option1-2/1-add-parent-then-move-existing/source\", \"dest\": \"/work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir/destination\", \"source_absent\": true, \"expected_bytes_hex\": \"4f574e20534f555243452052455441494e20494e4f4445\", \"original_inode\": 326089, \"after\": {\"/work/overlay-independent-option1-2/1-add-parent-then-move-existing\": {\"st_dev\": 64769, \"st_ino\": 326088, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 3, \"st_atime_ns\": 1794540355674304600, \"st_mtime_ns\": 1794540367881306180, \"st_ctime_ns\": 1794540367881306180, \"path_identity\": [64769, 326088], \"xattrs\": {}, \"entries\": [\"new-destination-dir\"]}, \"/work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir\": {\"st_dev\": 64769, \"st_ino\": 326090, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794540365602305885, \"st_mtime_ns\": 1794540367880306180, \"st_ctime_ns\": 1794540367880306180, \"path_identity\": [64769, 326090], \"xattrs\": {}, \"entries\": [\"destination\", \"marker\"]}, \"/work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir/destination\": {\"st_dev\": 64769, \"st_ino\": 326089, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 23, \"st_nlink\": 1, \"st_atime_ns\": 1794540358486304964, \"st_mtime_ns\": 1794540355677304600, \"st_ctime_ns\": 1794540367881306180, \"path_identity\": [64769, 326089], \"xattrs\": {}, \"bytes_hex\": \"4f574e20534f555243452052455441494e20494e4f4445\", \"sha256\": \"2a8a640e9f650b8c8f0001bc14d7ea46d4bb536d51ddaa6534f4688f0809b6fa\"}, \"/work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir/marker\": {\"st_dev\": 64769, \"st_ino\": 326091, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 11, \"st_nlink\": 1, \"st_atime_ns\": 1794540364138305696, \"st_mtime_ns\": 1794540364137305696, \"st_ctime_ns\": 1794540364137305696, \"path_identity\": [64769, 326091], \"xattrs\": {}, \"bytes_hex\": \"4d41524b455220424f4459\", \"sha256\": \"b2829b83d3cc531bd31b2a37e3576776bc942616fd48547e9ce464cf3b07eb33\"}}, \"backend_id\": 135537578836384, \"native_fast_path\": true}, {\"id\": \"0/add-move\", \"patch\": \"*** Begin Patch\\n*** Add File: /work/overlay-independent-option1-2/0-add-move/source\\n+NEW BODY Unicode \\u03bb\\n*** Move File: /work/overlay-independent-option1-2/0-add-move/source -> /work/overlay-independent-option1-2/0-add-move/destination\\n*** End Patch\\n\", \"result\": {\"success\": true, \"diff\": \"--- /dev/null\\n+++ b//work/overlay-independent-option1-2/0-add-move/source\\n+NEW BODY Unicode \\u03bb\\n# Moved: /work/overlay-independent-option1-2/0-add-move/source -> /work/overlay-independent-option1-2/0-add-move/destination\", \"files_modified\": [\"/work/overlay-independent-option1-2/0-add-move/source\", \"/work/overlay-independent-option1-2/0-add-move/source\", \"/work/overlay-independent-option1-2/0-add-move/destination\"], \"files_created\": [\"/work/overlay-independent-option1-2/0-add-move/source\"], \"lint\": {\"/work/overlay-independent-option1-2/0-add-move/source\": {\"status\": \"skipped\", \"message\": \"No linter for  files\"}}}, \"source\": \"/work/overlay-independent-option1-2/0-add-move/source\", \"dest\": \"/work/overlay-independent-option1-2/0-add-move/destination\", \"source_absent\": true, \"expected_bytes_hex\": \"4e455720424f445920556e69636f646520cebb\", \"original_inode\": null, \"after\": {\"/work/overlay-independent-option1-2/0-add-move\": {\"st_dev\": 64769, \"st_ino\": 326092, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794540379587307696, \"st_mtime_ns\": 1794540381344307923, \"st_ctime_ns\": 1794540381344307923, \"path_identity\": [64769, 326092], \"xattrs\": {}, \"entries\": [\"destination\"]}, \"/work/overlay-independent-option1-2/0-add-move/destination\": {\"st_dev\": 64769, \"st_ino\": 326093, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 19, \"st_nlink\": 1, \"st_atime_ns\": 1794540377698307451, \"st_mtime_ns\": 1794540376583307307, \"st_ctime_ns\": 1794540381344307923, \"path_identity\": [64769, 326093], \"xattrs\": {}, \"bytes_hex\": \"4e455720424f445920556e69636f646520cebb\", \"sha256\": \"c6719d861af013fa0347bc729c9638f7dd1b5604a556ea1dddc228871be2a963\"}}, \"backend_id\": 135537578836384, \"native_fast_path\": false}, {\"id\": \"0/add-nested-source-move\", \"patch\": \"*** Begin Patch\\n*** Add File: /work/overlay-independent-option1-2/0-add-nested-source-move/new-source-dir/source\\n+NEW BODY Unicode \\u03bb\\n*** Move File: /work/overlay-independent-option1-2/0-add-nested-source-move/new-source-dir/source -> /work/overlay-independent-option1-2/0-add-nested-source-move/destination\\n*** End Patch\\n\", \"result\": {\"success\": true, \"diff\": \"--- /dev/null\\n+++ b//work/overlay-independent-option1-2/0-add-nested-source-move/new-source-dir/source\\n+NEW BODY Unicode \\u03bb\\n# Moved: /work/overlay-independent-option1-2/0-add-nested-source-move/new-source-dir/source -> /work/overlay-independent-option1-2/0-add-nested-source-move/destination\", \"files_modified\": [\"/work/overlay-independent-option1-2/0-add-nested-source-move/new-source-dir/source\", \"/work/overlay-independent-option1-2/0-add-nested-source-move/new-source-dir/source\", \"/work/overlay-independent-option1-2/0-add-nested-source-move/destination\"], \"files_created\": [\"/work/overlay-independent-option1-2/0-add-nested-source-move/new-source-dir/source\"], \"lint\": {\"/work/overlay-independent-option1-2/0-add-nested-source-move/new-source-dir/source\": {\"status\": \"skipped\", \"message\": \"No linter for  files\"}}}, \"source\": \"/work/overlay-independent-option1-2/0-add-nested-source-move/new-source-dir/source\", \"dest\": \"/work/overlay-independent-option1-2/0-add-nested-source-move/destination\", \"source_absent\": true, \"expected_bytes_hex\": \"4e455720424f445920556e69636f646520cebb\", \"original_inode\": null, \"after\": {\"/work/overlay-independent-option1-2/0-add-nested-source-move\": {\"st_dev\": 64769, \"st_ino\": 326094, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 3, \"st_atime_ns\": 1794540393195309458, \"st_mtime_ns\": 1794540395016309694, \"st_ctime_ns\": 1794540395016309694, \"path_identity\": [64769, 326094], \"xattrs\": {}, \"entries\": [\"destination\", \"new-source-dir\"]}, \"/work/overlay-independent-option1-2/0-add-nested-source-move/destination\": {\"st_dev\": 64769, \"st_ino\": 326096, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 19, \"st_nlink\": 1, \"st_atime_ns\": 1794540391166309195, \"st_mtime_ns\": 1794540390046309050, \"st_ctime_ns\": 1794540395016309694, \"path_identity\": [64769, 326096], \"xattrs\": {}, \"bytes_hex\": \"4e455720424f445920556e69636f646520cebb\", \"sha256\": \"c6719d861af013fa0347bc729c9638f7dd1b5604a556ea1dddc228871be2a963\"}, \"/work/overlay-independent-option1-2/0-add-nested-source-move/new-source-dir\": {\"st_dev\": 64769, \"st_ino\": 326095, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794540389790309017, \"st_mtime_ns\": 1794540395016309694, \"st_ctime_ns\": 1794540395016309694, \"path_identity\": [64769, 326095], \"xattrs\": {}, \"entries\": []}}, \"backend_id\": 135537578836384, \"native_fast_path\": false}, {\"id\": \"0/add-parent-then-move-existing\", \"patch\": \"*** Begin Patch\\n*** Add File: /work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir/marker\\n+MARKER BODY\\n*** Move File: /work/overlay-independent-option1-2/0-add-parent-then-move-existing/source -> /work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir/destination\\n*** End Patch\\n\", \"result\": {\"success\": true, \"diff\": \"--- /dev/null\\n+++ b//work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir/marker\\n+MARKER BODY\\n# Moved: /work/overlay-independent-option1-2/0-add-parent-then-move-existing/source -> /work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir/destination\", \"files_modified\": [\"/work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir/marker\", \"/work/overlay-independent-option1-2/0-add-parent-then-move-existing/source\", \"/work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir/destination\"], \"files_created\": [\"/work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir/marker\"], \"lint\": {\"/work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir/marker\": {\"status\": \"skipped\", \"message\": \"No linter for  files\"}}}, \"source\": \"/work/overlay-independent-option1-2/0-add-parent-then-move-existing/source\", \"dest\": \"/work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir/destination\", \"source_absent\": true, \"expected_bytes_hex\": \"4f574e20534f555243452052455441494e20494e4f4445\", \"original_inode\": 326098, \"after\": {\"/work/overlay-independent-option1-2/0-add-parent-then-move-existing\": {\"st_dev\": 64769, \"st_ino\": 326097, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 3, \"st_atime_ns\": 1794540395622309772, \"st_mtime_ns\": 1794540412842312002, \"st_ctime_ns\": 1794540412842312002, \"path_identity\": [64769, 326097], \"xattrs\": {}, \"entries\": [\"new-destination-dir\"]}, \"/work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir\": {\"st_dev\": 64769, \"st_ino\": 326099, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794540410716311726, \"st_mtime_ns\": 1794540412841312001, \"st_ctime_ns\": 1794540412841312001, \"path_identity\": [64769, 326099], \"xattrs\": {}, \"entries\": [\"destination\", \"marker\"]}, \"/work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir/destination\": {\"st_dev\": 64769, \"st_ino\": 326098, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 23, \"st_nlink\": 1, \"st_atime_ns\": 1794540398405310132, \"st_mtime_ns\": 1794540395624309772, \"st_ctime_ns\": 1794540412841312001, \"path_identity\": [64769, 326098], \"xattrs\": {}, \"bytes_hex\": \"4f574e20534f555243452052455441494e20494e4f4445\", \"sha256\": \"2a8a640e9f650b8c8f0001bc14d7ea46d4bb536d51ddaa6534f4688f0809b6fa\"}, \"/work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir/marker\": {\"st_dev\": 64769, \"st_ino\": 326100, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 11, \"st_nlink\": 1, \"st_atime_ns\": 1794540408744311471, \"st_mtime_ns\": 1794540407564311318, \"st_ctime_ns\": 1794540407730311340, \"path_identity\": [64769, 326100], \"xattrs\": {}, \"bytes_hex\": \"4d41524b455220424f4459\", \"sha256\": \"b2829b83d3cc531bd31b2a37e3576776bc942616fd48547e9ce464cf3b07eb33\"}}, \"backend_id\": 135537578836384, \"native_fast_path\": false}]}\n\n\n",
+  "stderr": "",
+  "command": "from hermes_cli import confinement as c;c._runtime_key=lambda:'7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2';p=c.run_bound(__import__(\"pathlib\").Path('/home/kris/Development/continuity-vm-phase1/.task135/registry/profiles/rename135'),['/runtime/venv/bin/python', '-c', \"import os,sys,json,tempfile\\nfrom pathlib import Path\\nsys.path.insert(0,'/work');temp=Path('/work/.task135/tmp');temp.mkdir(parents=True,exist_ok=True);os.environ.update(TMPDIR=str(temp),TMP=str(temp),TEMP=str(temp));tempfile.tempdir=str(temp)\\nfrom task135_common import snapshot\\nfrom hermes_cli.confinement import inside_confinement\\nfrom tools.registry import registry\\nfrom tools import file_tools as ft\\nfrom tools.terminal_tool import record_session_cwd,cleanup_all_environments\\nassert inside_confinement();root=Path('/work/overlay-independent-option1-2');os.chdir('/work');task='overlay135';record_session_cwd(task,'/work');rows=[]\\nfor flag in ['1','0']:\\n os.environ['HERMES_NATIVE_FILE_READ']=flag\\n for case in ['add-move','add-nested-source-move','add-parent-then-move-existing']:\\n  p=root/(flag+'-'+case);p.mkdir();source=p/'source';dest=p/'destination';original_inode=None\\n  if case=='add-nested-source-move':source=p/'new-source-dir/source'\\n  if case=='add-parent-then-move-existing':\\n   source.write_bytes(b'OWN SOURCE RETAIN INODE');original_inode=source.stat().st_ino;marker=p/'new-destination-dir/marker';dest=marker.with_name('destination');adds='*** Add File: '+str(marker)+'\\\\n+MARKER BODY\\\\n';expected=b'OWN SOURCE RETAIN INODE'\\n  else:adds='*** Add File: '+str(source)+'\\\\n+NEW BODY Unicode \u03bb\\\\n';expected='NEW BODY Unicode \u03bb'.encode()\\n  patch='*** Begin Patch\\\\n'+adds+'*** Move File: '+str(source)+' -> '+str(dest)+'\\\\n*** End Patch\\\\n';raw=registry.dispatch('patch',{'mode':'patch','patch':patch},task_id=task,session_id=task);r=json.loads(raw) if isinstance(raw,str) else raw\\n  rows.append({'id':flag+'/'+case,'patch':patch,'result':r,'source':str(source),'dest':str(dest),'source_absent':not source.exists(),'expected_bytes_hex':expected.hex(),'original_inode':original_inode,'after':snapshot(p),'backend_id':id(ft._get_file_ops(task)),'native_fast_path':ft._get_file_ops(task)._native_read_enabled()})\\ncleanup_all_environments();print(json.dumps({'inside':inside_confinement(),'rows':rows}))\\n\"]);print(p.stdout);print(p.stderr);raise SystemExit(p.returncode)",
+  "observations": {
+    "inside": true,
+    "rows": [
+      {
+        "id": "1/add-move",
+        "patch": "*** Begin Patch\n*** Add File: /work/overlay-independent-option1-2/1-add-move/source\n+NEW BODY Unicode \u03bb\n*** Move File: /work/overlay-independent-option1-2/1-add-move/source -> /work/overlay-independent-option1-2/1-add-move/destination\n*** End Patch\n",
+        "result": {
+          "success": true,
+          "diff": "--- /dev/null\n+++ b//work/overlay-independent-option1-2/1-add-move/source\n+NEW BODY Unicode \u03bb\n# Moved: /work/overlay-independent-option1-2/1-add-move/source -> /work/overlay-independent-option1-2/1-add-move/destination",
+          "files_modified": [
+            "/work/overlay-independent-option1-2/1-add-move/source",
+            "/work/overlay-independent-option1-2/1-add-move/source",
+            "/work/overlay-independent-option1-2/1-add-move/destination"
+          ],
+          "files_created": [
+            "/work/overlay-independent-option1-2/1-add-move/source"
+          ],
+          "lint": {
+            "/work/overlay-independent-option1-2/1-add-move/source": {
+              "status": "skipped",
+              "message": "No linter for  files"
+            }
+          }
+        },
+        "source": "/work/overlay-independent-option1-2/1-add-move/source",
+        "dest": "/work/overlay-independent-option1-2/1-add-move/destination",
+        "source_absent": true,
+        "expected_bytes_hex": "4e455720424f445920556e69636f646520cebb",
+        "original_inode": null,
+        "after": {
+          "/work/overlay-independent-option1-2/1-add-move": {
+            "st_dev": 64769,
+            "st_ino": 325766,
+            "st_mode": 16893,
+            "st_uid": 1000,
+            "st_gid": 1000,
+            "st_size": 4096,
+            "st_nlink": 2,
+            "st_atime_ns": 1794540341795302803,
+            "st_mtime_ns": 1794540344612303168,
+            "st_ctime_ns": 1794540344612303168,
+            "path_identity": [
+              64769,
+              325766
+            ],
+            "xattrs": {},
+            "entries": [
+              "destination"
+            ]
+          },
+          "/work/overlay-independent-option1-2/1-add-move/destination": {
+            "st_dev": 64769,
+            "st_ino": 325767,
+            "st_mode": 33204,
+            "st_uid": 1000,
+            "st_gid": 1000,
+            "st_size": 19,
+            "st_nlink": 1,
+            "st_atime_ns": 1794540340331302613,
+            "st_mtime_ns": 1794540340330145491,
+            "st_ctime_ns": 1794540344612303168,
+            "path_identity": [
+              64769,
+              325767
+            ],
+            "xattrs": {},
+            "bytes_hex": "4e455720424f445920556e69636f646520cebb",
+            "sha256": "c6719d861af013fa0347bc729c9638f7dd1b5604a556ea1dddc228871be2a963"
+          }
+        },
+        "backend_id": 135537578836384,
+        "native_fast_path": true
+      },
+      {
+        "id": "1/add-nested-source-move",
+        "patch": "*** Begin Patch\n*** Add File: /work/overlay-independent-option1-2/1-add-nested-source-move/new-source-dir/source\n+NEW BODY Unicode \u03bb\n*** Move File: /work/overlay-independent-option1-2/1-add-nested-source-move/new-source-dir/source -> /work/overlay-independent-option1-2/1-add-nested-source-move/destination\n*** End Patch\n",
+        "result": {
+          "success": true,
+          "diff": "--- /dev/null\n+++ b//work/overlay-independent-option1-2/1-add-nested-source-move/new-source-dir/source\n+NEW BODY Unicode \u03bb\n# Moved: /work/overlay-independent-option1-2/1-add-nested-source-move/new-source-dir/source -> /work/overlay-independent-option1-2/1-add-nested-source-move/destination",
+          "files_modified": [
+            "/work/overlay-independent-option1-2/1-add-nested-source-move/new-source-dir/source",
+            "/work/overlay-independent-option1-2/1-add-nested-source-move/new-source-dir/source",
+            "/work/overlay-independent-option1-2/1-add-nested-source-move/destination"
+          ],
+          "files_created": [
+            "/work/overlay-independent-option1-2/1-add-nested-source-move/new-source-dir/source"
+          ],
+          "lint": {
+            "/work/overlay-independent-option1-2/1-add-nested-source-move/new-source-dir/source": {
+              "status": "skipped",
+              "message": "No linter for  files"
+            }
+          }
+        },
+        "source": "/work/overlay-independent-option1-2/1-add-nested-source-move/new-source-dir/source",
+        "dest": "/work/overlay-independent-option1-2/1-add-nested-source-move/destination",
+        "source_absent": true,
+        "expected_bytes_hex": "4e455720424f445920556e69636f646520cebb",
+        "original_inode": null,
+        "after": {
+          "/work/overlay-independent-option1-2/1-add-nested-source-move": {
+            "st_dev": 64769,
+            "st_ino": 325768,
+            "st_mode": 16893,
+            "st_uid": 1000,
+            "st_gid": 1000,
+            "st_size": 4096,
+            "st_nlink": 3,
+            "st_atime_ns": 1794540353516304320,
+            "st_mtime_ns": 1794540355131304530,
+            "st_ctime_ns": 1794540355131304530,
+            "path_identity": [
+              64769,
+              325768
+            ],
+            "xattrs": {},
+            "entries": [
+              "destination",
+              "new-source-dir"
+            ]
+          },
+          "/work/overlay-independent-option1-2/1-add-nested-source-move/destination": {
+            "st_dev": 64769,
+            "st_ino": 326087,
+            "st_mode": 33204,
+            "st_uid": 1000,
+            "st_gid": 1000,
+            "st_size": 19,
+            "st_nlink": 1,
+            "st_atime_ns": 1794540352002304124,
+            "st_mtime_ns": 1794540352000965869,
+            "st_ctime_ns": 1794540355131304530,
+            "path_identity": [
+              64769,
+              326087
+            ],
+            "xattrs": {},
+            "bytes_hex": "4e455720424f445920556e69636f646520cebb",
+            "sha256": "c6719d861af013fa0347bc729c9638f7dd1b5604a556ea1dddc228871be2a963"
+          },
+          "/work/overlay-independent-option1-2/1-add-nested-source-move/new-source-dir": {
+            "st_dev": 64769,
+            "st_ino": 326086,
+            "st_mode": 16893,
+            "st_uid": 1000,
+            "st_gid": 1000,
+            "st_size": 4096,
+            "st_nlink": 2,
+            "st_atime_ns": 1794540351998304124,
+            "st_mtime_ns": 1794540355131304530,
+            "st_ctime_ns": 1794540355131304530,
+            "path_identity": [
+              64769,
+              326086
+            ],
+            "xattrs": {},
+            "entries": []
+          }
+        },
+        "backend_id": 135537578836384,
+        "native_fast_path": true
+      },
+      {
+        "id": "1/add-parent-then-move-existing",
+        "patch": "*** Begin Patch\n*** Add File: /work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir/marker\n+MARKER BODY\n*** Move File: /work/overlay-independent-option1-2/1-add-parent-then-move-existing/source -> /work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir/destination\n*** End Patch\n",
+        "result": {
+          "success": true,
+          "diff": "--- /dev/null\n+++ b//work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir/marker\n+MARKER BODY\n# Moved: /work/overlay-independent-option1-2/1-add-parent-then-move-existing/source -> /work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir/destination",
+          "files_modified": [
+            "/work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir/marker",
+            "/work/overlay-independent-option1-2/1-add-parent-then-move-existing/source",
+            "/work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir/destination"
+          ],
+          "files_created": [
+            "/work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir/marker"
+          ],
+          "lint": {
+            "/work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir/marker": {
+              "status": "skipped",
+              "message": "No linter for  files"
+            }
+          }
+        },
+        "source": "/work/overlay-independent-option1-2/1-add-parent-then-move-existing/source",
+        "dest": "/work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir/destination",
+        "source_absent": true,
+        "expected_bytes_hex": "4f574e20534f555243452052455441494e20494e4f4445",
+        "original_inode": 326089,
+        "after": {
+          "/work/overlay-independent-option1-2/1-add-parent-then-move-existing": {
+            "st_dev": 64769,
+            "st_ino": 326088,
+            "st_mode": 16893,
+            "st_uid": 1000,
+            "st_gid": 1000,
+            "st_size": 4096,
+            "st_nlink": 3,
+            "st_atime_ns": 1794540355674304600,
+            "st_mtime_ns": 1794540367881306180,
+            "st_ctime_ns": 1794540367881306180,
+            "path_identity": [
+              64769,
+              326088
+            ],
+            "xattrs": {},
+            "entries": [
+              "new-destination-dir"
+            ]
+          },
+          "/work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir": {
+            "st_dev": 64769,
+            "st_ino": 326090,
+            "st_mode": 16893,
+            "st_uid": 1000,
+            "st_gid": 1000,
+            "st_size": 4096,
+            "st_nlink": 2,
+            "st_atime_ns": 1794540365602305885,
+            "st_mtime_ns": 1794540367880306180,
+            "st_ctime_ns": 1794540367880306180,
+            "path_identity": [
+              64769,
+              326090
+            ],
+            "xattrs": {},
+            "entries": [
+              "destination",
+              "marker"
+            ]
+          },
+          "/work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir/destination": {
+            "st_dev": 64769,
+            "st_ino": 326089,
+            "st_mode": 33204,
+            "st_uid": 1000,
+            "st_gid": 1000,
+            "st_size": 23,
+            "st_nlink": 1,
+            "st_atime_ns": 1794540358486304964,
+            "st_mtime_ns": 1794540355677304600,
+            "st_ctime_ns": 1794540367881306180,
+            "path_identity": [
+              64769,
+              326089
+            ],
+            "xattrs": {},
+            "bytes_hex": "4f574e20534f555243452052455441494e20494e4f4445",
+            "sha256": "2a8a640e9f650b8c8f0001bc14d7ea46d4bb536d51ddaa6534f4688f0809b6fa"
+          },
+          "/work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir/marker": {
+            "st_dev": 64769,
+            "st_ino": 326091,
+            "st_mode": 33204,
+            "st_uid": 1000,
+            "st_gid": 1000,
+            "st_size": 11,
+            "st_nlink": 1,
+            "st_atime_ns": 1794540364138305696,
+            "st_mtime_ns": 1794540364137305696,
+            "st_ctime_ns": 1794540364137305696,
+            "path_identity": [
+              64769,
+              326091
+            ],
+            "xattrs": {},
+            "bytes_hex": "4d41524b455220424f4459",
+            "sha256": "b2829b83d3cc531bd31b2a37e3576776bc942616fd48547e9ce464cf3b07eb33"
+          }
+        },
+        "backend_id": 135537578836384,
+        "native_fast_path": true
+      },
+      {
+        "id": "0/add-move",
+        "patch": "*** Begin Patch\n*** Add File: /work/overlay-independent-option1-2/0-add-move/source\n+NEW BODY Unicode \u03bb\n*** Move File: /work/overlay-independent-option1-2/0-add-move/source -> /work/overlay-independent-option1-2/0-add-move/destination\n*** End Patch\n",
+        "result": {
+          "success": true,
+          "diff": "--- /dev/null\n+++ b//work/overlay-independent-option1-2/0-add-move/source\n+NEW BODY Unicode \u03bb\n# Moved: /work/overlay-independent-option1-2/0-add-move/source -> /work/overlay-independent-option1-2/0-add-move/destination",
+          "files_modified": [
+            "/work/overlay-independent-option1-2/0-add-move/source",
+            "/work/overlay-independent-option1-2/0-add-move/source",
+            "/work/overlay-independent-option1-2/0-add-move/destination"
+          ],
+          "files_created": [
+            "/work/overlay-independent-option1-2/0-add-move/source"
+          ],
+          "lint": {
+            "/work/overlay-independent-option1-2/0-add-move/source": {
+              "status": "skipped",
+              "message": "No linter for  files"
+            }
+          }
+        },
+        "source": "/work/overlay-independent-option1-2/0-add-move/source",
+        "dest": "/work/overlay-independent-option1-2/0-add-move/destination",
+        "source_absent": true,
+        "expected_bytes_hex": "4e455720424f445920556e69636f646520cebb",
+        "original_inode": null,
+        "after": {
+          "/work/overlay-independent-option1-2/0-add-move": {
+            "st_dev": 64769,
+            "st_ino": 326092,
+            "st_mode": 16893,
+            "st_uid": 1000,
+            "st_gid": 1000,
+            "st_size": 4096,
+            "st_nlink": 2,
+            "st_atime_ns": 1794540379587307696,
+            "st_mtime_ns": 1794540381344307923,
+            "st_ctime_ns": 1794540381344307923,
+            "path_identity": [
+              64769,
+              326092
+            ],
+            "xattrs": {},
+            "entries": [
+              "destination"
+            ]
+          },
+          "/work/overlay-independent-option1-2/0-add-move/destination": {
+            "st_dev": 64769,
+            "st_ino": 326093,
+            "st_mode": 33204,
+            "st_uid": 1000,
+            "st_gid": 1000,
+            "st_size": 19,
+            "st_nlink": 1,
+            "st_atime_ns": 1794540377698307451,
+            "st_mtime_ns": 1794540376583307307,
+            "st_ctime_ns": 1794540381344307923,
+            "path_identity": [
+              64769,
+              326093
+            ],
+            "xattrs": {},
+            "bytes_hex": "4e455720424f445920556e69636f646520cebb",
+            "sha256": "c6719d861af013fa0347bc729c9638f7dd1b5604a556ea1dddc228871be2a963"
+          }
+        },
+        "backend_id": 135537578836384,
+        "native_fast_path": false
+      },
+      {
+        "id": "0/add-nested-source-move",
+        "patch": "*** Begin Patch\n*** Add File: /work/overlay-independent-option1-2/0-add-nested-source-move/new-source-dir/source\n+NEW BODY Unicode \u03bb\n*** Move File: /work/overlay-independent-option1-2/0-add-nested-source-move/new-source-dir/source -> /work/overlay-independent-option1-2/0-add-nested-source-move/destination\n*** End Patch\n",
+        "result": {
+          "success": true,
+          "diff": "--- /dev/null\n+++ b//work/overlay-independent-option1-2/0-add-nested-source-move/new-source-dir/source\n+NEW BODY Unicode \u03bb\n# Moved: /work/overlay-independent-option1-2/0-add-nested-source-move/new-source-dir/source -> /work/overlay-independent-option1-2/0-add-nested-source-move/destination",
+          "files_modified": [
+            "/work/overlay-independent-option1-2/0-add-nested-source-move/new-source-dir/source",
+            "/work/overlay-independent-option1-2/0-add-nested-source-move/new-source-dir/source",
+            "/work/overlay-independent-option1-2/0-add-nested-source-move/destination"
+          ],
+          "files_created": [
+            "/work/overlay-independent-option1-2/0-add-nested-source-move/new-source-dir/source"
+          ],
+          "lint": {
+            "/work/overlay-independent-option1-2/0-add-nested-source-move/new-source-dir/source": {
+              "status": "skipped",
+              "message": "No linter for  files"
+            }
+          }
+        },
+        "source": "/work/overlay-independent-option1-2/0-add-nested-source-move/new-source-dir/source",
+        "dest": "/work/overlay-independent-option1-2/0-add-nested-source-move/destination",
+        "source_absent": true,
+        "expected_bytes_hex": "4e455720424f445920556e69636f646520cebb",
+        "original_inode": null,
+        "after": {
+          "/work/overlay-independent-option1-2/0-add-nested-source-move": {
+            "st_dev": 64769,
+            "st_ino": 326094,
+            "st_mode": 16893,
+            "st_uid": 1000,
+            "st_gid": 1000,
+            "st_size": 4096,
+            "st_nlink": 3,
+            "st_atime_ns": 1794540393195309458,
+            "st_mtime_ns": 1794540395016309694,
+            "st_ctime_ns": 1794540395016309694,
+            "path_identity": [
+              64769,
+              326094
+            ],
+            "xattrs": {},
+            "entries": [
+              "destination",
+              "new-source-dir"
+            ]
+          },
+          "/work/overlay-independent-option1-2/0-add-nested-source-move/destination": {
+            "st_dev": 64769,
+            "st_ino": 326096,
+            "st_mode": 33204,
+            "st_uid": 1000,
+            "st_gid": 1000,
+            "st_size": 19,
+            "st_nlink": 1,
+            "st_atime_ns": 1794540391166309195,
+            "st_mtime_ns": 1794540390046309050,
+            "st_ctime_ns": 1794540395016309694,
+            "path_identity": [
+              64769,
+              326096
+            ],
+            "xattrs": {},
+            "bytes_hex": "4e455720424f445920556e69636f646520cebb",
+            "sha256": "c6719d861af013fa0347bc729c9638f7dd1b5604a556ea1dddc228871be2a963"
+          },
+          "/work/overlay-independent-option1-2/0-add-nested-source-move/new-source-dir": {
+            "st_dev": 64769,
+            "st_ino": 326095,
+            "st_mode": 16893,
+            "st_uid": 1000,
+            "st_gid": 1000,
+            "st_size": 4096,
+            "st_nlink": 2,
+            "st_atime_ns": 1794540389790309017,
+            "st_mtime_ns": 1794540395016309694,
+            "st_ctime_ns": 1794540395016309694,
+            "path_identity": [
+              64769,
+              326095
+            ],
+            "xattrs": {},
+            "entries": []
+          }
+        },
+        "backend_id": 135537578836384,
+        "native_fast_path": false
+      },
+      {
+        "id": "0/add-parent-then-move-existing",
+        "patch": "*** Begin Patch\n*** Add File: /work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir/marker\n+MARKER BODY\n*** Move File: /work/overlay-independent-option1-2/0-add-parent-then-move-existing/source -> /work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir/destination\n*** End Patch\n",
+        "result": {
+          "success": true,
+          "diff": "--- /dev/null\n+++ b//work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir/marker\n+MARKER BODY\n# Moved: /work/overlay-independent-option1-2/0-add-parent-then-move-existing/source -> /work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir/destination",
+          "files_modified": [
+            "/work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir/marker",
+            "/work/overlay-independent-option1-2/0-add-parent-then-move-existing/source",
+            "/work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir/destination"
+          ],
+          "files_created": [
+            "/work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir/marker"
+          ],
+          "lint": {
+            "/work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir/marker": {
+              "status": "skipped",
+              "message": "No linter for  files"
+            }
+          }
+        },
+        "source": "/work/overlay-independent-option1-2/0-add-parent-then-move-existing/source",
+        "dest": "/work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir/destination",
+        "source_absent": true,
+        "expected_bytes_hex": "4f574e20534f555243452052455441494e20494e4f4445",
+        "original_inode": 326098,
+        "after": {
+          "/work/overlay-independent-option1-2/0-add-parent-then-move-existing": {
+            "st_dev": 64769,
+            "st_ino": 326097,
+            "st_mode": 16893,
+            "st_uid": 1000,
+            "st_gid": 1000,
+            "st_size": 4096,
+            "st_nlink": 3,
+            "st_atime_ns": 1794540395622309772,
+            "st_mtime_ns": 1794540412842312002,
+            "st_ctime_ns": 1794540412842312002,
+            "path_identity": [
+              64769,
+              326097
+            ],
+            "xattrs": {},
+            "entries": [
+              "new-destination-dir"
+            ]
+          },
+          "/work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir": {
+            "st_dev": 64769,
+            "st_ino": 326099,
+            "st_mode": 16893,
+            "st_uid": 1000,
+            "st_gid": 1000,
+            "st_size": 4096,
+            "st_nlink": 2,
+            "st_atime_ns": 1794540410716311726,
+            "st_mtime_ns": 1794540412841312001,
+            "st_ctime_ns": 1794540412841312001,
+            "path_identity": [
+              64769,
+              326099
+            ],
+            "xattrs": {},
+            "entries": [
+              "destination",
+              "marker"
+            ]
+          },
+          "/work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir/destination": {
+            "st_dev": 64769,
+            "st_ino": 326098,
+            "st_mode": 33204,
+            "st_uid": 1000,
+            "st_gid": 1000,
+            "st_size": 23,
+            "st_nlink": 1,
+            "st_atime_ns": 1794540398405310132,
+            "st_mtime_ns": 1794540395624309772,
+            "st_ctime_ns": 1794540412841312001,
+            "path_identity": [
+              64769,
+              326098
+            ],
+            "xattrs": {},
+            "bytes_hex": "4f574e20534f555243452052455441494e20494e4f4445",
+            "sha256": "2a8a640e9f650b8c8f0001bc14d7ea46d4bb536d51ddaa6534f4688f0809b6fa"
+          },
+          "/work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir/marker": {
+            "st_dev": 64769,
+            "st_ino": 326100,
+            "st_mode": 33204,
+            "st_uid": 1000,
+            "st_gid": 1000,
+            "st_size": 11,
+            "st_nlink": 1,
+            "st_atime_ns": 1794540408744311471,
+            "st_mtime_ns": 1794540407564311318,
+            "st_ctime_ns": 1794540407730311340,
+            "path_identity": [
+              64769,
+              326100
+            ],
+            "xattrs": {},
+            "bytes_hex": "4d41524b455220424f4459",
+            "sha256": "b2829b83d3cc531bd31b2a37e3576776bc942616fd48547e9ce464cf3b07eb33"
+          }
+        },
+        "backend_id": 135537578836384,
+        "native_fast_path": false
+      }
+    ]
+  },
+  "physical_after": {
+    "/home/kris/Development/continuity-vm-phase1/.task135/work/overlay-independent-option1-2": {
+      "st_dev": 64769,
+      "st_ino": 325765,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 8,
+      "st_atime_ns": 1794540298184297156,
+      "st_mtime_ns": 1794540395623309772,
+      "st_ctime_ns": 1794540395623309772,
+      "path_identity": [
+        64769,
+        325765
+      ],
+      "xattrs": {},
+      "entries": [
+        "0-add-move",
+        "0-add-nested-source-move",
+        "0-add-parent-then-move-existing",
+        "1-add-move",
+        "1-add-nested-source-move",
+        "1-add-parent-then-move-existing"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task135/work/overlay-independent-option1-2/0-add-move": {
+      "st_dev": 64769,
+      "st_ino": 326092,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794540379587307696,
+      "st_mtime_ns": 1794540381344307923,
+      "st_ctime_ns": 1794540381344307923,
+      "path_identity": [
+        64769,
+        326092
+      ],
+      "xattrs": {},
+      "entries": [
+        "destination"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task135/work/overlay-independent-option1-2/0-add-move/destination": {
+      "st_dev": 64769,
+      "st_ino": 326093,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 19,
+      "st_nlink": 1,
+      "st_atime_ns": 1794540377698307451,
+      "st_mtime_ns": 1794540376583307307,
+      "st_ctime_ns": 1794540381344307923,
+      "path_identity": [
+        64769,
+        326093
+      ],
+      "xattrs": {},
+      "bytes_hex": "4e455720424f445920556e69636f646520cebb",
+      "sha256": "c6719d861af013fa0347bc729c9638f7dd1b5604a556ea1dddc228871be2a963"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task135/work/overlay-independent-option1-2/0-add-nested-source-move": {
+      "st_dev": 64769,
+      "st_ino": 326094,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794540393195309458,
+      "st_mtime_ns": 1794540395016309694,
+      "st_ctime_ns": 1794540395016309694,
+      "path_identity": [
+        64769,
+        326094
+      ],
+      "xattrs": {},
+      "entries": [
+        "destination",
+        "new-source-dir"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task135/work/overlay-independent-option1-2/0-add-nested-source-move/destination": {
+      "st_dev": 64769,
+      "st_ino": 326096,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 19,
+      "st_nlink": 1,
+      "st_atime_ns": 1794540391166309195,
+      "st_mtime_ns": 1794540390046309050,
+      "st_ctime_ns": 1794540395016309694,
+      "path_identity": [
+        64769,
+        326096
+      ],
+      "xattrs": {},
+      "bytes_hex": "4e455720424f445920556e69636f646520cebb",
+      "sha256": "c6719d861af013fa0347bc729c9638f7dd1b5604a556ea1dddc228871be2a963"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task135/work/overlay-independent-option1-2/0-add-nested-source-move/new-source-dir": {
+      "st_dev": 64769,
+      "st_ino": 326095,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794540389790309017,
+      "st_mtime_ns": 1794540395016309694,
+      "st_ctime_ns": 1794540395016309694,
+      "path_identity": [
+        64769,
+        326095
+      ],
+      "xattrs": {},
+      "entries": []
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task135/work/overlay-independent-option1-2/0-add-parent-then-move-existing": {
+      "st_dev": 64769,
+      "st_ino": 326097,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794540395622309772,
+      "st_mtime_ns": 1794540412842312002,
+      "st_ctime_ns": 1794540412842312002,
+      "path_identity": [
+        64769,
+        326097
+      ],
+      "xattrs": {},
+      "entries": [
+        "new-destination-dir"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task135/work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir": {
+      "st_dev": 64769,
+      "st_ino": 326099,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794540410716311726,
+      "st_mtime_ns": 1794540412841312001,
+      "st_ctime_ns": 1794540412841312001,
+      "path_identity": [
+        64769,
+        326099
+      ],
+      "xattrs": {},
+      "entries": [
+        "destination",
+        "marker"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task135/work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir/destination": {
+      "st_dev": 64769,
+      "st_ino": 326098,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 23,
+      "st_nlink": 1,
+      "st_atime_ns": 1794540398405310132,
+      "st_mtime_ns": 1794540395624309772,
+      "st_ctime_ns": 1794540412841312001,
+      "path_identity": [
+        64769,
+        326098
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20534f555243452052455441494e20494e4f4445",
+      "sha256": "2a8a640e9f650b8c8f0001bc14d7ea46d4bb536d51ddaa6534f4688f0809b6fa"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task135/work/overlay-independent-option1-2/0-add-parent-then-move-existing/new-destination-dir/marker": {
+      "st_dev": 64769,
+      "st_ino": 326100,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 11,
+      "st_nlink": 1,
+      "st_atime_ns": 1794540408744311471,
+      "st_mtime_ns": 1794540407564311318,
+      "st_ctime_ns": 1794540407730311340,
+      "path_identity": [
+        64769,
+        326100
+      ],
+      "xattrs": {},
+      "bytes_hex": "4d41524b455220424f4459",
+      "sha256": "b2829b83d3cc531bd31b2a37e3576776bc942616fd48547e9ce464cf3b07eb33"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task135/work/overlay-independent-option1-2/1-add-move": {
+      "st_dev": 64769,
+      "st_ino": 325766,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794540341795302803,
+      "st_mtime_ns": 1794540344612303168,
+      "st_ctime_ns": 1794540344612303168,
+      "path_identity": [
+        64769,
+        325766
+      ],
+      "xattrs": {},
+      "entries": [
+        "destination"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task135/work/overlay-independent-option1-2/1-add-move/destination": {
+      "st_dev": 64769,
+      "st_ino": 325767,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 19,
+      "st_nlink": 1,
+      "st_atime_ns": 1794540340331302613,
+      "st_mtime_ns": 1794540340330145491,
+      "st_ctime_ns": 1794540344612303168,
+      "path_identity": [
+        64769,
+        325767
+      ],
+      "xattrs": {},
+      "bytes_hex": "4e455720424f445920556e69636f646520cebb",
+      "sha256": "c6719d861af013fa0347bc729c9638f7dd1b5604a556ea1dddc228871be2a963"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task135/work/overlay-independent-option1-2/1-add-nested-source-move": {
+      "st_dev": 64769,
+      "st_ino": 325768,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794540353516304320,
+      "st_mtime_ns": 1794540355131304530,
+      "st_ctime_ns": 1794540355131304530,
+      "path_identity": [
+        64769,
+        325768
+      ],
+      "xattrs": {},
+      "entries": [
+        "destination",
+        "new-source-dir"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task135/work/overlay-independent-option1-2/1-add-nested-source-move/destination": {
+      "st_dev": 64769,
+      "st_ino": 326087,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 19,
+      "st_nlink": 1,
+      "st_atime_ns": 1794540352002304124,
+      "st_mtime_ns": 1794540352000965869,
+      "st_ctime_ns": 1794540355131304530,
+      "path_identity": [
+        64769,
+        326087
+      ],
+      "xattrs": {},
+      "bytes_hex": "4e455720424f445920556e69636f646520cebb",
+      "sha256": "c6719d861af013fa0347bc729c9638f7dd1b5604a556ea1dddc228871be2a963"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task135/work/overlay-independent-option1-2/1-add-nested-source-move/new-source-dir": {
+      "st_dev": 64769,
+      "st_ino": 326086,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794540351998304124,
+      "st_mtime_ns": 1794540355131304530,
+      "st_ctime_ns": 1794540355131304530,
+      "path_identity": [
+        64769,
+        326086
+      ],
+      "xattrs": {},
+      "entries": []
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task135/work/overlay-independent-option1-2/1-add-parent-then-move-existing": {
+      "st_dev": 64769,
+      "st_ino": 326088,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794540355674304600,
+      "st_mtime_ns": 1794540367881306180,
+      "st_ctime_ns": 1794540367881306180,
+      "path_identity": [
+        64769,
+        326088
+      ],
+      "xattrs": {},
+      "entries": [
+        "new-destination-dir"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task135/work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir": {
+      "st_dev": 64769,
+      "st_ino": 326090,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794540365602305885,
+      "st_mtime_ns": 1794540367880306180,
+      "st_ctime_ns": 1794540367880306180,
+      "path_identity": [
+        64769,
+        326090
+      ],
+      "xattrs": {},
+      "entries": [
+        "destination",
+        "marker"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task135/work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir/destination": {
+      "st_dev": 64769,
+      "st_ino": 326089,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 23,
+      "st_nlink": 1,
+      "st_atime_ns": 1794540358486304964,
+      "st_mtime_ns": 1794540355677304600,
+      "st_ctime_ns": 1794540367881306180,
+      "path_identity": [
+        64769,
+        326089
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20534f555243452052455441494e20494e4f4445",
+      "sha256": "2a8a640e9f650b8c8f0001bc14d7ea46d4bb536d51ddaa6534f4688f0809b6fa"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task135/work/overlay-independent-option1-2/1-add-parent-then-move-existing/new-destination-dir/marker": {
+      "st_dev": 64769,
+      "st_ino": 326091,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 11,
+      "st_nlink": 1,
+      "st_atime_ns": 1794540364138305696,
+      "st_mtime_ns": 1794540364137305696,
+      "st_ctime_ns": 1794540364137305696,
+      "path_identity": [
+        64769,
+        326091
+      ],
+      "xattrs": {},
+      "bytes_hex": "4d41524b455220424f4459",
+      "sha256": "b2829b83d3cc531bd31b2a37e3576776bc942616fd48547e9ce464cf3b07eb33"
+    }
+  },
+  "source_sha256": "372cea8c2bb6446c334bb2f687e1ccc0f93f4e390dc96894d2aa4bafcc38b05d"
+}

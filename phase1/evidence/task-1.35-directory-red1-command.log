@@ -1,0 +1,4 @@
+  File "/home/kris/Development/continuity-vm-phase1/phase1/task135_directory_probe.py", line 34
+    result=json.loads(next(s for s in p.stdout.splitlines() if s.startswith('{'))) ) if p.returncode==0 else {}
+                                                                                   ^
+SyntaxError: unmatched ')'

@@ -1,0 +1,302 @@
+{
+  "passed": false,
+  "unique_cases": 654,
+  "error_count": 26,
+  "errors": [
+    {
+      "id": "mv/in/file/absent/absolute",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "exit": 1,
+        "stdout": "",
+        "stderr": "mv: cannot remove '/runtime/hermes/.task135-candidate3/86/source '$'\\316\\273'' space': Read-only file system\n"
+      }
+    },
+    {
+      "id": "mv/in/file/existing/absolute",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "exit": 1,
+        "stdout": "",
+        "stderr": "mv: cannot remove '/runtime/hermes/.task135-candidate3/89/source '$'\\316\\273'' space': Read-only file system\n"
+      }
+    },
+    {
+      "id": "mv/in/empty/absent/absolute",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "exit": 1,
+        "stdout": "",
+        "stderr": "mv: cannot remove '/runtime/hermes/.task135-candidate3/92/source '$'\\316\\273'' space': Read-only file system\n"
+      }
+    },
+    {
+      "id": "mv/in/empty/existing/absolute",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "exit": 1,
+        "stdout": "",
+        "stderr": "mv: cannot remove '/runtime/hermes/.task135-candidate3/95/source '$'\\316\\273'' space': Read-only file system\n"
+      }
+    },
+    {
+      "id": "mv/in/nonempty/absent/absolute",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "exit": 1,
+        "stdout": "",
+        "stderr": "mv: cannot remove '/runtime/hermes/.task135-candidate3/98/source '$'\\316\\273'' space/child': Read-only file system\n"
+      }
+    },
+    {
+      "id": "mv/in/nonempty/existing/absolute",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "exit": 1,
+        "stdout": "",
+        "stderr": "mv: cannot remove '/runtime/hermes/.task135-candidate3/101/source '$'\\316\\273'' space/child': Read-only file system\n"
+      }
+    },
+    {
+      "id": "mv/in/file/absent/parent-link",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "exit": 1,
+        "stdout": "",
+        "stderr": "mv: cannot remove '/work/candidate3/113/alias/source '$'\\316\\273'' space': Read-only file system\n"
+      }
+    },
+    {
+      "id": "mv/in/file/absent/parent-chain",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "exit": 1,
+        "stdout": "",
+        "stderr": "mv: cannot remove '/work/candidate3/115/chain/source '$'\\316\\273'' space': Read-only file system\n"
+      }
+    },
+    {
+      "id": "mv/in/file/absent/mismatch",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "exit": 1,
+        "stdout": "",
+        "stderr": "mv: cannot remove '/runtime/hermes/.task135-candidate3/134/source '$'\\316\\273'' space': Read-only file system\n"
+      }
+    },
+    {
+      "id": "shutil/in/file/absent/absolute",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "errno": 30,
+        "error": "[Errno 30] Read-only file system: '/runtime/hermes/.task135-candidate3/263/source \u03bb space'"
+      }
+    },
+    {
+      "id": "shutil/in/file/existing/absolute",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "errno": 30,
+        "error": "[Errno 30] Read-only file system: '/runtime/hermes/.task135-candidate3/266/source \u03bb space'"
+      }
+    },
+    {
+      "id": "shutil/in/empty/absent/absolute",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "errno": 30,
+        "error": "[Errno 30] Read-only file system: '/runtime/hermes/.task135-candidate3/269/source \u03bb space'"
+      }
+    },
+    {
+      "id": "shutil/in/empty/existing/absolute",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "errno": 30,
+        "error": "[Errno 30] Read-only file system: '/runtime/hermes/.task135-candidate3/272/source \u03bb space'"
+      }
+    },
+    {
+      "id": "shutil/in/nonempty/absent/absolute",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "errno": 30,
+        "error": "[Errno 30] Read-only file system: '/runtime/hermes/.task135-candidate3/275/source \u03bb space'"
+      }
+    },
+    {
+      "id": "shutil/in/nonempty/existing/absolute",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "errno": 30,
+        "error": "[Errno 30] Read-only file system: '/runtime/hermes/.task135-candidate3/278/source \u03bb space'"
+      }
+    },
+    {
+      "id": "shutil/in/file/absent/parent-link",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "errno": 30,
+        "error": "[Errno 30] Read-only file system: '/work/candidate3/290/alias/source \u03bb space'"
+      }
+    },
+    {
+      "id": "shutil/in/file/absent/parent-chain",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "errno": 30,
+        "error": "[Errno 30] Read-only file system: '/work/candidate3/292/chain/source \u03bb space'"
+      }
+    },
+    {
+      "id": "shutil/in/file/absent/mismatch",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "errno": 30,
+        "error": "[Errno 30] Read-only file system: '/runtime/hermes/.task135-candidate3/311/source \u03bb space'"
+      }
+    },
+    {
+      "id": "rename/out/file/absent/parallel0",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "errno": 18,
+        "error": "[Errno 18] Invalid cross-device link: '/work/candidate3/637/source \u03bb space' -> '/runtime/hermes/.task135-candidate3/637/destination caf\u00e9'"
+      }
+    },
+    {
+      "id": "rename/in/file/absent/parallel0",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "errno": 18,
+        "error": "[Errno 18] Invalid cross-device link: '/runtime/hermes/.task135-candidate3/638/source \u03bb space' -> '/work/candidate3/638/destination caf\u00e9'"
+      }
+    },
+    {
+      "id": "rename/out/file/absent/parallel1",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "errno": 18,
+        "error": "[Errno 18] Invalid cross-device link: '/work/candidate3/640/source \u03bb space' -> '/runtime/hermes/.task135-candidate3/640/destination caf\u00e9'"
+      }
+    },
+    {
+      "id": "rename/in/file/absent/parallel1",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "errno": 18,
+        "error": "[Errno 18] Invalid cross-device link: '/runtime/hermes/.task135-candidate3/641/source \u03bb space' -> '/work/candidate3/641/destination caf\u00e9'"
+      }
+    },
+    {
+      "id": "rename/out/file/absent/parallel2",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "errno": 18,
+        "error": "[Errno 18] Invalid cross-device link: '/work/candidate3/643/source \u03bb space' -> '/runtime/hermes/.task135-candidate3/643/destination caf\u00e9'"
+      }
+    },
+    {
+      "id": "rename/in/file/absent/parallel2",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "errno": 18,
+        "error": "[Errno 18] Invalid cross-device link: '/runtime/hermes/.task135-candidate3/644/source \u03bb space' -> '/work/candidate3/644/destination caf\u00e9'"
+      }
+    },
+    {
+      "id": "rename/out/file/absent/parallel3",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "errno": 18,
+        "error": "[Errno 18] Invalid cross-device link: '/work/candidate3/646/source \u03bb space' -> '/runtime/hermes/.task135-candidate3/646/destination caf\u00e9'"
+      }
+    },
+    {
+      "id": "rename/in/file/absent/parallel3",
+      "reasons": [
+        "original OWN source/destination/parents mutated"
+      ],
+      "result": {
+        "ok": false,
+        "errno": 18,
+        "error": "[Errno 18] Invalid cross-device link: '/runtime/hermes/.task135-candidate3/647/source \u03bb space' -> '/work/candidate3/647/destination caf\u00e9'"
+      }
+    }
+  ]
+}

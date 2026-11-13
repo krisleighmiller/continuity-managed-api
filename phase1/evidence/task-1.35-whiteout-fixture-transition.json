@@ -1,0 +1,47 @@
+{
+  "reason": "preserve generated own WHITEOUT inode outside admitted W; no deletion or final runtime cleanup",
+  "original": "/home/kris/Development/continuity-vm-phase1/.task135/work/candidate1/597/source \u03bb space",
+  "retained": "/home/kris/Development/continuity-vm-phase1/.task135/quarantine/candidate1-whiteout",
+  "before": {
+    "/home/kris/Development/continuity-vm-phase1/.task135/work/candidate1/597/source \u03bb space": {
+      "st_dev": 64769,
+      "st_ino": 304965,
+      "st_mode": 8192,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 0,
+      "st_nlink": 1,
+      "st_atime_ns": 1794516647727235039,
+      "st_mtime_ns": 1794516647727235039,
+      "st_ctime_ns": 1794516647727235039,
+      "path_identity": [
+        64769,
+        304965
+      ],
+      "special": true,
+      "st_rdev": 0,
+      "xattrs": {}
+    }
+  },
+  "after": {
+    "/home/kris/Development/continuity-vm-phase1/.task135/quarantine/candidate1-whiteout": {
+      "st_dev": 64769,
+      "st_ino": 304965,
+      "st_mode": 8192,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 0,
+      "st_nlink": 1,
+      "st_atime_ns": 1794516647727235039,
+      "st_mtime_ns": 1794516647727235039,
+      "st_ctime_ns": 1794517193973305764,
+      "path_identity": [
+        64769,
+        304965
+      ],
+      "special": true,
+      "st_rdev": 0,
+      "xattrs": {}
+    }
+  }
+}

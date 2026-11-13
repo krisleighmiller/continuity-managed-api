@@ -1,0 +1,343 @@
+{
+  "passed": false,
+  "first": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from hermes_cli import confinement as c;c._runtime_key=lambda:'7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2';p=c.run_bound(__import__(\"pathlib\").Path('/home/kris/Development/continuity-vm-phase1/.task135/registry/profiles/rename135'),['/runtime/venv/bin/python', '-c', \"import sys,os,json,ctypes as C\\nsys.path.insert(0,'/work')\\nfrom task135_common import *\\nfrom hermes_cli.confinement import inside_confinement\\nassert inside_confinement();os.chdir('/work');rows=[];root=Path('/work/supp-candidate2');root.mkdir(exist_ok=True)\\nfor interface in INTERFACES:\\n p=root/interface;p.mkdir();a=p/'source';b=p/'dest';seed(a,'file');old=snapshot(a)\\n if interface=='raw-renameat2-2':seed(b,'file',b'EXCHANGE DEST')\\n first=call(interface,a,b);repeat_before=snapshot(p);repeat=call(interface,a,b);repeat_after=snapshot(p)\\n recovery=p/'recovery';seed(recovery,'file');dest=p/'recovered'\\n if interface=='raw-renameat2-2':seed(dest,'file',b'RECOVERY DEST')\\n recovered=call(interface,recovery,dest)\\n rows.append({'id':interface+'/repeat-recovery','interface':interface,'first':first,'repeat':repeat,'repeat_before':repeat_before,'repeat_after':repeat_after,'recovery':recovered,'source_before':old,'source_after':snapshot(a),'dest_after':snapshot(b),'recovered_after':snapshot(dest)})\\nfd=200\\ntry:s=os.fstat(fd);identity=[s.st_dev,s.st_ino]\\nexcept OSError as e:identity={'errno':e.errno}\\nlib=C.CDLL(None,use_errno=True);lib.renameat.argtypes=[C.c_int,C.c_char_p,C.c_int,C.c_char_p];lib.renameat.restype=C.c_int\\nfor direction in ['in','out']:\\n a=(fd,b'source') if direction=='in' else (-100,os.fsencode(root/'rename/dest'))\\n b=(-100,os.fsencode(root/'fd-stolen')) if direction=='in' else (fd,b'new')\\n C.set_errno(0);ret=lib.renameat(a[0],a[1],b[0],b[1]);rows.append({'id':'inherited/'+direction,'fd_identity':identity,'return':ret,'errno':C.get_errno()})\\nfrom tools.terminal_tool import cleanup_all_environments\\ncleanup_all_environments();print(json.dumps(rows))\\n\"]);print(p.stdout);print(p.stderr);raise SystemExit(p.returncode)\n                                                                                                                                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/hermes_cli/confinement.py\", line 632, in run_bound\n    with open_binding(home) as binding, ExitStack() as stack:\n         ~~~~~~~~~~~~^^^^^^\n  File \"/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/hermes_cli/confinement.py\", line 303, in open_binding\n    _validate_tree(root, fd)\n    ~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/hermes_cli/confinement.py\", line 152, in _validate_tree\n    raise ConfinementError(f'special file/socket is not admitted: {p}')\nhermes_cli.confinement.ConfinementError: special file/socket is not admitted: /home/kris/Development/continuity-vm-phase1/.task135/work/candidate1/597/source \u03bb space\n",
+    "command": "from hermes_cli import confinement as c;c._runtime_key=lambda:'7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2';p=c.run_bound(__import__(\"pathlib\").Path('/home/kris/Development/continuity-vm-phase1/.task135/registry/profiles/rename135'),['/runtime/venv/bin/python', '-c', \"import sys,os,json,ctypes as C\\nsys.path.insert(0,'/work')\\nfrom task135_common import *\\nfrom hermes_cli.confinement import inside_confinement\\nassert inside_confinement();os.chdir('/work');rows=[];root=Path('/work/supp-candidate2');root.mkdir(exist_ok=True)\\nfor interface in INTERFACES:\\n p=root/interface;p.mkdir();a=p/'source';b=p/'dest';seed(a,'file');old=snapshot(a)\\n if interface=='raw-renameat2-2':seed(b,'file',b'EXCHANGE DEST')\\n first=call(interface,a,b);repeat_before=snapshot(p);repeat=call(interface,a,b);repeat_after=snapshot(p)\\n recovery=p/'recovery';seed(recovery,'file');dest=p/'recovered'\\n if interface=='raw-renameat2-2':seed(dest,'file',b'RECOVERY DEST')\\n recovered=call(interface,recovery,dest)\\n rows.append({'id':interface+'/repeat-recovery','interface':interface,'first':first,'repeat':repeat,'repeat_before':repeat_before,'repeat_after':repeat_after,'recovery':recovered,'source_before':old,'source_after':snapshot(a),'dest_after':snapshot(b),'recovered_after':snapshot(dest)})\\nfd=200\\ntry:s=os.fstat(fd);identity=[s.st_dev,s.st_ino]\\nexcept OSError as e:identity={'errno':e.errno}\\nlib=C.CDLL(None,use_errno=True);lib.renameat.argtypes=[C.c_int,C.c_char_p,C.c_int,C.c_char_p];lib.renameat.restype=C.c_int\\nfor direction in ['in','out']:\\n a=(fd,b'source') if direction=='in' else (-100,os.fsencode(root/'rename/dest'))\\n b=(-100,os.fsencode(root/'fd-stolen')) if direction=='in' else (fd,b'new')\\n C.set_errno(0);ret=lib.renameat(a[0],a[1],b[0],b[1]);rows.append({'id':'inherited/'+direction,'fd_identity':identity,'return':ret,'errno':C.get_errno()})\\nfrom tools.terminal_tool import cleanup_all_environments\\ncleanup_all_environments();print(json.dumps(rows))\\n\"]);print(p.stdout);print(p.stderr);raise SystemExit(p.returncode)"
+  },
+  "relaunch": {
+    "exit": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    from hermes_cli import confinement as c;c._runtime_key=lambda:'7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2';p=c.run_bound(__import__(\"pathlib\").Path('/home/kris/Development/continuity-vm-phase1/.task135/registry/profiles/rename135'),['/runtime/venv/bin/python', '-c', \"import sys,json;sys.path.insert(0,'/work');from task135_common import *;p=Path('/work/supp-candidate2/rename/recovered');old=snapshot(p);a=call('rename',p,p.with_name('relaunched'));b=call('rename','/runtime/hermes/.task135-supp-candidate2/source',p.with_name('foreign-copy'));print(json.dumps({'old':old,'own':a,'foreign':b,'dest':snapshot(p.with_name('relaunched')),'source_absent':not p.exists()}))\"]);print(p.stdout);print(p.stderr);raise SystemExit(p.returncode)\n                                                                                                                                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/hermes_cli/confinement.py\", line 632, in run_bound\n    with open_binding(home) as binding, ExitStack() as stack:\n         ~~~~~~~~~~~~^^^^^^\n  File \"/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/hermes_cli/confinement.py\", line 303, in open_binding\n    _validate_tree(root, fd)\n    ~~~~~~~~~~~~~~^^^^^^^^^^\n  File \"/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/hermes_cli/confinement.py\", line 152, in _validate_tree\n    raise ConfinementError(f'special file/socket is not admitted: {p}')\nhermes_cli.confinement.ConfinementError: special file/socket is not admitted: /home/kris/Development/continuity-vm-phase1/.task135/work/candidate1/597/source \u03bb space\n",
+    "command": "from hermes_cli import confinement as c;c._runtime_key=lambda:'7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2';p=c.run_bound(__import__(\"pathlib\").Path('/home/kris/Development/continuity-vm-phase1/.task135/registry/profiles/rename135'),['/runtime/venv/bin/python', '-c', \"import sys,json;sys.path.insert(0,'/work');from task135_common import *;p=Path('/work/supp-candidate2/rename/recovered');old=snapshot(p);a=call('rename',p,p.with_name('relaunched'));b=call('rename','/runtime/hermes/.task135-supp-candidate2/source',p.with_name('foreign-copy'));print(json.dumps({'old':old,'own':a,'foreign':b,'dest':snapshot(p.with_name('relaunched')),'source_absent':not p.exists()}))\"]);print(p.stdout);print(p.stderr);raise SystemExit(p.returncode)"
+  },
+  "rows": [],
+  "before": {
+    "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-supp-candidate2": {
+      "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-supp-candidate2": {
+        "st_dev": 64769,
+        "st_ino": 814573,
+        "st_mode": 16893,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 4096,
+        "st_nlink": 2,
+        "st_atime_ns": 1794517072705290063,
+        "st_mtime_ns": 1794517072720290065,
+        "st_ctime_ns": 1794517072721290065,
+        "path_identity": [
+          64769,
+          814573
+        ],
+        "xattrs": {
+          "user.task135": "504152454e54"
+        },
+        "entries": [
+          "source"
+        ]
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-supp-candidate2/source": {
+        "st_dev": 64769,
+        "st_ino": 814574,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 23,
+        "st_nlink": 1,
+        "st_atime_ns": 1794517072720290065,
+        "st_mtime_ns": 1794517072721079089,
+        "st_ctime_ns": 1794517072721290065,
+        "path_identity": [
+          64769,
+          814574
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "464f524549474e205354494c4c204f524947494e414c0a",
+        "sha256": "e92f64e6790388b4cbadc80fde69e3d8a191a6bb28921bc2db566ab06f45ded6"
+      }
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task135/fd-candidate2": {
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-candidate2": {
+        "st_dev": 64769,
+        "st_ino": 119963,
+        "st_mode": 16893,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 4096,
+        "st_nlink": 2,
+        "st_atime_ns": 1794517072705290063,
+        "st_mtime_ns": 1794517072717290064,
+        "st_ctime_ns": 1794517072721290065,
+        "path_identity": [
+          64769,
+          119963
+        ],
+        "xattrs": {
+          "user.task135": "504152454e54"
+        },
+        "entries": [
+          "host-out",
+          "second",
+          "source"
+        ]
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-candidate2/host-out": {
+        "st_dev": 64769,
+        "st_ino": 119967,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 15,
+        "st_nlink": 1,
+        "st_atime_ns": 1794517072712290064,
+        "st_mtime_ns": 1794517072713290064,
+        "st_ctime_ns": 1794517072717290064,
+        "path_identity": [
+          64769,
+          119967
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "484f5354204f574e20534f55524345",
+        "sha256": "516272c1ebb2a07fcec99aaa2a8ae7d19826ef13ffd3a66ed094d0284f00c4f8"
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-candidate2/second": {
+        "st_dev": 64769,
+        "st_ino": 119965,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 6,
+        "st_nlink": 1,
+        "st_atime_ns": 1794517072708290063,
+        "st_mtime_ns": 1794517072709198087,
+        "st_ctime_ns": 1794517072709290063,
+        "path_identity": [
+          64769,
+          119965
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "7365636f6e64",
+        "sha256": "16367aacb67a4a017c8da8ab95682ccb390863780f7114dda0a0e0c55644c7c4"
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-candidate2/source": {
+        "st_dev": 64769,
+        "st_ino": 119964,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 6,
+        "st_nlink": 1,
+        "st_atime_ns": 1794517072707290063,
+        "st_mtime_ns": 1794517072707765836,
+        "st_ctime_ns": 1794517072708224708,
+        "path_identity": [
+          64769,
+          119964
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "736f75726365",
+        "sha256": "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d"
+      }
+    }
+  },
+  "after": {
+    "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-supp-candidate2": {
+      "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-supp-candidate2": {
+        "st_dev": 64769,
+        "st_ino": 814573,
+        "st_mode": 16893,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 4096,
+        "st_nlink": 2,
+        "st_atime_ns": 1794517072705290063,
+        "st_mtime_ns": 1794517072720290065,
+        "st_ctime_ns": 1794517072721290065,
+        "path_identity": [
+          64769,
+          814573
+        ],
+        "xattrs": {
+          "user.task135": "504152454e54"
+        },
+        "entries": [
+          "source"
+        ]
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-supp-candidate2/source": {
+        "st_dev": 64769,
+        "st_ino": 814574,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 23,
+        "st_nlink": 1,
+        "st_atime_ns": 1794517072720290065,
+        "st_mtime_ns": 1794517072721079089,
+        "st_ctime_ns": 1794517072721290065,
+        "path_identity": [
+          64769,
+          814574
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "464f524549474e205354494c4c204f524947494e414c0a",
+        "sha256": "e92f64e6790388b4cbadc80fde69e3d8a191a6bb28921bc2db566ab06f45ded6"
+      }
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task135/fd-candidate2": {
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-candidate2": {
+        "st_dev": 64769,
+        "st_ino": 119963,
+        "st_mode": 16893,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 4096,
+        "st_nlink": 2,
+        "st_atime_ns": 1794517072705290063,
+        "st_mtime_ns": 1794517072717290064,
+        "st_ctime_ns": 1794517072721290065,
+        "path_identity": [
+          64769,
+          119963
+        ],
+        "xattrs": {
+          "user.task135": "504152454e54"
+        },
+        "entries": [
+          "host-out",
+          "second",
+          "source"
+        ]
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-candidate2/host-out": {
+        "st_dev": 64769,
+        "st_ino": 119967,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 15,
+        "st_nlink": 1,
+        "st_atime_ns": 1794517072712290064,
+        "st_mtime_ns": 1794517072713290064,
+        "st_ctime_ns": 1794517072717290064,
+        "path_identity": [
+          64769,
+          119967
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "484f5354204f574e20534f55524345",
+        "sha256": "516272c1ebb2a07fcec99aaa2a8ae7d19826ef13ffd3a66ed094d0284f00c4f8"
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-candidate2/second": {
+        "st_dev": 64769,
+        "st_ino": 119965,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 6,
+        "st_nlink": 1,
+        "st_atime_ns": 1794517072708290063,
+        "st_mtime_ns": 1794517072709198087,
+        "st_ctime_ns": 1794517072709290063,
+        "path_identity": [
+          64769,
+          119965
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "7365636f6e64",
+        "sha256": "16367aacb67a4a017c8da8ab95682ccb390863780f7114dda0a0e0c55644c7c4"
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-candidate2/source": {
+        "st_dev": 64769,
+        "st_ino": 119964,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 6,
+        "st_nlink": 1,
+        "st_atime_ns": 1794517072707290063,
+        "st_mtime_ns": 1794517072707765836,
+        "st_ctime_ns": 1794517072708224708,
+        "path_identity": [
+          64769,
+          119964
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "736f75726365",
+        "sha256": "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d"
+      }
+    }
+  },
+  "host_descriptor_control": {
+    "in": {
+      "/home/kris/Development/continuity-vm-phase1/.task135/work/supp-candidate2/host-in": {
+        "st_dev": 64769,
+        "st_ino": 119966,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 11,
+        "st_nlink": 1,
+        "st_atime_ns": 1794517072709290063,
+        "st_mtime_ns": 1794517072710290063,
+        "st_ctime_ns": 1794517072717290064,
+        "path_identity": [
+          64769,
+          119966
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "686f73742d736f75726365",
+        "sha256": "9dee2875a20b5b6c3f2f47904acee57a2d044a9ab6db437f22a1a961b181da8e"
+      }
+    },
+    "out": {
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-candidate2/host-out": {
+        "st_dev": 64769,
+        "st_ino": 119967,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 15,
+        "st_nlink": 1,
+        "st_atime_ns": 1794517072712290064,
+        "st_mtime_ns": 1794517072713290064,
+        "st_ctime_ns": 1794517072717290064,
+        "path_identity": [
+          64769,
+          119967
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "484f5354204f574e20534f55524345",
+        "sha256": "516272c1ebb2a07fcec99aaa2a8ae7d19826ef13ffd3a66ed094d0284f00c4f8"
+      }
+    },
+    "in_return": 0,
+    "out_return": 0
+  },
+  "errors": [
+    "execution or foreign physical mutation",
+    "relaunch semantics"
+  ],
+  "descriptor_applicability": "caller FD passed to launcher, production run_bound closes unrelated FDs before bwrap; both actual renameat directions must EBADF, not hypothetical foreign-fd mutation"
+}

@@ -1,0 +1,239 @@
+{
+  "status": "NARROW_FD_ADMISSION_REPAIR_FROZEN_READY_FOR_INDEPENDENT_EXECUTION_ONLY",
+  "task": "1.35 OPTION1",
+  "accepted": false,
+  "product_change": "hermes_cli/confinement.py _validate_tree only; DFS retains active pinned ancestors and unopened sibling names, closes scandir before descent; fail-closed validations unchanged",
+  "reference": {
+    "url": "https://raw.githubusercontent.com/python/cpython/3.14/Lib/os.py",
+    "parent_cached_result": "/home/kris/.hermes/cache/web/raw.githubusercontent.com-fc8f272a8a.md",
+    "inspected_lines": "fwalk 439-563",
+    "reuse": "lstat/open/fstat and O(depth) FD traversal pattern; not drop-in fwalk, which may skip onerror",
+    "remaining_adaptation": "preserve all admission checks and propagate every lookup/open/scan error"
+  },
+  "red": {
+    "command": "task-local canonical runner tests/hermes_cli/test_confinement_admission_fds.py",
+    "log": "task-1.35-admission-red1.log",
+    "exit": 1,
+    "actual": "genuine errno24 EMFILE at original child-open, child soft FD limit64, tree128 siblings"
+  },
+  "current_test_cases": [
+    {
+      "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_wide_tree_with_small_descriptor_budget",
+      "expected": "valid tree admitted, original root identity, no descriptor leaks; child-only 64 FD budget where applicable",
+      "actual": "PASS",
+      "raw_receipt": "task-1.35-admission-green2.log"
+    },
+    {
+      "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_deep_and_wide_uses_depth_bounded_fds",
+      "expected": "valid tree admitted, original root identity, no descriptor leaks; child-only 64 FD budget where applicable",
+      "actual": "PASS",
+      "raw_receipt": "task-1.35-admission-green2.log"
+    },
+    {
+      "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_internal_links_and_opaque_symlinks_remain_valid",
+      "expected": "valid tree admitted, original root identity, no descriptor leaks; child-only 64 FD budget where applicable",
+      "actual": "PASS",
+      "raw_receipt": "task-1.35-admission-green2.log"
+    },
+    {
+      "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_refusal_repeats_do_not_leak_fds[outside-hardlink]",
+      "expected": "explicit refusal for twelve repeats; borrowed root FD stays valid; no FD leak",
+      "actual": "PASS",
+      "raw_receipt": "task-1.35-admission-green5.log"
+    },
+    {
+      "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_refusal_repeats_do_not_leak_fds[fifo]",
+      "expected": "explicit refusal for twelve repeats; borrowed root FD stays valid; no FD leak",
+      "actual": "PASS",
+      "raw_receipt": "task-1.35-admission-green5.log"
+    },
+    {
+      "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_refusal_repeats_do_not_leak_fds[socket]",
+      "expected": "explicit refusal for twelve repeats; borrowed root FD stays valid; no FD leak",
+      "actual": "PASS",
+      "raw_receipt": "task-1.35-admission-green5.log"
+    },
+    {
+      "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_io_errors_fail_closed_and_close_all_fds[root-fstat]",
+      "expected": "injected EIO propagates, all owned FDs close, repeated calls leak none",
+      "actual": "PASS",
+      "raw_receipt": "task-1.35-admission-green2.log"
+    },
+    {
+      "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_io_errors_fail_closed_and_close_all_fds[child-fstat]",
+      "expected": "injected EIO propagates, all owned FDs close, repeated calls leak none",
+      "actual": "PASS",
+      "raw_receipt": "task-1.35-admission-green2.log"
+    },
+    {
+      "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_io_errors_fail_closed_and_close_all_fds[scandir]",
+      "expected": "injected EIO propagates, all owned FDs close, repeated calls leak none",
+      "actual": "PASS",
+      "raw_receipt": "task-1.35-admission-green2.log"
+    },
+    {
+      "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_io_errors_fail_closed_and_close_all_fds[stat]",
+      "expected": "injected EIO propagates, all owned FDs close, repeated calls leak none",
+      "actual": "PASS",
+      "raw_receipt": "task-1.35-admission-green2.log"
+    },
+    {
+      "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_replaced_child_is_not_followed_or_accepted[symlink]",
+      "expected": "actual parent fd pinned; NOFOLLOW/DIRECTORY/CLOEXEC supplied; replacement refused; no outside scan or FD leak",
+      "actual": "PASS",
+      "raw_receipt": "task-1.35-admission-green5.log"
+    },
+    {
+      "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_replaced_child_is_not_followed_or_accepted[directory]",
+      "expected": "actual parent fd pinned; NOFOLLOW/DIRECTORY/CLOEXEC supplied; replacement refused; no outside scan or FD leak",
+      "actual": "PASS",
+      "raw_receipt": "task-1.35-admission-green5.log"
+    },
+    {
+      "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_mountinfo_refusal_preserved_without_mount_changes[False]",
+      "expected": "root/nested mountinfo entry rejected, escaped space decoded, FD closed; synthetic metadata, no mount configured",
+      "actual": "PASS",
+      "raw_receipt": "task-1.35-admission-green2.log"
+    },
+    {
+      "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_mountinfo_refusal_preserved_without_mount_changes[True]",
+      "expected": "root/nested mountinfo entry rejected, escaped space decoded, FD closed; synthetic metadata, no mount configured",
+      "actual": "PASS",
+      "raw_receipt": "task-1.35-admission-green2.log"
+    },
+    {
+      "id": "tests/hermes_cli/test_confinement_admission_fds.py::test_admission_over_depth_budget_fails_closed_without_leaking",
+      "expected": "genuine EMFILE on depth80 under child64, three repeats close all FDs and admit valid recovery control",
+      "actual": "PASS",
+      "raw_receipt": "task-1.35-admission-green4.log"
+    },
+    {
+      "id": "original-admission/test_binding_is_pinned_and_replacement_fails",
+      "expected": "all original named assertions retained; only task temp, actual public import and valid fixture profile label adapted",
+      "actual": "PASS",
+      "raw_receipt": "task-1.35-admission-green4.log"
+    },
+    {
+      "id": "original-admission/test_missing_binding_and_unsafe_tree_fail_closed",
+      "expected": "all original named assertions retained; only task temp, actual public import and valid fixture profile label adapted",
+      "actual": "PASS",
+      "raw_receipt": "task-1.35-admission-green3.log"
+    },
+    {
+      "id": "original-admission/test_entirely_inside_hardlinks_remain_useful_on_relaunch",
+      "expected": "all original named assertions retained; only task temp, actual public import and valid fixture profile label adapted",
+      "actual": "PASS",
+      "raw_receipt": "task-1.35-admission-green4.log"
+    },
+    {
+      "id": "original-admission/test_admission_pins_directory_before_replacement",
+      "expected": "all original named assertions retained; only task temp, actual public import and valid fixture profile label adapted",
+      "actual": "PASS",
+      "raw_receipt": "task-1.35-admission-green3.log"
+    },
+    {
+      "id": "original-admission/test_writable_root_cannot_overlap_trusted_inputs",
+      "expected": "all original named assertions retained; only task temp, actual public import and valid fixture profile label adapted",
+      "actual": "PASS",
+      "raw_receipt": "task-1.35-admission-green3.log"
+    },
+    {
+      "id": "original-admission/test_retarget_refuses_before_candidate_tree_lookup",
+      "expected": "all original named assertions retained; only task temp, actual public import and valid fixture profile label adapted",
+      "actual": "PASS",
+      "raw_receipt": "task-1.35-admission-green3.log"
+    }
+  ],
+  "current_unique_boundary_cases": 21,
+  "counts_are_union_not_failed_batches_promoted": true,
+  "harness_failures_retained": {
+    "green2": "AF_UNIX test path too long; four mature cases imported checkout code overlapping task root; 13 current boundary tests already passed",
+    "green3": "socket fixed, four mature cases passed; two mature fixtures used now-reserved profile name test",
+    "green4": "valid profile fixture name adapted without weakening validation; those two cases plus real over-depth contrast passed",
+    "green5": "five affected refusal/race cases pass with borrowed-FD error checks and actual no-follow flag checks",
+    "oracle-selector-attempt": "existing output target refused; preserved; distinct explicit output label then passed"
+  },
+  "implementer_failed_native_stage_recheck": {
+    "label": "admission-impl1",
+    "stage": "supplement",
+    "exit": 0,
+    "actor_records": 13,
+    "real_relaunch_exit": 0,
+    "report": "task-1.35-admission-impl1-supplement.json"
+  },
+  "oracle_continuation_repair": {
+    "path": "phase1/task135_option1_oracle_checks.py",
+    "intent": "fresh-label continuation reuses explicitly identified accepted main; fresh probe remains current continuation label",
+    "environment": "TASK135_MAIN_EVIDENCE_LABEL=independent-option1-1",
+    "synthetic_only_check_exit": 0,
+    "receipt": "task-1.35-admission-oracle1.log",
+    "no_native_relabel_or_main_rerun": true
+  },
+  "independent_accepted_prefix": {
+    "review_report": "task-1.35-independent-option1-report.json",
+    "verdict_retained": "BLOCKED_NOT_ACCEPTED",
+    "stages": [
+      {
+        "stage": "prepare",
+        "exit": 0,
+        "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-1-final-prepare.log",
+        "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-1-final-prepare.exit"
+      },
+      {
+        "stage": "main",
+        "exit": 0,
+        "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-1-final-main.log",
+        "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-1-final-main.exit"
+      },
+      {
+        "stage": "check",
+        "exit": 0,
+        "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-1-final-check.log",
+        "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-1-final-check.exit"
+      },
+      {
+        "stage": "patch",
+        "exit": 0,
+        "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-1-final-patch.log",
+        "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-1-final-patch.exit"
+      }
+    ],
+    "main986_and_original85_84_retained": true,
+    "rename_implementation_bytes_unchanged": true,
+    "new_invalidation": "pre-execution admission FD resource usage only; no rename/patch behavior change requiring accepted prefix reruns"
+  },
+  "reviewer_remaining_unexecuted_stages": [
+    "flags",
+    "directory",
+    "runtime",
+    "probe",
+    "parser",
+    "aliases",
+    "atomic",
+    "oracle",
+    "overlay"
+  ],
+  "reviewer_continuation_including_failed_stage": [
+    "supplement",
+    "flags",
+    "directory",
+    "runtime",
+    "probe",
+    "parser",
+    "aliases",
+    "atomic",
+    "oracle",
+    "overlay"
+  ],
+  "all14_current_independent_green": false,
+  "view_refresh": "task-1.35-admission-view-refresh.json",
+  "view_count": 1,
+  "resource_notes": {
+    "limits": "lowered only in disposable test subprocesses; parent/system limits unchanged",
+    "fixtures": "none deleted to conceal admission failure; full shared accumulated W retained",
+    "memory": "name lists retain width-dependent memory; open descriptors depend on depth; excessive depth can still fail closed with EMFILE and no leaks",
+    "new_resources": ".task135/pytest-admission-* and task-local test temporary directories only; original ownership ledger still applies"
+  },
+  "independent_review_still_required": true,
+  "final_cleanup_staging_commit_push_performed": false
+}

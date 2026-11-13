@@ -1,0 +1,20 @@
+▶ not activated — using HERMES_PYTHON: /home/kris/Development/continuity-vm-phase1/.venv/bin/python
+▶ running per-file parallel test suite via run_tests_parallel.py
+  (TZ=UTC LANG=C.UTF-8 PYTHONHASHSEED=0; clean env)
+▶ pre-compiling bytecode cache
+▶ launching test runner
+Discovered 1 test files (~24 tests) under ['tests/test_atomic_replace_symlinks.py']; running with -j 1
+[100.0% |    24/~24 | ✓16 | ✗ 0] ✓ tests/test_atomic_replace_symlinks.py (16✓ 11s, 12.2s)
+
+=== Summary: 1 files, 16 tests passed, 0 failed, 11 skipped (100% complete) in 12.6s (1 workers) ===
+
+  note: platforms('windows') tests (in 1 file) were SKIPPED on this host (linux); they run on the Windows Python-tests lane.
+  Durations cached to /home/kris/Development/continuity-vm-phase1/.task135/test_durations.json (1 files)
+
+=== Per-file subprocess time distribution ===
+  Files:   1
+  Total subprocess CPU-wall: 12.2s  (runner wall: 12.6s, parallelism: 1x)
+  P50: 12.25s  P90: 12.25s  P95: 12.25s  P99: 12.25s  Max: 12.25s
+  <1s: 0 files (0%)  <2s: 0 files (0%)
+  Top 10 slowest:
+     12.25s  tests/test_atomic_replace_symlinks.py
