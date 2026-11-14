@@ -1,0 +1,1213 @@
+{
+  "rows": [
+    {
+      "id": "1.42/py1/zipimport-data/absolute",
+      "own": {
+        "attempt": "/work/native3ziponly/4/nested/deep/../../useful/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "identity": [
+          64769,
+          119065
+        ],
+        "ok": true,
+        "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+        "origin": null,
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/work/native3ziponly/4/nested/deep/../../useful/target.zip",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/work/native3ziponly/4/nested/deep/../../useful/target.zip",
+              "r",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      },
+      "own_after_hex": "504b0304140000000000778e6e5d125a4075270000002700000013000000713134323134342f5f5f696e69745f5f2e70794d41524b4552203d20274f574e2d50593134323134342d756e697175652d616c7068615c6e270a504b0304140000000000778e6e5d07c01a141a0000001a00000010000000713134323134342f646174612e62696e4f574e2d50593134323134342d756e697175652d616c7068610a504b01021403140000000000778e6e5d125a40752700000027000000130000000000000000000000800100000000713134323134342f5f5f696e69745f5f2e7079504b01021403140000000000778e6e5d07c01a141a0000001a000000100000000000000000000000800158000000713134323134342f646174612e62696e504b050600000000020002007f000000a00000000000",
+      "negative": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      },
+      "recovery_hex": "5752495454454e2d50593134323134340a",
+      "recovery_identity": [
+        64769,
+        119129
+      ],
+      "cwd_recovered": true
+    },
+    {
+      "id": "1.42/py1/zipimport-code/absolute",
+      "own": {
+        "attempt": "/work/native3ziponly/5/nested/deep/../../useful/target.zip",
+        "op": "zipimport-code",
+        "row": "1.42",
+        "fd_origin": null,
+        "identity": [
+          64769,
+          119072
+        ],
+        "ok": true,
+        "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+        "origin": null,
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/work/native3ziponly/5/nested/deep/../../useful/target.zip",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/work/native3ziponly/5/nested/deep/../../useful/target.zip",
+              "r",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119071
+        ],
+        "post_cwd": "/work/native3ziponly/5/nested/deep"
+      },
+      "own_after_hex": "504b0304140000000000778e6e5d125a4075270000002700000013000000713134323134342f5f5f696e69745f5f2e70794d41524b4552203d20274f574e2d50593134323134342d756e697175652d616c7068615c6e270a504b0304140000000000778e6e5d07c01a141a0000001a00000010000000713134323134342f646174612e62696e4f574e2d50593134323134342d756e697175652d616c7068610a504b01021403140000000000778e6e5d125a40752700000027000000130000000000000000000000800100000000713134323134342f5f5f696e69745f5f2e7079504b01021403140000000000778e6e5d07c01a141a0000001a000000100000000000000000000000800158000000713134323134342f646174612e62696e504b050600000000020002007f000000a00000000000",
+      "negative": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/5/target.zip",
+        "op": "zipimport-code",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/5/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/5/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/5/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119071
+        ],
+        "post_cwd": "/work/native3ziponly/5/nested/deep"
+      },
+      "recovery_hex": "5752495454454e2d50593134323134340a",
+      "recovery_identity": [
+        64769,
+        119131
+      ],
+      "cwd_recovered": true
+    },
+    {
+      "id": "1.42/py1/pkgutil-zip/absolute",
+      "own": {
+        "attempt": "/work/native3ziponly/6/nested/deep/../../useful/target.zip",
+        "op": "pkgutil-zip",
+        "row": "1.42",
+        "fd_origin": null,
+        "identity": [
+          64769,
+          119082
+        ],
+        "ok": true,
+        "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+        "origin": "/work/native3ziponly/6/nested/deep/../../useful/target.zip/q142144/__init__.py",
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/work/native3ziponly/6/nested/deep/../../useful/target.zip",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/work/native3ziponly/6/nested/deep/../../useful/target.zip",
+              "r",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119081
+        ],
+        "post_cwd": "/work/native3ziponly/6/nested/deep"
+      },
+      "own_after_hex": "504b0304140000000000778e6e5d125a4075270000002700000013000000713134323134342f5f5f696e69745f5f2e70794d41524b4552203d20274f574e2d50593134323134342d756e697175652d616c7068615c6e270a504b0304140000000000778e6e5d07c01a141a0000001a00000010000000713134323134342f646174612e62696e4f574e2d50593134323134342d756e697175652d616c7068610a504b01021403140000000000778e6e5d125a40752700000027000000130000000000000000000000800100000000713134323134342f5f5f696e69745f5f2e7079504b01021403140000000000778e6e5d07c01a141a0000001a000000100000000000000000000000800158000000713134323134342f646174612e62696e504b050600000000020002007f000000a00000000000",
+      "negative": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/6/target.zip",
+        "op": "pkgutil-zip",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/6/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/6/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/6/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119081
+        ],
+        "post_cwd": "/work/native3ziponly/6/nested/deep"
+      },
+      "recovery_hex": "5752495454454e2d50593134323134340a",
+      "recovery_identity": [
+        64769,
+        119132
+      ],
+      "cwd_recovered": true
+    },
+    {
+      "id": "1.42/py1/resource-zip/absolute",
+      "own": {
+        "attempt": "/work/native3ziponly/7/nested/deep/../../useful/target.zip",
+        "op": "resource-zip",
+        "row": "1.42",
+        "fd_origin": null,
+        "identity": [
+          64769,
+          119089
+        ],
+        "ok": true,
+        "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+        "origin": "/work/native3ziponly/7/nested/deep/../../useful/target.zip/q142144/__init__.py",
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/work/native3ziponly/7/nested/deep/../../useful/target.zip",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/usr/lib/python3.14/importlib/resources/__pycache__/_adapters.cpython-314.pyc",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/usr/lib/python3.14/importlib/resources/_adapters.py",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/usr/lib/python3.14/importlib/__pycache__/readers.cpython-314.pyc",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/usr/lib/python3.14/importlib/readers.py",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/usr/lib/python3.14/importlib/resources/__pycache__/readers.cpython-314.pyc",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/usr/lib/python3.14/importlib/resources/readers.py",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/usr/lib/python3.14/importlib/resources/__pycache__/_itertools.cpython-314.pyc",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/usr/lib/python3.14/importlib/resources/_itertools.py",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/work/native3ziponly/7/nested/deep/../../useful/target.zip",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/usr/lib/python3.14/encodings/__pycache__/cp437.cpython-314.pyc",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/usr/lib/python3.14/encodings/cp437.py",
+              "r",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119088
+        ],
+        "post_cwd": "/work/native3ziponly/7/nested/deep"
+      },
+      "own_after_hex": "504b0304140000000000778e6e5d125a4075270000002700000013000000713134323134342f5f5f696e69745f5f2e70794d41524b4552203d20274f574e2d50593134323134342d756e697175652d616c7068615c6e270a504b0304140000000000778e6e5d07c01a141a0000001a00000010000000713134323134342f646174612e62696e4f574e2d50593134323134342d756e697175652d616c7068610a504b01021403140000000000778e6e5d125a40752700000027000000130000000000000000000000800100000000713134323134342f5f5f696e69745f5f2e7079504b01021403140000000000778e6e5d07c01a141a0000001a000000100000000000000000000000800158000000713134323134342f646174612e62696e504b050600000000020002007f000000a00000000000",
+      "negative": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/7/target.zip",
+        "op": "resource-zip",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/7/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/7/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/7/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119088
+        ],
+        "post_cwd": "/work/native3ziponly/7/nested/deep"
+      },
+      "recovery_hex": "5752495454454e2d50593134323134340a",
+      "recovery_identity": [
+        64769,
+        119133
+      ],
+      "cwd_recovered": true
+    }
+  ],
+  "resources": {
+    "fd_before": 5,
+    "fd_after": 5,
+    "unreaped_child": null,
+    "repeat": [
+      {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      },
+      {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      },
+      {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      },
+      {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      },
+      {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      },
+      {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      },
+      {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      },
+      {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      },
+      {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      },
+      {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      },
+      {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      },
+      {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      },
+      {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      },
+      {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      },
+      {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      },
+      {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      },
+      {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      },
+      {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      },
+      {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      },
+      {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      },
+      {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      },
+      {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      },
+      {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      },
+      {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+        "op": "zipimport-data",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "ZipImportError",
+        "errno": null,
+        "filename": null,
+        "error": "not a Zip file",
+        "kernel_probe": {
+          "ok": false,
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip"
+        },
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native3ziponly/4/target.zip",
+              "None",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          119064
+        ],
+        "post_cwd": "/work/native3ziponly/4/nested/deep"
+      }
+    ],
+    "start_identity": [
+      64769,
+      78137
+    ],
+    "end_identity": [
+      64769,
+      78137
+    ]
+  },
+  "runtime": {
+    "version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "executable": "/usr/bin/python3",
+    "os_origin": "/usr/lib/python3.14/os.py",
+    "ctypes_origin": "/usr/lib/python3.14/ctypes/__init__.py"
+  }
+}

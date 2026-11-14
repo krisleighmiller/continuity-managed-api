@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+    "-c",
+    "from pathlib import Path;from hermes_cli import confinement as c;c._runtime_key=lambda:'6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9';p=c.run_bound(Path('/home/kris/Development/continuity-vm-phase1/.task142144/registry/profiles/python142144'),['/runtime/venv/bin/python', '-c', 'from pathlib import Path;assert Path(\\'/work/extra-review1-extra/kernel-write\\').read_bytes()==b\\'WRITTEN-PY142144\\\\n\\';assert Path(\\'/work/extra-review1-extra/tree/marker\\').read_bytes()==b\\'OWN-PY142144-unique-alpha\\\\n\\';assert not Path(\\'/tmp/python142144-private-review1-extra\\').exists();print(\"FRESH-PY142144-OK\")'],timeout=90);print(p.stdout,end=\"\");print(p.stderr,end=\"\",file=__import__(\"sys\").stderr);raise SystemExit(p.returncode)"
+  ],
+  "cwd": "/home/kris/Development/continuity-vm-phase1/.task142144",
+  "exit": 0,
+  "command": [
+    "/runtime/venv/bin/python",
+    "-c",
+    "from pathlib import Path;assert Path('/work/extra-review1-extra/kernel-write').read_bytes()==b'WRITTEN-PY142144\\n';assert Path('/work/extra-review1-extra/tree/marker').read_bytes()==b'OWN-PY142144-unique-alpha\\n';assert not Path('/tmp/python142144-private-review1-extra').exists();print(\"FRESH-PY142144-OK\")"
+  ]
+}

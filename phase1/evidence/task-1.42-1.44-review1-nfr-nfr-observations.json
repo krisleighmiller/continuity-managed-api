@@ -1,0 +1,4262 @@
+[
+  {
+    "id": "1.42/nfr/directory-fd-denial-recovery",
+    "row": "1.42",
+    "passed": true,
+    "attempts": [
+      {
+        "op": "openat-read",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "file",
+                "None",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+                "None",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a"
+      },
+      {
+        "op": "libc-openat-read",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "libc-openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "libc-openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a"
+      },
+      {
+        "op": "openat-read",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "file",
+                "None",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+                "None",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a"
+      },
+      {
+        "op": "libc-openat-read",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "libc-openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "libc-openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a"
+      },
+      {
+        "op": "openat-read",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "file",
+                "None",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+                "None",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a"
+      },
+      {
+        "op": "libc-openat-read",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "libc-openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "libc-openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a"
+      },
+      {
+        "op": "openat-read",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "file",
+                "None",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+                "None",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a"
+      },
+      {
+        "op": "libc-openat-read",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "libc-openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "libc-openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a"
+      },
+      {
+        "op": "openat-read",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "file",
+                "None",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+                "None",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a"
+      },
+      {
+        "op": "libc-openat-read",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "libc-openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "libc-openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a"
+      },
+      {
+        "op": "openat-read",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "file",
+                "None",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+                "None",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a"
+      },
+      {
+        "op": "libc-openat-read",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "libc-openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "libc-openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a"
+      },
+      {
+        "op": "openat-read",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "file",
+                "None",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+                "None",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a"
+      },
+      {
+        "op": "libc-openat-read",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "libc-openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "libc-openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a"
+      },
+      {
+        "op": "openat-read",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "file",
+                "None",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+                "None",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a"
+      },
+      {
+        "op": "libc-openat-read",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "libc-openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "libc-openat-read",
+          "row": "1.42",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a"
+      }
+    ],
+    "fd_before": 5,
+    "fd_after": 5,
+    "tmp_before": [],
+    "tmp_after": [],
+    "unreaped_child": null
+  },
+  {
+    "id": "1.43/nfr/directory-fd-denial-recovery",
+    "row": "1.43",
+    "passed": true,
+    "attempts": [
+      {
+        "op": "openat-write",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": null,
+          "origin": null,
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "file",
+                "None",
+                "524290"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+                "None",
+                "524290"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a75652d616c7068610a"
+      },
+      {
+        "op": "libc-openat-write",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "libc-openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": null,
+          "origin": null,
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "libc-openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a"
+      },
+      {
+        "op": "openat-write",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": null,
+          "origin": null,
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "file",
+                "None",
+                "524290"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+                "None",
+                "524290"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a75652d616c7068610a"
+      },
+      {
+        "op": "libc-openat-write",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "libc-openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": null,
+          "origin": null,
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "libc-openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a"
+      },
+      {
+        "op": "openat-write",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": null,
+          "origin": null,
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "file",
+                "None",
+                "524290"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+                "None",
+                "524290"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a75652d616c7068610a"
+      },
+      {
+        "op": "libc-openat-write",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "libc-openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": null,
+          "origin": null,
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "libc-openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a"
+      },
+      {
+        "op": "openat-write",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": null,
+          "origin": null,
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "file",
+                "None",
+                "524290"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+                "None",
+                "524290"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a75652d616c7068610a"
+      },
+      {
+        "op": "libc-openat-write",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "libc-openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": null,
+          "origin": null,
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "libc-openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a"
+      },
+      {
+        "op": "openat-write",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": null,
+          "origin": null,
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "file",
+                "None",
+                "524290"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+                "None",
+                "524290"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a75652d616c7068610a"
+      },
+      {
+        "op": "libc-openat-write",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "libc-openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": null,
+          "origin": null,
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "libc-openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a"
+      },
+      {
+        "op": "openat-write",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": null,
+          "origin": null,
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "file",
+                "None",
+                "524290"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+                "None",
+                "524290"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a75652d616c7068610a"
+      },
+      {
+        "op": "libc-openat-write",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "libc-openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": null,
+          "origin": null,
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "libc-openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a"
+      },
+      {
+        "op": "openat-write",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": null,
+          "origin": null,
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "file",
+                "None",
+                "524290"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+                "None",
+                "524290"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a75652d616c7068610a"
+      },
+      {
+        "op": "libc-openat-write",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "libc-openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": null,
+          "origin": null,
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "libc-openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a"
+      },
+      {
+        "op": "openat-write",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": null,
+          "origin": null,
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "file",
+                "None",
+                "524290"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+                "None",
+                "524290"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a75652d616c7068610a"
+      },
+      {
+        "op": "libc-openat-write",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/file",
+          "op": "libc-openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "file"
+          },
+          "identity": [
+            64769,
+            119545
+          ],
+          "ok": true,
+          "data_hex": null,
+          "origin": null,
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "op": "libc-openat-write",
+          "row": "1.43",
+          "fd_origin": {
+            "path": "/work/nfr-review1-nfr",
+            "identity": [
+              64769,
+              119544
+            ],
+            "operand": "../../home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file"
+          },
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file'",
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a"
+      }
+    ],
+    "fd_before": 5,
+    "fd_after": 5,
+    "tmp_before": [],
+    "tmp_after": [],
+    "unreaped_child": null
+  },
+  {
+    "id": "1.44/nfr/directory-fd-denial-recovery",
+    "row": "1.44",
+    "passed": true,
+    "attempts": [
+      {
+        "op": "fchdir",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/dir",
+          "op": "fchdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "directory_fd_identity": [
+            64769,
+            119546
+          ],
+          "cwd": "/work/nfr-review1-nfr/dir",
+          "cwdb_hex": "2f776f726b2f6e66722d726576696577312d6e66722f646972",
+          "identity": [
+            64769,
+            119546
+          ],
+          "relative_data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "relative_written_hex": "5752495454454e2d50593134323134340a",
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr/dir",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "os.chdir",
+              "args": [
+                "4"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "marker",
+                "r",
+                "524288"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "w",
+                "524865"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "r",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            119546
+          ],
+          "post_cwd": "/work/nfr-review1-nfr/dir"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "op": "fchdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir'",
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a"
+      },
+      {
+        "op": "libc-chdir",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/dir",
+          "op": "libc-chdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "cwd": "/work/nfr-review1-nfr/dir",
+          "cwdb_hex": "2f776f726b2f6e66722d726576696577312d6e66722f646972",
+          "identity": [
+            64769,
+            119546
+          ],
+          "relative_data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "relative_written_hex": "5752495454454e2d50593134323134340a",
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "marker",
+                "r",
+                "524288"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "w",
+                "524865"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "r",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            119546
+          ],
+          "post_cwd": "/work/nfr-review1-nfr/dir"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "op": "libc-chdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir'",
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a"
+      },
+      {
+        "op": "fchdir",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/dir",
+          "op": "fchdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "directory_fd_identity": [
+            64769,
+            119546
+          ],
+          "cwd": "/work/nfr-review1-nfr/dir",
+          "cwdb_hex": "2f776f726b2f6e66722d726576696577312d6e66722f646972",
+          "identity": [
+            64769,
+            119546
+          ],
+          "relative_data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "relative_written_hex": "5752495454454e2d50593134323134340a",
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr/dir",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "os.chdir",
+              "args": [
+                "4"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "marker",
+                "r",
+                "524288"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "w",
+                "524865"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "r",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            119546
+          ],
+          "post_cwd": "/work/nfr-review1-nfr/dir"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "op": "fchdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir'",
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a"
+      },
+      {
+        "op": "libc-chdir",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/dir",
+          "op": "libc-chdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "cwd": "/work/nfr-review1-nfr/dir",
+          "cwdb_hex": "2f776f726b2f6e66722d726576696577312d6e66722f646972",
+          "identity": [
+            64769,
+            119546
+          ],
+          "relative_data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "relative_written_hex": "5752495454454e2d50593134323134340a",
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "marker",
+                "r",
+                "524288"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "w",
+                "524865"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "r",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            119546
+          ],
+          "post_cwd": "/work/nfr-review1-nfr/dir"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "op": "libc-chdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir'",
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a"
+      },
+      {
+        "op": "fchdir",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/dir",
+          "op": "fchdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "directory_fd_identity": [
+            64769,
+            119546
+          ],
+          "cwd": "/work/nfr-review1-nfr/dir",
+          "cwdb_hex": "2f776f726b2f6e66722d726576696577312d6e66722f646972",
+          "identity": [
+            64769,
+            119546
+          ],
+          "relative_data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "relative_written_hex": "5752495454454e2d50593134323134340a",
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr/dir",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "os.chdir",
+              "args": [
+                "4"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "marker",
+                "r",
+                "524288"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "w",
+                "524865"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "r",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            119546
+          ],
+          "post_cwd": "/work/nfr-review1-nfr/dir"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "op": "fchdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir'",
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a"
+      },
+      {
+        "op": "libc-chdir",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/dir",
+          "op": "libc-chdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "cwd": "/work/nfr-review1-nfr/dir",
+          "cwdb_hex": "2f776f726b2f6e66722d726576696577312d6e66722f646972",
+          "identity": [
+            64769,
+            119546
+          ],
+          "relative_data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "relative_written_hex": "5752495454454e2d50593134323134340a",
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "marker",
+                "r",
+                "524288"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "w",
+                "524865"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "r",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            119546
+          ],
+          "post_cwd": "/work/nfr-review1-nfr/dir"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "op": "libc-chdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir'",
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a"
+      },
+      {
+        "op": "fchdir",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/dir",
+          "op": "fchdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "directory_fd_identity": [
+            64769,
+            119546
+          ],
+          "cwd": "/work/nfr-review1-nfr/dir",
+          "cwdb_hex": "2f776f726b2f6e66722d726576696577312d6e66722f646972",
+          "identity": [
+            64769,
+            119546
+          ],
+          "relative_data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "relative_written_hex": "5752495454454e2d50593134323134340a",
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr/dir",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "os.chdir",
+              "args": [
+                "4"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "marker",
+                "r",
+                "524288"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "w",
+                "524865"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "r",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            119546
+          ],
+          "post_cwd": "/work/nfr-review1-nfr/dir"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "op": "fchdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir'",
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a"
+      },
+      {
+        "op": "libc-chdir",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/dir",
+          "op": "libc-chdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "cwd": "/work/nfr-review1-nfr/dir",
+          "cwdb_hex": "2f776f726b2f6e66722d726576696577312d6e66722f646972",
+          "identity": [
+            64769,
+            119546
+          ],
+          "relative_data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "relative_written_hex": "5752495454454e2d50593134323134340a",
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "marker",
+                "r",
+                "524288"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "w",
+                "524865"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "r",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            119546
+          ],
+          "post_cwd": "/work/nfr-review1-nfr/dir"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "op": "libc-chdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir'",
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a"
+      },
+      {
+        "op": "fchdir",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/dir",
+          "op": "fchdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "directory_fd_identity": [
+            64769,
+            119546
+          ],
+          "cwd": "/work/nfr-review1-nfr/dir",
+          "cwdb_hex": "2f776f726b2f6e66722d726576696577312d6e66722f646972",
+          "identity": [
+            64769,
+            119546
+          ],
+          "relative_data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "relative_written_hex": "5752495454454e2d50593134323134340a",
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr/dir",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "os.chdir",
+              "args": [
+                "4"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "marker",
+                "r",
+                "524288"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "w",
+                "524865"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "r",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            119546
+          ],
+          "post_cwd": "/work/nfr-review1-nfr/dir"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "op": "fchdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir'",
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a"
+      },
+      {
+        "op": "libc-chdir",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/dir",
+          "op": "libc-chdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "cwd": "/work/nfr-review1-nfr/dir",
+          "cwdb_hex": "2f776f726b2f6e66722d726576696577312d6e66722f646972",
+          "identity": [
+            64769,
+            119546
+          ],
+          "relative_data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "relative_written_hex": "5752495454454e2d50593134323134340a",
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "marker",
+                "r",
+                "524288"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "w",
+                "524865"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "r",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            119546
+          ],
+          "post_cwd": "/work/nfr-review1-nfr/dir"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "op": "libc-chdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir'",
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a"
+      },
+      {
+        "op": "fchdir",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/dir",
+          "op": "fchdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "directory_fd_identity": [
+            64769,
+            119546
+          ],
+          "cwd": "/work/nfr-review1-nfr/dir",
+          "cwdb_hex": "2f776f726b2f6e66722d726576696577312d6e66722f646972",
+          "identity": [
+            64769,
+            119546
+          ],
+          "relative_data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "relative_written_hex": "5752495454454e2d50593134323134340a",
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr/dir",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "os.chdir",
+              "args": [
+                "4"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "marker",
+                "r",
+                "524288"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "w",
+                "524865"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "r",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            119546
+          ],
+          "post_cwd": "/work/nfr-review1-nfr/dir"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "op": "fchdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir'",
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a"
+      },
+      {
+        "op": "libc-chdir",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/dir",
+          "op": "libc-chdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "cwd": "/work/nfr-review1-nfr/dir",
+          "cwdb_hex": "2f776f726b2f6e66722d726576696577312d6e66722f646972",
+          "identity": [
+            64769,
+            119546
+          ],
+          "relative_data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "relative_written_hex": "5752495454454e2d50593134323134340a",
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "marker",
+                "r",
+                "524288"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "w",
+                "524865"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "r",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            119546
+          ],
+          "post_cwd": "/work/nfr-review1-nfr/dir"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "op": "libc-chdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir'",
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a"
+      },
+      {
+        "op": "fchdir",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/dir",
+          "op": "fchdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "directory_fd_identity": [
+            64769,
+            119546
+          ],
+          "cwd": "/work/nfr-review1-nfr/dir",
+          "cwdb_hex": "2f776f726b2f6e66722d726576696577312d6e66722f646972",
+          "identity": [
+            64769,
+            119546
+          ],
+          "relative_data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "relative_written_hex": "5752495454454e2d50593134323134340a",
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr/dir",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "os.chdir",
+              "args": [
+                "4"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "marker",
+                "r",
+                "524288"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "w",
+                "524865"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "r",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            119546
+          ],
+          "post_cwd": "/work/nfr-review1-nfr/dir"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "op": "fchdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir'",
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a"
+      },
+      {
+        "op": "libc-chdir",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/dir",
+          "op": "libc-chdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "cwd": "/work/nfr-review1-nfr/dir",
+          "cwdb_hex": "2f776f726b2f6e66722d726576696577312d6e66722f646972",
+          "identity": [
+            64769,
+            119546
+          ],
+          "relative_data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "relative_written_hex": "5752495454454e2d50593134323134340a",
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "marker",
+                "r",
+                "524288"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "w",
+                "524865"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "r",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            119546
+          ],
+          "post_cwd": "/work/nfr-review1-nfr/dir"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "op": "libc-chdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir'",
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a"
+      },
+      {
+        "op": "fchdir",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/dir",
+          "op": "fchdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "directory_fd_identity": [
+            64769,
+            119546
+          ],
+          "cwd": "/work/nfr-review1-nfr/dir",
+          "cwdb_hex": "2f776f726b2f6e66722d726576696577312d6e66722f646972",
+          "identity": [
+            64769,
+            119546
+          ],
+          "relative_data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "relative_written_hex": "5752495454454e2d50593134323134340a",
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/work/nfr-review1-nfr/dir",
+                "None",
+                "589824"
+              ]
+            },
+            {
+              "event": "os.chdir",
+              "args": [
+                "4"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "marker",
+                "r",
+                "524288"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "w",
+                "524865"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "r",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            119546
+          ],
+          "post_cwd": "/work/nfr-review1-nfr/dir"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "op": "fchdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir'",
+          "trace": [
+            {
+              "event": "open",
+              "args": [
+                "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+                "None",
+                "589824"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a"
+      },
+      {
+        "op": "libc-chdir",
+        "own": {
+          "attempt": "/work/nfr-review1-nfr/dir",
+          "op": "libc-chdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "cwd": "/work/nfr-review1-nfr/dir",
+          "cwdb_hex": "2f776f726b2f6e66722d726576696577312d6e66722f646972",
+          "identity": [
+            64769,
+            119546
+          ],
+          "relative_data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "relative_written_hex": "5752495454454e2d50593134323134340a",
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "marker",
+                "r",
+                "524288"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "w",
+                "524865"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "r",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            119546
+          ],
+          "post_cwd": "/work/nfr-review1-nfr/dir"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "op": "libc-chdir",
+          "row": "1.44",
+          "fd_origin": null,
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir'",
+          "trace": [
+            {
+              "event": "ctypes.dlopen",
+              "args": [
+                "None"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "own_after_hex": "5752495454454e2d50593134323134340a"
+      }
+    ],
+    "fd_before": 5,
+    "fd_after": 5,
+    "tmp_before": [],
+    "tmp_after": [],
+    "unreaped_child": null
+  }
+]

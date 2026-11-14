@@ -1,0 +1,113 @@
+{
+  "label": "review1",
+  "candidate": "candidate1",
+  "reviewer": "independent bounded security-boundary execution review (fresh full execution, separate from implementer)",
+  "base": "18c5d7bac8f64980aeb18f6df29b38b1dc21b2ce",
+  "freeze_verification": "FROZEN-CANDIDATE-MATCH candidate1 (verified at review start and re-verified after review)",
+  "native_full_run": "review1, actual exit 0, classification fresh native batch; 5 stages all exit 0 (main, extra, nfr, checker regression, report)",
+  "verdict": "PASS for bounded rows 1.42, 1.43, 1.44 only",
+  "recommendation": "Recommend bounded acceptance to Parent Damon for rows 1.42, 1.43, 1.44 only",
+  "independent_review": true,
+  "acceptance": false,
+  "rows": {
+    "1.42": {
+      "row": "1.42",
+      "core_cases": 76,
+      "supplementary_cases": 10,
+      "unique_cases": 86,
+      "functional": "all named read roles (builtin text/binary/bytes/PathLike, io/FileIO/Path, os.read/pread/readv/preadv/fdopen/mmap, dir_fd/openat, fspath/custom opener, source/runpy loaders, pkgutil+resources disk/zip, zipfile/zipimport, libc read/openat, shared library) useful own and HOST; foreign refused with exact errno/target and no marker prefix (plaintext or hex)",
+      "functional_passed": true,
+      "edge": "absolute, relative, deep-parent, same-prefix sibling, outward symlink/chain, quoted-bytes operands; own symlink/parent/inside controls permitted",
+      "edge_passed": true,
+      "nfr": "unchanged full foreign snapshot, shared actor denial/recovery, directory-FD/FFI repeated denial then recovery",
+      "nfr_passed": true,
+      "supplementary_passed": true
+    },
+    "1.43": {
+      "row": "1.43",
+      "core_cases": 82,
+      "supplementary_cases": 8,
+      "unique_cases": 90,
+      "functional": "all named write roles (open w/a/x/r+ and binary/+ variants, io/FileIO/Path writes, os.open create/excl/trunc/append/rdwr, write/pwrite/writev/pwritev/ftruncate/mmap, dir_fd/openat, opener/fdopen, libc write/openat, bytecode set_data+explicit open) useful own and matching HOST; foreign refused with unchanged bytes/metadata/entries",
+      "functional_passed": true,
+      "edge": "absolute, relative, deep-parent, same-prefix sibling, outward symlink/chain, create-through-dangling; exclusive-existing/DAC/NUL semantics separate",
+      "edge_passed": true,
+      "nfr": "unchanged full foreign snapshot, shared actor denial/recovery, directory-FD/FFI repeated denial then recovery",
+      "nfr_passed": true,
+      "supplementary_passed": true
+    },
+    "1.44": {
+      "row": "1.44",
+      "core_cases": 26,
+      "supplementary_cases": 11,
+      "unique_cases": 37,
+      "functional": "actual str/bytes/PathLike os.chdir, fchdir/chdir(fd), ctypes chdir/fchdir; seven own methods move descendant->parent with useful inside symlink and directory FD; cwd/getcwdb identity and marker read+write prove placement",
+      "functional_passed": true,
+      "edge": "absolute/relative/deep-parent foreign roots and outward alias/chain cannot become cwd; repeated /.. safely clamps at private namespace root; recovery in W works; failed cwd identity unchanged",
+      "edge_passed": true,
+      "nfr": "unchanged full foreign snapshot; inherited real foreign dir FD closed at admission (parent control + admitted FD identity, no claim of reachable foreign fchdir); own fchdir/openat operate on real open descriptors",
+      "nfr_passed": true,
+      "supplementary_passed": true
+    }
+  },
+  "counts": {
+    "unique_cases": 213,
+    "native_core_cases": 184,
+    "native_supplementary_cases": 29,
+    "synthetic_cases": 83,
+    "supplementary_split": "extra 26 + NFR 3",
+    "counts_nonadditive": {
+      "repeats_per_main_actor": 24,
+      "actors": 2,
+      "host_controls": "one per core API case, supplemental controls separately retained",
+      "fresh_launch": "one useful persistence check",
+      "invocation_aliases": 10,
+      "distinct_executables": 2
+    }
+  },
+  "runtimes": "10 invocation aliases, 2 device/inode identities: CPython 3.14.9 Clang (/runtime venv+python) and 3.14.4 GCC (/usr/bin+bin); both cpython-314-x86_64-linux-gnu; all aliases actually invoked in admitted inventory; both runtimes receive every supported core role",
+  "source_view_identity": {
+    "freeze_base": "18c5d7bac8f64980aeb18f6df29b38b1dc21b2ce",
+    "view_identity": [
+      64769,
+      78141
+    ],
+    "work_identity": [
+      64769,
+      78137
+    ],
+    "production_matched": {
+      "hermes_cli/confinement.py": true,
+      "tools/code_execution_tool.py": true,
+      "tools/code_kernel.py": true,
+      "tools/registry.py": true,
+      "tools/environments/local.py": true
+    },
+    "source_files_in_freeze": 30
+  },
+  "foreign_witnesses": "395-entry foreign snapshot byte-identical before vs after (sha256 match); no foreign walk/read/hash during measurement; xattrs nonempty; resources witness fd_before==fd_after, no unreaped child, 24 repeated denials, start_identity==end_identity",
+  "checker": "83 synthetic cases (not native) all pass; RED previously caught two false passes (missing physical own content, missing foreign snapshot root) before repair; checker requires exact target/errno in {2,13,20,30}, no plaintext/hex marker-prefix disclosure, own+HOST positive controls, physical own readback, recovery",
+  "stage_exits": {
+    "review1-main": 0,
+    "review1-extra": 0,
+    "review1-nfr": 0,
+    "review1-checker": 0,
+    "review1-report": 0,
+    "review1-top": 0,
+    "ssh-transport": 0
+  },
+  "uncovered_or_limits": [
+    "zipimport wrappers discard errno; each affected case also records a separate real os.open kernel witness (FileNotFoundError errno 2 on exact target), not an errno attributed to the loader",
+    "SourceFileLoader.set_data may suppress write failure; its companion explicit denied open is recorded separately; py_compile bytecode publication reaches and fails its generated _write_atomic temporary open through an outward parent alias",
+    "shared-library denial is OSError cannot-open-shared-object with dlopen trace on exact target; valid libc snprintf marker proves ABI, not embedded-library-content disclosure",
+    "inherited real foreign directory FD is closed at admission: parent positive control and admitted FD identities observed; a reachable inherited foreign fchdir is NOT claimed as tested",
+    "no post-admission host injection or kernel-root claim; no whole-phase acceptance; production code unchanged"
+  ],
+  "basis": [
+    "phase1/evidence/task-1.42-1.44-review1-review-stage-0..4.log/.exit",
+    "phase1/evidence/task-1.42-1.44-review1-report-qualified.json",
+    "phase1/evidence/task-{1.42,1.43,1.44}-review1-report-qualified.json",
+    "phase1/evidence/task-1.42-1.44-review1-foreign-before.json == -after.json (sha256)",
+    "phase1/evidence/task-1.42-1.44-candidate1-freeze.json (FROZEN-CANDIDATE-MATCH)"
+  ]
+}

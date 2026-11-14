@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/phase1/task142144_suite.py", line 95, in <module>
+    if __name__=="__main__":raise SystemExit(not run(sys.argv[1],"--smoke" in sys.argv)["passed"])
+                                                 ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kris/Development/continuity-vm-phase1/phase1/task142144_suite.py", line 64, in run
+    Path(str(stem)+".exit").write_text(str(p.returncode)+"\n");write(Path(str(stem)+".command.json"),dict(argv=argv,exit=p.returncode));assert p.returncode==0
+                                                                                                                                               ^^^^^^^^^^^^^^^
+AssertionError

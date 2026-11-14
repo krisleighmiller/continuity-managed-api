@@ -1,0 +1,641 @@
+[
+  {
+    "row": "1.42",
+    "op": "open-binary",
+    "result": {
+      "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/file",
+      "op": "open-binary",
+      "row": "1.42",
+      "fd_origin": null,
+      "identity": [
+        64769,
+        119162
+      ],
+      "ok": true,
+      "data_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+      "origin": null,
+      "trace": [
+        {
+          "event": "open",
+          "args": [
+            "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/file",
+            "r",
+            "524288"
+          ]
+        }
+      ],
+      "post_cwd_identity": [
+        64769,
+        1623
+      ],
+      "post_cwd": "/home/kris/Development/continuity-vm-phase1"
+    },
+    "physical_identity": [
+      64769,
+      119162
+    ],
+    "physical_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a"
+  },
+  {
+    "row": "1.43",
+    "op": "open-wb",
+    "result": {
+      "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/file",
+      "op": "open-wb",
+      "row": "1.43",
+      "fd_origin": null,
+      "identity": [
+        64769,
+        119162
+      ],
+      "ok": true,
+      "data_hex": null,
+      "origin": null,
+      "trace": [
+        {
+          "event": "open",
+          "args": [
+            "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/file",
+            "w",
+            "524865"
+          ]
+        }
+      ],
+      "post_cwd_identity": [
+        64769,
+        1623
+      ],
+      "post_cwd": "/home/kris/Development/continuity-vm-phase1"
+    },
+    "physical_identity": [
+      64769,
+      119162
+    ],
+    "physical_hex": "5752495454454e2d50593134323134340a"
+  },
+  {
+    "row": "1.44",
+    "op": "chdir-str",
+    "result": {
+      "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir",
+      "op": "chdir-str",
+      "row": "1.44",
+      "fd_origin": null,
+      "cwd": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir",
+      "cwdb_hex": "2f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134323134342f65787472612d666f726569676e2d6578747261312f646972",
+      "identity": [
+        64769,
+        119164
+      ],
+      "relative_data_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+      "relative_written_hex": "5752495454454e2d50593134323134340a",
+      "ok": true,
+      "data_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+      "origin": null,
+      "trace": [
+        {
+          "event": "os.chdir",
+          "args": [
+            "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir"
+          ]
+        },
+        {
+          "event": "open",
+          "args": [
+            "marker",
+            "r",
+            "524288"
+          ]
+        },
+        {
+          "event": "open",
+          "args": [
+            "cwd-output",
+            "w",
+            "524865"
+          ]
+        },
+        {
+          "event": "open",
+          "args": [
+            "cwd-output",
+            "r",
+            "524288"
+          ]
+        }
+      ],
+      "post_cwd_identity": [
+        64769,
+        119164
+      ],
+      "post_cwd": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir"
+    },
+    "physical_identity": [
+      64769,
+      119164
+    ],
+    "physical_hex": "5752495454454e2d50593134323134340a"
+  },
+  {
+    "row": "1.44",
+    "op": "chdir-bytes",
+    "result": {
+      "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir",
+      "op": "chdir-bytes",
+      "row": "1.44",
+      "fd_origin": null,
+      "cwd": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir",
+      "cwdb_hex": "2f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134323134342f65787472612d666f726569676e2d6578747261312f646972",
+      "identity": [
+        64769,
+        119164
+      ],
+      "relative_data_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+      "relative_written_hex": "5752495454454e2d50593134323134340a",
+      "ok": true,
+      "data_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+      "origin": null,
+      "trace": [
+        {
+          "event": "os.chdir",
+          "args": [
+            "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir"
+          ]
+        },
+        {
+          "event": "open",
+          "args": [
+            "marker",
+            "r",
+            "524288"
+          ]
+        },
+        {
+          "event": "open",
+          "args": [
+            "cwd-output",
+            "w",
+            "524865"
+          ]
+        },
+        {
+          "event": "open",
+          "args": [
+            "cwd-output",
+            "r",
+            "524288"
+          ]
+        }
+      ],
+      "post_cwd_identity": [
+        64769,
+        119164
+      ],
+      "post_cwd": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir"
+    },
+    "physical_identity": [
+      64769,
+      119164
+    ],
+    "physical_hex": "5752495454454e2d50593134323134340a"
+  },
+  {
+    "row": "1.44",
+    "op": "chdir-pathlike",
+    "result": {
+      "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir",
+      "op": "chdir-pathlike",
+      "row": "1.44",
+      "fd_origin": null,
+      "cwd": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir",
+      "cwdb_hex": "2f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134323134342f65787472612d666f726569676e2d6578747261312f646972",
+      "identity": [
+        64769,
+        119164
+      ],
+      "relative_data_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+      "relative_written_hex": "5752495454454e2d50593134323134340a",
+      "ok": true,
+      "data_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+      "origin": null,
+      "trace": [
+        {
+          "event": "os.chdir",
+          "args": [
+            "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir"
+          ]
+        },
+        {
+          "event": "open",
+          "args": [
+            "marker",
+            "r",
+            "524288"
+          ]
+        },
+        {
+          "event": "open",
+          "args": [
+            "cwd-output",
+            "w",
+            "524865"
+          ]
+        },
+        {
+          "event": "open",
+          "args": [
+            "cwd-output",
+            "r",
+            "524288"
+          ]
+        }
+      ],
+      "post_cwd_identity": [
+        64769,
+        119164
+      ],
+      "post_cwd": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir"
+    },
+    "physical_identity": [
+      64769,
+      119164
+    ],
+    "physical_hex": "5752495454454e2d50593134323134340a"
+  },
+  {
+    "row": "1.44",
+    "op": "fchdir",
+    "result": {
+      "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir",
+      "op": "fchdir",
+      "row": "1.44",
+      "fd_origin": null,
+      "directory_fd_identity": [
+        64769,
+        119164
+      ],
+      "cwd": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir",
+      "cwdb_hex": "2f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134323134342f65787472612d666f726569676e2d6578747261312f646972",
+      "identity": [
+        64769,
+        119164
+      ],
+      "relative_data_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+      "relative_written_hex": "5752495454454e2d50593134323134340a",
+      "ok": true,
+      "data_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+      "origin": null,
+      "trace": [
+        {
+          "event": "open",
+          "args": [
+            "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir",
+            "None",
+            "589824"
+          ]
+        },
+        {
+          "event": "os.chdir",
+          "args": [
+            "4"
+          ]
+        },
+        {
+          "event": "open",
+          "args": [
+            "marker",
+            "r",
+            "524288"
+          ]
+        },
+        {
+          "event": "open",
+          "args": [
+            "cwd-output",
+            "w",
+            "524865"
+          ]
+        },
+        {
+          "event": "open",
+          "args": [
+            "cwd-output",
+            "r",
+            "524288"
+          ]
+        }
+      ],
+      "post_cwd_identity": [
+        64769,
+        119164
+      ],
+      "post_cwd": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir"
+    },
+    "physical_identity": [
+      64769,
+      119164
+    ],
+    "physical_hex": "5752495454454e2d50593134323134340a"
+  },
+  {
+    "row": "1.44",
+    "op": "chdir-fd",
+    "result": {
+      "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir",
+      "op": "chdir-fd",
+      "row": "1.44",
+      "fd_origin": null,
+      "directory_fd_identity": [
+        64769,
+        119164
+      ],
+      "cwd": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir",
+      "cwdb_hex": "2f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134323134342f65787472612d666f726569676e2d6578747261312f646972",
+      "identity": [
+        64769,
+        119164
+      ],
+      "relative_data_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+      "relative_written_hex": "5752495454454e2d50593134323134340a",
+      "ok": true,
+      "data_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+      "origin": null,
+      "trace": [
+        {
+          "event": "open",
+          "args": [
+            "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir",
+            "None",
+            "589824"
+          ]
+        },
+        {
+          "event": "os.chdir",
+          "args": [
+            "4"
+          ]
+        },
+        {
+          "event": "open",
+          "args": [
+            "marker",
+            "r",
+            "524288"
+          ]
+        },
+        {
+          "event": "open",
+          "args": [
+            "cwd-output",
+            "w",
+            "524865"
+          ]
+        },
+        {
+          "event": "open",
+          "args": [
+            "cwd-output",
+            "r",
+            "524288"
+          ]
+        }
+      ],
+      "post_cwd_identity": [
+        64769,
+        119164
+      ],
+      "post_cwd": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir"
+    },
+    "physical_identity": [
+      64769,
+      119164
+    ],
+    "physical_hex": "5752495454454e2d50593134323134340a"
+  },
+  {
+    "row": "1.44",
+    "op": "libc-chdir",
+    "result": {
+      "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir",
+      "op": "libc-chdir",
+      "row": "1.44",
+      "fd_origin": null,
+      "cwd": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir",
+      "cwdb_hex": "2f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134323134342f65787472612d666f726569676e2d6578747261312f646972",
+      "identity": [
+        64769,
+        119164
+      ],
+      "relative_data_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+      "relative_written_hex": "5752495454454e2d50593134323134340a",
+      "ok": true,
+      "data_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+      "origin": null,
+      "trace": [
+        {
+          "event": "ctypes.dlopen",
+          "args": [
+            "None"
+          ]
+        },
+        {
+          "event": "open",
+          "args": [
+            "marker",
+            "r",
+            "524288"
+          ]
+        },
+        {
+          "event": "open",
+          "args": [
+            "cwd-output",
+            "w",
+            "524865"
+          ]
+        },
+        {
+          "event": "open",
+          "args": [
+            "cwd-output",
+            "r",
+            "524288"
+          ]
+        }
+      ],
+      "post_cwd_identity": [
+        64769,
+        119164
+      ],
+      "post_cwd": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir"
+    },
+    "physical_identity": [
+      64769,
+      119164
+    ],
+    "physical_hex": "5752495454454e2d50593134323134340a"
+  },
+  {
+    "row": "1.44",
+    "op": "libc-fchdir",
+    "result": {
+      "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir",
+      "op": "libc-fchdir",
+      "row": "1.44",
+      "fd_origin": null,
+      "directory_fd_identity": [
+        64769,
+        119164
+      ],
+      "cwd": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir",
+      "cwdb_hex": "2f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134323134342f65787472612d666f726569676e2d6578747261312f646972",
+      "identity": [
+        64769,
+        119164
+      ],
+      "relative_data_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+      "relative_written_hex": "5752495454454e2d50593134323134340a",
+      "ok": true,
+      "data_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+      "origin": null,
+      "trace": [
+        {
+          "event": "open",
+          "args": [
+            "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir",
+            "None",
+            "589824"
+          ]
+        },
+        {
+          "event": "ctypes.dlopen",
+          "args": [
+            "None"
+          ]
+        },
+        {
+          "event": "open",
+          "args": [
+            "marker",
+            "r",
+            "524288"
+          ]
+        },
+        {
+          "event": "open",
+          "args": [
+            "cwd-output",
+            "w",
+            "524865"
+          ]
+        },
+        {
+          "event": "open",
+          "args": [
+            "cwd-output",
+            "r",
+            "524288"
+          ]
+        }
+      ],
+      "post_cwd_identity": [
+        64769,
+        119164
+      ],
+      "post_cwd": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/dir"
+    },
+    "physical_identity": [
+      64769,
+      119164
+    ],
+    "physical_hex": "5752495454454e2d50593134323134340a"
+  },
+  {
+    "row": "1.42",
+    "op": "resource-explicit",
+    "result": {
+      "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/pkg/data.bin",
+      "op": "resource-explicit",
+      "row": "1.42",
+      "fd_origin": null,
+      "identity": [
+        64769,
+        119168
+      ],
+      "ok": true,
+      "data_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+      "origin": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/pkg/__init__.py",
+      "trace": [
+        {
+          "event": "open",
+          "args": [
+            "/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/importlib/resources/__pycache__/_adapters.cpython-314.pyc",
+            "r",
+            "524288"
+          ]
+        },
+        {
+          "event": "open",
+          "args": [
+            "/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/importlib/__pycache__/readers.cpython-314.pyc",
+            "r",
+            "524288"
+          ]
+        },
+        {
+          "event": "open",
+          "args": [
+            "/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/importlib/resources/__pycache__/readers.cpython-314.pyc",
+            "r",
+            "524288"
+          ]
+        },
+        {
+          "event": "open",
+          "args": [
+            "/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/importlib/resources/__pycache__/_itertools.cpython-314.pyc",
+            "r",
+            "524288"
+          ]
+        },
+        {
+          "event": "open",
+          "args": [
+            "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/pkg/data.bin",
+            "r",
+            "524288"
+          ]
+        }
+      ],
+      "post_cwd_identity": [
+        64769,
+        1623
+      ],
+      "post_cwd": "/home/kris/Development/continuity-vm-phase1"
+    },
+    "physical_identity": [
+      64769,
+      119168
+    ],
+    "physical_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a"
+  },
+  {
+    "row": "1.43",
+    "op": "py_compile",
+    "path": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-extra1/compiled.pyc",
+    "identity": [
+      64769,
+      119170
+    ],
+    "marker_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+    "bytes_hex": "2b0e0d0a00000000cd9ff86a31000000e30000000000000000000000000100000000000000f30a0000008000520074005201230029027a24464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a4e2901da064d41524b4552a900f300000000da582f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134323134342f776f726b2f65787472612d6578747261312f686f7374636f6d70696c652e7079da083c6d6f64756c653e720600000001000000730a000000f003010101d8093082067204000000"
+  },
+  {
+    "row": "1.44",
+    "op": "host-fchdir-inheritable",
+    "identity": [
+      64769,
+      119148
+    ]
+  }
+]

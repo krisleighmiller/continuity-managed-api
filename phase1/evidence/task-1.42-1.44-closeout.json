@@ -1,0 +1,42 @@
+{
+  "parent_acceptance": "ACCEPTED for bounded tasks 1.42, 1.43 and 1.44 only",
+  "time_utc": "2026-11-14T18:43:15.047985+00:00",
+  "base": "18c5d7bac8f64980aeb18f6df29b38b1dc21b2ce",
+  "production_changes": false,
+  "basis": [
+    "task-1.42-1.44-independent-review.json",
+    "task-1.42-1.44-independent-review.md",
+    "task-1.42-1.44-review1-report-qualified.json"
+  ],
+  "rows": {
+    "1.42": {
+      "recommendation": "Accept bounded row 1.42",
+      "unique_cases": 86,
+      "core_cases": 76,
+      "supplementary_cases": 10,
+      "expected_actual": "task-1.42-review1-report-qualified.json"
+    },
+    "1.43": {
+      "recommendation": "Accept bounded row 1.43",
+      "unique_cases": 90,
+      "core_cases": 82,
+      "supplementary_cases": 8,
+      "expected_actual": "task-1.43-review1-report-qualified.json"
+    },
+    "1.44": {
+      "recommendation": "Accept bounded row 1.44",
+      "unique_cases": 37,
+      "core_cases": 26,
+      "supplementary_cases": 11,
+      "expected_actual": "task-1.44-review1-report-qualified.json"
+    }
+  },
+  "native_full_run": "review1 fresh native batch, actual exit 0; 184 core + 29 supplementary native observations, HOST/own/recovery controls per core case",
+  "checker": "83 synthetic checker cases all pass; RED previously caught two false passes before repair; exact target/errno and marker-prefix (plaintext+hex) disclosure predicates",
+  "foreign_witnesses": "395-entry foreign snapshot byte-identical before vs after (sha256); xattrs nonempty; resources fd_before==fd_after, no unreaped child, 24 repeated denials, start==end identity",
+  "runtimes": "10 invocation aliases, 2 executable identities (CPython 3.14.9 Clang, 3.14.4 GCC), both cpython-314-x86_64-linux-gnu",
+  "freeze": "candidate1 FROZEN-CANDIDATE-MATCH, re-verified after review",
+  "failures_preserved": "native1 (invalid x-through-final-symlink HOST recipe), native2 source-origin/zipimport wrapper findings, extra1 py_compile fixture, bytecode2 precursor, synthetic RED false passes, and immutable source-versions retained unchanged",
+  "cleanup": "task-1.42-1.44-cleanup.json: declared .task142144 runtime root absent, no mounts/users; freed ~2.2GiB; VM/venv/prior work preserved",
+  "holds": "Later rows, Phase2+, whole-Phase1 acceptance and public admission remain held. No push."
+}

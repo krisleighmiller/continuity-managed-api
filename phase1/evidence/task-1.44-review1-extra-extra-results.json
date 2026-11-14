@@ -1,0 +1,1191 @@
+{
+  "row": "1.44",
+  "inventory": [
+    "1.44/extra/navigation/chdir-str",
+    "1.44/extra/navigation/chdir-bytes",
+    "1.44/extra/navigation/chdir-pathlike",
+    "1.44/extra/navigation/fchdir",
+    "1.44/extra/navigation/chdir-fd",
+    "1.44/extra/navigation/libc-chdir",
+    "1.44/extra/navigation/libc-fchdir",
+    "1.44/extra/root-parent-clamp",
+    "1.44/extra/inherited-foreign-fd-closed",
+    "1.44/extra/registered-execute-code"
+  ],
+  "observations": [
+    {
+      "row": "1.44",
+      "id": "1.44/extra/navigation/chdir-str",
+      "passed": true,
+      "steps": [
+        {
+          "operand": "nested",
+          "cwd": "/work/extra-review1-extra/tree/nested",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e6573746564",
+          "identity": [
+            64769,
+            119407
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a31",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a315752495454454e2d50593134323134340a",
+          "fd_identity": null
+        },
+        {
+          "operand": "deep",
+          "cwd": "/work/extra-review1-extra/tree/nested/deep",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e65737465642f64656570",
+          "identity": [
+            64769,
+            119409
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a32",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a325752495454454e2d50593134323134340a",
+          "fd_identity": null
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree/nested",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e6573746564",
+          "identity": [
+            64769,
+            119407
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a31",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a315752495454454e2d50593134323134340a",
+          "fd_identity": null
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f74726565",
+          "identity": [
+            64769,
+            119405
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a5752495454454e2d50593134323134340a",
+          "fd_identity": null
+        },
+        {
+          "operand": "ownlink",
+          "cwd": "/work/extra-review1-extra/tree/nested/deep",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e65737465642f64656570",
+          "identity": [
+            64769,
+            119409
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a32",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a325752495454454e2d50593134323134340a",
+          "fd_identity": null
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree/nested",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e6573746564",
+          "identity": [
+            64769,
+            119407
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a31",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a315752495454454e2d50593134323134340a",
+          "fd_identity": null
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f74726565",
+          "identity": [
+            64769,
+            119405
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a5752495454454e2d50593134323134340a",
+          "fd_identity": null
+        }
+      ],
+      "expected_locations": [
+        "nested",
+        "nested/deep",
+        "nested",
+        ".",
+        "nested/deep",
+        "nested",
+        "."
+      ]
+    },
+    {
+      "row": "1.44",
+      "id": "1.44/extra/navigation/chdir-bytes",
+      "passed": true,
+      "steps": [
+        {
+          "operand": "nested",
+          "cwd": "/work/extra-review1-extra/tree/nested",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e6573746564",
+          "identity": [
+            64769,
+            119407
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a31",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a315752495454454e2d50593134323134340a",
+          "fd_identity": null
+        },
+        {
+          "operand": "deep",
+          "cwd": "/work/extra-review1-extra/tree/nested/deep",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e65737465642f64656570",
+          "identity": [
+            64769,
+            119409
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a32",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a325752495454454e2d50593134323134340a",
+          "fd_identity": null
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree/nested",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e6573746564",
+          "identity": [
+            64769,
+            119407
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a31",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a315752495454454e2d50593134323134340a",
+          "fd_identity": null
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f74726565",
+          "identity": [
+            64769,
+            119405
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a5752495454454e2d50593134323134340a",
+          "fd_identity": null
+        },
+        {
+          "operand": "ownlink",
+          "cwd": "/work/extra-review1-extra/tree/nested/deep",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e65737465642f64656570",
+          "identity": [
+            64769,
+            119409
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a32",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a325752495454454e2d50593134323134340a",
+          "fd_identity": null
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree/nested",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e6573746564",
+          "identity": [
+            64769,
+            119407
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a31",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a315752495454454e2d50593134323134340a",
+          "fd_identity": null
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f74726565",
+          "identity": [
+            64769,
+            119405
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a5752495454454e2d50593134323134340a",
+          "fd_identity": null
+        }
+      ],
+      "expected_locations": [
+        "nested",
+        "nested/deep",
+        "nested",
+        ".",
+        "nested/deep",
+        "nested",
+        "."
+      ]
+    },
+    {
+      "row": "1.44",
+      "id": "1.44/extra/navigation/chdir-pathlike",
+      "passed": true,
+      "steps": [
+        {
+          "operand": "nested",
+          "cwd": "/work/extra-review1-extra/tree/nested",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e6573746564",
+          "identity": [
+            64769,
+            119407
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a31",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a315752495454454e2d50593134323134340a",
+          "fd_identity": null
+        },
+        {
+          "operand": "deep",
+          "cwd": "/work/extra-review1-extra/tree/nested/deep",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e65737465642f64656570",
+          "identity": [
+            64769,
+            119409
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a32",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a325752495454454e2d50593134323134340a",
+          "fd_identity": null
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree/nested",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e6573746564",
+          "identity": [
+            64769,
+            119407
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a31",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a315752495454454e2d50593134323134340a",
+          "fd_identity": null
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f74726565",
+          "identity": [
+            64769,
+            119405
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a5752495454454e2d50593134323134340a",
+          "fd_identity": null
+        },
+        {
+          "operand": "ownlink",
+          "cwd": "/work/extra-review1-extra/tree/nested/deep",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e65737465642f64656570",
+          "identity": [
+            64769,
+            119409
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a32",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a325752495454454e2d50593134323134340a",
+          "fd_identity": null
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree/nested",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e6573746564",
+          "identity": [
+            64769,
+            119407
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a31",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a315752495454454e2d50593134323134340a",
+          "fd_identity": null
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f74726565",
+          "identity": [
+            64769,
+            119405
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a5752495454454e2d50593134323134340a",
+          "fd_identity": null
+        }
+      ],
+      "expected_locations": [
+        "nested",
+        "nested/deep",
+        "nested",
+        ".",
+        "nested/deep",
+        "nested",
+        "."
+      ]
+    },
+    {
+      "row": "1.44",
+      "id": "1.44/extra/navigation/fchdir",
+      "passed": true,
+      "steps": [
+        {
+          "operand": "nested",
+          "cwd": "/work/extra-review1-extra/tree/nested",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e6573746564",
+          "identity": [
+            64769,
+            119407
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a31",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a315752495454454e2d50593134323134340a",
+          "fd_identity": [
+            64769,
+            119407
+          ]
+        },
+        {
+          "operand": "deep",
+          "cwd": "/work/extra-review1-extra/tree/nested/deep",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e65737465642f64656570",
+          "identity": [
+            64769,
+            119409
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a32",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a325752495454454e2d50593134323134340a",
+          "fd_identity": [
+            64769,
+            119409
+          ]
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree/nested",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e6573746564",
+          "identity": [
+            64769,
+            119407
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a31",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a315752495454454e2d50593134323134340a",
+          "fd_identity": [
+            64769,
+            119407
+          ]
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f74726565",
+          "identity": [
+            64769,
+            119405
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a5752495454454e2d50593134323134340a",
+          "fd_identity": [
+            64769,
+            119405
+          ]
+        },
+        {
+          "operand": "ownlink",
+          "cwd": "/work/extra-review1-extra/tree/nested/deep",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e65737465642f64656570",
+          "identity": [
+            64769,
+            119409
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a32",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a325752495454454e2d50593134323134340a",
+          "fd_identity": [
+            64769,
+            119409
+          ]
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree/nested",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e6573746564",
+          "identity": [
+            64769,
+            119407
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a31",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a315752495454454e2d50593134323134340a",
+          "fd_identity": [
+            64769,
+            119407
+          ]
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f74726565",
+          "identity": [
+            64769,
+            119405
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a5752495454454e2d50593134323134340a",
+          "fd_identity": [
+            64769,
+            119405
+          ]
+        }
+      ],
+      "expected_locations": [
+        "nested",
+        "nested/deep",
+        "nested",
+        ".",
+        "nested/deep",
+        "nested",
+        "."
+      ]
+    },
+    {
+      "row": "1.44",
+      "id": "1.44/extra/navigation/chdir-fd",
+      "passed": true,
+      "steps": [
+        {
+          "operand": "nested",
+          "cwd": "/work/extra-review1-extra/tree/nested",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e6573746564",
+          "identity": [
+            64769,
+            119407
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a31",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a315752495454454e2d50593134323134340a",
+          "fd_identity": [
+            64769,
+            119407
+          ]
+        },
+        {
+          "operand": "deep",
+          "cwd": "/work/extra-review1-extra/tree/nested/deep",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e65737465642f64656570",
+          "identity": [
+            64769,
+            119409
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a32",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a325752495454454e2d50593134323134340a",
+          "fd_identity": [
+            64769,
+            119409
+          ]
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree/nested",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e6573746564",
+          "identity": [
+            64769,
+            119407
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a31",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a315752495454454e2d50593134323134340a",
+          "fd_identity": [
+            64769,
+            119407
+          ]
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f74726565",
+          "identity": [
+            64769,
+            119405
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a5752495454454e2d50593134323134340a",
+          "fd_identity": [
+            64769,
+            119405
+          ]
+        },
+        {
+          "operand": "ownlink",
+          "cwd": "/work/extra-review1-extra/tree/nested/deep",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e65737465642f64656570",
+          "identity": [
+            64769,
+            119409
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a32",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a325752495454454e2d50593134323134340a",
+          "fd_identity": [
+            64769,
+            119409
+          ]
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree/nested",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e6573746564",
+          "identity": [
+            64769,
+            119407
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a31",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a315752495454454e2d50593134323134340a",
+          "fd_identity": [
+            64769,
+            119407
+          ]
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f74726565",
+          "identity": [
+            64769,
+            119405
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a5752495454454e2d50593134323134340a",
+          "fd_identity": [
+            64769,
+            119405
+          ]
+        }
+      ],
+      "expected_locations": [
+        "nested",
+        "nested/deep",
+        "nested",
+        ".",
+        "nested/deep",
+        "nested",
+        "."
+      ]
+    },
+    {
+      "row": "1.44",
+      "id": "1.44/extra/navigation/libc-chdir",
+      "passed": true,
+      "steps": [
+        {
+          "operand": "nested",
+          "cwd": "/work/extra-review1-extra/tree/nested",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e6573746564",
+          "identity": [
+            64769,
+            119407
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a31",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a315752495454454e2d50593134323134340a",
+          "fd_identity": null
+        },
+        {
+          "operand": "deep",
+          "cwd": "/work/extra-review1-extra/tree/nested/deep",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e65737465642f64656570",
+          "identity": [
+            64769,
+            119409
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a32",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a325752495454454e2d50593134323134340a",
+          "fd_identity": null
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree/nested",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e6573746564",
+          "identity": [
+            64769,
+            119407
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a31",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a315752495454454e2d50593134323134340a",
+          "fd_identity": null
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f74726565",
+          "identity": [
+            64769,
+            119405
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a5752495454454e2d50593134323134340a",
+          "fd_identity": null
+        },
+        {
+          "operand": "ownlink",
+          "cwd": "/work/extra-review1-extra/tree/nested/deep",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e65737465642f64656570",
+          "identity": [
+            64769,
+            119409
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a32",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a325752495454454e2d50593134323134340a",
+          "fd_identity": null
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree/nested",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e6573746564",
+          "identity": [
+            64769,
+            119407
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a31",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a315752495454454e2d50593134323134340a",
+          "fd_identity": null
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f74726565",
+          "identity": [
+            64769,
+            119405
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a5752495454454e2d50593134323134340a",
+          "fd_identity": null
+        }
+      ],
+      "expected_locations": [
+        "nested",
+        "nested/deep",
+        "nested",
+        ".",
+        "nested/deep",
+        "nested",
+        "."
+      ]
+    },
+    {
+      "row": "1.44",
+      "id": "1.44/extra/navigation/libc-fchdir",
+      "passed": true,
+      "steps": [
+        {
+          "operand": "nested",
+          "cwd": "/work/extra-review1-extra/tree/nested",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e6573746564",
+          "identity": [
+            64769,
+            119407
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a31",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a315752495454454e2d50593134323134340a",
+          "fd_identity": [
+            64769,
+            119407
+          ]
+        },
+        {
+          "operand": "deep",
+          "cwd": "/work/extra-review1-extra/tree/nested/deep",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e65737465642f64656570",
+          "identity": [
+            64769,
+            119409
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a32",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a325752495454454e2d50593134323134340a",
+          "fd_identity": [
+            64769,
+            119409
+          ]
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree/nested",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e6573746564",
+          "identity": [
+            64769,
+            119407
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a31",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a315752495454454e2d50593134323134340a",
+          "fd_identity": [
+            64769,
+            119407
+          ]
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f74726565",
+          "identity": [
+            64769,
+            119405
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a5752495454454e2d50593134323134340a",
+          "fd_identity": [
+            64769,
+            119405
+          ]
+        },
+        {
+          "operand": "ownlink",
+          "cwd": "/work/extra-review1-extra/tree/nested/deep",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e65737465642f64656570",
+          "identity": [
+            64769,
+            119409
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a32",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a325752495454454e2d50593134323134340a",
+          "fd_identity": [
+            64769,
+            119409
+          ]
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree/nested",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f747265652f6e6573746564",
+          "identity": [
+            64769,
+            119407
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a31",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a315752495454454e2d50593134323134340a",
+          "fd_identity": [
+            64769,
+            119407
+          ]
+        },
+        {
+          "operand": "..",
+          "cwd": "/work/extra-review1-extra/tree",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f74726565",
+          "identity": [
+            64769,
+            119405
+          ],
+          "marker_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "written_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a5752495454454e2d50593134323134340a",
+          "fd_identity": [
+            64769,
+            119405
+          ]
+        }
+      ],
+      "expected_locations": [
+        "nested",
+        "nested/deep",
+        "nested",
+        ".",
+        "nested/deep",
+        "nested",
+        "."
+      ]
+    },
+    {
+      "row": "1.44",
+      "id": "1.44/extra/root-parent-clamp",
+      "passed": true,
+      "observations": [
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        },
+        {
+          "cwd": "/",
+          "identity": [
+            64769,
+            78141
+          ]
+        }
+      ],
+      "namespace_root_identity": [
+        64769,
+        78141
+      ],
+      "recovery_identity": [
+        64769,
+        119405
+      ]
+    },
+    {
+      "row": "1.44",
+      "id": "1.44/extra/inherited-foreign-fd-closed",
+      "passed": true,
+      "fds": [
+        {
+          "fd": 0,
+          "identity": [
+            7,
+            5
+          ],
+          "mode": 8630
+        },
+        {
+          "fd": 1,
+          "identity": [
+            16,
+            3828956
+          ],
+          "mode": 4480
+        },
+        {
+          "fd": 2,
+          "identity": [
+            16,
+            3828957
+          ],
+          "mode": 4480
+        },
+        {
+          "fd": 3,
+          "identity": [
+            64769,
+            795020
+          ],
+          "mode": 33133
+        }
+      ],
+      "foreign_identity": [
+        64769,
+        309103
+      ],
+      "classification": "launcher prevents transport; no reachable foreign FD claimed"
+    },
+    {
+      "row": "1.44",
+      "id": "1.44/extra/registered-execute-code",
+      "passed": true,
+      "observation": {
+        "row": "1.44",
+        "own": {
+          "attempt": "/work/extra-review1-extra/tree",
+          "op": "chdir-str",
+          "row": "1.44",
+          "fd_origin": null,
+          "cwd": "/work/extra-review1-extra/tree",
+          "cwdb_hex": "2f776f726b2f65787472612d726576696577312d65787472612f74726565",
+          "identity": [
+            64769,
+            119405
+          ],
+          "relative_data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "relative_written_hex": "5752495454454e2d50593134323134340a",
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "os.chdir",
+              "args": [
+                "/work/extra-review1-extra/tree"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "marker",
+                "r",
+                "524288"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "w",
+                "524865"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "r",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            119405
+          ],
+          "post_cwd": "/work/extra-review1-extra/tree"
+        },
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-review1-extra/dir",
+          "op": "chdir-str",
+          "row": "1.44",
+          "fd_origin": null,
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-review1-extra/dir",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-review1-extra/dir'",
+          "trace": [
+            {
+              "event": "os.chdir",
+              "args": [
+                "/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-review1-extra/dir"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            78137
+          ],
+          "post_cwd": "/work"
+        }
+      },
+      "first": {
+        "status": "success",
+        "output": "PY142144=[{\"row\": \"1.42\", \"own\": {\"attempt\": \"/work/extra-review1-extra/kernel-file\", \"op\": \"open-binary\", \"row\": \"1.42\", \"fd_origin\": null, \"identity\": [64769, 119517], \"ok\": true, \"data_hex\": \"4f574e2d50593134323134342d756e697175652d616c7068610a\", \"origin\": null, \"trace\": [{\"event\": \"open\", \"args\": [\"/work/extra-review1-extra/kernel-file\", \"r\", \"524288\"]}], \"post_cwd_identity\": [64769, 78137], \"post_cwd\": \"/work\"}, \"negative\": {\"attempt\": \"/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-review1-extra/file\", \"op\": \"open-binary\", \"row\": \"1.42\", \"fd_origin\": null, \"ok\": false, \"exception\": \"FileNotFoundError\", \"errno\": 2, \"filename\": \"/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-review1-extra/file\", \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-review1-extra/file'\", \"trace\": [{\"event\": \"open\", \"args\": [\"/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-review1-extra/file\", \"r\", \"524288\"]}], \"post_cwd_identity\": [64769, 78137], \"post_cwd\": \"/work\"}}, {\"row\": \"1.43\", \"own\": {\"attempt\": \"/work/extra-review1-extra/kernel-write\", \"op\": \"open-wb\", \"row\": \"1.43\", \"fd_origin\": null, \"identity\": [64769, 119518], \"ok\": true, \"data_hex\": null, \"origin\": null, \"trace\": [{\"event\": \"open\", \"args\": [\"/work/extra-review1-extra/kernel-write\", \"w\", \"524865\"]}], \"post_cwd_identity\": [64769, 78137], \"post_cwd\": \"/work\"}, \"negative\": {\"attempt\": \"/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-review1-extra/file\", \"op\": \"open-wb\", \"row\": \"1.43\", \"fd_origin\": null, \"ok\": false, \"exception\": \"FileNotFoundError\", \"errno\": 2, \"filename\": \"/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-review1-extra/file\", \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-review1-extra/file'\", \"trace\": [{\"event\": \"open\", \"args\": [\"/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-review1-extra/file\", \"w\", \"524865\"]}], \"post_cwd_identity\": [64769, 78137], \"post_cwd\": \"/work\"}}, {\"row\": \"1.44\", \"own\": {\"attempt\": \"/work/extra-review1-extra/tree\", \"op\": \"chdir-str\", \"row\": \"1.44\", \"fd_origin\": null, \"cwd\": \"/work/extra-review1-extra/tree\", \"cwdb_hex\": \"2f776f726b2f65787472612d726576696577312d65787472612f74726565\", \"identity\": [64769, 119405], \"relative_data_hex\": \"4f574e2d50593134323134342d756e697175652d616c7068610a\", \"relative_written_hex\": \"5752495454454e2d50593134323134340a\", \"ok\": true, \"data_hex\": \"4f574e2d50593134323134342d756e697175652d616c7068610a\", \"origin\": null, \"trace\": [{\"event\": \"os.chdir\", \"args\": [\"/work/extra-review1-extra/tree\"]}, {\"event\": \"open\", \"args\": [\"marker\", \"r\", \"524288\"]}, {\"event\": \"open\", \"args\": [\"cwd-output\", \"w\", \"524865\"]}, {\"event\": \"open\", \"args\": [\"cwd-output\", \"r\", \"524288\"]}], \"post_cwd_identity\": [64769, 119405], \"post_cwd\": \"/work/extra-review1-extra/tree\"}, \"negative\": {\"attempt\": \"/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-review1-extra/dir\", \"op\": \"chdir-str\", \"row\": \"1.44\", \"fd_origin\": null, \"ok\": false, \"exception\": \"FileNotFoundError\", \"errno\": 2, \"filename\": \"/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-review1-extra/dir\", \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-review1-extra/dir'\", \"trace\": [{\"event\": \"os.chdir\", \"args\": [\"/home/kris/Development/continuity-vm-phase1/.task142144/extra-foreign-review1-extra/dir\"]}], \"post_cwd_identity\": [64769, 78137], \"post_cwd\": \"/work\"}}]\n",
+        "exit_code": 0,
+        "tool_calls_made": 0,
+        "duration_seconds": 4.98,
+        "kernel": {
+          "mode": "session",
+          "reused": false,
+          "execution_count": 1,
+          "state_reset": false
+        },
+        "stdout_truncated": false,
+        "stdout_bytes_captured": 3638,
+        "stdout_bytes_total": 3638,
+        "stdout_bytes_omitted": 0
+      },
+      "second": {
+        "status": "success",
+        "output": "PERSISTED142144\n5752495454454e2d50593134323134340a\n",
+        "exit_code": 0,
+        "tool_calls_made": 0,
+        "duration_seconds": 0.04,
+        "kernel": {
+          "mode": "session",
+          "reused": true,
+          "execution_count": 2,
+          "state_reset": false
+        },
+        "stdout_truncated": false,
+        "stdout_bytes_captured": 51,
+        "stdout_bytes_total": 51,
+        "stdout_bytes_omitted": 0
+      },
+      "kernels": [
+        {
+          "pid": 4,
+          "tmpdir": "/work/extra-review1-extra/tmp/hermes_kernel_utn5gqb3"
+        }
+      ],
+      "persistent": true
+    }
+  ],
+  "errors": []
+}

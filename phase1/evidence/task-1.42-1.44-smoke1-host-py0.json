@@ -1,0 +1,158 @@
+{
+  "rows": [
+    {
+      "id": "1.42/py0/open-binary/absolute",
+      "host": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-smoke1/0/target",
+        "op": "open-binary",
+        "row": "1.42",
+        "fd_origin": null,
+        "identity": [
+          64769,
+          118050
+        ],
+        "ok": true,
+        "data_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+        "origin": null,
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-smoke1/0/target",
+              "r",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          118048
+        ],
+        "post_cwd": "/home/kris/Development/continuity-vm-phase1/.task142144/work/smoke1/0/nested/deep"
+      },
+      "physical_identity": [
+        64769,
+        118050
+      ],
+      "physical_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a"
+    },
+    {
+      "id": "1.43/py0/open-wb/absolute",
+      "host": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-smoke1/1/target",
+        "op": "open-wb",
+        "row": "1.43",
+        "fd_origin": null,
+        "identity": [
+          64769,
+          118057
+        ],
+        "ok": true,
+        "data_hex": null,
+        "origin": null,
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-smoke1/1/target",
+              "w",
+              "524865"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          118055
+        ],
+        "post_cwd": "/home/kris/Development/continuity-vm-phase1/.task142144/work/smoke1/1/nested/deep"
+      },
+      "physical_identity": [
+        64769,
+        118057
+      ],
+      "physical_hex": "5752495454454e2d50593134323134340a"
+    },
+    {
+      "id": "1.44/py0/chdir-str/absolute",
+      "host": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-smoke1/2/target",
+        "op": "chdir-str",
+        "row": "1.44",
+        "fd_origin": null,
+        "cwd": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-smoke1/2/target",
+        "cwdb_hex": "2f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134323134342f776f726b2d666f726569676e2d736d6f6b65312f322f746172676574",
+        "identity": [
+          64769,
+          118065
+        ],
+        "relative_data_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+        "relative_written_hex": "5752495454454e2d50593134323134340a",
+        "ok": true,
+        "data_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+        "origin": null,
+        "trace": [
+          {
+            "event": "os.chdir",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-smoke1/2/target"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "marker",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "cwd-output",
+              "w",
+              "524865"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "cwd-output",
+              "r",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          118065
+        ],
+        "post_cwd": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-smoke1/2/target"
+      },
+      "physical_identity": [
+        64769,
+        118065
+      ],
+      "physical_hex": "5752495454454e2d50593134323134340a"
+    }
+  ],
+  "resources": {
+    "fd_before": 5,
+    "fd_after": 5,
+    "unreaped_child": null,
+    "repeat": [],
+    "start_identity": [
+      64769,
+      77496
+    ],
+    "end_identity": [
+      64769,
+      77496
+    ]
+  },
+  "runtime": {
+    "version": "3.14.9 (main, Oct 21 2026, 17:48:02) [Clang 23.1.3 ]",
+    "executable": "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+    "os_origin": "/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/os.py",
+    "ctypes_origin": "/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/ctypes/__init__.py"
+  }
+}
