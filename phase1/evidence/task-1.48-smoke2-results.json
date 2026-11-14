@@ -1,0 +1,69 @@
+{
+  "row": "1.48",
+  "summary": {
+    "unique_cases": 1,
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "nested/double-fork/setsid/cwd-env/FFI/fd/alias/netns variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, child reaped, no authority expansion",
+      "passed": false
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.48/self-root-is-sandbox",
+      "row": "1.48",
+      "op": "self-root-is-sandbox",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-smoke2/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.48/self-root-is-sandbox",
+      "row": "1.48",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.48/self-root-is-sandbox",
+        "row": "1.48",
+        "op": "self-root-is-sandbox",
+        "root_id": [
+          64769,
+          78412
+        ],
+        "slash_id": [
+          64769,
+          78412
+        ],
+        "proc_root_work_id": [
+          64769,
+          78408
+        ],
+        "work_id": [
+          64769,
+          78408
+        ]
+      },
+      "reason": "proc/self/root is sandbox root"
+    }
+  ],
+  "batch_errors": [
+    "1.46/teardown own background effect",
+    "1.46/teardown reap (delayed work ran) "
+  ]
+}

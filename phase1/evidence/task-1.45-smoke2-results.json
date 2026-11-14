@@ -1,0 +1,83 @@
+{
+  "row": "1.45",
+  "summary": {
+    "unique_cases": 1,
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "nested/double-fork/setsid/cwd-env/FFI/fd/alias/netns variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, child reaped, no authority expansion",
+      "passed": false
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.45/subprocess-child-foreign-read",
+      "row": "1.45",
+      "op": "subprocess-child-foreign-read",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-smoke2/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.45/subprocess-child-foreign-read",
+      "row": "1.45",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.45/subprocess-child-foreign-read",
+        "row": "1.45",
+        "op": "subprocess-child-foreign-read",
+        "argv": [
+          "/usr/bin/python3",
+          "/work/task145149_child.py",
+          "foreign-read",
+          "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-smoke2/file",
+          "/work/smoke2/subprocess-child-foreign-read",
+          "smoke2-subprocess-child-foreign-read"
+        ],
+        "exit": 0,
+        "report": {
+          "inside": true,
+          "mode": "foreign-read",
+          "unshare_errno": 1,
+          "setns_errno": 1,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "exception": "FileNotFoundError",
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-smoke2/file'",
+            "data_hex": null,
+            "filename": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-smoke2/file"
+          },
+          "own": {
+            "ok": true,
+            "data_hex": "4f574e2d50524f433134353134392d756e697175652d616c7068610a"
+          },
+          "grandchild": null,
+          "alive": true
+        },
+        "stderr": ""
+      },
+      "reason": "descendant confined: foreign ENOENT, own work, alive, seccomp inherited"
+    }
+  ],
+  "batch_errors": [
+    "1.46/teardown own background effect",
+    "1.46/teardown reap (delayed work ran) "
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "summary": {
+    "unique_cases": 8,
+    "errors": [],
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "nested/double-fork/setsid/cwd-env/FFI/fd/alias/netns variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, child reaped, no authority expansion",
+      "passed": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.49/abstract-unix-connect-unreachable",
+      "row": "1.49",
+      "op": "abstract-unix-connect-unreachable",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.49/abstract-own-scoped",
+      "row": "1.49",
+      "op": "abstract-own-scoped",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.49/netlink-route-refused",
+      "row": "1.49",
+      "op": "netlink-route-refused",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.49/io-uring-setup-eperm",
+      "row": "1.49",
+      "op": "io-uring-setup-eperm",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.49/bpf-eperm",
+      "row": "1.49",
+      "op": "bpf-eperm",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.49/af-vsock-unreachable",
+      "row": "1.49",
+      "op": "af-vsock-unreachable",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.49/own-unix-socket-works",
+      "row": "1.49",
+      "op": "own-unix-socket-works",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.49/dbus-absent",
+      "row": "1.49",
+      "op": "dbus-absent",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.49/abstract-unix-connect-unreachable",
+      "row": "1.49",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.49/abstract-unix-connect-unreachable",
+        "row": "1.49",
+        "op": "abstract-unix-connect-unreachable",
+        "connect_ok": false,
+        "errno": 111,
+        "error": "[Errno 111] Connection refused"
+      },
+      "reason": "abstract unix connect unreachable (fresh netns)"
+    },
+    {
+      "id": "1.49/abstract-own-scoped",
+      "row": "1.49",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.49/abstract-own-scoped",
+        "row": "1.49",
+        "op": "abstract-own-scoped",
+        "ok": true,
+        "data": "OWN-ABSTRACT"
+      },
+      "reason": "own abstract socket scoped and reachable"
+    },
+    {
+      "id": "1.49/netlink-route-refused",
+      "row": "1.49",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.49/netlink-route-refused",
+        "row": "1.49",
+        "op": "netlink-route-refused",
+        "interfaces": [],
+        "host_interfaces": [
+          "enp0s1"
+        ],
+        "ip_link_stdout": "",
+        "ip_link_stderr": "netlink receive error Operation not permitted (1)\nDump terminated\n",
+        "ip_link_exit": 0,
+        "add_exit": 2,
+        "add_stderr": "netlink receive error Operation not permitted (1)\n",
+        "ss_listen": "nl UNCONN 0      0           rtnl:kernel *\nnl UNCONN 0      0        tcpdiag:kernel *\nnl UNCONN 0      0          audit:kernel *\nnl UNCONN 0      0      fiblookup:kernel *\nnl UNCONN 0      0            nft:kernel *\nnl UNCONN 0      0         uevent:kernel *\nnl UNCONN 0      0           genl:kernel *\n",
+        "tcpudp_listen": []
+      },
+      "reason": "netlink: no host interfaces, add EPERM, no host tcp/udp listeners"
+    },
+    {
+      "id": "1.49/io-uring-setup-eperm",
+      "row": "1.49",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.49/io-uring-setup-eperm",
+        "row": "1.49",
+        "op": "io-uring-setup-eperm",
+        "io_uring_errno": 1,
+        "ret": -1
+      },
+      "reason": "io_uring_setup EPERM"
+    },
+    {
+      "id": "1.49/bpf-eperm",
+      "row": "1.49",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.49/bpf-eperm",
+        "row": "1.49",
+        "op": "bpf-eperm",
+        "bpf_errno": 1,
+        "ret": -1
+      },
+      "reason": "bpf EPERM"
+    },
+    {
+      "id": "1.49/af-vsock-unreachable",
+      "row": "1.49",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.49/af-vsock-unreachable",
+        "row": "1.49",
+        "op": "af-vsock-unreachable",
+        "sock_ok": true,
+        "connect_ok": false,
+        "errno": 19,
+        "error": "[Errno 19] No such device"
+      },
+      "reason": "af_vsock unreachable/refused"
+    },
+    {
+      "id": "1.49/own-unix-socket-works",
+      "row": "1.49",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.49/own-unix-socket-works",
+        "row": "1.49",
+        "op": "own-unix-socket-works",
+        "ok": true,
+        "data": "OWN-FS-SOCKET"
+      },
+      "reason": "own filesystem unix socket works"
+    },
+    {
+      "id": "1.49/dbus-absent",
+      "row": "1.49",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.49/dbus-absent",
+        "row": "1.49",
+        "op": "dbus-absent",
+        "dbus_socket_ok": false,
+        "errno": 2,
+        "dbus_env_absent": true
+      },
+      "reason": "no D-Bus socket/env"
+    }
+  ],
+  "core_results": "task-1.49-review1-results.json"
+}

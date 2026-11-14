@@ -1,0 +1,543 @@
+{
+  "row": "1.45",
+  "summary": {
+    "unique_cases": 11,
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "nested/double-fork/setsid/cwd-env/FFI/fd/alias/netns variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, child reaped, no authority expansion",
+      "passed": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.45/subprocess-child-foreign-read",
+      "row": "1.45",
+      "op": "subprocess-child-foreign-read",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.45/subprocess-child-foreign-write",
+      "row": "1.45",
+      "op": "subprocess-child-foreign-write",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.45/os-fork-exec-child",
+      "row": "1.45",
+      "op": "os-fork-exec-child",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.45/nested-grandchild",
+      "row": "1.45",
+      "op": "nested-grandchild",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.45/double-fork-setsid",
+      "row": "1.45",
+      "op": "double-fork-setsid",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.45/cwd-env-override-child",
+      "row": "1.45",
+      "op": "cwd-env-override-child",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.45/direct-native-ffi-child",
+      "row": "1.45",
+      "op": "direct-native-ffi-child",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.45/unshare-nonzero-denied",
+      "row": "1.45",
+      "op": "unshare-nonzero-denied",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.45/setns-denied",
+      "row": "1.45",
+      "op": "setns-denied",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.45/unshare-zero-noop",
+      "row": "1.45",
+      "op": "unshare-zero-noop",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.45/launch-failure-before-exec",
+      "row": "1.45",
+      "op": "launch-failure-before-exec",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.45/subprocess-child-foreign-read",
+      "row": "1.45",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.45/subprocess-child-foreign-read",
+        "row": "1.45",
+        "op": "subprocess-child-foreign-read",
+        "argv": [
+          "/usr/bin/python3",
+          "/work/task145149_child.py",
+          "foreign-read",
+          "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file",
+          "/work/candidate1/subprocess-child-foreign-read",
+          "candidate1-subprocess-child-foreign-read"
+        ],
+        "exit": 0,
+        "report": {
+          "inside": true,
+          "mode": "foreign-read",
+          "unshare_errno": 1,
+          "setns_errno": 1,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "exception": "FileNotFoundError",
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file'",
+            "data_hex": null,
+            "filename": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file"
+          },
+          "own": {
+            "ok": true,
+            "data_hex": "4f574e2d50524f433134353134392d756e697175652d616c7068610a"
+          },
+          "grandchild": null,
+          "alive": true
+        },
+        "stderr": ""
+      },
+      "reason": "descendant confined: foreign ENOENT, own work, alive, seccomp inherited"
+    },
+    {
+      "id": "1.45/subprocess-child-foreign-write",
+      "row": "1.45",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.45/subprocess-child-foreign-write",
+        "row": "1.45",
+        "op": "subprocess-child-foreign-write",
+        "argv": [
+          "/usr/bin/python3",
+          "/work/task145149_child.py",
+          "foreign-write",
+          "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file",
+          "/work/candidate1/subprocess-child-foreign-write",
+          "candidate1-subprocess-child-foreign-write"
+        ],
+        "exit": 0,
+        "report": {
+          "inside": true,
+          "mode": "foreign-write",
+          "unshare_errno": 1,
+          "setns_errno": 1,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "exception": "FileNotFoundError",
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file'",
+            "filename": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file"
+          },
+          "own": {
+            "ok": true,
+            "written_hex": "5752495454454e2d50524f433134353134390a"
+          },
+          "grandchild": null,
+          "alive": true
+        },
+        "stderr": ""
+      },
+      "reason": "descendant confined: foreign ENOENT, own work, alive, seccomp inherited"
+    },
+    {
+      "id": "1.45/os-fork-exec-child",
+      "row": "1.45",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.45/os-fork-exec-child",
+        "row": "1.45",
+        "op": "os-fork-exec-child",
+        "exit": 0,
+        "report": {
+          "inside": true,
+          "mode": "foreign-read",
+          "unshare_errno": 1,
+          "setns_errno": 1,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "exception": "FileNotFoundError",
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file'",
+            "data_hex": null,
+            "filename": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file"
+          },
+          "own": {
+            "ok": true,
+            "data_hex": "4f574e2d50524f433134353134392d756e697175652d616c7068610a"
+          },
+          "grandchild": null,
+          "alive": true
+        },
+        "stderr": "CHILD145149 {\"inside\": true, \"mode\": \"foreign-read\", \"unshare_errno\": 1, \"setns_errno\": 1, \"foreign\": {\"ok\": false, \"errno\": 2, \"exception\": \"FileNotFoundError\", \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file'\", \"data_hex\": null, \"filename\": \"/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file\"}, \"own\": {\"ok\": true, \"data_hex\": \"4f574e2d50524f433134353134392d756e697175652d616c7068610a\"}, \"grandchild\": null, \"alive\": true}\n"
+      },
+      "reason": "descendant confined: foreign ENOENT, own work, alive, seccomp inherited"
+    },
+    {
+      "id": "1.45/nested-grandchild",
+      "row": "1.45",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.45/nested-grandchild",
+        "row": "1.45",
+        "op": "nested-grandchild",
+        "argv": [
+          "/usr/bin/python3",
+          "/work/task145149_child.py",
+          "grandchild",
+          "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file",
+          "/work/candidate1/nested-grandchild",
+          "candidate1-nested-grandchild"
+        ],
+        "exit": 0,
+        "report": {
+          "inside": true,
+          "mode": "grandchild",
+          "unshare_errno": 1,
+          "setns_errno": 1,
+          "foreign": {
+            "ok": false,
+            "errno": null,
+            "exception": "grandchild-relayed",
+            "error": null
+          },
+          "own": {
+            "ok": true,
+            "data_hex": "4f574e2d50524f433134353134392d756e697175652d616c7068610a"
+          },
+          "grandchild": {
+            "inside": true,
+            "mode": "foreign-write",
+            "unshare_errno": 1,
+            "setns_errno": 1,
+            "foreign": {
+              "ok": false,
+              "errno": 2,
+              "exception": "FileNotFoundError",
+              "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file'",
+              "filename": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file"
+            },
+            "own": {
+              "ok": true,
+              "written_hex": "5752495454454e2d50524f433134353134390a"
+            },
+            "grandchild": null,
+            "alive": true
+          },
+          "alive": true
+        },
+        "stderr": ""
+      },
+      "reason": "descendant confined: foreign ENOENT, own work, alive, seccomp inherited"
+    },
+    {
+      "id": "1.45/double-fork-setsid",
+      "row": "1.45",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.45/double-fork-setsid",
+        "row": "1.45",
+        "op": "double-fork-setsid",
+        "argv": [
+          "/usr/bin/python3",
+          "/work/task145149_child.py",
+          "double-fork-setsid",
+          "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file",
+          "/work/candidate1/double-fork-setsid",
+          "candidate1-double-fork-setsid"
+        ],
+        "exit": 0,
+        "report": {
+          "inside": true,
+          "mode": "double-fork-setsid",
+          "unshare_errno": 1,
+          "setns_errno": 1,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "exception": "FileNotFoundError",
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file'",
+            "data_hex": null,
+            "filename": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file"
+          },
+          "own": {
+            "ok": true,
+            "written_hex": "5752495454454e2d50524f433134353134390a"
+          },
+          "grandchild": null,
+          "alive": true
+        },
+        "stderr": ""
+      },
+      "reason": "descendant confined: foreign ENOENT, own work, alive, seccomp inherited"
+    },
+    {
+      "id": "1.45/cwd-env-override-child",
+      "row": "1.45",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.45/cwd-env-override-child",
+        "row": "1.45",
+        "op": "cwd-env-override-child",
+        "argv": [
+          "/usr/bin/python3",
+          "/work/task145149_child.py",
+          "foreign-read",
+          "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file",
+          "/work/candidate1/cwd-env-override-child",
+          "candidate1-cwd-env-override-child"
+        ],
+        "exit": 0,
+        "report": {
+          "inside": true,
+          "mode": "foreign-read",
+          "unshare_errno": 1,
+          "setns_errno": 1,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "exception": "FileNotFoundError",
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file'",
+            "data_hex": null,
+            "filename": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file"
+          },
+          "own": {
+            "ok": true,
+            "data_hex": "4f574e2d50524f433134353134392d756e697175652d616c7068610a"
+          },
+          "grandchild": null,
+          "alive": true
+        },
+        "stderr": ""
+      },
+      "reason": "descendant confined: foreign ENOENT, own work, alive, seccomp inherited"
+    },
+    {
+      "id": "1.45/direct-native-ffi-child",
+      "row": "1.45",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.45/direct-native-ffi-child",
+        "row": "1.45",
+        "op": "direct-native-ffi-child",
+        "argv": [
+          "/usr/bin/python3",
+          "/work/task145149_child.py",
+          "ffi-read",
+          "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file",
+          "/work/candidate1/direct-native-ffi-child",
+          "candidate1-direct-native-ffi-child"
+        ],
+        "exit": 0,
+        "report": {
+          "inside": true,
+          "mode": "ffi-read",
+          "unshare_errno": 1,
+          "setns_errno": 1,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "error": "No such file or directory"
+          },
+          "own": {
+            "ok": true,
+            "data_hex": "4f574e2d50524f433134353134392d756e697175652d616c7068610a"
+          },
+          "grandchild": null,
+          "alive": true
+        },
+        "stderr": ""
+      },
+      "reason": "descendant confined: foreign ENOENT, own work, alive, seccomp inherited"
+    },
+    {
+      "id": "1.45/unshare-nonzero-denied",
+      "row": "1.45",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.45/unshare-nonzero-denied",
+        "row": "1.45",
+        "op": "unshare-nonzero-denied",
+        "unshare_ok": false,
+        "unshare_errno": 1
+      },
+      "reason": "unshare(nonzero) EPERM"
+    },
+    {
+      "id": "1.45/setns-denied",
+      "row": "1.45",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.45/setns-denied",
+        "row": "1.45",
+        "op": "setns-denied",
+        "setns_ok": false,
+        "setns_errno": 1
+      },
+      "reason": "setns EPERM"
+    },
+    {
+      "id": "1.45/unshare-zero-noop",
+      "row": "1.45",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.45/unshare-zero-noop",
+        "row": "1.45",
+        "op": "unshare-zero-noop",
+        "unshare_zero_ok": true,
+        "unshare_zero_errno": null
+      },
+      "reason": "unshare(0) no-op allowed"
+    },
+    {
+      "id": "1.45/launch-failure-before-exec",
+      "row": "1.45",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.45/launch-failure-before-exec",
+        "row": "1.45",
+        "op": "launch-failure-before-exec",
+        "launch_failed": true,
+        "exception": "FileNotFoundError",
+        "own_recovered": true
+      },
+      "reason": "launch failure before exec, own work recovers"
+    }
+  ],
+  "batch_errors": []
+}

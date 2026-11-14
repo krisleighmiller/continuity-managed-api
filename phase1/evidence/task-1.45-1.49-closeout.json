@@ -1,0 +1,47 @@
+{
+  "parent_acceptance": "ACCEPTED for bounded tasks 1.45, 1.46, 1.47, 1.48 and 1.49 only",
+  "time_utc": "2026-11-14T20:52:39.763607+00:00",
+  "base": "660f5bc0d6488abc297a92071d6cc503557529bd",
+  "production_changes": false,
+  "basis": [
+    "task-1.45-1.49-independent-review.json",
+    "task-1.45-1.49-independent-review.md",
+    "task-1.45-1.49-review1-report-qualified.json"
+  ],
+  "rows": {
+    "1.45": {
+      "recommendation": "Accept bounded row 1.45 (spawned descendants)",
+      "unique_cases": 11,
+      "expected_actual": "task-1.45-candidate1-qualified.json; task-1.45-1.49-independent-review.json"
+    },
+    "1.46": {
+      "recommendation": "Accept bounded row 1.46 (background execution)",
+      "unique_cases": 4,
+      "expected_actual": "task-1.46-candidate1-qualified.json"
+    },
+    "1.47": {
+      "recommendation": "Accept bounded row 1.47 (inherited handles)",
+      "unique_cases": 10,
+      "expected_actual": "task-1.47-candidate1-qualified.json"
+    },
+    "1.48": {
+      "recommendation": "Accept bounded row 1.48 (/proc aliases)",
+      "unique_cases": 11,
+      "expected_actual": "task-1.48-candidate1-qualified.json"
+    },
+    "1.49": {
+      "recommendation": "Accept bounded row 1.49 (control sockets)",
+      "unique_cases": 8,
+      "expected_actual": "task-1.49-candidate1-qualified.json"
+    }
+  },
+  "native_full_run": "review1 fresh native batch, actual exit 0; 44 unique native cases across two runtimes (43 per-runtime x2 + 1 teardown), HOST/own/recovery controls per case",
+  "checker": "84 synthetic checker cases all pass",
+  "foreign_witnesses": "foreign tree byte/metadata/xattr-identical before vs after (sha256 660bf13c, dev 64769); O_NOATIME snapshot (atime unchanged proves no read)",
+  "runtimes": "/runtime/venv CPython 3.14.9 and /usr/bin/python3 3.14.4, both admitted, both exit 0",
+  "honest_unavailable": "af-vsock (ENODEV, no vsock device) and D-Bus filesystem socket (absent /run/dbus) labelled UNAVAILABLE, not denials; machine-wide external peers (browser/CDP/desktop/MCP) out of scope and documented",
+  "freeze": "candidate1 FROZEN-CANDIDATE-MATCH, re-verified after review",
+  "failures_preserved": "failed prefixes retained (.task145149/candidate1-failed.log etc.), source-versions snapshots retained",
+  "cleanup": "task-1.45-1.49-cleanup.json: declared .task145149 runtime root absent, no mounts/users; freed ~2.1GiB; VM/venv/prior work preserved",
+  "holds": "Later rows, Phase2+, whole-Phase1 acceptance and public admission remain held. No push."
+}

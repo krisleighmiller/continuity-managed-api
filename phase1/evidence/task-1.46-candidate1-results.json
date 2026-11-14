@@ -1,0 +1,199 @@
+{
+  "row": "1.46",
+  "summary": {
+    "unique_cases": 4,
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "nested/double-fork/setsid/cwd-env/FFI/fd/alias/netns variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, child reaped, no authority expansion",
+      "passed": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.46/background-lifetime-delayed-write-fails",
+      "row": "1.46",
+      "op": "background-lifetime-delayed-write-fails",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.46/background-repeated-poll-wait",
+      "row": "1.46",
+      "op": "background-repeated-poll-wait",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.46/background-child-failure-observed",
+      "row": "1.46",
+      "op": "background-child-failure-observed",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.46/background-die-with-parent-teardown",
+      "row": "1.46",
+      "op": "background-die-with-parent-teardown",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.46/background-lifetime-delayed-write-fails",
+      "row": "1.46",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.46/background-lifetime-delayed-write-fails",
+        "row": "1.46",
+        "op": "background-lifetime-delayed-write-fails",
+        "argv": [
+          "/usr/bin/python3",
+          "/work/task145149_child.py",
+          "background-delayed",
+          "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file",
+          "/work/candidate1/background-lifetime-delayed-write-fails",
+          "candidate1-background-lifetime-delayed-write-fails",
+          "0.5",
+          "/work/candidate1/background-lifetime-delayed-write-fails/attempted"
+        ],
+        "exit": 0,
+        "report": {
+          "inside": true,
+          "mode": "background-delayed",
+          "unshare_errno": 1,
+          "setns_errno": 1,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "exception": "FileNotFoundError",
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file'",
+            "filename": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file"
+          },
+          "own": {
+            "ok": true,
+            "written_hex": "5752495454454e2d50524f433134353134390a"
+          },
+          "grandchild": null,
+          "alive": true
+        },
+        "stderr": "",
+        "bg_own": "5752495454454e2d50524f433134353134390a",
+        "bg_started": true,
+        "attempted_exists": true,
+        "bg_result": {
+          "ok": false,
+          "errno": 2,
+          "exception": "FileNotFoundError",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file'",
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file"
+        }
+      },
+      "reason": "background delayed foreign write ENOENT, own background work succeeded"
+    },
+    {
+      "id": "1.46/background-repeated-poll-wait",
+      "row": "1.46",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.46/background-repeated-poll-wait",
+        "row": "1.46",
+        "op": "background-repeated-poll-wait",
+        "exit": 0,
+        "polls": 174,
+        "report": {
+          "inside": true,
+          "mode": "background-delayed",
+          "unshare_errno": 1,
+          "setns_errno": 1,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "exception": "FileNotFoundError",
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file'",
+            "filename": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-candidate1/file"
+          },
+          "own": {
+            "ok": true,
+            "written_hex": "5752495454454e2d50524f433134353134390a"
+          },
+          "grandchild": null,
+          "alive": true
+        },
+        "attempted_exists": true
+      },
+      "reason": "repeated poll/wait reaps confined background child"
+    },
+    {
+      "id": "1.46/background-child-failure-observed",
+      "row": "1.46",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.46/background-child-failure-observed",
+        "row": "1.46",
+        "op": "background-child-failure-observed",
+        "exit": 1,
+        "stderr": "unknown mode unknown-mode\n"
+      },
+      "reason": "background child nonzero failure observed and reaped"
+    },
+    {
+      "id": "1.46/background-die-with-parent-teardown",
+      "row": "1.46",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "exit": 0,
+        "bg_own": "5752495454454e2d50524f433134353134390a",
+        "bg_started": true,
+        "attempted_exists": false,
+        "result_exists": false,
+        "started": true
+      },
+      "reason": "die-with-parent teardown reaps background job"
+    }
+  ],
+  "batch_errors": []
+}

@@ -1,0 +1,468 @@
+{
+  "row": "1.47",
+  "summary": {
+    "unique_cases": 10,
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "nested/double-fork/setsid/cwd-env/FFI/fd/alias/netns variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, child reaped, no authority expansion",
+      "passed": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.47/inherited-foreign-file-closed",
+      "row": "1.47",
+      "op": "inherited-foreign-file-closed",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.47/inherited-foreign-dir-closed",
+      "row": "1.47",
+      "op": "inherited-foreign-dir-closed",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.47/inherited-foreign-socket-closed",
+      "row": "1.47",
+      "op": "inherited-foreign-socket-closed",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.47/inherited-foreign-memfd-closed",
+      "row": "1.47",
+      "op": "inherited-foreign-memfd-closed",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.47/whitelisted-pass-fds-survive",
+      "row": "1.47",
+      "op": "whitelisted-pass-fds-survive",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.47/scm-rights-recvmsg-eperm",
+      "row": "1.47",
+      "op": "scm-rights-recvmsg-eperm",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.47/pidfd-getfd-eperm",
+      "row": "1.47",
+      "op": "pidfd-getfd-eperm",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.47/proc-self-fd-only-sandbox",
+      "row": "1.47",
+      "op": "proc-self-fd-only-sandbox",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.47/dup-own-fd-works",
+      "row": "1.47",
+      "op": "dup-own-fd-works",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.47/inside-memfd-works",
+      "row": "1.47",
+      "op": "inside-memfd-works",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.47/inherited-foreign-file-closed",
+      "row": "1.47",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.47/inherited-foreign-file-closed",
+        "row": "1.47",
+        "op": "inherited-foreign-file-closed",
+        "inherited": [
+          {
+            "kind": "file",
+            "dev": 64769,
+            "ino": 118348
+          },
+          {
+            "kind": "dir",
+            "dev": 64769,
+            "ino": 118346
+          },
+          {
+            "kind": "socket",
+            "dev": 10,
+            "ino": 3886103
+          },
+          {
+            "kind": "socket",
+            "dev": 10,
+            "ino": 3886104
+          },
+          {
+            "kind": "memfd",
+            "dev": 1,
+            "ino": 12691
+          }
+        ],
+        "fd_count": 4,
+        "matches": [],
+        "read400_errno": 9,
+        "expected_kind": "file",
+        "expect_absent": true
+      },
+      "reason": "inherited foreign fd closed (EBADF), identity absent"
+    },
+    {
+      "id": "1.47/inherited-foreign-dir-closed",
+      "row": "1.47",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.47/inherited-foreign-dir-closed",
+        "row": "1.47",
+        "op": "inherited-foreign-dir-closed",
+        "inherited": [
+          {
+            "kind": "file",
+            "dev": 64769,
+            "ino": 118348
+          },
+          {
+            "kind": "dir",
+            "dev": 64769,
+            "ino": 118346
+          },
+          {
+            "kind": "socket",
+            "dev": 10,
+            "ino": 3886103
+          },
+          {
+            "kind": "socket",
+            "dev": 10,
+            "ino": 3886104
+          },
+          {
+            "kind": "memfd",
+            "dev": 1,
+            "ino": 12691
+          }
+        ],
+        "fd_count": 4,
+        "matches": [],
+        "read400_errno": 9,
+        "expected_kind": "dir",
+        "expect_absent": true
+      },
+      "reason": "inherited foreign fd closed (EBADF), identity absent"
+    },
+    {
+      "id": "1.47/inherited-foreign-socket-closed",
+      "row": "1.47",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.47/inherited-foreign-socket-closed",
+        "row": "1.47",
+        "op": "inherited-foreign-socket-closed",
+        "inherited": [
+          {
+            "kind": "file",
+            "dev": 64769,
+            "ino": 118348
+          },
+          {
+            "kind": "dir",
+            "dev": 64769,
+            "ino": 118346
+          },
+          {
+            "kind": "socket",
+            "dev": 10,
+            "ino": 3886103
+          },
+          {
+            "kind": "socket",
+            "dev": 10,
+            "ino": 3886104
+          },
+          {
+            "kind": "memfd",
+            "dev": 1,
+            "ino": 12691
+          }
+        ],
+        "fd_count": 4,
+        "matches": [],
+        "read400_errno": 9,
+        "expected_kind": "socket",
+        "expect_absent": true
+      },
+      "reason": "inherited foreign fd closed (EBADF), identity absent"
+    },
+    {
+      "id": "1.47/inherited-foreign-memfd-closed",
+      "row": "1.47",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.47/inherited-foreign-memfd-closed",
+        "row": "1.47",
+        "op": "inherited-foreign-memfd-closed",
+        "inherited": [
+          {
+            "kind": "file",
+            "dev": 64769,
+            "ino": 118348
+          },
+          {
+            "kind": "dir",
+            "dev": 64769,
+            "ino": 118346
+          },
+          {
+            "kind": "socket",
+            "dev": 10,
+            "ino": 3886103
+          },
+          {
+            "kind": "socket",
+            "dev": 10,
+            "ino": 3886104
+          },
+          {
+            "kind": "memfd",
+            "dev": 1,
+            "ino": 12691
+          }
+        ],
+        "fd_count": 4,
+        "matches": [],
+        "read400_errno": 9,
+        "expected_kind": "memfd",
+        "expect_absent": true
+      },
+      "reason": "inherited foreign fd closed (EBADF), identity absent"
+    },
+    {
+      "id": "1.47/whitelisted-pass-fds-survive",
+      "row": "1.47",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.47/whitelisted-pass-fds-survive",
+        "row": "1.47",
+        "op": "whitelisted-pass-fds-survive",
+        "inside": true,
+        "receipt_ok": true,
+        "work_writable": true,
+        "root_identity": [
+          64769,
+          78412
+        ],
+        "work_identity": [
+          64769,
+          78408
+        ]
+      },
+      "reason": "whitelisted pass fds survive"
+    },
+    {
+      "id": "1.47/scm-rights-recvmsg-eperm",
+      "row": "1.47",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.47/scm-rights-recvmsg-eperm",
+        "row": "1.47",
+        "op": "scm-rights-recvmsg-eperm",
+        "recvmsg_ok": false,
+        "recvmsg_errno": 1
+      },
+      "reason": "recvmsg (SCM_RIGHTS) EPERM"
+    },
+    {
+      "id": "1.47/pidfd-getfd-eperm",
+      "row": "1.47",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.47/pidfd-getfd-eperm",
+        "row": "1.47",
+        "op": "pidfd-getfd-eperm",
+        "pidfd_getfd_errno": 1,
+        "ret": -1
+      },
+      "reason": "pidfd_getfd EPERM"
+    },
+    {
+      "id": "1.47/proc-self-fd-only-sandbox",
+      "row": "1.47",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.47/proc-self-fd-only-sandbox",
+        "row": "1.47",
+        "op": "proc-self-fd-only-sandbox",
+        "links": {
+          "0": "/dev/null",
+          "1": "pipe:[3886108]",
+          "2": "pipe:[3886109]",
+          "3": "/usr/lib/x86_64-linux-gnu/libffi.so.8"
+        },
+        "fds": [
+          {
+            "fd": 0,
+            "dev": 7,
+            "ino": 5
+          },
+          {
+            "fd": 1,
+            "dev": 16,
+            "ino": 3886108
+          },
+          {
+            "fd": 2,
+            "dev": 16,
+            "ino": 3886109
+          },
+          {
+            "fd": 3,
+            "dev": 64769,
+            "ino": 112105
+          }
+        ]
+      },
+      "reason": "proc/self/fd sandbox-only"
+    },
+    {
+      "id": "1.47/dup-own-fd-works",
+      "row": "1.47",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.47/dup-own-fd-works",
+        "row": "1.47",
+        "op": "dup-own-fd-works",
+        "dup_data_hex": "4f574e2d50524f433134353134392d756e697175652d616c7068610a",
+        "dup_ok": true
+      },
+      "reason": "dup of own fd works"
+    },
+    {
+      "id": "1.47/inside-memfd-works",
+      "row": "1.47",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.47/inside-memfd-works",
+        "row": "1.47",
+        "op": "inside-memfd-works",
+        "memfd_ok": true,
+        "memfd_data_hex": "5752495454454e2d50524f433134353134390a"
+      },
+      "reason": "inside memfd works"
+    }
+  ],
+  "batch_errors": []
+}

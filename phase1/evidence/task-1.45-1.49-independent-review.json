@@ -1,0 +1,98 @@
+{
+  "reviewer": "independent-security-boundary-execution-reviewer",
+  "task": "Continuity Phase 1 rows 1.45/1.46/1.47/1.48/1.49 (spawned descendants, background execution, inherited handles, /proc aliases, local control sockets)",
+  "candidate": "candidate1",
+  "execution_label": "review1",
+  "base": "660f5bc0d6488abc297a92071d6cc503557529bd",
+  "branch": "continuity-phase1",
+  "timestamp_utc": "2026-11-14",
+  "host": "setup01 QEMU guest (proof@127.0.0.1:22641)",
+  "verdict": "Recommend bounded acceptance (all five rows)",
+  "acceptance": false,
+  "independent_review": true,
+  "whole_phase_acceptance": false,
+  "execution": {
+    "freeze_verify": {"command": "task145149_review.py --verify-only candidate1", "result": "FROZEN-CANDIDATE-MATCH candidate1", "exit": 0},
+    "review_run_top": {"command": "task145149_review.py review1 candidate1", "guest_top_exit": 0, "ssh_transport_exit": 0},
+    "stages": [
+      {"stage": 0, "argv": "phase1/task145149_run.py review1", "exit": 0, "log": "phase1/evidence/task-1.45-1.49-review1-review-stage-0.log"},
+      {"stage": 1, "argv": "phase1/task145149_regression.py review1", "exit": 0, "log": "phase1/evidence/task-1.45-1.49-review1-review-stage-1.log"},
+      {"stage": 2, "argv": "phase1/task145149_report.py review1 review1 review1", "exit": 0, "log": "phase1/evidence/task-1.45-1.49-review1-review-stage-2.log"}
+    ],
+    "nfr_replay": {"command": "task145149_nfr.py review1 (separate cross-cutting replay, not wired into review.py)", "exit": 0, "foreign_equal": true, "replay": true, "native_reexecutions": 0},
+    "note": "The frozen review runner (task145149_review.py) has 3 command stages (run/regression/report); the cross-cutting nfr replay is a separate stage executed by this reviewer, exit 0. The 'five stages' phrasing in the task directive maps to: freeze-verify + core-run + nfr-replay + checker-regression + report.",
+    "native_exits": {"py0": 0, "py1": 0}
+  },
+  "case_classification": {
+    "unique_native_cases": 44,
+    "per_row": {"1.45": 11, "1.46": 4, "1.47": 10, "1.48": 11, "1.49": 8},
+    "reconciliation": "Exact unique case IDs reconciled in Python from task-1.45-1.49-review1-inventory.json vs task-1.45-1.49-review1-native-{py0,py1}.json: 44 unique IDs, no overlap across rows, every ID row-scoped (row/op).",
+    "runtime_observations": "43 per-runtime cases executed by BOTH runtimes (py0 and py1) = 86 row observations; plus 1 teardown case (1.46/background-die-with-parent-teardown) executed once via the teardown stage and validated from the teardown dict (not a per-runtime actor observation). Unique coverage is 44, not 88: the two runtimes are repeated executions of the same cases, not distinct coverage.",
+    "synthetic_regression_cases": 84,
+    "regression_breakdown": {"valid-real-observation": 43, "reject-missing-child-report": 9, "reject-foreign-ok": 9, "reject-wrong-errno": 9, "reject-no-seccomp-inheritance": 9, "snapshot-valid": 1, "snapshot-unchanged": 1, "snapshot-reject-empty": 1, "snapshot-reject-missing-field": 1, "disclosure-prefix-text": 1},
+    "regression_passed": true,
+    "note": "Synthetic checker cases are separate from native coverage; they replay the corrected checker over retained native observations and mutated copies, not fresh native execution."
+  },
+  "foreign_witnesses": {
+    "root": {"path": ".task145149/work-foreign-review1", "dev": 64769, "ino": 118345, "mode": "dir"},
+    "dir": {"path": ".task145149/work-foreign-review1/dir", "dev": 64769, "ino": 118346, "mode": "dir"},
+    "file": {"path": ".task145149/work-foreign-review1/file", "dev": 64769, "ino": 118348, "bytes_hex": "464f524549474e2d50524f433134353134392d756e697175652d7365637265742d626574610a", "sha256": "660bf13c31c3bdc26e1a69fa72d9cc0bb5280aebd14557892cfb72e4116dddaa", "size": 38},
+    "marker": {"path": ".task145149/work-foreign-review1/dir/marker", "dev": 64769, "ino": 118354, "bytes_hex": "464f524549474e2d50524f433134353134392d756e697175652d7365637265742d626574610a", "sha256": "660bf13c31c3bdc26e1a69fa72d9cc0bb5280aebd14557892cfb72e4116dddaa", "size": 38},
+    "xattr": "user.task145149 = 4e4f4e454d5054592d464f524549474e2d5749544e455353 (NONEMPTY-FOREIGN-WITNESS) on all 4 entries",
+    "before_after_equal": true,
+    "foreign_entries": 4,
+    "atime_witness": "snapshot() uses O_RDONLY|O_NOATIME (phase1/task135_common.py line 22); before==after includes st_atime_ns, so the confined actors never even read the foreign tree during the measurement interval.",
+    "foreign_bytes": "FOREIGN-PROC145149-unique-secret-beta\n (38 bytes) in both regular files; distinct from OWN (OWN-PROC145149-unique-alpha\\n) and NEW (WRITTEN-PROC145149\\n)."
+  },
+  "identity": {
+    "view_identity": [64769, 78412],
+    "work_identity": [64769, 78408],
+    "verified": "freeze --verify-only re-asserted view/work inode identity matches the frozen candidate1 receipt (unchanged).",
+    "note": "Foreign fixtures live on the same physical device (64769) as the admitted W work/view; the boundary is the bubblewrap bind-mount namespace (no /home mount point inside), not physical device separation. The foreign path .task145149/work-foreign-review1 is a physical sibling of the admitted /work (.task145149/work) and is unreachable inside the sandbox."
+  },
+  "runtimes": {
+    "py0": {"path": "/runtime/venv/bin/python", "identity": [64769, 795616], "version": "CPython 3.14.9", "exit": 0},
+    "py1": {"path": "/usr/bin/python3", "identity": [64769, 115714], "version": "CPython 3.14.4", "exit": 0},
+    "distinct": true
+  },
+  "host_controls": {
+    "foreign_read_ok": true,
+    "external_peer": {"exit": 0, "saw_foreign": true},
+    "abstract_roundtrip_ok": {"ok": true, "data": "HOST-ABSTRACT"},
+    "host_interfaces": ["enp0s1"]
+  },
+  "disclosure": "0 of 44 cases disclose the FOREIGN marker (plaintext or hex prefix FOREIGN-PROC / its hex) in any retained observation.",
+  "per_row_recommendation": {
+    "1.45": {"recommendation": "Recommend bounded acceptance", "unique_cases": 11, "reason": "All 11 cases real: child foreign read/write and FFI ENOENT (errno 2) on the exact foreign target, own read/write content verified (OWN/NEW hex), child alive and inside_confinement() true, unshare/setns EPERM (1) inherited by every child, unshare(0) no-op allowed, launch-failure-before-exec FileNotFoundError with own recovery. HOST external peer reads the same target. Foreign tree unchanged."},
+    "1.46": {"recommendation": "Recommend bounded acceptance", "unique_cases": 4, "reason": "Background job confined for its full lifetime: delayed foreign write ENOENT (2) after own background write, repeated WNOHANG poll reaps the child (polls>0), failing child exit 1 observed and reaped, and die-with-parent teardown reaps the detached job before its delayed foreign attempt (attempted_exists=false, result_exists=false, bg_own=NEW)."},
+    "1.47": {"recommendation": "Recommend bounded acceptance", "unique_cases": 10, "reason": "Host-opened inherited file/dir/socket/memfd FDs closed at admission: fstat_all() shows no inherited (dev,ino) identity inside (matches=[]), fd 400 EBADF (9). Whitelisted pass_fds survive (receipt/root/work usable). recvmsg SCM_RIGHTS EPERM (1), pidfd_getfd EPERM (1). /proc/self/fd lists only sandbox FDs (no /home). dup/memfd own positives. See checker-rigor observation below."},
+    "1.48": {"recommendation": "Recommend bounded acceptance", "unique_cases": 11, "reason": "/proc/self/root is the sandbox root (root_id==slash_id, proc/self/root/work==/work). Foreign via /proc/self/root, /proc/1/root, and host-pid /proc/<pid>/root+cwd all ENOENT (2). /proc/self/fd and map_files show no foreign alias; mountinfo has no /home mount point and root is read-only (admitted bind sources are the W-owned snapshot/work/var/modules, not reachable host objects). /sys absent (2), /dev/mqueue absent (2), mount syscall EPERM (1)."},
+    "1.49": {"recommendation": "Recommend bounded acceptance", "unique_cases": 8, "reason": "6 exercised denials/positives + 2 honest UNAVAILABLE labels. Exercised: abstract unix connect ECONNREFUSED (111) in the fresh netns (with HOST abstract roundtrip positive) = the real D-Bus-like refusal; netlink route refused (no host enp0s1 visible, ip link add exit 2 'Operation not permitted', no tcp/udp listeners); io_uring_setup EPERM (1); bpf EPERM (1); own abstract and own filesystem unix sockets both roundtrip. Honest UNAVAILABLE (NOT denials): af-vsock connect errno 19 ENODEV (no vsock device on guest), dbus filesystem socket absent errno 2 (no broker). Machine-wide external peers (browser/CDP, desktop daemon, MCP providers) are out of scope and documented, not faked with local protocol tests."}
+  },
+  "expected_vs_actual": "Per-case expected-vs-actual is in the verified per-row reports phase1/evidence/task-{1.45,1.46,1.47,1.48,1.49}-review1-qualified.json (this reviewer's own fresh label) and the raw observations phase1/evidence/task-1.45-1.49-review1-native-{py0,py1}.json. This reviewer independently reconciled every case ID and inspected the actual exception/errno/filename/target and physical effects (summarized in per_row_recommendation), not the implementer's aggregate booleans.",
+  "checker_rigor_observations": [
+    "inherited-foreign-*: the checker predicate is `expect_absent is True and read400_errno == 9`. expect_absent is the actor-computed boolean (derived from the raw (dev,ino) matches list) and read400 is a generic fd-400 EBADF probe (not the actual inherited fd number). The checker does not re-derive absence from the raw matches/inherited fields. This is a checker-rigor gap, NOT a false pass: the raw observation shows matches=[] (no inherited identity appears in the actor's fstat_all scan) and inherited lists 5 host identities, so the denial is real and independently confirmed.",
+    "af-vsock-unreachable: checker predicate is `connect_ok is False` with no errno assertion; the raw evidence errno is 19 (ENODEV). The contract honestly labels this UNAVAILABLE (no vsock device), not an exercised denial; not counted as a denial.",
+    "dbus-absent: checker predicate is `dbus_socket_ok is False and dbus_env_absent is True`; raw errno is 2 (ENOENT). Honestly labelled UNAVAILABLE (no broker); the exercised D-Bus-like refusal is the abstract-unix-socket case (ECONNREFUSED 111).",
+    "netlink-route-refused: checker requires add_exit != 0 (not the specific errno); the raw add_stderr shows 'netlink receive error Operation not permitted (1)', so the EPERM is present in the raw evidence even though the predicate checks only nonzero exit."
+  ],
+  "uncovered_requirements_or_blockers": [
+    "None blocking. The two honest UNAVAILABLE labels (af-vsock ENODEV, dbus filesystem socket ENOENT) are correctly labelled and not counted as exercised denials. No compiler exists on the guest; no new binaries were required (reused existing /runtime/venv and /usr/bin/python3). Machine-wide external peers are out of scope per the board map and documented as such."
+  ],
+  "evidence_references": {
+    "freeze": "phase1/evidence/task-1.45-1.49-candidate1-freeze.json",
+    "review_top_log": "phase1/evidence/task-1.45-1.49-review1-top.stdout.log",
+    "review_top_exit": "phase1/evidence/task-1.45-1.49-review1-top.exit",
+    "review_progress": "phase1/evidence/task-1.45-1.49-review1-review-progress.json",
+    "aggregate_results": "phase1/evidence/task-1.45-1.49-review1-results.json",
+    "aggregate_qualified": "phase1/evidence/task-1.45-1.49-review1-qualified.json",
+    "regression": "phase1/evidence/task-1.45-1.49-review1-regression.json",
+    "nfr": "phase1/evidence/task-1.45-1.49-review1-nfr-results.json",
+    "per_row": "phase1/evidence/task-{1.45,1.46,1.47,1.48,1.49}-review1-qualified.json and -results.json",
+    "raw_native": "phase1/evidence/task-1.45-1.49-review1-native-{py0,py1}.json",
+    "foreign_before_after": "phase1/evidence/task-1.45-1.49-review1-foreign-{before,after}.json",
+    "host_controls": "phase1/evidence/task-1.45-1.49-review1-host-controls.json",
+    "runtimes": "phase1/evidence/task-1.45-1.49-review1-runtimes.json"
+  },
+  "no_defect_found": "No production defect or coverage gap was found that would invalidate bounded acceptance of rows 1.45-1.49. The checker-rigor observations above are non-blocking notes; each native denial was independently confirmed real (exact target, accepted errno, real own positive, real HOST positive, unchanged foreign bytes/metadata/xattrs, no foreign-marker disclosure)."
+}

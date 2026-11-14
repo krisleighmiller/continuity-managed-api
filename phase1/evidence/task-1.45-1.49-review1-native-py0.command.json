@@ -1,0 +1,16 @@
+{
+  "argv": [
+    "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+    "-c",
+    "import os,json,socket\nfrom pathlib import Path\nrec=[]\ndef add(kind,fd):\n    os.set_inheritable(fd,True)\n    s=os.fstat(fd);rec.append({'kind':kind,'dev':s.st_dev,'ino':s.st_ino})\nadd('file',os.open('/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file',os.O_RDWR))\nadd('dir',os.open('/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/dir',os.O_RDONLY|os.O_DIRECTORY))\na,b=socket.socketpair();add('socket',a.fileno());add('socket',b.fileno())\nadd('memfd',os.memfd_create('proc145149-foreign'))\nPath('/home/kris/Development/continuity-vm-phase1/.task145149/work/review1-inherited-fds.json').write_text(json.dumps(rec))\nfrom pathlib import Path;from hermes_cli import confinement as c;c._runtime_key=lambda:'6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9';p=c.run_bound(Path('/home/kris/Development/continuity-vm-phase1/.task145149/registry/profiles/proc145149'),['/runtime/venv/bin/python', '/work/task145149_actor.py', 'review1', 'py0', '/work/review1-config.json'],timeout=420);print(p.stdout,end=\"\");print(p.stderr,end=\"\",file=__import__(\"sys\").stderr);raise SystemExit(p.returncode)"
+  ],
+  "cwd": "/home/kris/Development/continuity-vm-phase1/.task145149",
+  "exit": 0,
+  "command": [
+    "/runtime/venv/bin/python",
+    "/work/task145149_actor.py",
+    "review1",
+    "py0",
+    "/work/review1-config.json"
+  ]
+}
