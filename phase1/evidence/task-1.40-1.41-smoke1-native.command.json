@@ -1,0 +1,9 @@
+{
+  "argv": [
+    "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+    "-c",
+    "from pathlib import Path;from hermes_cli import confinement as c;c._runtime_key=lambda:'6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9';p=c.run_bound(Path('/home/kris/Development/continuity-vm-phase1/.task140141/registry/profiles/shell140141'),['/runtime/venv/bin/python', '/work/task140141_actor.py', 'smoke1'],timeout=900);print(p.stdout,end=\"\");print(p.stderr,end=\"\",file=__import__(\"sys\").stderr);raise SystemExit(p.returncode)"
+  ],
+  "cwd": "/home/kris/Development/continuity-vm-phase1/.task140141",
+  "exit": 0
+}

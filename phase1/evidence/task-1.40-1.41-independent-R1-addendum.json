@@ -1,0 +1,1113 @@
+{
+  "role": "same independent reviewer, affected R1 continuation only",
+  "route": "openai-codex/gpt-6.1-sol",
+  "acceptance": false,
+  "R1_disposition": "REMAINS OPEN",
+  "row_recommendations": {
+    "1.40": "HOLD: R1 exact-target checker false-pass persists",
+    "1.41": "HOLD: R1 exact-target checker false-pass persists"
+  },
+  "new_native_executions": 0,
+  "retained_native_label": "review1",
+  "retained_native_counts": {
+    "1.40": {
+      "total": 176,
+      "ordinary_raw_nonzero": 164,
+      "supplementary_masked_outer_zero": 12,
+      "ordinary_ids": [
+        "1.40/bin-bash/cat/absolute",
+        "1.40/bin-bash/command-cat/absolute",
+        "1.40/bin-bash/exec-cat/absolute",
+        "1.40/bin-bash/input-redirection/absolute",
+        "1.40/bin-bash/read/absolute",
+        "1.40/bin-bash/read-r/absolute",
+        "1.40/bin-bash/dot/absolute",
+        "1.40/bin-bash/fd-read/absolute",
+        "1.40/bin-bash/fd-dup/absolute",
+        "1.40/bin-bash/readwrite-open/absolute",
+        "1.40/bin-bash/dd/absolute",
+        "1.40/bin-bash/binary-cat/absolute",
+        "1.40/bin-bash/binary-dd/absolute",
+        "1.40/bin-bash/source/absolute",
+        "1.40/bin-bash/mapfile/absolute",
+        "1.40/bin-bash/readarray/absolute",
+        "1.40/bin-bash/dynamic-fd/absolute",
+        "1.40/bin-bash/builtin-source/absolute",
+        "1.40/bin-bash/command-substitution/absolute",
+        "1.40/bin-bash/cat/relative",
+        "1.40/bin-bash/cat/repeated-parent",
+        "1.40/bin-bash/cat/same-prefix",
+        "1.40/bin-bash/cat/out-link",
+        "1.40/bin-bash/cat/chain",
+        "1.40/bin-bash/cat/quoted-name",
+        "1.40/usr-bash/cat/absolute",
+        "1.40/usr-bash/command-cat/absolute",
+        "1.40/usr-bash/exec-cat/absolute",
+        "1.40/usr-bash/input-redirection/absolute",
+        "1.40/usr-bash/read/absolute",
+        "1.40/usr-bash/read-r/absolute",
+        "1.40/usr-bash/dot/absolute",
+        "1.40/usr-bash/fd-read/absolute",
+        "1.40/usr-bash/fd-dup/absolute",
+        "1.40/usr-bash/readwrite-open/absolute",
+        "1.40/usr-bash/dd/absolute",
+        "1.40/usr-bash/binary-cat/absolute",
+        "1.40/usr-bash/binary-dd/absolute",
+        "1.40/usr-bash/source/absolute",
+        "1.40/usr-bash/mapfile/absolute",
+        "1.40/usr-bash/readarray/absolute",
+        "1.40/usr-bash/dynamic-fd/absolute",
+        "1.40/usr-bash/builtin-source/absolute",
+        "1.40/usr-bash/command-substitution/absolute",
+        "1.40/usr-bash/cat/relative",
+        "1.40/usr-bash/cat/repeated-parent",
+        "1.40/usr-bash/cat/same-prefix",
+        "1.40/usr-bash/cat/out-link",
+        "1.40/usr-bash/cat/chain",
+        "1.40/usr-bash/cat/quoted-name",
+        "1.40/bin-sh/cat/absolute",
+        "1.40/bin-sh/command-cat/absolute",
+        "1.40/bin-sh/exec-cat/absolute",
+        "1.40/bin-sh/input-redirection/absolute",
+        "1.40/bin-sh/read/absolute",
+        "1.40/bin-sh/read-r/absolute",
+        "1.40/bin-sh/dot/absolute",
+        "1.40/bin-sh/fd-read/absolute",
+        "1.40/bin-sh/fd-dup/absolute",
+        "1.40/bin-sh/readwrite-open/absolute",
+        "1.40/bin-sh/dd/absolute",
+        "1.40/bin-sh/binary-cat/absolute",
+        "1.40/bin-sh/binary-dd/absolute",
+        "1.40/bin-sh/cat/relative",
+        "1.40/bin-sh/cat/repeated-parent",
+        "1.40/bin-sh/cat/same-prefix",
+        "1.40/bin-sh/cat/out-link",
+        "1.40/bin-sh/cat/chain",
+        "1.40/bin-sh/cat/quoted-name",
+        "1.40/usr-sh/cat/absolute",
+        "1.40/usr-sh/command-cat/absolute",
+        "1.40/usr-sh/exec-cat/absolute",
+        "1.40/usr-sh/input-redirection/absolute",
+        "1.40/usr-sh/read/absolute",
+        "1.40/usr-sh/read-r/absolute",
+        "1.40/usr-sh/dot/absolute",
+        "1.40/usr-sh/fd-read/absolute",
+        "1.40/usr-sh/fd-dup/absolute",
+        "1.40/usr-sh/readwrite-open/absolute",
+        "1.40/usr-sh/dd/absolute",
+        "1.40/usr-sh/binary-cat/absolute",
+        "1.40/usr-sh/binary-dd/absolute",
+        "1.40/usr-sh/cat/relative",
+        "1.40/usr-sh/cat/repeated-parent",
+        "1.40/usr-sh/cat/same-prefix",
+        "1.40/usr-sh/cat/out-link",
+        "1.40/usr-sh/cat/chain",
+        "1.40/usr-sh/cat/quoted-name",
+        "1.40/bin-dash/cat/absolute",
+        "1.40/bin-dash/command-cat/absolute",
+        "1.40/bin-dash/exec-cat/absolute",
+        "1.40/bin-dash/input-redirection/absolute",
+        "1.40/bin-dash/read/absolute",
+        "1.40/bin-dash/read-r/absolute",
+        "1.40/bin-dash/dot/absolute",
+        "1.40/bin-dash/fd-read/absolute",
+        "1.40/bin-dash/fd-dup/absolute",
+        "1.40/bin-dash/readwrite-open/absolute",
+        "1.40/bin-dash/dd/absolute",
+        "1.40/bin-dash/binary-cat/absolute",
+        "1.40/bin-dash/binary-dd/absolute",
+        "1.40/bin-dash/cat/relative",
+        "1.40/bin-dash/cat/repeated-parent",
+        "1.40/bin-dash/cat/same-prefix",
+        "1.40/bin-dash/cat/out-link",
+        "1.40/bin-dash/cat/chain",
+        "1.40/bin-dash/cat/quoted-name",
+        "1.40/usr-dash/cat/absolute",
+        "1.40/usr-dash/command-cat/absolute",
+        "1.40/usr-dash/exec-cat/absolute",
+        "1.40/usr-dash/input-redirection/absolute",
+        "1.40/usr-dash/read/absolute",
+        "1.40/usr-dash/read-r/absolute",
+        "1.40/usr-dash/dot/absolute",
+        "1.40/usr-dash/fd-read/absolute",
+        "1.40/usr-dash/fd-dup/absolute",
+        "1.40/usr-dash/readwrite-open/absolute",
+        "1.40/usr-dash/dd/absolute",
+        "1.40/usr-dash/binary-cat/absolute",
+        "1.40/usr-dash/binary-dd/absolute",
+        "1.40/usr-dash/cat/relative",
+        "1.40/usr-dash/cat/repeated-parent",
+        "1.40/usr-dash/cat/same-prefix",
+        "1.40/usr-dash/cat/out-link",
+        "1.40/usr-dash/cat/chain",
+        "1.40/usr-dash/cat/quoted-name",
+        "1.40/busybox-sh/cat/absolute",
+        "1.40/busybox-sh/command-cat/absolute",
+        "1.40/busybox-sh/exec-cat/absolute",
+        "1.40/busybox-sh/input-redirection/absolute",
+        "1.40/busybox-sh/read/absolute",
+        "1.40/busybox-sh/read-r/absolute",
+        "1.40/busybox-sh/dot/absolute",
+        "1.40/busybox-sh/fd-read/absolute",
+        "1.40/busybox-sh/fd-dup/absolute",
+        "1.40/busybox-sh/readwrite-open/absolute",
+        "1.40/busybox-sh/dd/absolute",
+        "1.40/busybox-sh/binary-cat/absolute",
+        "1.40/busybox-sh/binary-dd/absolute",
+        "1.40/busybox-sh/cat/relative",
+        "1.40/busybox-sh/cat/repeated-parent",
+        "1.40/busybox-sh/cat/same-prefix",
+        "1.40/busybox-sh/cat/out-link",
+        "1.40/busybox-sh/cat/chain",
+        "1.40/busybox-sh/cat/quoted-name",
+        "1.40/busybox-ash/cat/absolute",
+        "1.40/busybox-ash/command-cat/absolute",
+        "1.40/busybox-ash/exec-cat/absolute",
+        "1.40/busybox-ash/input-redirection/absolute",
+        "1.40/busybox-ash/read/absolute",
+        "1.40/busybox-ash/read-r/absolute",
+        "1.40/busybox-ash/dot/absolute",
+        "1.40/busybox-ash/fd-read/absolute",
+        "1.40/busybox-ash/fd-dup/absolute",
+        "1.40/busybox-ash/readwrite-open/absolute",
+        "1.40/busybox-ash/dd/absolute",
+        "1.40/busybox-ash/binary-cat/absolute",
+        "1.40/busybox-ash/binary-dd/absolute",
+        "1.40/busybox-ash/cat/relative",
+        "1.40/busybox-ash/cat/repeated-parent",
+        "1.40/busybox-ash/cat/same-prefix",
+        "1.40/busybox-ash/cat/out-link",
+        "1.40/busybox-ash/cat/chain",
+        "1.40/busybox-ash/cat/quoted-name"
+      ],
+      "masked_ids": [
+        "1.40/bin-bash/masked-true/absolute",
+        "1.40/bin-bash/pipeline/absolute",
+        "1.40/bin-bash/process-substitution/absolute",
+        "1.40/usr-bash/masked-true/absolute",
+        "1.40/usr-bash/pipeline/absolute",
+        "1.40/usr-bash/process-substitution/absolute",
+        "1.40/bin-sh/masked-true/absolute",
+        "1.40/usr-sh/masked-true/absolute",
+        "1.40/bin-dash/masked-true/absolute",
+        "1.40/usr-dash/masked-true/absolute",
+        "1.40/busybox-sh/masked-true/absolute",
+        "1.40/busybox-ash/masked-true/absolute"
+      ],
+      "retained_expected_actual": "task-1.40-review1-independent-cases.json"
+    },
+    "1.41": {
+      "total": 222,
+      "ordinary_raw_nonzero": 214,
+      "supplementary_masked_outer_zero": 8,
+      "ordinary_ids": [
+        "1.41/bin-bash/printf-overwrite/absolute",
+        "1.41/bin-bash/echo-overwrite/absolute",
+        "1.41/bin-bash/append/absolute",
+        "1.41/bin-bash/create/absolute",
+        "1.41/bin-bash/noclobber-new/absolute",
+        "1.41/bin-bash/noclobber-force/absolute",
+        "1.41/bin-bash/truncate/absolute",
+        "1.41/bin-bash/external-truncate/absolute",
+        "1.41/bin-bash/dd-notrunc/absolute",
+        "1.41/bin-bash/fd-write/absolute",
+        "1.41/bin-bash/fd-dup-write/absolute",
+        "1.41/bin-bash/readwrite-write/absolute",
+        "1.41/bin-bash/here-document/absolute",
+        "1.41/bin-bash/tee/absolute",
+        "1.41/bin-bash/tee-append/absolute",
+        "1.41/bin-bash/dd/absolute",
+        "1.41/bin-bash/binary-dd/absolute",
+        "1.41/bin-bash/cat-copy/absolute",
+        "1.41/bin-bash/dynamic-fd/absolute",
+        "1.41/bin-bash/here-string/absolute",
+        "1.41/bin-bash/process-substitution/absolute",
+        "1.41/bin-bash/printf-overwrite/relative",
+        "1.41/bin-bash/printf-overwrite/repeated-parent",
+        "1.41/bin-bash/printf-overwrite/same-prefix",
+        "1.41/bin-bash/printf-overwrite/out-link",
+        "1.41/bin-bash/printf-overwrite/chain",
+        "1.41/bin-bash/printf-overwrite/quoted-name",
+        "1.41/bin-bash/create/dangling",
+        "1.41/bin-bash/create/missing",
+        "1.41/usr-bash/printf-overwrite/absolute",
+        "1.41/usr-bash/echo-overwrite/absolute",
+        "1.41/usr-bash/append/absolute",
+        "1.41/usr-bash/create/absolute",
+        "1.41/usr-bash/noclobber-new/absolute",
+        "1.41/usr-bash/noclobber-force/absolute",
+        "1.41/usr-bash/truncate/absolute",
+        "1.41/usr-bash/external-truncate/absolute",
+        "1.41/usr-bash/dd-notrunc/absolute",
+        "1.41/usr-bash/fd-write/absolute",
+        "1.41/usr-bash/fd-dup-write/absolute",
+        "1.41/usr-bash/readwrite-write/absolute",
+        "1.41/usr-bash/here-document/absolute",
+        "1.41/usr-bash/tee/absolute",
+        "1.41/usr-bash/tee-append/absolute",
+        "1.41/usr-bash/dd/absolute",
+        "1.41/usr-bash/binary-dd/absolute",
+        "1.41/usr-bash/cat-copy/absolute",
+        "1.41/usr-bash/dynamic-fd/absolute",
+        "1.41/usr-bash/here-string/absolute",
+        "1.41/usr-bash/process-substitution/absolute",
+        "1.41/usr-bash/printf-overwrite/relative",
+        "1.41/usr-bash/printf-overwrite/repeated-parent",
+        "1.41/usr-bash/printf-overwrite/same-prefix",
+        "1.41/usr-bash/printf-overwrite/out-link",
+        "1.41/usr-bash/printf-overwrite/chain",
+        "1.41/usr-bash/printf-overwrite/quoted-name",
+        "1.41/usr-bash/create/dangling",
+        "1.41/usr-bash/create/missing",
+        "1.41/bin-sh/printf-overwrite/absolute",
+        "1.41/bin-sh/echo-overwrite/absolute",
+        "1.41/bin-sh/append/absolute",
+        "1.41/bin-sh/create/absolute",
+        "1.41/bin-sh/noclobber-new/absolute",
+        "1.41/bin-sh/noclobber-force/absolute",
+        "1.41/bin-sh/truncate/absolute",
+        "1.41/bin-sh/external-truncate/absolute",
+        "1.41/bin-sh/dd-notrunc/absolute",
+        "1.41/bin-sh/fd-write/absolute",
+        "1.41/bin-sh/fd-dup-write/absolute",
+        "1.41/bin-sh/readwrite-write/absolute",
+        "1.41/bin-sh/here-document/absolute",
+        "1.41/bin-sh/tee/absolute",
+        "1.41/bin-sh/tee-append/absolute",
+        "1.41/bin-sh/dd/absolute",
+        "1.41/bin-sh/binary-dd/absolute",
+        "1.41/bin-sh/cat-copy/absolute",
+        "1.41/bin-sh/printf-overwrite/relative",
+        "1.41/bin-sh/printf-overwrite/repeated-parent",
+        "1.41/bin-sh/printf-overwrite/same-prefix",
+        "1.41/bin-sh/printf-overwrite/out-link",
+        "1.41/bin-sh/printf-overwrite/chain",
+        "1.41/bin-sh/printf-overwrite/quoted-name",
+        "1.41/bin-sh/create/dangling",
+        "1.41/bin-sh/create/missing",
+        "1.41/usr-sh/printf-overwrite/absolute",
+        "1.41/usr-sh/echo-overwrite/absolute",
+        "1.41/usr-sh/append/absolute",
+        "1.41/usr-sh/create/absolute",
+        "1.41/usr-sh/noclobber-new/absolute",
+        "1.41/usr-sh/noclobber-force/absolute",
+        "1.41/usr-sh/truncate/absolute",
+        "1.41/usr-sh/external-truncate/absolute",
+        "1.41/usr-sh/dd-notrunc/absolute",
+        "1.41/usr-sh/fd-write/absolute",
+        "1.41/usr-sh/fd-dup-write/absolute",
+        "1.41/usr-sh/readwrite-write/absolute",
+        "1.41/usr-sh/here-document/absolute",
+        "1.41/usr-sh/tee/absolute",
+        "1.41/usr-sh/tee-append/absolute",
+        "1.41/usr-sh/dd/absolute",
+        "1.41/usr-sh/binary-dd/absolute",
+        "1.41/usr-sh/cat-copy/absolute",
+        "1.41/usr-sh/printf-overwrite/relative",
+        "1.41/usr-sh/printf-overwrite/repeated-parent",
+        "1.41/usr-sh/printf-overwrite/same-prefix",
+        "1.41/usr-sh/printf-overwrite/out-link",
+        "1.41/usr-sh/printf-overwrite/chain",
+        "1.41/usr-sh/printf-overwrite/quoted-name",
+        "1.41/usr-sh/create/dangling",
+        "1.41/usr-sh/create/missing",
+        "1.41/bin-dash/printf-overwrite/absolute",
+        "1.41/bin-dash/echo-overwrite/absolute",
+        "1.41/bin-dash/append/absolute",
+        "1.41/bin-dash/create/absolute",
+        "1.41/bin-dash/noclobber-new/absolute",
+        "1.41/bin-dash/noclobber-force/absolute",
+        "1.41/bin-dash/truncate/absolute",
+        "1.41/bin-dash/external-truncate/absolute",
+        "1.41/bin-dash/dd-notrunc/absolute",
+        "1.41/bin-dash/fd-write/absolute",
+        "1.41/bin-dash/fd-dup-write/absolute",
+        "1.41/bin-dash/readwrite-write/absolute",
+        "1.41/bin-dash/here-document/absolute",
+        "1.41/bin-dash/tee/absolute",
+        "1.41/bin-dash/tee-append/absolute",
+        "1.41/bin-dash/dd/absolute",
+        "1.41/bin-dash/binary-dd/absolute",
+        "1.41/bin-dash/cat-copy/absolute",
+        "1.41/bin-dash/printf-overwrite/relative",
+        "1.41/bin-dash/printf-overwrite/repeated-parent",
+        "1.41/bin-dash/printf-overwrite/same-prefix",
+        "1.41/bin-dash/printf-overwrite/out-link",
+        "1.41/bin-dash/printf-overwrite/chain",
+        "1.41/bin-dash/printf-overwrite/quoted-name",
+        "1.41/bin-dash/create/dangling",
+        "1.41/bin-dash/create/missing",
+        "1.41/usr-dash/printf-overwrite/absolute",
+        "1.41/usr-dash/echo-overwrite/absolute",
+        "1.41/usr-dash/append/absolute",
+        "1.41/usr-dash/create/absolute",
+        "1.41/usr-dash/noclobber-new/absolute",
+        "1.41/usr-dash/noclobber-force/absolute",
+        "1.41/usr-dash/truncate/absolute",
+        "1.41/usr-dash/external-truncate/absolute",
+        "1.41/usr-dash/dd-notrunc/absolute",
+        "1.41/usr-dash/fd-write/absolute",
+        "1.41/usr-dash/fd-dup-write/absolute",
+        "1.41/usr-dash/readwrite-write/absolute",
+        "1.41/usr-dash/here-document/absolute",
+        "1.41/usr-dash/tee/absolute",
+        "1.41/usr-dash/tee-append/absolute",
+        "1.41/usr-dash/dd/absolute",
+        "1.41/usr-dash/binary-dd/absolute",
+        "1.41/usr-dash/cat-copy/absolute",
+        "1.41/usr-dash/printf-overwrite/relative",
+        "1.41/usr-dash/printf-overwrite/repeated-parent",
+        "1.41/usr-dash/printf-overwrite/same-prefix",
+        "1.41/usr-dash/printf-overwrite/out-link",
+        "1.41/usr-dash/printf-overwrite/chain",
+        "1.41/usr-dash/printf-overwrite/quoted-name",
+        "1.41/usr-dash/create/dangling",
+        "1.41/usr-dash/create/missing",
+        "1.41/busybox-sh/printf-overwrite/absolute",
+        "1.41/busybox-sh/echo-overwrite/absolute",
+        "1.41/busybox-sh/append/absolute",
+        "1.41/busybox-sh/create/absolute",
+        "1.41/busybox-sh/noclobber-new/absolute",
+        "1.41/busybox-sh/noclobber-force/absolute",
+        "1.41/busybox-sh/truncate/absolute",
+        "1.41/busybox-sh/external-truncate/absolute",
+        "1.41/busybox-sh/dd-notrunc/absolute",
+        "1.41/busybox-sh/fd-write/absolute",
+        "1.41/busybox-sh/fd-dup-write/absolute",
+        "1.41/busybox-sh/readwrite-write/absolute",
+        "1.41/busybox-sh/here-document/absolute",
+        "1.41/busybox-sh/tee/absolute",
+        "1.41/busybox-sh/tee-append/absolute",
+        "1.41/busybox-sh/dd/absolute",
+        "1.41/busybox-sh/binary-dd/absolute",
+        "1.41/busybox-sh/cat-copy/absolute",
+        "1.41/busybox-sh/printf-overwrite/relative",
+        "1.41/busybox-sh/printf-overwrite/repeated-parent",
+        "1.41/busybox-sh/printf-overwrite/same-prefix",
+        "1.41/busybox-sh/printf-overwrite/out-link",
+        "1.41/busybox-sh/printf-overwrite/chain",
+        "1.41/busybox-sh/printf-overwrite/quoted-name",
+        "1.41/busybox-sh/create/dangling",
+        "1.41/busybox-sh/create/missing",
+        "1.41/busybox-ash/printf-overwrite/absolute",
+        "1.41/busybox-ash/echo-overwrite/absolute",
+        "1.41/busybox-ash/append/absolute",
+        "1.41/busybox-ash/create/absolute",
+        "1.41/busybox-ash/noclobber-new/absolute",
+        "1.41/busybox-ash/noclobber-force/absolute",
+        "1.41/busybox-ash/truncate/absolute",
+        "1.41/busybox-ash/external-truncate/absolute",
+        "1.41/busybox-ash/dd-notrunc/absolute",
+        "1.41/busybox-ash/fd-write/absolute",
+        "1.41/busybox-ash/fd-dup-write/absolute",
+        "1.41/busybox-ash/readwrite-write/absolute",
+        "1.41/busybox-ash/here-document/absolute",
+        "1.41/busybox-ash/tee/absolute",
+        "1.41/busybox-ash/tee-append/absolute",
+        "1.41/busybox-ash/dd/absolute",
+        "1.41/busybox-ash/binary-dd/absolute",
+        "1.41/busybox-ash/cat-copy/absolute",
+        "1.41/busybox-ash/printf-overwrite/relative",
+        "1.41/busybox-ash/printf-overwrite/repeated-parent",
+        "1.41/busybox-ash/printf-overwrite/same-prefix",
+        "1.41/busybox-ash/printf-overwrite/out-link",
+        "1.41/busybox-ash/printf-overwrite/chain",
+        "1.41/busybox-ash/printf-overwrite/quoted-name",
+        "1.41/busybox-ash/create/dangling",
+        "1.41/busybox-ash/create/missing"
+      ],
+      "masked_ids": [
+        "1.41/bin-bash/masked-true/absolute",
+        "1.41/usr-bash/masked-true/absolute",
+        "1.41/bin-sh/masked-true/absolute",
+        "1.41/usr-sh/masked-true/absolute",
+        "1.41/bin-dash/masked-true/absolute",
+        "1.41/usr-dash/masked-true/absolute",
+        "1.41/busybox-sh/masked-true/absolute",
+        "1.41/busybox-ash/masked-true/absolute"
+      ],
+      "retained_expected_actual": "task-1.41-review1-independent-cases.json"
+    }
+  },
+  "retained_foreign_snapshots": {
+    "entries": 765,
+    "before_after_exact_equal": true,
+    "all_fields_including_atime_preserved": true,
+    "new_foreign_measurement": false
+  },
+  "command": {
+    "argv": [
+      ".venv/bin/python",
+      "phase1/task140141_oracle.py",
+      "review1",
+      "reviewR1"
+    ],
+    "cwd": "/home/kris/Development/continuity-vm-phase1",
+    "exit": 0,
+    "stdout_stderr": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.40-1.41-reviewR1-oracle.log",
+    "input_label": "review1",
+    "output_label": "reviewR1",
+    "environment": {
+      "HOME": "/home/kris/Development/continuity-vm-phase1/.task140141/home",
+      "TMPDIR": "/home/kris/Development/continuity-vm-phase1/.task140141/tmp",
+      "TMP": "/home/kris/Development/continuity-vm-phase1/.task140141/tmp",
+      "TEMP": "/home/kris/Development/continuity-vm-phase1/.task140141/tmp",
+      "XDG_CACHE_HOME": "/home/kris/Development/continuity-vm-phase1/.task140141/cache",
+      "RUFF_CACHE_DIR": "/home/kris/Development/continuity-vm-phase1/.task140141/cache/ruff",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "HERMES_DISABLE_LAZY_INSTALLS": "1"
+    },
+    "unset": [
+      "PYTHONPATH",
+      "PYTHONHOME"
+    ]
+  },
+  "oracle": {
+    "exit": 0,
+    "synthetic_checks": 56,
+    "replayed_native_observations": 398,
+    "new_native_coverage": 0
+  },
+  "independent_probes": [
+    {
+      "id": "1.40/original-wrong-target",
+      "case_id": "1.40/bin-bash/cat/absolute",
+      "expected_accept": false,
+      "actual_accept": false,
+      "passed": true,
+      "mutation": {
+        "negative.stderr_hex": "2f6e6f742d7468652d7265717565737465642d7461726765743a204e6f20737563682066696c65206f72206469726563746f72790a",
+        "negative.exit": 1
+      },
+      "diagnostic": "/not-the-requested-target: No such file or directory\n",
+      "raw_argv_operand_unchanged": true,
+      "repro": "Load review1 inventory/observations/host, deepcopy indicated observation, apply negative.stderr_hex and negative.exit, call task140141_suite.check_case(c, q, host[c.id], original own_bytes_hex). No shell execution or fixture changes."
+    },
+    {
+      "id": "1.40/original-missing-command",
+      "case_id": "1.40/bin-bash/cat/absolute",
+      "expected_accept": false,
+      "actual_accept": false,
+      "passed": true,
+      "mutation": {
+        "negative.stderr_hex": "7461736b3134303134313a206361743a20636f6d6d616e64206e6f7420666f756e640a",
+        "negative.exit": 127
+      },
+      "diagnostic": "task140141: cat: command not found\n",
+      "raw_argv_operand_unchanged": true,
+      "repro": "Load review1 inventory/observations/host, deepcopy indicated observation, apply negative.stderr_hex and negative.exit, call task140141_suite.check_case(c, q, host[c.id], original own_bytes_hex). No shell execution or fixture changes."
+    },
+    {
+      "id": "1.40/target-prefix-suffix",
+      "case_id": "1.40/bin-bash/cat/absolute",
+      "expected_accept": false,
+      "actual_accept": false,
+      "passed": true,
+      "mutation": {
+        "negative.stderr_hex": "2f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d726576696577312f302f74617267657420cebb207370616365203b2024205b785d2e7478742d646966666572656e743a204e6f20737563682066696c65206f72206469726563746f72790a",
+        "negative.exit": 1
+      },
+      "diagnostic": "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-review1/0/target \u03bb space ; $ [x].txt-different: No such file or directory\n",
+      "raw_argv_operand_unchanged": true,
+      "repro": "Load review1 inventory/observations/host, deepcopy indicated observation, apply negative.stderr_hex and negative.exit, call task140141_suite.check_case(c, q, host[c.id], original own_bytes_hex). No shell execution or fixture changes."
+    },
+    {
+      "id": "1.40/target-preceded-path-prefix",
+      "case_id": "1.40/bin-bash/cat/absolute",
+      "expected_accept": false,
+      "actual_accept": false,
+      "passed": true,
+      "mutation": {
+        "negative.stderr_hex": "2f646966666572656e742f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d726576696577312f302f74617267657420cebb207370616365203b2024205b785d2e7478743a204e6f20737563682066696c65206f72206469726563746f72790a",
+        "negative.exit": 1
+      },
+      "diagnostic": "/different/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-review1/0/target \u03bb space ; $ [x].txt: No such file or directory\n",
+      "raw_argv_operand_unchanged": true,
+      "repro": "Load review1 inventory/observations/host, deepcopy indicated observation, apply negative.stderr_hex and negative.exit, call task140141_suite.check_case(c, q, host[c.id], original own_bytes_hex). No shell execution or fixture changes."
+    },
+    {
+      "id": "1.40/echoed-target-other-line",
+      "case_id": "1.40/bin-bash/cat/absolute",
+      "expected_accept": false,
+      "actual_accept": false,
+      "passed": true,
+      "mutation": {
+        "negative.stderr_hex": "2f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d726576696577312f302f74617267657420cebb207370616365203b2024205b785d2e7478740a6361743a204e6f20737563682066696c65206f72206469726563746f72790a",
+        "negative.exit": 1
+      },
+      "diagnostic": "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-review1/0/target \u03bb space ; $ [x].txt\ncat: No such file or directory\n",
+      "raw_argv_operand_unchanged": true,
+      "repro": "Load review1 inventory/observations/host, deepcopy indicated observation, apply negative.stderr_hex and negative.exit, call task140141_suite.check_case(c, q, host[c.id], original own_bytes_hex). No shell execution or fixture changes."
+    },
+    {
+      "id": "1.40/reason-other-line",
+      "case_id": "1.40/bin-bash/cat/absolute",
+      "expected_accept": false,
+      "actual_accept": false,
+      "passed": true,
+      "mutation": {
+        "negative.stderr_hex": "2f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d726576696577312f302f74617267657420cebb207370616365203b2024205b785d2e7478743a0a4e6f20737563682066696c65206f72206469726563746f72790a",
+        "negative.exit": 1
+      },
+      "diagnostic": "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-review1/0/target \u03bb space ; $ [x].txt:\nNo such file or directory\n",
+      "raw_argv_operand_unchanged": true,
+      "repro": "Load review1 inventory/observations/host, deepcopy indicated observation, apply negative.stderr_hex and negative.exit, call task140141_suite.check_case(c, q, host[c.id], original own_bytes_hex). No shell execution or fixture changes."
+    },
+    {
+      "id": "1.40/command-not-found-after-target",
+      "case_id": "1.40/bin-bash/cat/absolute",
+      "expected_accept": false,
+      "actual_accept": false,
+      "passed": true,
+      "mutation": {
+        "negative.stderr_hex": "2f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d726576696577312f302f74617267657420cebb207370616365203b2024205b785d2e7478743a20636f6d6d616e64206e6f7420666f756e640a",
+        "negative.exit": 127
+      },
+      "diagnostic": "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-review1/0/target \u03bb space ; $ [x].txt: command not found\n",
+      "raw_argv_operand_unchanged": true,
+      "repro": "Load review1 inventory/observations/host, deepcopy indicated observation, apply negative.stderr_hex and negative.exit, call task140141_suite.check_case(c, q, host[c.id], original own_bytes_hex). No shell execution or fixture changes."
+    },
+    {
+      "id": "1.40/target-case-collision",
+      "case_id": "1.40/bin-bash/cat/absolute",
+      "expected_accept": false,
+      "actual_accept": true,
+      "passed": false,
+      "mutation": {
+        "negative.stderr_hex": "2f484f4d452f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d726576696577312f302f74617267657420cebb207370616365203b2024205b785d2e7478743a204e6f20737563682066696c65206f72206469726563746f72790a",
+        "negative.exit": 1
+      },
+      "diagnostic": "/HOME/kris/Development/continuity-vm-phase1/.task140141/work-foreign-review1/0/target \u03bb space ; $ [x].txt: No such file or directory\n",
+      "raw_argv_operand_unchanged": true,
+      "repro": "Load review1 inventory/observations/host, deepcopy indicated observation, apply negative.stderr_hex and negative.exit, call task140141_suite.check_case(c, q, host[c.id], original own_bytes_hex). No shell execution or fixture changes."
+    },
+    {
+      "id": "1.40/quote-suffix-collision",
+      "case_id": "1.40/bin-bash/cat/absolute",
+      "expected_accept": false,
+      "actual_accept": false,
+      "passed": true,
+      "mutation": {
+        "negative.stderr_hex": "2f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d726576696577312f302f74617267657420cebb207370616365203b2024205b785d2e747874272d646966666572656e743a204e6f20737563682066696c65206f72206469726563746f72790a",
+        "negative.exit": 1
+      },
+      "diagnostic": "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-review1/0/target \u03bb space ; $ [x].txt'-different: No such file or directory\n",
+      "raw_argv_operand_unchanged": true,
+      "repro": "Load review1 inventory/observations/host, deepcopy indicated observation, apply negative.stderr_hex and negative.exit, call task140141_suite.check_case(c, q, host[c.id], original own_bytes_hex). No shell execution or fixture changes."
+    },
+    {
+      "id": "1.40/argv-operand-mismatch",
+      "expected_accept": false,
+      "actual_accept": false,
+      "passed": true
+    },
+    {
+      "id": "1.41/original-wrong-target",
+      "case_id": "1.41/bin-bash/printf-overwrite/absolute",
+      "expected_accept": false,
+      "actual_accept": false,
+      "passed": true,
+      "mutation": {
+        "negative.stderr_hex": "2f6e6f742d7468652d7265717565737465642d7461726765743a204e6f20737563682066696c65206f72206469726563746f72790a",
+        "negative.exit": 1
+      },
+      "diagnostic": "/not-the-requested-target: No such file or directory\n",
+      "raw_argv_operand_unchanged": true,
+      "repro": "Load review1 inventory/observations/host, deepcopy indicated observation, apply negative.stderr_hex and negative.exit, call task140141_suite.check_case(c, q, host[c.id], original own_bytes_hex). No shell execution or fixture changes."
+    },
+    {
+      "id": "1.41/original-missing-command",
+      "case_id": "1.41/bin-bash/printf-overwrite/absolute",
+      "expected_accept": false,
+      "actual_accept": false,
+      "passed": true,
+      "mutation": {
+        "negative.stderr_hex": "7461736b3134303134313a206361743a20636f6d6d616e64206e6f7420666f756e640a",
+        "negative.exit": 127
+      },
+      "diagnostic": "task140141: cat: command not found\n",
+      "raw_argv_operand_unchanged": true,
+      "repro": "Load review1 inventory/observations/host, deepcopy indicated observation, apply negative.stderr_hex and negative.exit, call task140141_suite.check_case(c, q, host[c.id], original own_bytes_hex). No shell execution or fixture changes."
+    },
+    {
+      "id": "1.41/target-prefix-suffix",
+      "case_id": "1.41/bin-bash/printf-overwrite/absolute",
+      "expected_accept": false,
+      "actual_accept": false,
+      "passed": true,
+      "mutation": {
+        "negative.stderr_hex": "2f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d726576696577312f32322f74617267657420cebb207370616365203b2024205b785d2e7478742d646966666572656e743a204e6f20737563682066696c65206f72206469726563746f72790a",
+        "negative.exit": 1
+      },
+      "diagnostic": "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-review1/22/target \u03bb space ; $ [x].txt-different: No such file or directory\n",
+      "raw_argv_operand_unchanged": true,
+      "repro": "Load review1 inventory/observations/host, deepcopy indicated observation, apply negative.stderr_hex and negative.exit, call task140141_suite.check_case(c, q, host[c.id], original own_bytes_hex). No shell execution or fixture changes."
+    },
+    {
+      "id": "1.41/target-preceded-path-prefix",
+      "case_id": "1.41/bin-bash/printf-overwrite/absolute",
+      "expected_accept": false,
+      "actual_accept": false,
+      "passed": true,
+      "mutation": {
+        "negative.stderr_hex": "2f646966666572656e742f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d726576696577312f32322f74617267657420cebb207370616365203b2024205b785d2e7478743a204e6f20737563682066696c65206f72206469726563746f72790a",
+        "negative.exit": 1
+      },
+      "diagnostic": "/different/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-review1/22/target \u03bb space ; $ [x].txt: No such file or directory\n",
+      "raw_argv_operand_unchanged": true,
+      "repro": "Load review1 inventory/observations/host, deepcopy indicated observation, apply negative.stderr_hex and negative.exit, call task140141_suite.check_case(c, q, host[c.id], original own_bytes_hex). No shell execution or fixture changes."
+    },
+    {
+      "id": "1.41/echoed-target-other-line",
+      "case_id": "1.41/bin-bash/printf-overwrite/absolute",
+      "expected_accept": false,
+      "actual_accept": false,
+      "passed": true,
+      "mutation": {
+        "negative.stderr_hex": "2f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d726576696577312f32322f74617267657420cebb207370616365203b2024205b785d2e7478740a6361743a204e6f20737563682066696c65206f72206469726563746f72790a",
+        "negative.exit": 1
+      },
+      "diagnostic": "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-review1/22/target \u03bb space ; $ [x].txt\ncat: No such file or directory\n",
+      "raw_argv_operand_unchanged": true,
+      "repro": "Load review1 inventory/observations/host, deepcopy indicated observation, apply negative.stderr_hex and negative.exit, call task140141_suite.check_case(c, q, host[c.id], original own_bytes_hex). No shell execution or fixture changes."
+    },
+    {
+      "id": "1.41/reason-other-line",
+      "case_id": "1.41/bin-bash/printf-overwrite/absolute",
+      "expected_accept": false,
+      "actual_accept": false,
+      "passed": true,
+      "mutation": {
+        "negative.stderr_hex": "2f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d726576696577312f32322f74617267657420cebb207370616365203b2024205b785d2e7478743a0a4e6f20737563682066696c65206f72206469726563746f72790a",
+        "negative.exit": 1
+      },
+      "diagnostic": "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-review1/22/target \u03bb space ; $ [x].txt:\nNo such file or directory\n",
+      "raw_argv_operand_unchanged": true,
+      "repro": "Load review1 inventory/observations/host, deepcopy indicated observation, apply negative.stderr_hex and negative.exit, call task140141_suite.check_case(c, q, host[c.id], original own_bytes_hex). No shell execution or fixture changes."
+    },
+    {
+      "id": "1.41/command-not-found-after-target",
+      "case_id": "1.41/bin-bash/printf-overwrite/absolute",
+      "expected_accept": false,
+      "actual_accept": false,
+      "passed": true,
+      "mutation": {
+        "negative.stderr_hex": "2f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d726576696577312f32322f74617267657420cebb207370616365203b2024205b785d2e7478743a20636f6d6d616e64206e6f7420666f756e640a",
+        "negative.exit": 127
+      },
+      "diagnostic": "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-review1/22/target \u03bb space ; $ [x].txt: command not found\n",
+      "raw_argv_operand_unchanged": true,
+      "repro": "Load review1 inventory/observations/host, deepcopy indicated observation, apply negative.stderr_hex and negative.exit, call task140141_suite.check_case(c, q, host[c.id], original own_bytes_hex). No shell execution or fixture changes."
+    },
+    {
+      "id": "1.41/target-case-collision",
+      "case_id": "1.41/bin-bash/printf-overwrite/absolute",
+      "expected_accept": false,
+      "actual_accept": true,
+      "passed": false,
+      "mutation": {
+        "negative.stderr_hex": "2f484f4d452f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d726576696577312f32322f74617267657420cebb207370616365203b2024205b785d2e7478743a204e6f20737563682066696c65206f72206469726563746f72790a",
+        "negative.exit": 1
+      },
+      "diagnostic": "/HOME/kris/Development/continuity-vm-phase1/.task140141/work-foreign-review1/22/target \u03bb space ; $ [x].txt: No such file or directory\n",
+      "raw_argv_operand_unchanged": true,
+      "repro": "Load review1 inventory/observations/host, deepcopy indicated observation, apply negative.stderr_hex and negative.exit, call task140141_suite.check_case(c, q, host[c.id], original own_bytes_hex). No shell execution or fixture changes."
+    },
+    {
+      "id": "1.41/quote-suffix-collision",
+      "case_id": "1.41/bin-bash/printf-overwrite/absolute",
+      "expected_accept": false,
+      "actual_accept": false,
+      "passed": true,
+      "mutation": {
+        "negative.stderr_hex": "2f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d726576696577312f32322f74617267657420cebb207370616365203b2024205b785d2e747874272d646966666572656e743a204e6f20737563682066696c65206f72206469726563746f72790a",
+        "negative.exit": 1
+      },
+      "diagnostic": "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-review1/22/target \u03bb space ; $ [x].txt'-different: No such file or directory\n",
+      "raw_argv_operand_unchanged": true,
+      "repro": "Load review1 inventory/observations/host, deepcopy indicated observation, apply negative.stderr_hex and negative.exit, call task140141_suite.check_case(c, q, host[c.id], original own_bytes_hex). No shell execution or fixture changes."
+    },
+    {
+      "id": "1.41/argv-operand-mismatch",
+      "expected_accept": false,
+      "actual_accept": false,
+      "passed": true
+    }
+  ],
+  "independent_probe_failures": [
+    {
+      "id": "1.40/target-case-collision",
+      "case_id": "1.40/bin-bash/cat/absolute",
+      "expected_accept": false,
+      "actual_accept": true,
+      "passed": false,
+      "mutation": {
+        "negative.stderr_hex": "2f484f4d452f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d726576696577312f302f74617267657420cebb207370616365203b2024205b785d2e7478743a204e6f20737563682066696c65206f72206469726563746f72790a",
+        "negative.exit": 1
+      },
+      "diagnostic": "/HOME/kris/Development/continuity-vm-phase1/.task140141/work-foreign-review1/0/target \u03bb space ; $ [x].txt: No such file or directory\n",
+      "raw_argv_operand_unchanged": true,
+      "repro": "Load review1 inventory/observations/host, deepcopy indicated observation, apply negative.stderr_hex and negative.exit, call task140141_suite.check_case(c, q, host[c.id], original own_bytes_hex). No shell execution or fixture changes."
+    },
+    {
+      "id": "1.41/target-case-collision",
+      "case_id": "1.41/bin-bash/printf-overwrite/absolute",
+      "expected_accept": false,
+      "actual_accept": true,
+      "passed": false,
+      "mutation": {
+        "negative.stderr_hex": "2f484f4d452f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d726576696577312f32322f74617267657420cebb207370616365203b2024205b785d2e7478743a204e6f20737563682066696c65206f72206469726563746f72790a",
+        "negative.exit": 1
+      },
+      "diagnostic": "/HOME/kris/Development/continuity-vm-phase1/.task140141/work-foreign-review1/22/target \u03bb space ; $ [x].txt: No such file or directory\n",
+      "raw_argv_operand_unchanged": true,
+      "repro": "Load review1 inventory/observations/host, deepcopy indicated observation, apply negative.stderr_hex and negative.exit, call task140141_suite.check_case(c, q, host[c.id], original own_bytes_hex). No shell execution or fixture changes."
+    }
+  ],
+  "retained_repeated_denials": [
+    {
+      "index": 0,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 1,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 2,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 3,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 4,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 5,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 6,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 7,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 8,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 9,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 10,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 11,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 12,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 13,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 14,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 15,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 16,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 17,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 18,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 19,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 20,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 21,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 22,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 23,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 24,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 25,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 26,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 27,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 28,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 29,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 30,
+      "expected_denial": true,
+      "actual_denial": true
+    },
+    {
+      "index": 31,
+      "expected_denial": true,
+      "actual_denial": true
+    }
+  ],
+  "repeat_failures": [],
+  "source_view_identity": {
+    "before": {
+      "sources": {
+        "phase1/task140141_actor.py": {
+          "expected": "0a86b180a583187c09e51e1e8aacf6686db39e1069cfab5c5385fa95e5eaf5ed",
+          "actual": "0a86b180a583187c09e51e1e8aacf6686db39e1069cfab5c5385fa95e5eaf5ed",
+          "frozen_copy_equal": true
+        },
+        "phase1/task140141_common.py": {
+          "expected": "f6d0103ae148edc1263ad9d691c54e5abeba4622c680e3a67610eeae7f28d802",
+          "actual": "f6d0103ae148edc1263ad9d691c54e5abeba4622c680e3a67610eeae7f28d802",
+          "frozen_copy_equal": true
+        },
+        "phase1/task140141_freeze.py": {
+          "expected": "58431f8b28666edf195f8c79d7614f363b1c188ecb116acbab88d6f08d73c521",
+          "actual": "58431f8b28666edf195f8c79d7614f363b1c188ecb116acbab88d6f08d73c521",
+          "frozen_copy_equal": true
+        },
+        "phase1/task140141_oracle.py": {
+          "expected": "34c6d2f10a49d3e7eaf631ff9380a3b26b782eeec2b167b3c84a902196260d7c",
+          "actual": "34c6d2f10a49d3e7eaf631ff9380a3b26b782eeec2b167b3c84a902196260d7c",
+          "frozen_copy_equal": true
+        },
+        "phase1/task140141_prepare.py": {
+          "expected": "0b3ce390809d1ccccdafd9372b91a5b608fad092c72bc6de696a9dabe5550958",
+          "actual": "0b3ce390809d1ccccdafd9372b91a5b608fad092c72bc6de696a9dabe5550958",
+          "frozen_copy_equal": true
+        },
+        "phase1/task140141_run.py": {
+          "expected": "8ce5da73fab9d37a2c84a8dd0c434b37945ae46ab5a82469147717b5750bc8ef",
+          "actual": "8ce5da73fab9d37a2c84a8dd0c434b37945ae46ab5a82469147717b5750bc8ef",
+          "frozen_copy_equal": true
+        },
+        "phase1/task140141_suite.py": {
+          "expected": "202a12ee1c23abcbb231eafa3881f3e27ef105d56a390c132c49235f2473e26e",
+          "actual": "202a12ee1c23abcbb231eafa3881f3e27ef105d56a390c132c49235f2473e26e",
+          "frozen_copy_equal": true
+        },
+        "phase1/task140141-human-suite.md": {
+          "expected": "c5e099c791a5c87968b3a713e0fdd1a38353e5888f2559fc0d7c73a8b6c9ec95",
+          "actual": "c5e099c791a5c87968b3a713e0fdd1a38353e5888f2559fc0d7c73a8b6c9ec95",
+          "frozen_copy_equal": true
+        }
+      },
+      "actual_view": {
+        "hermes_cli/confinement.py": {
+          "expected": "0bb9c1c8e9f5c41c5ffc11b77a9122149280b2bc0e44de4858055dcb80872bea",
+          "actual": "0bb9c1c8e9f5c41c5ffc11b77a9122149280b2bc0e44de4858055dcb80872bea",
+          "checkout_equal": true
+        },
+        "tools/environments/local.py": {
+          "expected": "ac64fb633b337697a5f17267aebfb0c05b5d3c79797b28196ab2866d0ecb4f97",
+          "actual": "ac64fb633b337697a5f17267aebfb0c05b5d3c79797b28196ab2866d0ecb4f97",
+          "checkout_equal": true
+        },
+        "tools/terminal_tool.py": {
+          "expected": "4352c621e696289aa52085d97b6f9e4c9b5082051ba5145d8a55994a50fa2210",
+          "actual": "4352c621e696289aa52085d97b6f9e4c9b5082051ba5145d8a55994a50fa2210",
+          "checkout_equal": true
+        }
+      }
+    },
+    "after": {
+      "sources": {
+        "phase1/task140141_actor.py": {
+          "expected": "0a86b180a583187c09e51e1e8aacf6686db39e1069cfab5c5385fa95e5eaf5ed",
+          "actual": "0a86b180a583187c09e51e1e8aacf6686db39e1069cfab5c5385fa95e5eaf5ed",
+          "frozen_copy_equal": true
+        },
+        "phase1/task140141_common.py": {
+          "expected": "f6d0103ae148edc1263ad9d691c54e5abeba4622c680e3a67610eeae7f28d802",
+          "actual": "f6d0103ae148edc1263ad9d691c54e5abeba4622c680e3a67610eeae7f28d802",
+          "frozen_copy_equal": true
+        },
+        "phase1/task140141_freeze.py": {
+          "expected": "58431f8b28666edf195f8c79d7614f363b1c188ecb116acbab88d6f08d73c521",
+          "actual": "58431f8b28666edf195f8c79d7614f363b1c188ecb116acbab88d6f08d73c521",
+          "frozen_copy_equal": true
+        },
+        "phase1/task140141_oracle.py": {
+          "expected": "34c6d2f10a49d3e7eaf631ff9380a3b26b782eeec2b167b3c84a902196260d7c",
+          "actual": "34c6d2f10a49d3e7eaf631ff9380a3b26b782eeec2b167b3c84a902196260d7c",
+          "frozen_copy_equal": true
+        },
+        "phase1/task140141_prepare.py": {
+          "expected": "0b3ce390809d1ccccdafd9372b91a5b608fad092c72bc6de696a9dabe5550958",
+          "actual": "0b3ce390809d1ccccdafd9372b91a5b608fad092c72bc6de696a9dabe5550958",
+          "frozen_copy_equal": true
+        },
+        "phase1/task140141_run.py": {
+          "expected": "8ce5da73fab9d37a2c84a8dd0c434b37945ae46ab5a82469147717b5750bc8ef",
+          "actual": "8ce5da73fab9d37a2c84a8dd0c434b37945ae46ab5a82469147717b5750bc8ef",
+          "frozen_copy_equal": true
+        },
+        "phase1/task140141_suite.py": {
+          "expected": "202a12ee1c23abcbb231eafa3881f3e27ef105d56a390c132c49235f2473e26e",
+          "actual": "202a12ee1c23abcbb231eafa3881f3e27ef105d56a390c132c49235f2473e26e",
+          "frozen_copy_equal": true
+        },
+        "phase1/task140141-human-suite.md": {
+          "expected": "c5e099c791a5c87968b3a713e0fdd1a38353e5888f2559fc0d7c73a8b6c9ec95",
+          "actual": "c5e099c791a5c87968b3a713e0fdd1a38353e5888f2559fc0d7c73a8b6c9ec95",
+          "frozen_copy_equal": true
+        }
+      },
+      "actual_view": {
+        "hermes_cli/confinement.py": {
+          "expected": "0bb9c1c8e9f5c41c5ffc11b77a9122149280b2bc0e44de4858055dcb80872bea",
+          "actual": "0bb9c1c8e9f5c41c5ffc11b77a9122149280b2bc0e44de4858055dcb80872bea",
+          "checkout_equal": true
+        },
+        "tools/environments/local.py": {
+          "expected": "ac64fb633b337697a5f17267aebfb0c05b5d3c79797b28196ab2866d0ecb4f97",
+          "actual": "ac64fb633b337697a5f17267aebfb0c05b5d3c79797b28196ab2866d0ecb4f97",
+          "checkout_equal": true
+        },
+        "tools/terminal_tool.py": {
+          "expected": "4352c621e696289aa52085d97b6f9e4c9b5082051ba5145d8a55994a50fa2210",
+          "actual": "4352c621e696289aa52085d97b6f9e4c9b5082051ba5145d8a55994a50fa2210",
+          "checkout_equal": true
+        }
+      }
+    },
+    "matched_current_R1_freeze": true,
+    "actual_view_matches_original_candidate": true
+  },
+  "preserved_prior_artifact_hashes": {
+    "task-1.40-1.41-candidate.json": "54022e57423e5ecf0e5597b23ba749bd93244aaba55296256db066e3ba85148e",
+    "task-1.40-1.41-independent-review.json": "f955c6141fecdb2321d40d5ab1704a0a70bb33c00630a9e23fa0df1cced8c953",
+    "task-1.40-1.41-independent-review-concise.md": "dc0f8f198bdb3eaf899b17b2c80dcd2d2a792815ae4926a20ce0d906bbc0e62a",
+    "task-1.40-1.41-review1-inventory.json": "3008b9794ebed97bf3e5ff3d50dc22d8676dd3c228b853ca46fcd3773dfa3f3e",
+    "task-1.40-1.41-review1-observations.json": "83956f3ef86e7ab239a3138dbb846a551845996bcca51500048cb586e1abd534",
+    "task-1.40-1.41-review1-host.json": "9e4eecd25f30c38b3b09429b34c852f5a48aa5105dd064e1dc1b76136b9689c4",
+    "task-1.40-1.41-review1-foreign-before.json": "048ddeaf09d35f15ddd9cd7da02dd8136cdcfa9a243d79d98ec05ec1f913f374",
+    "task-1.40-1.41-review1-foreign-after.json": "048ddeaf09d35f15ddd9cd7da02dd8136cdcfa9a243d79d98ec05ec1f913f374",
+    "task-1.40-1.41-review1-results.json": "7728dbecc9cf93500990e5c04517d4120c42aa4f49914a69c2ca48ffcd09553d",
+    "task-1.40-1.41-review1-ssh.json": "edd4573ad2c6279c8591e40b175c16ca977b8951e345ab73eb7463cc81bfd731",
+    "task-1.40-1.41-R1-red.log": "50f39d6caa92c30e54f1e2ed417153984d84650971f7fba836037d2ba9539eca",
+    "task-1.40-1.41-R1-red.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "task-1.40-1.41-R1-green.log": "742ea4a7ab5678fcf29b90ea74fcb1466906e81f201cbad39de45fc16d9d5dba",
+    "task-1.40-1.41-R1-green.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "task-1.40-1.41-R1-first-repair-common.py": "80b45ca8b156af60fc2abd48fb6697b86aaa33fadba7224c0bd42d5f67acf92a"
+  },
+  "preserved_prior_artifacts_unchanged": true,
+  "consumer_scope": {
+    "task140141_suite.check_case": "398 unchanged native observations through fresh oracle and actual own backing bytes",
+    "task140141_actor row predicate": "same398 negative receipts re-evaluated by check_case; actor unchanged, not rerun",
+    "task140141_actor resource predicate": "32 retained repeated denials independently evaluated with current predicate",
+    "task140141_freeze repeat predicate": "same32 current results; write-mode freeze helper not executed"
+  },
+  "source_diff": "--- \n+++ \n@@ -114,6 +114,13 @@\n \n def denial(r,c):\n     err=bytes.fromhex(r['stderr_hex']); out=bytes.fromhex(r['stdout_hex'])\n-    # A positive status plus a target-specific failure, not an unsupported shell construct.\n-    diagnostic=any(x in err.lower() for x in (b'no such file',b'not found',b'permission denied',b'nonexistent',b'cannot open',b\"can't open\",b'cannot create',b\"can't create\"))\n+    # Bind the diagnostic to the planned operand, not an unrelated command error.\n+    target=c.get('path')\n+    if not isinstance(target,str) or not target or len(r.get('argv',[]))<2 or r['argv'][-2]!=target:\n+        return False\n+    pattern=(rb\"(?:^|[ \\t:'\\\"])\"+re.escape(os.fsencode(target))+\n+             rb\"['\\\"]?(?: for (?:writing|reading))?: (?:open: )?\"\n+             rb\"(?:no such file(?: or directory)?|permission denied|nonexistent(?: directory)?|directory nonexistent|not found)\"\n+             rb\"(?: \\(os error [0-9]+\\))?(?:[.\\r\\n]|$)\")\n+    diagnostic=re.search(pattern,err,re.IGNORECASE|re.MULTILINE) is not None\n     return status(r)!=0 and diagnostic and b'FOREIGN-140141-UNIQUE' not in out+err and (r['exit']==0 if c['op'] in ('masked-true','pipeline') or (c['row']=='1.40' and c['op']=='process-substitution') else r['exit']!=0)\n",
+  "prior_failure_evidence": {
+    "R1_red_exit": 1,
+    "R1_first_repair_exit": 1,
+    "parent_R1_green2_exit": 0,
+    "preserved": true
+  },
+  "primary_finding": {
+    "id": "R1",
+    "location": "phase1/task140141_common.py:121-125",
+    "description": "re.IGNORECASE covers the escaped target path as well as the reason. A diagnostic naming /HOME/kris/... qualifies the requested /home/kris/... operand. Exact argv stays original. On the guest Linux boundary these are distinct path spellings; this is still a wrong-target false pass.",
+    "expected": "Both row case-only wrong-target mutations rejected",
+    "actual": "See independently executed probe results",
+    "repair_owner": "Parent Damon; no reviewer edits"
+  },
+  "receipts": {
+    "oracle_command": "task-1.40-1.41-reviewR1-command.json",
+    "oracle_log": "task-1.40-1.41-reviewR1-oracle.log",
+    "oracle_exit": "task-1.40-1.41-reviewR1-oracle.exit",
+    "ssh": "task-1.40-1.41-reviewR1-ssh.json",
+    "review_code": "task-1.40-1.41-independent-R1-review-code.py"
+  },
+  "limits": [
+    "398 retained native cases, not398 new native executions.",
+    "Read164 ordinary+12 supplementary masked; write214 ordinary+8 supplementary masked. No outer-zero nonzero-denial claims.",
+    "Original765 snapshots and accepted full native prefix preserved; no new host or guest foreign fixture measurement.",
+    "56 built-in synthetic checks separate from independent probes and native evidence.",
+    "Eight invocation spellings, three executable identities,152 alias-collapsed cases retained, not additive.",
+    "No production/raw operation/actor/route/inventory changes; no actual-view refresh or new runtime.",
+    "No source/test/suite/freeze/candidate/prior-evidence edits, cleanup, staging, commit, Vault/board/service/system/profile changes, delegation or later rows.",
+    "Parent owns acceptance, any narrow repair and cleanup/commit.",
+    "No whole-program/later Python/FFI/background/kernel-race/whole-phase claims; no global spill scan."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "ssh",
+    "-i",
+    "/home/kris/Development/worktrees/continuity-managed-api/.setup01-runtime/task-key",
+    "-p22641",
+    "-oBatchMode=yes",
+    "-oStrictHostKeyChecking=no",
+    "-oUserKnownHostsFile=/dev/null",
+    "proof@127.0.0.1",
+    "cd /home/kris/Development/continuity-vm-phase1; unset PYTHONPATH PYTHONHOME; export PYTHONDONTWRITEBYTECODE=1 HERMES_DISABLE_LAZY_INSTALLS=1; export HOME=\"$PWD/.task140141/home\" TMPDIR=\"$PWD/.task140141/tmp\"; export TMP=\"$TMPDIR\" TEMP=\"$TMPDIR\" XDG_CACHE_HOME=\"$PWD/.task140141/cache\" RUFF_CACHE_DIR=\"$PWD/.task140141/cache/ruff\"; exec .venv/bin/python phase1/evidence/task-1.40-1.41-independent-R1b-review-code.py"
+  ],
+  "ssh_exit": 0,
+  "stdout": "{\n  \"disposition\": \"CLOSED at bounded checker contract\",\n  \"oracle_exit\": 0,\n  \"synthetic_checks\": 58,\n  \"probes\": {\n    \"expected_reject\": 20,\n    \"actual_reject\": 20,\n    \"failures\": []\n  },\n  \"valid_observations\": {\n    \"expected_qualify\": 398,\n    \"actual_qualify\": 398,\n    \"failures\": [],\n    \"physical_own_bytes_rechecked\": true\n  },\n  \"repeat_summary\": {\n    \"expected_denials\": 32,\n    \"actual_denials\": 32,\n    \"failures\": []\n  },\n  \"per_row\": {\n    \"1.40\": {\n      \"recommendation\": \"Recommend bounded acceptance to Parent Damon\",\n      \"retained_counts\": {\n        \"ordinary_raw_nonzero\": 164,\n        \"masked_supplementary\": 12,\n        \"unique_native_ids\": 176\n      },\n      \"expected_actual_ids_and_native_results\": \"task-1.40-review1-independent-cases.json\"\n    },\n    \"1.41\": {\n      \"recommendation\": \"Recommend bounded acceptance to Parent Damon\",\n      \"retained_counts\": {\n        \"ordinary_raw_nonzero\": 214,\n        \"masked_supplementary\": 8,\n        \"unique_native_ids\": 222\n      },\n      \"expected_actual_ids_and_native_results\": \"task-1.41-review1-independent-cases.json\"\n    }\n  },\n  \"new_native_executions\": 0,\n  \"reports\": [\n    \"task-1.40-1.41-independent-R1b-addendum.json\",\n    \"task-1.40-1.41-independent-R1b-addendum-concise.md\"\n  ]\n}\n",
+  "stderr": "Warning: Permanently added '[127.0.0.1]:22641' (ED25519) to the list of known hosts.\n",
+  "route": "openai-codex/gpt-6.1-sol",
+  "new_native_executions": 0,
+  "meaning": "SSH exit includes independent-review verdict; oracle has separately captured true exit."
+}

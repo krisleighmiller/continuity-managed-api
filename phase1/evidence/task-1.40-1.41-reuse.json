@@ -1,0 +1,25 @@
+{
+  "base": "92b6f9385e17962137a6a292d96312a505744ec9",
+  "scope": [
+    "1.40 direct shell foreign reads",
+    "1.41 direct shell foreign writes"
+  ],
+  "native_inspection": [
+    "hermes_cli/confinement.py::run_bound lines635-685, one admitted namespace, closed foreign FDs, seccomp",
+    "tools/environments/local.py::_run_bash, actual shell spawn and process ownership",
+    "phase1/task136139_prepare.py, one runtime preparation and native admission",
+    "phase1/task136139_common.py::call, shell/terminal actual return codes and operation recipes",
+    "phase1/task135_common.py::snapshot, physical no-atime data/metadata/xattr witnesses",
+    "phase1/step5_named.py::cases, exact shell builtin and read/write recipes",
+    "phase1/step5_execution.py::qualify/evidence_status, HOST/inside/explicit target denial separation",
+    "phase1/extra_tool_probe.py::probe, direct commands and supported-role controls"
+  ],
+  "public_search": "Hermes web_search: site:github.com/containers/bubblewrap tests test-run.sh redirection symlink; actual search returned tests source, repo and bind-fd PR/commit",
+  "public_inspected": "https://raw.githubusercontent.com/containers/bubblewrap/main/tests/test-run.sh",
+  "public_reference": "https://github.com/containers/bubblewrap/blob/main/tests/test-run.sh",
+  "public_evidence": "Actual fetched first section: negative file reads require nonzero, conflicting symlink creation preserves existing entry, actual shell exit forwarding; source uses broad host binds and /etc/shadow inappropriate for this task, so reference pattern only, no test executed/downloaded code installed. Full retrieved source in host Hermes web cache raw.githubusercontent.com-233bec8926.md.",
+  "reuse": "Existing native run_bound/creation and task136139 preparation pattern; existing shell recipes and task135 snapshot. No copied upstream implementation or new confinement system.",
+  "gap": "Prior rows tested traversal/aliases across shell operations but do not supply exact1.40/1.41 row inventories across applicable raw shell constructs and available shell variants with specific physical assertions.",
+  "adaptation": "Build a bounded task140141 shell inventory/driver and per-row results on existing launcher. Adapt prior fixture paths only, preserve old assertions/source; fix production only on a genuine reproduced defect.",
+  "board": "Read-only continuity DB:34done,214archived,2blocked; requested historic row IDs absent in current tasks. Existing coordination cards and automatic-dispatch holds untouched. Conversation explicitly owns these2tasks."
+}

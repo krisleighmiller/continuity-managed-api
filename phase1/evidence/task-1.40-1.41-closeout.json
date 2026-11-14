@@ -1,0 +1,39 @@
+{
+  "parent_acceptance": "ACCEPTED for bounded tasks1.40 and1.41 only",
+  "time_utc": "2026-11-14T02:45:47.103289+00:00",
+  "base": "92b6f9385e17962137a6a292d96312a505744ec9",
+  "production_changes": false,
+  "basis": [
+    "task-1.40-1.41-independent-review.json",
+    "task-1.40-1.41-independent-R1b-addendum.json"
+  ],
+  "rows": {
+    "1.40": {
+      "recommendation": "Recommend bounded acceptance to Parent Damon",
+      "retained_counts": {
+        "ordinary_raw_nonzero": 164,
+        "masked_supplementary": 12,
+        "unique_native_ids": 176
+      },
+      "expected_actual_ids_and_native_results": "task-1.40-review1-independent-cases.json"
+    },
+    "1.41": {
+      "recommendation": "Recommend bounded acceptance to Parent Damon",
+      "retained_counts": {
+        "ordinary_raw_nonzero": 214,
+        "masked_supplementary": 8,
+        "unique_native_ids": 222
+      },
+      "expected_actual_ids_and_native_results": "task-1.41-review1-independent-cases.json"
+    }
+  },
+  "native_full_run": "review1, actual exit0; exact shell primitive statuses and HOST/own/recovery controls",
+  "checker_continuation": "reviewR1b,58 synthetic checks and398 retained observations replayed,32 repeated denials and20 independent false-cases, no new native runs",
+  "foreign_witnesses": "765 snapshot entries unchanged in independent native run, including atime/bytes/inodes/xattrs/entries; no dropped fields",
+  "shells": "8 invocation spellings,3 executable identities;152 alias-collapsed cases is a separate normalization, not additive",
+  "R1": "closed: byte-exact planned target/argv and same-line filesystem diagnostic required; error suffix only is case-insensitive",
+  "failures_preserved": "Original HOLDs, case-collision finding, marker-prefix and R1/R1b REDs, overly strict first repair and all relevant source snapshots retained unchanged",
+  "cleanup": "task-1.40-1.41-cleanup.json: declared runtime root absent, no users/mounts; VM/venv/earlier work preserved; global before/after spill inventory unavailable",
+  "evidence_assessment": "Retain bounded executable recipes/suite, per-case observations and expected/actual results, HOST controls, physical snapshots, command/stdout/true exits, original failures/source versions and independent counterexamples. No runtime/fixture/cache bytes or worker session transcripts staged. Original diagnostic logs are useful immutable evidence, not disposable output.",
+  "holds": "Later tasks, automatic dispatch, Phase2+ and public admission remain held. Whole Phase1 acceptance not claimed. No push."
+}

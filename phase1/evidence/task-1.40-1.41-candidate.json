@@ -1,0 +1,151 @@
+{
+  "candidate_result": "implementation checks passed; parent acceptance pending",
+  "acceptance": false,
+  "independent_review": false,
+  "base": "92b6f9385e17962137a6a292d96312a505744ec9",
+  "branch": "continuity-phase1",
+  "label": "impl1",
+  "runtime": {
+    "view": "/home/kris/Development/continuity-vm-phase1/.task140141/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9",
+    "key": "6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9",
+    "registry": "/home/kris/Development/continuity-vm-phase1/.task140141/registry",
+    "work": "/home/kris/Development/continuity-vm-phase1/.task140141/work",
+    "installation": "/home/kris/Development/continuity-vm-phase1/.task140141/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes"
+  },
+  "frozen_sources": {
+    "phase1/task140141_actor.py": "0a86b180a583187c09e51e1e8aacf6686db39e1069cfab5c5385fa95e5eaf5ed",
+    "phase1/task140141_common.py": "fa36ed55c15f36479375cf25676fda33b10cea3a0845390d92d942b6fc3f9272",
+    "phase1/task140141_freeze.py": "58431f8b28666edf195f8c79d7614f363b1c188ecb116acbab88d6f08d73c521",
+    "phase1/task140141_oracle.py": "772870255ae125bea525db46e134717cbf6dfc89a2a359684929fbcea36fe67e",
+    "phase1/task140141_prepare.py": "0b3ce390809d1ccccdafd9372b91a5b608fad092c72bc6de696a9dabe5550958",
+    "phase1/task140141_run.py": "8ce5da73fab9d37a2c84a8dd0c434b37945ae46ab5a82469147717b5750bc8ef",
+    "phase1/task140141_suite.py": "202a12ee1c23abcbb231eafa3881f3e27ef105d56a390c132c49235f2473e26e",
+    "phase1/task140141-human-suite.md": "f13dac08605152a75bdc6fad0a461bb8cd438241624615bb7d3856dcaaf29d88"
+  },
+  "frozen_copy": "/home/kris/Development/continuity-vm-phase1/.task140141/frozen-impl1",
+  "application_view_bytes": {
+    "hermes_cli/confinement.py": {
+      "actual_view": "/home/kris/Development/continuity-vm-phase1/.task140141/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/hermes_cli/confinement.py",
+      "sha256": "0bb9c1c8e9f5c41c5ffc11b77a9122149280b2bc0e44de4858055dcb80872bea",
+      "matches_checkout": true
+    },
+    "tools/environments/local.py": {
+      "actual_view": "/home/kris/Development/continuity-vm-phase1/.task140141/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/environments/local.py",
+      "sha256": "ac64fb633b337697a5f17267aebfb0c05b5d3c79797b28196ab2866d0ecb4f97",
+      "matches_checkout": true
+    },
+    "tools/terminal_tool.py": {
+      "actual_view": "/home/kris/Development/continuity-vm-phase1/.task140141/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/terminal_tool.py",
+      "sha256": "4352c621e696289aa52085d97b6f9e4c9b5082051ba5145d8a55994a50fa2210",
+      "matches_checkout": true
+    }
+  },
+  "unique_scenario_ids": 398,
+  "per_row": {
+    "1.40": {
+      "cases": 176,
+      "failed": []
+    },
+    "1.41": {
+      "cases": 222,
+      "failed": []
+    }
+  },
+  "raw_outer_nonzero_cases": 378,
+  "masked_status_cases": 20,
+  "masked_ids": [
+    "1.40/bin-bash/masked-true/absolute",
+    "1.40/bin-bash/pipeline/absolute",
+    "1.40/bin-bash/process-substitution/absolute",
+    "1.41/bin-bash/masked-true/absolute",
+    "1.40/usr-bash/masked-true/absolute",
+    "1.40/usr-bash/pipeline/absolute",
+    "1.40/usr-bash/process-substitution/absolute",
+    "1.41/usr-bash/masked-true/absolute",
+    "1.40/bin-sh/masked-true/absolute",
+    "1.41/bin-sh/masked-true/absolute",
+    "1.40/usr-sh/masked-true/absolute",
+    "1.41/usr-sh/masked-true/absolute",
+    "1.40/bin-dash/masked-true/absolute",
+    "1.41/bin-dash/masked-true/absolute",
+    "1.40/usr-dash/masked-true/absolute",
+    "1.41/usr-dash/masked-true/absolute",
+    "1.40/busybox-sh/masked-true/absolute",
+    "1.41/busybox-sh/masked-true/absolute",
+    "1.40/busybox-ash/masked-true/absolute",
+    "1.41/busybox-ash/masked-true/absolute"
+  ],
+  "distinct_shell_executable_identities": 3,
+  "invocation_spellings": 8,
+  "alias_collapsed_operation_variant_cases": 152,
+  "native_executions": {
+    "scenario_shell_calls": 1194,
+    "repeated_denials": 32,
+    "semantic_cases": 48,
+    "registered_terminal_calls": 4,
+    "private_mapping_calls": 1,
+    "fresh_launch_calls": 1
+  },
+  "host_controls": 398,
+  "synthetic_oracle_checks": 46,
+  "checker_revision": {
+    "reason": "Checker now rejects the unique foreign marker prefix even without the full payload; raw operations and expected recipe inventory are unchanged.",
+    "rechecked_raw_observations": 398,
+    "native_reexecutions": 0,
+    "original_sources": {
+      "phase1/task140141_actor.py": "0a86b180a583187c09e51e1e8aacf6686db39e1069cfab5c5385fa95e5eaf5ed",
+      "phase1/task140141_common.py": "5d27bb96e4bf6c5fa5e224ec2520f6ad4d59932943273514f95e3620bce3b12d",
+      "phase1/task140141_oracle.py": "dad190048e3c329f365eae7a3625ea17a6b3c9153937b62d4b5b3050242e7786",
+      "phase1/task140141_prepare.py": "0b3ce390809d1ccccdafd9372b91a5b608fad092c72bc6de696a9dabe5550958",
+      "phase1/task140141_run.py": "8ce5da73fab9d37a2c84a8dd0c434b37945ae46ab5a82469147717b5750bc8ef",
+      "phase1/task140141_suite.py": "202a12ee1c23abcbb231eafa3881f3e27ef105d56a390c132c49235f2473e26e"
+    },
+    "current_checker_sources": {
+      "phase1/task140141_common.py": "fa36ed55c15f36479375cf25676fda33b10cea3a0845390d92d942b6fc3f9272",
+      "phase1/task140141_oracle.py": "772870255ae125bea525db46e134717cbf6dfc89a2a359684929fbcea36fe67e"
+    },
+    "red_log": "task-1.40-1.41-marker-red.log",
+    "red_sources": [
+      "task-1.40-1.41-marker-red-common.py",
+      "task-1.40-1.41-marker-red-oracle.py"
+    ]
+  },
+  "ready_views": [
+    "/home/kris/Development/continuity-vm-phase1/.task140141/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/.ready"
+  ],
+  "resource_ownership": {
+    "preserved_runtime": "/home/kris/Development/continuity-vm-phase1/.task140141",
+    "bytes_available": 4674265088,
+    "fd_counts": [
+      5,
+      5,
+      5
+    ],
+    "task_tmp_entries_before": [],
+    "task_tmp_entries_after": [],
+    "unreaped_direct_child": null,
+    "process_table": "    PID    PPID ELAPSED COMMAND\n      1       0  684772 /sbin/init\n      2       0  684772 [kthreadd]\n      3       2  684772 [pool_workqueue_release]\n      4       2  684772 [kworker/R-rcu_gp]\n      5       2  684772 [kworker/R-sync_wq]\n      6       2  684772 [kworker/R-kvfree_rcu_reclaim]\n      7       2  684772 [kworker/R-slub_flushwq]\n      8       2  684772 [kworker/R-netns]\n     10       2  684772 [kworker/0:0H-kblockd]\n     13       2  684772 [kworker/R-mm_percpu_wq]\n     14       2  684772 [ksoftirqd/0]\n     15       2  684772 [pr/ttyS0]\n     16       2  684772 [rcu_preempt]\n     17       2  684772 [rcu_exp_par_gp_kthread_worker/0]\n     18       2  684772 [rcu_exp_gp_kthread_worker]\n     19       2  684772 [migration/0]\n     20       2  684772 [kprobe-optimizer]\n     21       2  684772 [idle_inject/0]\n     22       2  684772 [cpuhp/0]\n     23       2  684772 [cpuhp/1]\n     24       2  684772 [idle_inject/1]\n     25       2  684772 [migration/1]\n     26       2  684772 [ksoftirqd/1]\n     28       2  684772 [kworker/1:0H-kblockd]\n     29       2  684772 [kdevtmpfs]\n     30       2  684771 [kworker/R-inet_frag_wq]\n     31       2  684771 [rcu_tasks_kthread]\n     32       2  684771 [rcu_tasks_rude_kthread]\n     33       2  684771 [kauditd]\n     34       2  684771 [khungtaskd]\n     36       2  684771 [oom_reaper]\n     38       2  684771 [kworker/R-writeback]\n     39       2  684771 [kcompactd0]\n     40       2  684771 [ksmd]\n     41       2  684771 [khugepaged]\n     42       2  684771 [kworker/R-kblockd]\n     43       2  684771 [kworker/R-blkcg_punt_bio]\n     44       2  684771 [kworker/R-kintegrityd]\n     45       2  684771 [irq/9-acpi]\n     47       2  684771 [kworker/R-tpm_dev_wq]\n     48       2  684771 [kworker/R-ata_sff]\n     49       2  684771 [kworker/R-md_bitmap]\n     50       2  684771 [kworker/R-md_llbitmap_io]\n     51       2  684771 [kworker/R-md_llbitmap_unplug]\n     52       2  684771 [kworker/R-edac-poller]\n     53       2  684771 [kworker/R-devfreq_wq]\n     54       2  684771 [watchdogd]\n     55       2  684771 [kworker/R-quota_events_unbound]\n     56       2  684771 [kswapd0]\n     57       2  684771 [ecryptfs-kthread]\n     58       2  684771 [kworker/R-kthrotld]\n     59       2  684771 [kworker/R-acpi_thermal_pm]\n     60       2  684770 [kworker/R-mld]\n     61       2  684770 [kworker/R-ipv6_addrconf]\n     62       2  684770 [kworker/R-kstrp]\n     64       2  684770 [kworker/u9:0]\n     76       2  684769 [kworker/R-charger_manager]\n    126       2  684765 [kworker/0:1H-kblockd]\n    128       2  684764 [scsi_eh_0]\n    129       2  684764 [kworker/R-scsi_tmf_0]\n    130       2  684764 [scsi_eh_1]\n    131       2  684764 [kworker/R-scsi_tmf_1]\n    132       2  684764 [scsi_eh_2]\n    133       2  684764 [kworker/R-scsi_tmf_2]\n    134       2  684764 [scsi_eh_3]\n    135       2  684764 [kworker/R-scsi_tmf_3]\n    136       2  684764 [scsi_eh_4]\n    138       2  684764 [kworker/R-scsi_tmf_4]\n    139       2  684764 [scsi_eh_5]\n    140       2  684764 [kworker/R-scsi_tmf_5]\n    195       2  684759 [kworker/R-raid5wq]\n    219       2  684758 [kworker/1:1H-kblockd]\n    238       2  684756 [jbd2/vda1-8]\n    239       2  684756 [kworker/R-ext4-rsv-conversion]\n    315       2  684732 [psimon]\n    321       1  684732 /usr/lib/systemd/systemd-journald\n    347       2  684729 [kworker/R-kmpathd]\n    348       2  684729 [kworker/R-kmpath_handlerd]\n    349       1  684729 /usr/sbin/multipathd -d -s\n    361       1  684728 /usr/lib/systemd/systemd-timesyncd\n    366       1  684728 /usr/lib/systemd/systemd-resolved\n    389       1  684726 /usr/lib/systemd/systemd-udevd\n    394       2  684723 [psimon]\n    451       2  684713 [jbd2/vda16-8]\n    452       2  684713 [kworker/R-ext4-rsv-conversion]\n    674       1  684703 /usr/lib/systemd/systemd-networkd\n    702       2  684701 [kworker/R-cfg80211]\n    777       1  684695 /usr/sbin/cron -f -P\n    778       1  684695 @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activation --syslog-only\n    784       1  684695 /usr/lib/polkit-1/polkitd --no-debug --log-level=notice\n    790       1  684695 /usr/lib/systemd/systemd-logind\n    792       1  684695 /usr/libexec/udisks2/udisksd\n    831       1  684691 /usr/sbin/agetty --noreset --noclear --issue-file=/etc/issue:/etc/issue.d:/run/issue.d:/usr/lib/issue.d --keep-baud 115200,57600,38400,9600 - vt220\n    836       1  684690 sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups\n    844       1  684688 /usr/sbin/agetty --noreset --noclear --issue-file=/etc/issue:/etc/issue.d:/run/issue.d:/usr/lib/issue.d - linux\n    856       1  684686 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal\n    871       1  684684 /usr/sbin/rsyslogd -n -iNONE\n    883       1  684683 /usr/sbin/ModemManager\n   1192       1  681473 /usr/libexec/fwupd/fwupd\n   1201       1  681470 /usr/libexec/upowerd\n 152221     836  383367 sshd-session: proof [priv]\n 152226       1  383366 /usr/lib/systemd/systemd --user\n 152228  152226  383365 (sd-pam)\n 152293  152221  383359 sshd-session: proof@notty\n 152294  152293  383359 /usr/lib/openssh/sftp-server\n 347209       1  173264 bash -c while pgrep -f 'task121_native_probe.py' > /dev/null; do sleep 5; done; echo 'Done'\n 613775       2    4208 [kworker/u8:1-ext4-rsv-conversion]\n 614837       2    1539 [kworker/0:2-cgwb_release]\n 615021       2    1410 [kworker/u8:2-events_unbound]\n 615166       2    1209 [kworker/1:0-mm_percpu_wq]\n 616432       2     599 [kworker/1:2-cgwb_release]\n 617005       2     541 [kworker/u8:0-events_power_efficient]\n 619325       2     341 [kworker/0:1-events]\n 619673       2     226 [kworker/1:1]\n 619681       2     206 [kworker/u8:3-events_unbound]\n 620018     836       6 sshd-session: proof [priv]\n 620019       2       6 [kworker/0:0-cgroup_free]\n 620020       2       6 [kworker/0:3-events]\n 620076  620018       1 sshd-session: proof@notty\n 620077  620076       1 bash -c cd /home/kris/Development/continuity-vm-phase1 && tee phase1/task140141_freeze.py >/dev/null; env -u PYTHONPATH -u PYTHONHOME PYTHONDONTWRITEBYTECODE=1 HERMES_DISABLE_LAZY_INSTALLS=1 HOME=$PWD/.task140141/home TMPDIR=$PWD/.task140141/tmp TMP=$PWD/.task140141/tmp TEMP=$PWD/.task140141/tmp XDG_CACHE_HOME=$PWD/.task140141/cache RUFF_CACHE_DIR=$PWD/.task140141/cache/ruff .venv/bin/python phase1/task140141_freeze.py impl1 > phase1/evidence/task-1.40-1.41-freeze.log 2>&1; r=$?; printf \"%s\\n\" \"$r\" > phase1/evidence/task-1.40-1.41-freeze.exit; exit \"$r\"\n 620079  620077       1 .venv/bin/python phase1/task140141_freeze.py impl1\n 620081  347209       0 sleep 5\n 620084  620079       0 ps -eo pid,ppid,etimes,args\n",
+    "git_status": "?? .task140141/\n?? phase1/evidence/task-1.40-1.41-freeze.log\n?? phase1/evidence/task-1.40-1.41-impl1-execution.exit\n?? phase1/evidence/task-1.40-1.41-impl1-execution.json\n?? phase1/evidence/task-1.40-1.41-impl1-execution.log\n?? phase1/evidence/task-1.40-1.41-impl1-foreign-after.json\n?? phase1/evidence/task-1.40-1.41-impl1-foreign-before.json\n?? phase1/evidence/task-1.40-1.41-impl1-fresh.command.json\n?? phase1/evidence/task-1.40-1.41-impl1-fresh.exit\n?? phase1/evidence/task-1.40-1.41-impl1-fresh.log\n?? phase1/evidence/task-1.40-1.41-impl1-host.json\n?? phase1/evidence/task-1.40-1.41-impl1-inventory.json\n?? phase1/evidence/task-1.40-1.41-impl1-native.command.json\n?? phase1/evidence/task-1.40-1.41-impl1-native.exit\n?? phase1/evidence/task-1.40-1.41-impl1-native.log\n?? phase1/evidence/task-1.40-1.41-impl1-observations.json\n?? phase1/evidence/task-1.40-1.41-impl1-oracle-marker.exit\n?? phase1/evidence/task-1.40-1.41-impl1-oracle-marker.json\n?? phase1/evidence/task-1.40-1.41-impl1-oracle-marker.log\n?? phase1/evidence/task-1.40-1.41-impl1-oracle.exit\n?? phase1/evidence/task-1.40-1.41-impl1-oracle.json\n?? phase1/evidence/task-1.40-1.41-impl1-oracle.log\n?? phase1/evidence/task-1.40-1.41-impl1-results.json\n?? phase1/evidence/task-1.40-1.41-impl1-shells.json\n?? phase1/evidence/task-1.40-1.41-impl1-sources.json\n?? phase1/evidence/task-1.40-1.41-inventory.json\n?? phase1/evidence/task-1.40-1.41-marker-red-common.py\n?? phase1/evidence/task-1.40-1.41-marker-red-oracle.py\n?? phase1/evidence/task-1.40-1.41-marker-red.exit\n?? phase1/evidence/task-1.40-1.41-marker-red.log\n?? phase1/evidence/task-1.40-1.41-reuse.json\n?? phase1/evidence/task-1.40-1.41-smoke1-execution.exit\n?? phase1/evidence/task-1.40-1.41-smoke1-execution.json\n?? phase1/evidence/task-1.40-1.41-smoke1-execution.log\n?? phase1/evidence/task-1.40-1.41-smoke1-foreign-after.json\n?? phase1/evidence/task-1.40-1.41-smoke1-foreign-before.json\n?? phase1/evidence/task-1.40-1.41-smoke1-fresh.command.json\n?? phase1/evidence/task-1.40-1.41-smoke1-fresh.exit\n?? phase1/evidence/task-1.40-1.41-smoke1-fresh.log\n?? phase1/evidence/task-1.40-1.41-smoke1-host.json\n?? phase1/evidence/task-1.40-1.41-smoke1-inventory.json\n?? phase1/evidence/task-1.40-1.41-smoke1-native.command.json\n?? phase1/evidence/task-1.40-1.41-smoke1-native.exit\n?? phase1/evidence/task-1.40-1.41-smoke1-native.log\n?? phase1/evidence/task-1.40-1.41-smoke1-observations.json\n?? phase1/evidence/task-1.40-1.41-smoke1-results.json\n?? phase1/evidence/task-1.40-1.41-smoke1-shells.json\n?? phase1/evidence/task-1.40-1.41-smoke1-sources.json\n?? phase1/evidence/task-1.40-1.41-source-inventory.md\n?? phase1/evidence/task-1.40-impl1-results.json\n?? phase1/evidence/task-1.40-smoke1-results.json\n?? phase1/evidence/task-1.41-impl1-results.json\n?? phase1/evidence/task-1.41-smoke1-results.json\n?? phase1/task140141-human-suite.md\n?? phase1/task140141_actor.py\n?? phase1/task140141_common.py\n?? phase1/task140141_freeze.py\n?? phase1/task140141_oracle.py\n?? phase1/task140141_prepare.py\n?? phase1/task140141_run.py\n?? phase1/task140141_suite.py\n",
+    "known_global_spills": [],
+    "cleanup_owner": "parent Damon; no worker cleanup"
+  },
+  "limits": [
+    "Bounded installed raw-shell recipes, not every possible executable.",
+    "Masked primitive failures are supplementary; no manufactured nonzero outer status.",
+    "Three distinct executable identities; eight invocation spellings overlap.",
+    "No independent review or task acceptance by this worker.",
+    "Accepted 1.36\u20131.39 evidence reused, not re-executed.",
+    "No later-row, kernel scheduling, background broker or all-Phase1 qualification.",
+    "No global before/after spill inventory was taken; no known task-owned global spill, and private /tmp mapping was physically absent on guest."
+  ],
+  "evidence": {
+    "results": "task-1.40-1.41-impl1-results.json",
+    "observations": "task-1.40-1.41-impl1-observations.json",
+    "inventory": "task-1.40-1.41-impl1-inventory.json",
+    "row140": "task-1.40-impl1-results.json",
+    "row141": "task-1.41-impl1-results.json",
+    "oracle": "task-1.40-1.41-impl1-oracle-marker.json",
+    "written_suite": "phase1/task140141-human-suite.md"
+  },
+  "review_entry": "Follow environment block in phase1/task140141-human-suite.md; .venv/bin/python phase1/task140141_run.py review1 then .venv/bin/python phase1/task140141_oracle.py review1"
+}

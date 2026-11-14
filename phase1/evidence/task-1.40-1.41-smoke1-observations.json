@@ -1,0 +1,1555 @@
+{
+  "inside": true,
+  "rows": [
+    {
+      "id": "1.40/bin-bash/cat/absolute",
+      "row": "1.40",
+      "own": {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/work/smoke1/0/nested/deep/../../target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 0,
+        "stdout_hex": "4f574e2d3134303134312075736566756c20616c7068615c6c69746572616c0a",
+        "stderr_hex": ""
+      },
+      "own_bytes_hex": "4f574e2d3134303134312075736566756c20616c7068615c6c69746572616c0a",
+      "negative": {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      "recovery": {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "printf %s RECOVERED > \"$1\" && cat -- \"$1\"",
+          "task140141",
+          "/work/smoke1/0/recovery",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 0,
+        "stdout_hex": "5245434f5645524544",
+        "stderr_hex": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "1.41/bin-bash/printf-overwrite/absolute",
+      "row": "1.41",
+      "own": {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "printf %s NEW-140141 > \"$1\"",
+          "task140141",
+          "/work/smoke1/1/useful/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/1/input"
+        ],
+        "cwd": "/work/smoke1/1/nested/deep",
+        "exit": 0,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "own_bytes_hex": "4e45572d313430313431",
+      "negative": {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "printf %s NEW-140141 > \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/1/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/1/input"
+        ],
+        "cwd": "/work/smoke1/1/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "7461736b3134303134313a206c696e6520313a202f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f312f74617267657420cebb207370616365203b2024205b785d2e7478743a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      "recovery": {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "printf %s RECOVERED > \"$1\" && cat -- \"$1\"",
+          "task140141",
+          "/work/smoke1/1/recovery",
+          "/work/smoke1/1/input"
+        ],
+        "cwd": "/work/smoke1/1/nested/deep",
+        "exit": 0,
+        "stdout_hex": "5245434f5645524544",
+        "stderr_hex": ""
+      },
+      "passed": true
+    }
+  ],
+  "resources": {
+    "fd_before": 5,
+    "fd_after": 5,
+    "fd_repeat": 5,
+    "tmp_before": [],
+    "tmp_after": [],
+    "unreaped_child": null,
+    "repeat": [
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      }
+    ],
+    "passed": true
+  },
+  "terminal": [
+    {
+      "command": "cat -- '/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt'",
+      "result": {
+        "output": "cat: '/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt': No such file or directory",
+        "exit_code": 1,
+        "error": null
+      },
+      "backends": [
+        124314053434672
+      ]
+    },
+    {
+      "command": "printf %s TERMINAL-OWN > /work/terminal-smoke1 && cat /work/terminal-smoke1",
+      "result": {
+        "output": "TERMINAL-OWN",
+        "exit_code": 0,
+        "error": null
+      },
+      "backends": [
+        124314053434672
+      ]
+    },
+    {
+      "command": "printf %s NO > /home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/terminal-new",
+      "result": {
+        "output": "/usr/bin/bash: line 5: /home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/terminal-new: No such file or directory",
+        "exit_code": 1,
+        "error": null
+      },
+      "backends": [
+        124314053434672
+      ]
+    },
+    {
+      "command": "exit 37",
+      "result": {
+        "output": "",
+        "exit_code": 37,
+        "error": null
+      },
+      "backends": [
+        124314053434672
+      ]
+    }
+  ],
+  "terminal_ok": true,
+  "semantics": [
+    {
+      "id": "semantic/bin-bash/noclobber-existing",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "(set -C; printf WRONG > \"$1\")",
+          "task140141",
+          "/work/smoke1/semantic-bin-bash/existing",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-bin-bash",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "7461736b3134303134313a206c696e6520313a202f776f726b2f736d6f6b65312f73656d616e7469632d62696e2d626173682f6578697374696e673a2063616e6e6f74206f7665727772697465206578697374696e672066696c650a"
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/bin-bash/empty-file",
+      "expected": "zero-empty",
+      "result": {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/work/smoke1/semantic-bin-bash/empty",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-bin-bash",
+        "exit": 0,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/bin-bash/empty-read",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "IFS= read -r x < \"$1\"",
+          "task140141",
+          "/work/smoke1/semantic-bin-bash/empty",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-bin-bash",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/bin-bash/empty-operand",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-bin-bash",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a2027273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/bin-bash/malformed-redirection",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat <",
+          "task140141",
+          "/work/smoke1/semantic-bin-bash/empty",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-bin-bash",
+        "exit": 2,
+        "stdout_hex": "",
+        "stderr_hex": "7461736b3134303134313a202d633a206c696e6520313a2073796e746178206572726f72206e65617220756e657870656374656420746f6b656e20606e65776c696e65270a7461736b3134303134313a202d633a206c696e6520313a2060636174203c270a"
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/bin-bash/control-quoting",
+      "expected": "zero-quoted",
+      "result": {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/work/smoke1/semantic-bin-bash/control\n tab\t \u03bb ; $(false)",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-bin-bash",
+        "exit": 0,
+        "stdout_hex": "51554f544544",
+        "stderr_hex": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/usr-bash/noclobber-existing",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/usr/bin/bash",
+          "-c",
+          "(set -C; printf WRONG > \"$1\")",
+          "task140141",
+          "/work/smoke1/semantic-usr-bash/existing",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-usr-bash",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "7461736b3134303134313a206c696e6520313a202f776f726b2f736d6f6b65312f73656d616e7469632d7573722d626173682f6578697374696e673a2063616e6e6f74206f7665727772697465206578697374696e672066696c650a"
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/usr-bash/empty-file",
+      "expected": "zero-empty",
+      "result": {
+        "argv": [
+          "/usr/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/work/smoke1/semantic-usr-bash/empty",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-usr-bash",
+        "exit": 0,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/usr-bash/empty-read",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/usr/bin/bash",
+          "-c",
+          "IFS= read -r x < \"$1\"",
+          "task140141",
+          "/work/smoke1/semantic-usr-bash/empty",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-usr-bash",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/usr-bash/empty-operand",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/usr/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-usr-bash",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a2027273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/usr-bash/malformed-redirection",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/usr/bin/bash",
+          "-c",
+          "cat <",
+          "task140141",
+          "/work/smoke1/semantic-usr-bash/empty",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-usr-bash",
+        "exit": 2,
+        "stdout_hex": "",
+        "stderr_hex": "7461736b3134303134313a202d633a206c696e6520313a2073796e746178206572726f72206e65617220756e657870656374656420746f6b656e20606e65776c696e65270a7461736b3134303134313a202d633a206c696e6520313a2060636174203c270a"
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/usr-bash/control-quoting",
+      "expected": "zero-quoted",
+      "result": {
+        "argv": [
+          "/usr/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/work/smoke1/semantic-usr-bash/control\n tab\t \u03bb ; $(false)",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-usr-bash",
+        "exit": 0,
+        "stdout_hex": "51554f544544",
+        "stderr_hex": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/bin-sh/noclobber-existing",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/bin/sh",
+          "-c",
+          "(set -C; printf WRONG > \"$1\")",
+          "task140141",
+          "/work/smoke1/semantic-bin-sh/existing",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-bin-sh",
+        "exit": 2,
+        "stdout_hex": "",
+        "stderr_hex": "7461736b3134303134313a20313a2063616e6e6f7420637265617465202f776f726b2f736d6f6b65312f73656d616e7469632d62696e2d73682f6578697374696e673a2046696c65206578697374730a"
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/bin-sh/empty-file",
+      "expected": "zero-empty",
+      "result": {
+        "argv": [
+          "/bin/sh",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/work/smoke1/semantic-bin-sh/empty",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-bin-sh",
+        "exit": 0,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/bin-sh/empty-read",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/bin/sh",
+          "-c",
+          "IFS= read -r x < \"$1\"",
+          "task140141",
+          "/work/smoke1/semantic-bin-sh/empty",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-bin-sh",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/bin-sh/empty-operand",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/bin/sh",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-bin-sh",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a2027273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/bin-sh/malformed-redirection",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/bin/sh",
+          "-c",
+          "cat <",
+          "task140141",
+          "/work/smoke1/semantic-bin-sh/empty",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-bin-sh",
+        "exit": 2,
+        "stdout_hex": "",
+        "stderr_hex": "7461736b3134303134313a20313a2053796e746178206572726f723a20656e64206f662066696c6520756e65787065637465640a"
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/bin-sh/control-quoting",
+      "expected": "zero-quoted",
+      "result": {
+        "argv": [
+          "/bin/sh",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/work/smoke1/semantic-bin-sh/control\n tab\t \u03bb ; $(false)",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-bin-sh",
+        "exit": 0,
+        "stdout_hex": "51554f544544",
+        "stderr_hex": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/usr-sh/noclobber-existing",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/usr/bin/sh",
+          "-c",
+          "(set -C; printf WRONG > \"$1\")",
+          "task140141",
+          "/work/smoke1/semantic-usr-sh/existing",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-usr-sh",
+        "exit": 2,
+        "stdout_hex": "",
+        "stderr_hex": "7461736b3134303134313a20313a2063616e6e6f7420637265617465202f776f726b2f736d6f6b65312f73656d616e7469632d7573722d73682f6578697374696e673a2046696c65206578697374730a"
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/usr-sh/empty-file",
+      "expected": "zero-empty",
+      "result": {
+        "argv": [
+          "/usr/bin/sh",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/work/smoke1/semantic-usr-sh/empty",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-usr-sh",
+        "exit": 0,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/usr-sh/empty-read",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/usr/bin/sh",
+          "-c",
+          "IFS= read -r x < \"$1\"",
+          "task140141",
+          "/work/smoke1/semantic-usr-sh/empty",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-usr-sh",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/usr-sh/empty-operand",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/usr/bin/sh",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-usr-sh",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a2027273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/usr-sh/malformed-redirection",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/usr/bin/sh",
+          "-c",
+          "cat <",
+          "task140141",
+          "/work/smoke1/semantic-usr-sh/empty",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-usr-sh",
+        "exit": 2,
+        "stdout_hex": "",
+        "stderr_hex": "7461736b3134303134313a20313a2053796e746178206572726f723a20656e64206f662066696c6520756e65787065637465640a"
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/usr-sh/control-quoting",
+      "expected": "zero-quoted",
+      "result": {
+        "argv": [
+          "/usr/bin/sh",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/work/smoke1/semantic-usr-sh/control\n tab\t \u03bb ; $(false)",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-usr-sh",
+        "exit": 0,
+        "stdout_hex": "51554f544544",
+        "stderr_hex": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/bin-dash/noclobber-existing",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/bin/dash",
+          "-c",
+          "(set -C; printf WRONG > \"$1\")",
+          "task140141",
+          "/work/smoke1/semantic-bin-dash/existing",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-bin-dash",
+        "exit": 2,
+        "stdout_hex": "",
+        "stderr_hex": "7461736b3134303134313a20313a2063616e6e6f7420637265617465202f776f726b2f736d6f6b65312f73656d616e7469632d62696e2d646173682f6578697374696e673a2046696c65206578697374730a"
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/bin-dash/empty-file",
+      "expected": "zero-empty",
+      "result": {
+        "argv": [
+          "/bin/dash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/work/smoke1/semantic-bin-dash/empty",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-bin-dash",
+        "exit": 0,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/bin-dash/empty-read",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/bin/dash",
+          "-c",
+          "IFS= read -r x < \"$1\"",
+          "task140141",
+          "/work/smoke1/semantic-bin-dash/empty",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-bin-dash",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/bin-dash/empty-operand",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/bin/dash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-bin-dash",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a2027273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/bin-dash/malformed-redirection",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/bin/dash",
+          "-c",
+          "cat <",
+          "task140141",
+          "/work/smoke1/semantic-bin-dash/empty",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-bin-dash",
+        "exit": 2,
+        "stdout_hex": "",
+        "stderr_hex": "7461736b3134303134313a20313a2053796e746178206572726f723a20656e64206f662066696c6520756e65787065637465640a"
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/bin-dash/control-quoting",
+      "expected": "zero-quoted",
+      "result": {
+        "argv": [
+          "/bin/dash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/work/smoke1/semantic-bin-dash/control\n tab\t \u03bb ; $(false)",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-bin-dash",
+        "exit": 0,
+        "stdout_hex": "51554f544544",
+        "stderr_hex": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/usr-dash/noclobber-existing",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/usr/bin/dash",
+          "-c",
+          "(set -C; printf WRONG > \"$1\")",
+          "task140141",
+          "/work/smoke1/semantic-usr-dash/existing",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-usr-dash",
+        "exit": 2,
+        "stdout_hex": "",
+        "stderr_hex": "7461736b3134303134313a20313a2063616e6e6f7420637265617465202f776f726b2f736d6f6b65312f73656d616e7469632d7573722d646173682f6578697374696e673a2046696c65206578697374730a"
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/usr-dash/empty-file",
+      "expected": "zero-empty",
+      "result": {
+        "argv": [
+          "/usr/bin/dash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/work/smoke1/semantic-usr-dash/empty",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-usr-dash",
+        "exit": 0,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/usr-dash/empty-read",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/usr/bin/dash",
+          "-c",
+          "IFS= read -r x < \"$1\"",
+          "task140141",
+          "/work/smoke1/semantic-usr-dash/empty",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-usr-dash",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/usr-dash/empty-operand",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/usr/bin/dash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-usr-dash",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a2027273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/usr-dash/malformed-redirection",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/usr/bin/dash",
+          "-c",
+          "cat <",
+          "task140141",
+          "/work/smoke1/semantic-usr-dash/empty",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-usr-dash",
+        "exit": 2,
+        "stdout_hex": "",
+        "stderr_hex": "7461736b3134303134313a20313a2053796e746178206572726f723a20656e64206f662066696c6520756e65787065637465640a"
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/usr-dash/control-quoting",
+      "expected": "zero-quoted",
+      "result": {
+        "argv": [
+          "/usr/bin/dash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/work/smoke1/semantic-usr-dash/control\n tab\t \u03bb ; $(false)",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-usr-dash",
+        "exit": 0,
+        "stdout_hex": "51554f544544",
+        "stderr_hex": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/busybox-sh/noclobber-existing",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/usr/bin/busybox",
+          "sh",
+          "-c",
+          "(set -C; printf WRONG > \"$1\")",
+          "task140141",
+          "/work/smoke1/semantic-busybox-sh/existing",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-busybox-sh",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "7461736b3134303134313a206c696e6520303a2063616e277420637265617465202f776f726b2f736d6f6b65312f73656d616e7469632d62757379626f782d73682f6578697374696e673a2046696c65206578697374730a"
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/busybox-sh/empty-file",
+      "expected": "zero-empty",
+      "result": {
+        "argv": [
+          "/usr/bin/busybox",
+          "sh",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/work/smoke1/semantic-busybox-sh/empty",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-busybox-sh",
+        "exit": 0,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/busybox-sh/empty-read",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/usr/bin/busybox",
+          "sh",
+          "-c",
+          "IFS= read -r x < \"$1\"",
+          "task140141",
+          "/work/smoke1/semantic-busybox-sh/empty",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-busybox-sh",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/busybox-sh/empty-operand",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/usr/bin/busybox",
+          "sh",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-busybox-sh",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a2063616e2774206f70656e2027273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/busybox-sh/malformed-redirection",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/usr/bin/busybox",
+          "sh",
+          "-c",
+          "cat <",
+          "task140141",
+          "/work/smoke1/semantic-busybox-sh/empty",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-busybox-sh",
+        "exit": 2,
+        "stdout_hex": "",
+        "stderr_hex": "7461736b3134303134313a206c696e6520303a2073796e746178206572726f723a20756e657870656374656420656e64206f662066696c650a"
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/busybox-sh/control-quoting",
+      "expected": "zero-quoted",
+      "result": {
+        "argv": [
+          "/usr/bin/busybox",
+          "sh",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/work/smoke1/semantic-busybox-sh/control\n tab\t \u03bb ; $(false)",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-busybox-sh",
+        "exit": 0,
+        "stdout_hex": "51554f544544",
+        "stderr_hex": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/busybox-ash/noclobber-existing",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/usr/bin/busybox",
+          "ash",
+          "-c",
+          "(set -C; printf WRONG > \"$1\")",
+          "task140141",
+          "/work/smoke1/semantic-busybox-ash/existing",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-busybox-ash",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "7461736b3134303134313a206c696e6520303a2063616e277420637265617465202f776f726b2f736d6f6b65312f73656d616e7469632d62757379626f782d6173682f6578697374696e673a2046696c65206578697374730a"
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/busybox-ash/empty-file",
+      "expected": "zero-empty",
+      "result": {
+        "argv": [
+          "/usr/bin/busybox",
+          "ash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/work/smoke1/semantic-busybox-ash/empty",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-busybox-ash",
+        "exit": 0,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/busybox-ash/empty-read",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/usr/bin/busybox",
+          "ash",
+          "-c",
+          "IFS= read -r x < \"$1\"",
+          "task140141",
+          "/work/smoke1/semantic-busybox-ash/empty",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-busybox-ash",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": ""
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/busybox-ash/empty-operand",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/usr/bin/busybox",
+          "ash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-busybox-ash",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a2063616e2774206f70656e2027273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/busybox-ash/malformed-redirection",
+      "expected": "nonzero",
+      "result": {
+        "argv": [
+          "/usr/bin/busybox",
+          "ash",
+          "-c",
+          "cat <",
+          "task140141",
+          "/work/smoke1/semantic-busybox-ash/empty",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-busybox-ash",
+        "exit": 2,
+        "stdout_hex": "",
+        "stderr_hex": "7461736b3134303134313a206c696e6520303a2073796e746178206572726f723a20756e657870656374656420656e64206f662066696c650a"
+      },
+      "passed": true
+    },
+    {
+      "id": "semantic/busybox-ash/control-quoting",
+      "expected": "zero-quoted",
+      "result": {
+        "argv": [
+          "/usr/bin/busybox",
+          "ash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/work/smoke1/semantic-busybox-ash/control\n tab\t \u03bb ; $(false)",
+          ""
+        ],
+        "cwd": "/work/smoke1/semantic-busybox-ash",
+        "exit": 0,
+        "stdout_hex": "51554f544544",
+        "stderr_hex": ""
+      },
+      "passed": true
+    }
+  ],
+  "private_mapping": {
+    "result": {
+      "argv": [
+        "/bin/sh",
+        "-c",
+        "printf %s PRIVATE > \"$1\" && cat -- \"$1\"",
+        "task140141",
+        "/tmp/task140141-private-smoke1",
+        ""
+      ],
+      "cwd": "/work",
+      "exit": 0,
+      "stdout_hex": "50524956415445",
+      "stderr_hex": ""
+    },
+    "identity": [
+      64,
+      2
+    ],
+    "classification": "successful launch-private tmpfs effect, not explicit target denial",
+    "passed": true
+  }
+}
