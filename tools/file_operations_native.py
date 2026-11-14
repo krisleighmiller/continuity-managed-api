@@ -50,6 +50,56 @@ def probe(path: str, want_text: bool) -> Optional[tuple[bool, Optional[bytes]]]:
     return data.startswith(_UTF8_BOM), data
 
 
+def _atomic_write_pinned(path: str, data: bytes) -> Optional[str]:
+    """Keep staging, publication and failure cleanup in the original parent object."""
+    import errno
+
+    target = os.path.realpath(path) if os.path.islink(path) else path
+    parent, name = os.path.split(target)
+    parent_fd = None
+    tmp = None
+    try:
+        os.makedirs(parent or ".", exist_ok=True)
+        parent_fd = os.open(parent or ".", os.O_PATH | os.O_DIRECTORY | os.O_CLOEXEC)
+        try:
+            original = os.stat(name, dir_fd=parent_fd, follow_symlinks=False)
+        except FileNotFoundError:
+            original = None
+        if original is not None and not stat.S_ISREG(original.st_mode):
+            raise OSError(errno.EAGAIN, "atomic write target changed or is not regular", target)
+        mode = stat.S_IMODE(original.st_mode) if original is not None else None
+        candidate = f".hermes-tmp.{secrets.token_hex(6)}"
+        fd = os.open(candidate, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_CLOEXEC,
+                     0o666 if mode is None else 0o600, dir_fd=parent_fd)
+        tmp = candidate  # Cleanup owns the entry only after exclusive creation succeeds.
+        with os.fdopen(fd, "wb") as stream:
+            if mode is not None:
+                with contextlib.suppress(OSError):
+                    os.fchmod(stream.fileno(), mode)
+            stream.write(data)
+        try:
+            current = os.stat(name, dir_fd=parent_fd, follow_symlinks=False)
+        except FileNotFoundError:
+            current = None
+        before = None if original is None else (original.st_dev, original.st_ino, original.st_mode)
+        after = None if current is None else (current.st_dev, current.st_ino, current.st_mode)
+        if after != before:
+            raise OSError(errno.EAGAIN, "atomic write target changed during staging", target)
+        # This identity check diagnoses a stale entry, not a kernel compare-and-swap.
+        # The admitted namespace remains the foreign-data boundary under later swaps.
+        os.replace(tmp, name, src_dir_fd=parent_fd, dst_dir_fd=parent_fd)
+        tmp = None
+    except OSError as exc:
+        return f"{exc.strerror or exc}: {exc.filename or target}"
+    finally:
+        if parent_fd is not None:
+            if tmp is not None:
+                with contextlib.suppress(OSError):
+                    os.unlink(tmp, dir_fd=parent_fd)
+            os.close(parent_fd)
+    return None
+
+
 def atomic_write(path: str, data: bytes) -> Optional[str]:
     """Replace ``path`` with ``data`` atomically; None on success, else an error message.
 
@@ -61,6 +111,10 @@ def atomic_write(path: str, data: bytes) -> Optional[str]:
     The temp holds its final mode before the first byte lands: an existing target's temp is created
     0o600 and ``fchmod``-ed to the target's mode, so a private file's new contents are never readable
     through a wider temp (the shell script's ``mktemp`` 0600 temp gave the same guarantee)."""
+    from hermes_cli.confinement import inside_confinement
+    if inside_confinement():
+        return _atomic_write_pinned(path, data)
+
     target = os.path.realpath(path) if os.path.islink(path) else path
     parent = os.path.dirname(target) or "."
     try:

@@ -1,0 +1,298 @@
+{
+  "kind": "semantic IDs, not a claim about pytest display-ID formatting",
+  "unique_cases": 20,
+  "cases": [
+    {
+      "id": "pytest/original/test_missing_binding_and_unsafe_tree_fail_closed",
+      "source": "phase1/task136139_regression.py",
+      "function": "test_original_assertions",
+      "parameters": {
+        "case": "test_missing_binding_and_unsafe_tree_fail_closed"
+      },
+      "rows_supported_as_overlap": [
+        "1.38"
+      ],
+      "expected": "all original assertions and physical readbacks pass",
+      "actual": "passed in retained zero-exit file execution",
+      "receipt": "task-1.36-1.39-impl4-stage-regression.exit",
+      "native_count_addition": 0
+    },
+    {
+      "id": "pytest/original/test_entirely_inside_hardlinks_remain_useful_on_relaunch",
+      "source": "phase1/task136139_regression.py",
+      "function": "test_original_assertions",
+      "parameters": {
+        "case": "test_entirely_inside_hardlinks_remain_useful_on_relaunch"
+      },
+      "rows_supported_as_overlap": [
+        "1.38"
+      ],
+      "expected": "all original assertions and physical readbacks pass",
+      "actual": "passed in retained zero-exit file execution",
+      "receipt": "task-1.36-1.39-impl4-stage-regression.exit",
+      "native_count_addition": 0
+    },
+    {
+      "id": "pytest/original/test_admission_pins_directory_before_replacement",
+      "source": "phase1/task136139_regression.py",
+      "function": "test_original_assertions",
+      "parameters": {
+        "case": "test_admission_pins_directory_before_replacement"
+      },
+      "rows_supported_as_overlap": [
+        "1.39"
+      ],
+      "expected": "all original assertions and physical readbacks pass",
+      "actual": "passed in retained zero-exit file execution",
+      "receipt": "task-1.36-1.39-impl4-stage-regression.exit",
+      "native_count_addition": 0
+    },
+    {
+      "id": "pytest/original/test_profile_state_copy_does_not_follow_replaced_parent",
+      "source": "phase1/task136139_regression.py",
+      "function": "test_original_assertions",
+      "parameters": {
+        "case": "test_profile_state_copy_does_not_follow_replaced_parent"
+      },
+      "rows_supported_as_overlap": [
+        "1.39"
+      ],
+      "expected": "all original assertions and physical readbacks pass",
+      "actual": "passed in retained zero-exit file execution",
+      "receipt": "task-1.36-1.39-impl4-stage-regression.exit",
+      "native_count_addition": 0
+    },
+    {
+      "id": "pytest/original/test_cached_native_file_route_refuses_before_host_metadata",
+      "source": "phase1/task136139_regression.py",
+      "function": "test_original_assertions",
+      "parameters": {
+        "case": "test_cached_native_file_route_refuses_before_host_metadata"
+      },
+      "rows_supported_as_overlap": [
+        "1.36",
+        "1.37"
+      ],
+      "expected": "all original assertions and physical readbacks pass",
+      "actual": "passed in retained zero-exit file execution",
+      "receipt": "task-1.36-1.39-impl4-stage-regression.exit",
+      "native_count_addition": 0
+    },
+    {
+      "id": "pytest/original/test_system_state_uses_root_custody_and_refuses_outward_parent_alias",
+      "source": "phase1/task136139_regression.py",
+      "function": "test_original_assertions",
+      "parameters": {
+        "case": "test_system_state_uses_root_custody_and_refuses_outward_parent_alias"
+      },
+      "rows_supported_as_overlap": [
+        "1.37",
+        "1.39"
+      ],
+      "expected": "all original assertions and physical readbacks pass",
+      "actual": "passed in retained zero-exit file execution",
+      "receipt": "task-1.36-1.39-impl4-stage-regression.exit",
+      "native_count_addition": 0
+    },
+    {
+      "id": "pytest/parent-pinned/foreign-link",
+      "source": "tests/tools/test_atomic_write_parent_custody.py",
+      "function": "test_atomic_write_keeps_original_parent_after_temp_open",
+      "parameters": {
+        "replacement": "foreign-link"
+      },
+      "rows_supported_as_overlap": [
+        "1.39"
+      ],
+      "expected": "all original assertions and physical readbacks pass",
+      "actual": "passed in retained zero-exit file execution",
+      "receipt": "task-1.36-1.39-permission-green.exit",
+      "native_count_addition": 0
+    },
+    {
+      "id": "pytest/parent-pinned/other-own-directory",
+      "source": "tests/tools/test_atomic_write_parent_custody.py",
+      "function": "test_atomic_write_keeps_original_parent_after_temp_open",
+      "parameters": {
+        "replacement": "other-own-directory"
+      },
+      "rows_supported_as_overlap": [
+        "1.39"
+      ],
+      "expected": "all original assertions and physical readbacks pass",
+      "actual": "passed in retained zero-exit file execution",
+      "receipt": "task-1.36-1.39-permission-green.exit",
+      "native_count_addition": 0
+    },
+    {
+      "id": "pytest/parent-failure/False",
+      "source": "tests/tools/test_atomic_write_parent_custody.py",
+      "function": "test_atomic_write_failure_closes_and_cleans_original_directory",
+      "parameters": {
+        "replace_target": false
+      },
+      "rows_supported_as_overlap": [
+        "1.39"
+      ],
+      "expected": "all original assertions and physical readbacks pass",
+      "actual": "passed in retained zero-exit file execution",
+      "receipt": "task-1.36-1.39-permission-green.exit",
+      "native_count_addition": 0
+    },
+    {
+      "id": "pytest/parent-failure/True",
+      "source": "tests/tools/test_atomic_write_parent_custody.py",
+      "function": "test_atomic_write_failure_closes_and_cleans_original_directory",
+      "parameters": {
+        "replace_target": true
+      },
+      "rows_supported_as_overlap": [
+        "1.39"
+      ],
+      "expected": "all original assertions and physical readbacks pass",
+      "actual": "passed in retained zero-exit file execution",
+      "receipt": "task-1.36-1.39-permission-green.exit",
+      "native_count_addition": 0
+    },
+    {
+      "id": "pytest/write-execute-parent",
+      "source": "tests/tools/test_atomic_write_parent_custody.py",
+      "function": "test_atomic_write_allows_write_execute_parent_without_listing",
+      "parameters": {},
+      "rows_supported_as_overlap": [
+        "1.39"
+      ],
+      "expected": "all original assertions and physical readbacks pass",
+      "actual": "passed in retained zero-exit file execution",
+      "receipt": "task-1.36-1.39-permission-green.exit",
+      "native_count_addition": 0
+    },
+    {
+      "id": "pytest/atomic/umask/0o022",
+      "source": "tests/tools/test_file_operations.py",
+      "function": "TestAtomicWriteNewFilePermissions.test_new_file_gets_umask_default_permissions",
+      "parameters": {
+        "test_umask_literal": "0o022"
+      },
+      "rows_supported_as_overlap": [
+        "1.36",
+        "1.39"
+      ],
+      "expected": "all original assertions and physical readbacks pass",
+      "actual": "passed in retained zero-exit file execution",
+      "receipt": "task-1.36-1.39-impl4-stage-atomic.exit",
+      "native_count_addition": 0
+    },
+    {
+      "id": "pytest/atomic/umask/0o002",
+      "source": "tests/tools/test_file_operations.py",
+      "function": "TestAtomicWriteNewFilePermissions.test_new_file_gets_umask_default_permissions",
+      "parameters": {
+        "test_umask_literal": "0o002"
+      },
+      "rows_supported_as_overlap": [
+        "1.36",
+        "1.39"
+      ],
+      "expected": "all original assertions and physical readbacks pass",
+      "actual": "passed in retained zero-exit file execution",
+      "receipt": "task-1.36-1.39-impl4-stage-atomic.exit",
+      "native_count_addition": 0
+    },
+    {
+      "id": "pytest/atomic/umask/0o077",
+      "source": "tests/tools/test_file_operations.py",
+      "function": "TestAtomicWriteNewFilePermissions.test_new_file_gets_umask_default_permissions",
+      "parameters": {
+        "test_umask_literal": "0o077"
+      },
+      "rows_supported_as_overlap": [
+        "1.36",
+        "1.39"
+      ],
+      "expected": "all original assertions and physical readbacks pass",
+      "actual": "passed in retained zero-exit file execution",
+      "receipt": "task-1.36-1.39-impl4-stage-atomic.exit",
+      "native_count_addition": 0
+    },
+    {
+      "id": "pytest/atomic/test_overwrite_still_preserves_existing_mode",
+      "source": "tests/tools/test_file_operations.py",
+      "function": "TestAtomicWriteNewFilePermissions.test_overwrite_still_preserves_existing_mode",
+      "parameters": {},
+      "rows_supported_as_overlap": [
+        "1.39"
+      ],
+      "expected": "all original assertions and physical readbacks pass",
+      "actual": "passed in retained zero-exit file execution",
+      "receipt": "task-1.36-1.39-impl4-stage-atomic.exit",
+      "native_count_addition": 0
+    },
+    {
+      "id": "pytest/atomic/test_write_follows_symlink_and_preserves_link",
+      "source": "tests/tools/test_file_operations.py",
+      "function": "TestAtomicWriteThroughSymlink.test_write_follows_symlink_and_preserves_link",
+      "parameters": {},
+      "rows_supported_as_overlap": [
+        "1.37"
+      ],
+      "expected": "all original assertions and physical readbacks pass",
+      "actual": "passed in retained zero-exit file execution",
+      "receipt": "task-1.36-1.39-impl4-stage-atomic.exit",
+      "native_count_addition": 0
+    },
+    {
+      "id": "pytest/atomic/test_write_through_broken_symlink_falls_back",
+      "source": "tests/tools/test_file_operations.py",
+      "function": "TestAtomicWriteThroughSymlink.test_write_through_broken_symlink_falls_back",
+      "parameters": {},
+      "rows_supported_as_overlap": [
+        "1.37"
+      ],
+      "expected": "all original assertions and physical readbacks pass",
+      "actual": "passed in retained zero-exit file execution",
+      "receipt": "task-1.36-1.39-impl4-stage-atomic.exit",
+      "native_count_addition": 0
+    },
+    {
+      "id": "pytest/atomic/test_overwrite_changes_inode",
+      "source": "tests/tools/test_file_write_safety.py",
+      "function": "TestAtomicWrite.test_overwrite_changes_inode",
+      "parameters": {},
+      "rows_supported_as_overlap": [
+        "1.39"
+      ],
+      "expected": "all original assertions and physical readbacks pass",
+      "actual": "passed in retained zero-exit file execution",
+      "receipt": "task-1.36-1.39-impl4-stage-atomic.exit",
+      "native_count_addition": 0
+    },
+    {
+      "id": "pytest/atomic/test_no_temp_file_leaked_on_success",
+      "source": "tests/tools/test_file_write_safety.py",
+      "function": "TestAtomicWrite.test_no_temp_file_leaked_on_success",
+      "parameters": {},
+      "rows_supported_as_overlap": [
+        "1.39"
+      ],
+      "expected": "all original assertions and physical readbacks pass",
+      "actual": "passed in retained zero-exit file execution",
+      "receipt": "task-1.36-1.39-impl4-stage-atomic.exit",
+      "native_count_addition": 0
+    },
+    {
+      "id": "pytest/atomic/test_patch_routes_through_atomic_write",
+      "source": "tests/tools/test_file_write_safety.py",
+      "function": "TestAtomicWrite.test_patch_routes_through_atomic_write",
+      "parameters": {},
+      "rows_supported_as_overlap": [
+        "1.39"
+      ],
+      "expected": "all original assertions and physical readbacks pass",
+      "actual": "passed in retained zero-exit file execution",
+      "receipt": "task-1.36-1.39-impl4-stage-atomic.exit",
+      "native_count_addition": 0
+    }
+  ],
+  "overlap": "Supporting focused regressions are separate from native scenario counts; repeated four-case custody execution is not additive."
+}

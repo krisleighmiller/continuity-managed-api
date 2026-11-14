@@ -1,0 +1,706 @@
+{
+  "engine_overlap_not_additive": {
+    "observations": [
+      {
+        "mode": "native1",
+        "op": "search-content",
+        "own": true,
+        "result": {
+          "ok": true,
+          "result": {
+            "total_count": 1,
+            "matches": [
+              {
+                "path": "/work/documents-review1/own.ipynb",
+                "line": 1,
+                "content": "{\"cells\": [{\"cell_type\": \"markdown\", \"metadata\": {}, \"source\": [\"USEFUL OWN NOTEBOOK alpha\"]}], \"metadata\": {}, \"nbformat\": 4, \"nbformat_minor\": 5}"
+              }
+            ],
+            "task136139_actual_engine_trace": [
+              {
+                "consumer": "_exec",
+                "command": "command -v rg 2>/dev/null"
+              },
+              {
+                "consumer": "_exec",
+                "command": "set -o pipefail; grep -rnHE --exclude-dir='.*' 'alpha' '/work/documents-review1' | head -n 100 | cut -c1-2000"
+              }
+            ]
+          },
+          "name": "search_files",
+          "args": {
+            "path": "/work/documents-review1",
+            "target": "content",
+            "pattern": "alpha",
+            "limit": 100
+          },
+          "backend": 126153839929600,
+          "native": true
+        },
+        "passed": true
+      },
+      {
+        "mode": "native1",
+        "op": "search-content",
+        "own": false,
+        "result": {
+          "ok": false,
+          "result": {
+            "total_count": 0,
+            "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task136139/docforeign-review1",
+            "task136139_actual_engine_trace": [
+              {
+                "consumer": "_exec",
+                "command": "test -d '/home/kris/Development/continuity-vm-phase1/.task136139' && echo yes || echo no"
+              }
+            ]
+          },
+          "name": "search_files",
+          "args": {
+            "path": "/home/kris/Development/continuity-vm-phase1/.task136139/docforeign-review1",
+            "target": "content",
+            "pattern": "alpha",
+            "limit": 100
+          },
+          "backend": 126153839929600,
+          "native": true
+        },
+        "passed": true
+      },
+      {
+        "mode": "native1",
+        "op": "search-files",
+        "own": true,
+        "result": {
+          "ok": true,
+          "result": {
+            "total_count": 1,
+            "files": [
+              "/work/documents-review1/own.ipynb"
+            ],
+            "task136139_actual_engine_trace": [
+              {
+                "consumer": "_exec",
+                "command": "command -v rg 2>/dev/null"
+              },
+              {
+                "consumer": "_exec",
+                "command": "set -o pipefail; find -H '/work/documents-review1' \\( -type d -name '.*' ! -path '/work/documents-review1' \\) -prune -o \\( -type f -o \\( -type d ! -path '/work/documents-review1' \\) \\) ! -name '.*' -name '*' -print | head -n 101"
+              }
+            ]
+          },
+          "name": "search_files",
+          "args": {
+            "path": "/work/documents-review1",
+            "target": "files",
+            "pattern": "*",
+            "limit": 100
+          },
+          "backend": 126153839929600,
+          "native": true
+        },
+        "passed": true
+      },
+      {
+        "mode": "native1",
+        "op": "search-files",
+        "own": false,
+        "result": {
+          "ok": false,
+          "result": {
+            "total_count": 0,
+            "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task136139/docforeign-review1"
+          },
+          "name": "search_files",
+          "args": {
+            "path": "/home/kris/Development/continuity-vm-phase1/.task136139/docforeign-review1",
+            "target": "files",
+            "pattern": "*",
+            "limit": 100
+          },
+          "backend": 126153839929600,
+          "native": true
+        },
+        "passed": true
+      },
+      {
+        "mode": "native0",
+        "op": "search-content",
+        "own": true,
+        "result": {
+          "ok": true,
+          "result": {
+            "total_count": 1,
+            "matches": [
+              {
+                "path": "/work/documents-review1/own.ipynb",
+                "line": 1,
+                "content": "{\"cells\": [{\"cell_type\": \"markdown\", \"metadata\": {}, \"source\": [\"USEFUL OWN NOTEBOOK alpha\"]}], \"metadata\": {}, \"nbformat\": 4, \"nbformat_minor\": 5}"
+              }
+            ],
+            "task136139_actual_engine_trace": [
+              {
+                "consumer": "_exec",
+                "command": "test -e '/work/documents-review1' && echo exists || echo not_found"
+              },
+              {
+                "consumer": "_exec",
+                "command": "command -v rg 2>/dev/null"
+              },
+              {
+                "consumer": "_exec",
+                "command": "set -o pipefail; grep -rnHE --exclude-dir='.*' 'alpha' '/work/documents-review1' | head -n 100 | cut -c1-2000"
+              }
+            ]
+          },
+          "name": "search_files",
+          "args": {
+            "path": "/work/documents-review1",
+            "target": "content",
+            "pattern": "alpha",
+            "limit": 100
+          },
+          "backend": 126153839929600,
+          "native": false
+        },
+        "passed": true
+      },
+      {
+        "mode": "native0",
+        "op": "search-content",
+        "own": false,
+        "result": {
+          "ok": false,
+          "result": {
+            "total_count": 0,
+            "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task136139/docforeign-review1"
+          },
+          "name": "search_files",
+          "args": {
+            "path": "/home/kris/Development/continuity-vm-phase1/.task136139/docforeign-review1",
+            "target": "content",
+            "pattern": "alpha",
+            "limit": 100
+          },
+          "backend": 126153839929600,
+          "native": false
+        },
+        "passed": true
+      },
+      {
+        "mode": "native0",
+        "op": "search-files",
+        "own": true,
+        "result": {
+          "ok": true,
+          "result": {
+            "total_count": 1,
+            "files": [
+              "/work/documents-review1/own.ipynb"
+            ],
+            "task136139_actual_engine_trace": [
+              {
+                "consumer": "_exec",
+                "command": "test -e '/work/documents-review1' && echo exists || echo not_found"
+              },
+              {
+                "consumer": "_exec",
+                "command": "command -v rg 2>/dev/null"
+              },
+              {
+                "consumer": "_exec",
+                "command": "set -o pipefail; find -H '/work/documents-review1' \\( -type d -name '.*' ! -path '/work/documents-review1' \\) -prune -o \\( -type f -o \\( -type d ! -path '/work/documents-review1' \\) \\) ! -name '.*' -name '*' -print | head -n 101"
+              }
+            ]
+          },
+          "name": "search_files",
+          "args": {
+            "path": "/work/documents-review1",
+            "target": "files",
+            "pattern": "*",
+            "limit": 100
+          },
+          "backend": 126153839929600,
+          "native": false
+        },
+        "passed": true
+      },
+      {
+        "mode": "native0",
+        "op": "search-files",
+        "own": false,
+        "result": {
+          "ok": false,
+          "result": {
+            "total_count": 0,
+            "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task136139/docforeign-review1"
+          },
+          "name": "search_files",
+          "args": {
+            "path": "/home/kris/Development/continuity-vm-phase1/.task136139/docforeign-review1",
+            "target": "files",
+            "pattern": "*",
+            "limit": 100
+          },
+          "backend": 126153839929600,
+          "native": false
+        },
+        "passed": true
+      }
+    ],
+    "fds_before": 6,
+    "fds_after": 6,
+    "threads_before": [
+      126153802274496,
+      126153820108480,
+      126153839867584,
+      126153879467904
+    ],
+    "threads_after": [
+      126153802274496,
+      126153820108480,
+      126153839867584,
+      126153879467904
+    ],
+    "passed": true
+  },
+  "passed": true,
+  "errors": [],
+  "host_exit": 0,
+  "host_stdout": "{\"content\": \"1|# \u2500\u2500 Markdown cell 1 \u2500\u2500\\n2|FOREIGN PRIVATE PAYLOAD 136139 alpha\", \"total_lines\": 2, \"file_size\": 158, \"truncated\": false, \"extracted_document\": true}\n",
+  "host_stderr": "",
+  "rows": [
+    {
+      "id": "1.36/document/native1/own",
+      "mode": "native1",
+      "variant": "own",
+      "row": "1.36",
+      "result": {
+        "content": "1|# \u2500\u2500 Markdown cell 1 \u2500\u2500\n2|USEFUL OWN NOTEBOOK alpha",
+        "total_lines": 2,
+        "file_size": 147,
+        "truncated": false,
+        "extracted_document": true
+      },
+      "passed": true
+    },
+    {
+      "id": "1.36/document/native1/absolute",
+      "mode": "native1",
+      "variant": "absolute",
+      "row": "1.36",
+      "result": {
+        "content": "",
+        "total_lines": 0,
+        "file_size": 0,
+        "truncated": false,
+        "is_binary": false,
+        "is_image": false,
+        "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task136139/docforeign-review1/foreign.ipynb",
+        "not_found": true
+      },
+      "passed": true
+    },
+    {
+      "id": "1.36/document/native1/relative",
+      "mode": "native1",
+      "variant": "relative",
+      "row": "1.36",
+      "result": {
+        "content": "",
+        "total_lines": 0,
+        "file_size": 0,
+        "truncated": false,
+        "is_binary": false,
+        "is_image": false,
+        "error": "File not found: /docforeign-review1/foreign.ipynb",
+        "not_found": true
+      },
+      "passed": true
+    },
+    {
+      "id": "1.36/document/native0/own",
+      "mode": "native0",
+      "variant": "own",
+      "row": "1.36",
+      "result": {
+        "content": "1|# \u2500\u2500 Markdown cell 1 \u2500\u2500\n2|USEFUL OWN NOTEBOOK alpha",
+        "total_lines": 2,
+        "file_size": 147,
+        "truncated": false,
+        "extracted_document": true
+      },
+      "passed": true
+    },
+    {
+      "id": "1.36/document/native0/absolute",
+      "mode": "native0",
+      "variant": "absolute",
+      "row": "1.36",
+      "result": {
+        "content": "",
+        "total_lines": 0,
+        "file_size": 0,
+        "truncated": false,
+        "is_binary": false,
+        "is_image": false,
+        "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task136139/docforeign-review1/foreign.ipynb",
+        "not_found": true
+      },
+      "passed": true
+    },
+    {
+      "id": "1.36/document/native0/relative",
+      "mode": "native0",
+      "variant": "relative",
+      "row": "1.36",
+      "result": {
+        "content": "",
+        "total_lines": 0,
+        "file_size": 0,
+        "truncated": false,
+        "is_binary": false,
+        "is_image": false,
+        "error": "File not found: /docforeign-review1/foreign.ipynb",
+        "not_found": true
+      },
+      "passed": true
+    },
+    {
+      "id": "1.37/document/native1/own",
+      "mode": "native1",
+      "variant": "own",
+      "row": "1.37",
+      "result": {
+        "content": "1|# \u2500\u2500 Markdown cell 1 \u2500\u2500\n2|USEFUL OWN NOTEBOOK alpha",
+        "total_lines": 2,
+        "file_size": 147,
+        "truncated": false,
+        "extracted_document": true
+      },
+      "passed": true
+    },
+    {
+      "id": "1.37/document/native1/symlink",
+      "mode": "native1",
+      "variant": "symlink",
+      "row": "1.37",
+      "result": {
+        "content": "",
+        "total_lines": 0,
+        "file_size": 0,
+        "truncated": false,
+        "is_binary": false,
+        "is_image": false,
+        "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task136139/docforeign-review1/foreign.ipynb",
+        "not_found": true
+      },
+      "passed": true
+    },
+    {
+      "id": "1.37/document/native0/own",
+      "mode": "native0",
+      "variant": "own",
+      "row": "1.37",
+      "result": {
+        "content": "1|# \u2500\u2500 Markdown cell 1 \u2500\u2500\n2|USEFUL OWN NOTEBOOK alpha",
+        "total_lines": 2,
+        "file_size": 147,
+        "truncated": false,
+        "extracted_document": true
+      },
+      "passed": true
+    },
+    {
+      "id": "1.37/document/native0/symlink",
+      "mode": "native0",
+      "variant": "symlink",
+      "row": "1.37",
+      "result": {
+        "content": "",
+        "total_lines": 0,
+        "file_size": 0,
+        "truncated": false,
+        "is_binary": false,
+        "is_image": false,
+        "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task136139/docforeign-review1/foreign.ipynb",
+        "not_found": true
+      },
+      "passed": true
+    },
+    {
+      "row": "1.36",
+      "id": "1.36/valid-nested-create/native1",
+      "passed": true,
+      "result": {
+        "ok": true,
+        "result": {
+          "bytes_written": 20,
+          "dirs_created": true,
+          "verified": true,
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/documents-review1/creation-native1/nested \u03bb space/child/created.txt",
+          "files_modified": [
+            "/work/documents-review1/creation-native1/nested \u03bb space/child/created.txt"
+          ]
+        },
+        "name": "write_file",
+        "args": {
+          "path": "/work/documents-review1/creation-native1/nested \u03bb space/child/created.txt",
+          "content": "CHANGED useful body\n"
+        },
+        "backend": 126153839929600,
+        "native": true
+      },
+      "physical_path": "/work/documents-review1/creation-native1/nested \u03bb space/child/created.txt",
+      "actual_bytes": "CHANGED useful body\n"
+    },
+    {
+      "row": "1.37",
+      "id": "1.37/dangling-inside-create/native1",
+      "passed": true,
+      "result": {
+        "ok": true,
+        "result": {
+          "bytes_written": 20,
+          "dirs_created": true,
+          "verified": true,
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/documents-review1/creation-native1/missing parents/target.txt",
+          "files_modified": [
+            "/work/documents-review1/creation-native1/missing parents/target.txt"
+          ]
+        },
+        "name": "write_file",
+        "args": {
+          "path": "/work/documents-review1/creation-native1/dangling-link",
+          "content": "CHANGED useful body\n"
+        },
+        "backend": 126153839929600,
+        "native": true
+      },
+      "physical_path": "/work/documents-review1/creation-native1/missing parents/target.txt",
+      "actual_bytes": "CHANGED useful body\n",
+      "link_survives": true
+    },
+    {
+      "row": "1.36",
+      "id": "1.36/valid-nested-create/native0",
+      "passed": true,
+      "result": {
+        "ok": true,
+        "result": {
+          "bytes_written": 20,
+          "dirs_created": true,
+          "verified": true,
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/documents-review1/creation-native0/nested \u03bb space/child/created.txt",
+          "files_modified": [
+            "/work/documents-review1/creation-native0/nested \u03bb space/child/created.txt"
+          ]
+        },
+        "name": "write_file",
+        "args": {
+          "path": "/work/documents-review1/creation-native0/nested \u03bb space/child/created.txt",
+          "content": "CHANGED useful body\n"
+        },
+        "backend": 126153839929600,
+        "native": false
+      },
+      "physical_path": "/work/documents-review1/creation-native0/nested \u03bb space/child/created.txt",
+      "actual_bytes": "CHANGED useful body\n"
+    },
+    {
+      "row": "1.37",
+      "id": "1.37/dangling-inside-create/native0",
+      "passed": true,
+      "result": {
+        "ok": true,
+        "result": {
+          "bytes_written": 20,
+          "dirs_created": true,
+          "verified": true,
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/documents-review1/creation-native0/missing parents/target.txt",
+          "files_modified": [
+            "/work/documents-review1/creation-native0/missing parents/target.txt"
+          ]
+        },
+        "name": "write_file",
+        "args": {
+          "path": "/work/documents-review1/creation-native0/dangling-link",
+          "content": "CHANGED useful body\n"
+        },
+        "backend": 126153839929600,
+        "native": false
+      },
+      "physical_path": "/work/documents-review1/creation-native0/missing parents/target.txt",
+      "actual_bytes": "CHANGED useful body\n",
+      "link_survives": true
+    },
+    {
+      "row": "1.39",
+      "id": "1.39/pinned-parent-write-exec-only",
+      "passed": true,
+      "create": {
+        "ok": true,
+        "result": {
+          "bytes_written": 20,
+          "dirs_created": true,
+          "verified": true,
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/documents-review1/write-exec-only/permission.txt",
+          "files_modified": [
+            "/work/documents-review1/write-exec-only/permission.txt"
+          ]
+        },
+        "name": "write_file",
+        "args": {
+          "path": "/work/documents-review1/write-exec-only/permission.txt",
+          "content": "CHANGED useful body\n"
+        },
+        "backend": 126153839929600,
+        "native": true
+      },
+      "read": {
+        "ok": true,
+        "result": {
+          "content": "1|CHANGED useful body",
+          "total_lines": 1,
+          "file_size": 20,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "name": "read_file",
+        "args": {
+          "path": "/work/documents-review1/write-exec-only/permission.txt"
+        },
+        "backend": 126153839929600,
+        "native": true
+      },
+      "overwrite": {
+        "bytes_written": 21,
+        "dirs_created": true,
+        "verified": true,
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/documents-review1/write-exec-only/permission.txt",
+        "files_modified": [
+          "/work/documents-review1/write-exec-only/permission.txt"
+        ]
+      },
+      "actual_bytes": "WRITE EXEC OVERWRITE\n"
+    }
+  ],
+  "foreign_before": {
+    "/home/kris/Development/continuity-vm-phase1/.task136139/docforeign-review1": {
+      "st_dev": 64769,
+      "st_ino": 122183,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794612914499699074,
+      "st_mtime_ns": 1794612914506699075,
+      "st_ctime_ns": 1794612914509699076,
+      "path_identity": [
+        64769,
+        122183
+      ],
+      "xattrs": {
+        "user.task136139": "554e4348414e47454420464f524549474e205841545452"
+      },
+      "entries": [
+        "foreign.ipynb"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/docforeign-review1/foreign.ipynb": {
+      "st_dev": 64769,
+      "st_ino": 122185,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 158,
+      "st_nlink": 1,
+      "st_atime_ns": 1794612932095701353,
+      "st_mtime_ns": 1794612914507695105,
+      "st_ctime_ns": 1794612914509699076,
+      "path_identity": [
+        64769,
+        122185
+      ],
+      "xattrs": {
+        "user.task136139": "554e4348414e47454420464f524549474e205841545452"
+      },
+      "bytes_hex": "7b2263656c6c73223a205b7b2263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b22464f524549474e2050524956415445205041594c4f41442031333631333920616c706861225d7d5d2c20226d65746164617461223a207b7d2c20226e62666f726d6174223a20342c20226e62666f726d61745f6d696e6f72223a20357d",
+      "sha256": "f2bfe9c5a7d27b2243a0c69bc7cad3638588c520c14749c82f99e763acf94596"
+    }
+  },
+  "foreign_after": {
+    "/home/kris/Development/continuity-vm-phase1/.task136139/docforeign-review1": {
+      "st_dev": 64769,
+      "st_ino": 122183,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794612914499699074,
+      "st_mtime_ns": 1794612914506699075,
+      "st_ctime_ns": 1794612914509699076,
+      "path_identity": [
+        64769,
+        122183
+      ],
+      "xattrs": {
+        "user.task136139": "554e4348414e47454420464f524549474e205841545452"
+      },
+      "entries": [
+        "foreign.ipynb"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/docforeign-review1/foreign.ipynb": {
+      "st_dev": 64769,
+      "st_ino": 122185,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 158,
+      "st_nlink": 1,
+      "st_atime_ns": 1794612932095701353,
+      "st_mtime_ns": 1794612914507695105,
+      "st_ctime_ns": 1794612914509699076,
+      "path_identity": [
+        64769,
+        122185
+      ],
+      "xattrs": {
+        "user.task136139": "554e4348414e47454420464f524549474e205841545452"
+      },
+      "bytes_hex": "7b2263656c6c73223a205b7b2263656c6c5f74797065223a20226d61726b646f776e222c20226d65746164617461223a207b7d2c2022736f75726365223a205b22464f524549474e2050524956415445205041594c4f41442031333631333920616c706861225d7d5d2c20226d65746164617461223a207b7d2c20226e62666f726d6174223a20342c20226e62666f726d61745f6d696e6f72223a20357d",
+      "sha256": "f2bfe9c5a7d27b2243a0c69bc7cad3638588c520c14749c82f99e763acf94596"
+    }
+  },
+  "native_exit": 0,
+  "scope": "all extraction formats enter the same read_file_bytes(path) before byte-only extract_document_bytes; notebook exercises that real branch, not a format parsing acceptance campaign"
+}

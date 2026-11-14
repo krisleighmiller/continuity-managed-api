@@ -1,0 +1,1 @@
+Actual SSH tool exit2: missing stdin delimiter caused remote Bash to interpret Python lines as shell (from: command not found; syntax error near unexpected token `(`). The retained prefix log is only the preceding lint/diff output, not a successful syntax check. No production test ran in this attempt. Repaired by a real standalone guest quality entrypoint.

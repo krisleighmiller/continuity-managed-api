@@ -1,0 +1,129 @@
+{
+  "passed": true,
+  "stages": [
+    "matrix",
+    "links",
+    "races",
+    "extra",
+    "documents",
+    "regression",
+    "atomic",
+    "oracle"
+  ],
+  "results": [
+    {
+      "stage": "matrix",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task136139_matrix.py",
+        "review1"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.36-1.39-review1-stage-matrix.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.36-1.39-review1-stage-matrix.exit"
+    },
+    {
+      "stage": "links",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task136139_links.py",
+        "review1"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.36-1.39-review1-stage-links.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.36-1.39-review1-stage-links.exit"
+    },
+    {
+      "stage": "races",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task136139_races.py",
+        "review1"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.36-1.39-review1-stage-races.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.36-1.39-review1-stage-races.exit"
+    },
+    {
+      "stage": "extra",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task136139_extra.py",
+        "review1"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.36-1.39-review1-stage-extra.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.36-1.39-review1-stage-extra.exit"
+    },
+    {
+      "stage": "documents",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task136139_documents.py",
+        "review1"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.36-1.39-review1-stage-documents.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.36-1.39-review1-stage-documents.exit"
+    },
+    {
+      "stage": "regression",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.task136139/run-tests.sh",
+        "phase1/task136139_regression.py",
+        "tests/tools/test_atomic_write_parent_custody.py",
+        "-j",
+        "1",
+        "--file-retries",
+        "0",
+        "--file-timeout",
+        "240",
+        "--basetemp=/home/kris/Development/continuity-vm-phase1/.task136139/pytest-review1",
+        "-p",
+        "no:cacheprovider",
+        "-rP",
+        "-q"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.36-1.39-review1-stage-regression.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.36-1.39-review1-stage-regression.exit"
+    },
+    {
+      "stage": "atomic",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.task136139/run-tests.sh",
+        "tests/tools/test_file_operations.py",
+        "tests/tools/test_file_write_safety.py",
+        "-j",
+        "1",
+        "--file-retries",
+        "0",
+        "--file-timeout",
+        "240",
+        "--basetemp=/home/kris/Development/continuity-vm-phase1/.task136139/pytest-atomic-review1",
+        "-p",
+        "no:cacheprovider",
+        "-rP",
+        "-q",
+        "-k",
+        "TestAtomicWrite"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.36-1.39-review1-stage-atomic.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.36-1.39-review1-stage-atomic.exit"
+    },
+    {
+      "stage": "oracle",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task136139_oracle.py",
+        "review1"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.36-1.39-review1-stage-oracle.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.36-1.39-review1-stage-oracle.exit"
+    }
+  ],
+  "independent_review": false,
+  "acceptance": false
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "1.39/native1/write-overwrite/atomic-temp-open/file",
+    "route": "native1",
+    "op": "write-overwrite",
+    "seam": "atomic-temp-open",
+    "component": "file"
+  },
+  {
+    "id": "1.39/native1/write-overwrite/atomic-temp-open/parent",
+    "route": "native1",
+    "op": "write-overwrite",
+    "seam": "atomic-temp-open",
+    "component": "parent"
+  },
+  {
+    "id": "1.39/native1/write-overwrite/atomic-temp-open/parent/other-own",
+    "route": "native1",
+    "op": "write-overwrite",
+    "seam": "atomic-temp-open",
+    "component": "parent",
+    "own_swap": true
+  }
+]

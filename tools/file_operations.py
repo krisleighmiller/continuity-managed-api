@@ -606,7 +606,8 @@ class ShellFileOperations(LintMixin, SearchMixin, FileOperations):
             f"d={q_parent}; t={q_path}; "
             'if [ -L "$t" ]; then '
             'rt="$(readlink -f "$t" 2>/dev/null || realpath "$t" 2>/dev/null || true)"; '
-            '[ -n "$rt" ] && { t="$rt"; d="$(dirname "$t")"; }; '
+            '[ -n "$rt" ] || { echo "atomic write: unresolved symlink target" >&2; exit 1; }; '
+            't="$rt"; d="$(dirname "$t")"; '
             "fi; "
             'mkdir -p "$d"; '
             'tmp="$(mktemp -p "$d" ' + tmpl + ' 2>/dev/null '

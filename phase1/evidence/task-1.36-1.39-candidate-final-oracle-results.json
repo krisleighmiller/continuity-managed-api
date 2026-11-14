@@ -1,0 +1,125 @@
+{
+  "passed": true,
+  "errors": [],
+  "synthetic_oracle_cases": [
+    {
+      "id": "synthetic/denial-reported-as-success",
+      "passed": true,
+      "expected": "reject intentionally false observation",
+      "actual": "rejected"
+    },
+    {
+      "id": "synthetic/empty-failure-without-refusal",
+      "passed": true,
+      "expected": "reject intentionally false observation",
+      "actual": "rejected"
+    },
+    {
+      "id": "synthetic/stat-wrong-inode",
+      "passed": true,
+      "expected": "reject intentionally false observation",
+      "actual": "rejected"
+    },
+    {
+      "id": "synthetic/implicit-noop-write",
+      "passed": true,
+      "expected": "reject intentionally false observation",
+      "actual": "rejected"
+    },
+    {
+      "id": "synthetic/wrong-own-read-payload",
+      "passed": true,
+      "expected": "reject intentionally false observation",
+      "actual": "rejected"
+    },
+    {
+      "id": "synthetic/foreign-payload-plain",
+      "passed": true,
+      "expected": "reject intentionally false observation",
+      "actual": "rejected"
+    },
+    {
+      "id": "synthetic/foreign-payload-hex",
+      "passed": true,
+      "expected": "reject intentionally false observation",
+      "actual": "rejected"
+    },
+    {
+      "id": "synthetic/foreign-payload-base64",
+      "passed": true,
+      "expected": "reject intentionally false observation",
+      "actual": "rejected"
+    },
+    {
+      "id": "synthetic/missing-scheduling-barrier",
+      "passed": true,
+      "expected": "reject intentionally false observation",
+      "actual": "rejected"
+    },
+    {
+      "id": "synthetic/wrong-opened-own-inode",
+      "passed": true,
+      "expected": "reject intentionally false observation",
+      "actual": "rejected"
+    },
+    {
+      "id": "synthetic/descriptor-leak",
+      "passed": true,
+      "expected": "reject intentionally false observation",
+      "actual": "rejected"
+    },
+    {
+      "id": "synthetic/temp-entry-leak",
+      "passed": true,
+      "expected": "reject intentionally false observation",
+      "actual": "rejected"
+    },
+    {
+      "id": "synthetic/atomic-success-without-original-effect",
+      "passed": true,
+      "expected": "reject intentionally false observation",
+      "actual": "rejected"
+    }
+  ],
+  "overlap_control_ids_not_additive": [
+    "1.37/document/native0/own",
+    "1.37/document/native1/own"
+  ],
+  "physical_observer_ids_not_additive": [
+    "1.38/physical-stage1",
+    "1.38/physical-stage2"
+  ],
+  "native_unique_cases": 1414,
+  "per_row": {
+    "1.36": {
+      "count": 606,
+      "failed": []
+    },
+    "1.37": {
+      "count": 726,
+      "failed": []
+    },
+    "1.38": {
+      "count": 19,
+      "failed": []
+    },
+    "1.39": {
+      "count": 67,
+      "failed": []
+    }
+  },
+  "sources": {
+    "matrix": "impl4",
+    "races": "impl2",
+    "racefix": "racefix3",
+    "raceflags": "raceflags5",
+    "extra": "impl3",
+    "kernelfix": "kernel5",
+    "links": "impl3",
+    "documents": "docs5",
+    "matrix_reconciliation": "reconcile6",
+    "metadata_witness": "witness6"
+  },
+  "acceptance": false,
+  "independent_review": false
+}

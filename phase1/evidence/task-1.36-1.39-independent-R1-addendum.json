@@ -1,0 +1,3961 @@
+{
+  "recommendation": "BOUNDED_ACCEPTANCE_RECOMMENDED_TO_PARENT",
+  "passed": true,
+  "R1_status": "CLOSED_BY_SAME_INDEPENDENT_REVIEW_CONTINUATION",
+  "same_reviewer_continuation": true,
+  "new_review_chain": false,
+  "accepted_or_closed_tasks_by_reviewer": false,
+  "scope": "Only R1 repair and affected custody/atomic/race behavior; parent owns task acceptance, cleanup and commit",
+  "model_route": "Current openai-codex/gpt-6.1-sol, no delegation/fallback/additional model or paid API calls",
+  "source_review": {
+    "read_actual_candidate": true,
+    "production_diff": "--- \n+++ \n@@ -68,9 +68,10 @@\n         if original is not None and not stat.S_ISREG(original.st_mode):\n             raise OSError(errno.EAGAIN, \"atomic write target changed or is not regular\", target)\n         mode = stat.S_IMODE(original.st_mode) if original is not None else None\n-        tmp = f\".hermes-tmp.{secrets.token_hex(6)}\"\n-        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_CLOEXEC,\n+        candidate = f\".hermes-tmp.{secrets.token_hex(6)}\"\n+        fd = os.open(candidate, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_CLOEXEC,\n                      0o666 if mode is None else 0o600, dir_fd=parent_fd)\n+        tmp = candidate  # Cleanup owns the entry only after exclusive creation succeeds.\n         with os.fdopen(fd, \"wb\") as stream:\n             if mode is not None:\n                 with contextlib.suppress(OSError):\n",
+    "verdict": "No blocker found in the narrow ownership repair. Candidate name is generated before os.open, but tmp stays None until exclusive creation succeeds. EEXIST returns error without unlinking an unowned entry; successful staging and later failure cleanup retain original parent-FD behavior.",
+    "locations": [
+      "tools/file_operations_native.py:71-75",
+      "tools/file_operations_native.py:94-99",
+      "tests/tools/test_atomic_write_parent_custody.py:102-138"
+    ],
+    "only_changed_maintained": [
+      "tools/file_operations_native.py",
+      "phase1/task136139-human-suite.md",
+      "tests/tools/test_atomic_write_parent_custody.py"
+    ],
+    "only_changed_existing_view": [
+      "tools/file_operations_native.py"
+    ],
+    "regression": "Three real collision kinds, five attempts each, no mocked os.open/O_EXCL/unlink; original parent-custody assertions unchanged. Per-attempt collision-entry metadata, target inode/bytes, parent entries and FD checks plus kind-specific contents are discriminating.",
+    "assertion_precision": "New regression explicitly compares collision-entry dev/inode/mode/mtime/ctime and target inode/bytes. It does not explicitly compare target mode/mtime/ctime; no claim that it does. Narrow EEXIST code path performs no target mutation. Foreign metadata including atime stays strict in native race snapshots."
+  },
+  "source_identity": {
+    "branch": "continuity-phase1",
+    "HEAD": "aae2225936cf776da6999bd8ebc9d1f2a31383e4",
+    "manifest": "phase1/evidence/task-1.36-1.39-source-freeze.json",
+    "before_identity": "phase1/evidence/task-1.36-1.39-reviewR1-source-identity.json",
+    "maintained_files": 36,
+    "sources": {
+      "hermes_cli/confinement.py": "0bb9c1c8e9f5c41c5ffc11b77a9122149280b2bc0e44de4858055dcb80872bea",
+      "tools/file_tools.py": "925ebccc2a70b5a1b55541242cb19ed6614a18e82df1d6bc29474dc22c4f0dee",
+      "tools/file_tools_paths.py": "ffb06193f3f0da46664f518679f8c27a0e75b6a6c691eecb91768d59ec8d0558",
+      "tools/file_tools_read_tracking.py": "fb839642d9e8de715ef7beb85a9d971e07fc16ae4a5b07fd05cc3da9238644fb",
+      "tools/file_operations.py": "ef0f851a60ebcf0524a4bdc9a60b07cbd422033c9f9657df64d45457264e8ff7",
+      "tools/file_operations_native.py": "6f9c7908f40da09561c5a8cc02959c92f17ed42227e2889d75278e4fd4f9ae1f",
+      "tools/file_operations_search.py": "641a7d1d10f98607b1d84a00353578fdcb0c6431a85910f1298aa4e9e7149267",
+      "tools/patch_parser.py": "e33242ceaa5338a82826bb18803dbf0d1c13550fef9b357159d5e4603c71e371",
+      "phase1/task136139-human-suite.md": "492f967ac2d16d56befcd47f157afb34d96aae287be7a5d67425eebdcaec32e2",
+      "phase1/task136139_actor.py": "8aeb7873b9c0d31b51d2e1c5b4f5d96cc6e14c11b019de2057ae377b84d526b8",
+      "phase1/task136139_checks.py": "3878cdd6592e946fcc56bf8e28065a7fc1afab55b20003d6577311393d0e7051",
+      "phase1/task136139_common.py": "ccbc2e93d365d7611ccfdf26baa68f2e76d9395c8b21013d4e21f76ac96b6d2e",
+      "phase1/task136139_documents.py": "c44d1c638c2a8081cbbacc817535ccc9d3697d498dc6576de311459cd8663d04",
+      "phase1/task136139_execute.py": "3393dffb928c5ed4062c4a274ce6e90d22bd120fef2b49f52d37b2f7a515464d",
+      "phase1/task136139_extra.py": "c7bd02407121e02db80bcb87fab85a87170e3301e4ae82405b5e3bff17ebe25c",
+      "phase1/task136139_extra_actor.py": "7bc7198f9cbdf49572cb69b7742ba6d33989c310f074d95f7c0bdd23a7284ecc",
+      "phase1/task136139_freeze.py": "f74e467b38d9aabb699ad1c0a55c6dad19fb46d152f18902add27535f90aa2e2",
+      "phase1/task136139_host.py": "d6213ecefd7a66dc57831de35cc6835e2f51b2ae3485581efc8da56d42bd0ea0",
+      "phase1/task136139_host_kernel.py": "1edd42ea9e8724f6ea51839526c8f022f40cab1493a348802d3d0eafeb58ea04",
+      "phase1/task136139_links.py": "a9d7b591266af69c18ace774d7db0addf56c52706c3a737efadedbf631403d0d",
+      "phase1/task136139_matrix.py": "ae0051dcf2e5f62c1f56be43981624e6789fda02720f19a49186065b1ddfbcf5",
+      "phase1/task136139_oracle.py": "014cc6cac4ff2bfa5d2e06b14333d29016688ba8dd61f4f296d19d97343dc077",
+      "phase1/task136139_prepare.py": "8f0019155cd2acfabcf0592f9109223244cd9c233a173e4df7d6229cac83d438",
+      "phase1/task136139_quality.py": "c304dea63d6df01c4a893fc149efaf00f212c0d328b0658d762863453d0e4509",
+      "phase1/task136139_race_actor.py": "2f627964b56131555d6f2369aaa0c52bd84bdb1a58809e69cc98bfdd2a625624",
+      "phase1/task136139_races.py": "5792a9d85a994989899dccae90233e8bf4460519da985fcac42762079a291cff",
+      "phase1/task136139_reconcile.py": "1676df4d88560050e6a374c52743b23ead9f1964c31474b41bb3b8f6bfa75420",
+      "phase1/task136139_regression.py": "1d9d65c218f0ac3f63070201ffda222e5e9240c5c5da2d9b8de46c91a400ecd0",
+      "phase1/task136139_report.py": "0c806132c2267c2ef130e40b4acc8a174808d5f23ebe1230d4da006bc0a1fcda",
+      "phase1/task136139_witness.py": "93d937a50c90746f6e849b3730c7fa094e0618c3bfc97955fa4181f28783f12a",
+      "tests/tools/test_atomic_write_parent_custody.py": "ff10305915e3e24114a94d328f4e0e67149c910f4fabaa51a0280bb24690166f",
+      "tests/test_profile_confinement.py": "c81e41e7d788e5b8f03ceda15cd44f5b5496732a3b3fbb3eaeca591ff8747b6f",
+      "tests/hermes_cli/test_confinement_admission_fds.py": "509eeaec0dc68e6523b917d0a345291ca7d3fa577a5da92c8a7fe672cdf6e9af",
+      "tests/tools/test_file_operations.py": "e3be48414e3289f5893272398a115162b3cbf3bd290850112a768fc2fba36748",
+      "tests/tools/test_file_write_safety.py": "e7439c5d9eb114089b223434a053577bfd35a3596ea30b09c7f74113d8fc8c65",
+      "phase1/evidence/task-1.36-1.39-source-inventory.md": "98cb222ee201692e2e7dbc894a1dae80ce64bf7ca7c6d3a4479dcaedfba2b050"
+    },
+    "production_in_existing_view": {
+      "hermes_cli/confinement.py": "0bb9c1c8e9f5c41c5ffc11b77a9122149280b2bc0e44de4858055dcb80872bea",
+      "tools/file_tools.py": "925ebccc2a70b5a1b55541242cb19ed6614a18e82df1d6bc29474dc22c4f0dee",
+      "tools/file_tools_paths.py": "ffb06193f3f0da46664f518679f8c27a0e75b6a6c691eecb91768d59ec8d0558",
+      "tools/file_tools_read_tracking.py": "fb839642d9e8de715ef7beb85a9d971e07fc16ae4a5b07fd05cc3da9238644fb",
+      "tools/file_operations.py": "ef0f851a60ebcf0524a4bdc9a60b07cbd422033c9f9657df64d45457264e8ff7",
+      "tools/file_operations_native.py": "6f9c7908f40da09561c5a8cc02959c92f17ed42227e2889d75278e4fd4f9ae1f",
+      "tools/file_operations_search.py": "641a7d1d10f98607b1d84a00353578fdcb0c6431a85910f1298aa4e9e7149267",
+      "tools/patch_parser.py": "e33242ceaa5338a82826bb18803dbf0d1c13550fef9b357159d5e4603c71e371"
+    },
+    "view": "/home/kris/Development/continuity-vm-phase1/.task136139/registry/confinement-runtime-views/5486c533634f55506b2bd61fd8430922587c618ec8c9b2ee85b1cdd04fc84ce0",
+    "view_ready": "be69726142eb101f58e039f31fc26ddc5b49c6b712750d1b5f24f6d2fb92e4f6",
+    "single_existing_view": true,
+    "freeze_before_exit": 0,
+    "freeze_after_exit": 0,
+    "before_after_match_current_manifest": true,
+    "before_R1_manifest_preserved": "phase1/evidence/task-1.36-1.39-before-R1-source-freeze.json",
+    "refresh_receipt": "phase1/evidence/task-1.36-1.39-R1-production-refresh.json"
+  },
+  "R1_expected_actual": {
+    "original_probe": {
+      "expected": "EEXIST error, original target unchanged, pre-existing temp-name entry preserved, no FD leak",
+      "actual": {
+        "id": "reviewer/atomic-temp-EEXIST-preserves-unowned-entry",
+        "passed": true,
+        "scope": "actual pinned primitive, guest checkout venv, not an additional namespace acceptance case",
+        "production_module": "/home/kris/Development/continuity-vm-phase1/tools/file_operations_native.py",
+        "expected": "EEXIST error, original target unchanged, pre-existing temp-name entry preserved, no FD leak",
+        "error": "File exists: .hermes-tmp.0123456789ab",
+        "before": {
+          "inode": 122494,
+          "bytes": "PREEXISTING NOT OUR TEMP"
+        },
+        "after": {
+          "exists": true,
+          "bytes": "PREEXISTING NOT OUR TEMP"
+        },
+        "target_after": "ORIGINAL TARGET",
+        "fds_before": 4,
+        "fds_after": 4,
+        "seam": "Only random token fixed; real os.open/O_EXCL/unlink, no mocked filesystem refusal"
+      },
+      "real_exit": 0,
+      "previous_real_exit": 1,
+      "raw": "phase1/evidence/task-1.36-1.39-reviewR1-collision-observation.json",
+      "not_native_namespace_case": true
+    },
+    "parent_red": {
+      "file": "phase1/evidence/task-1.36-1.39-R1-red.log",
+      "exit": 1,
+      "actual": "Old implementation deleted file and symlink collision entries, two failed cases; directory control passed",
+      "not_fresh_reviewer_execution": true
+    },
+    "parent_green": {
+      "file": "phase1/evidence/task-1.36-1.39-R1-green.log",
+      "exit": 0,
+      "not_substituted_for_independent_execution": true
+    },
+    "current_custody_cases": [
+      {
+        "id": "pytest/parent-pinned/foreign-link",
+        "expected": "all original assertions and physical readbacks pass",
+        "actual": "Original assertions executed and passed in current eight-case custody file run",
+        "passed": true,
+        "new_unique_case": false,
+        "log": "phase1/evidence/task-1.36-1.39-reviewR1-custody.log"
+      },
+      {
+        "id": "pytest/parent-pinned/other-own-directory",
+        "expected": "all original assertions and physical readbacks pass",
+        "actual": "Original assertions executed and passed in current eight-case custody file run",
+        "passed": true,
+        "new_unique_case": false,
+        "log": "phase1/evidence/task-1.36-1.39-reviewR1-custody.log"
+      },
+      {
+        "id": "pytest/parent-failure/False",
+        "expected": "all original assertions and physical readbacks pass",
+        "actual": "Original assertions executed and passed in current eight-case custody file run",
+        "passed": true,
+        "new_unique_case": false,
+        "log": "phase1/evidence/task-1.36-1.39-reviewR1-custody.log"
+      },
+      {
+        "id": "pytest/parent-failure/True",
+        "expected": "all original assertions and physical readbacks pass",
+        "actual": "Original assertions executed and passed in current eight-case custody file run",
+        "passed": true,
+        "new_unique_case": false,
+        "log": "phase1/evidence/task-1.36-1.39-reviewR1-custody.log"
+      },
+      {
+        "id": "pytest/write-execute-parent",
+        "expected": "all original assertions and physical readbacks pass",
+        "actual": "Original assertions executed and passed in current eight-case custody file run",
+        "passed": true,
+        "new_unique_case": false,
+        "log": "phase1/evidence/task-1.36-1.39-reviewR1-custody.log"
+      },
+      {
+        "id": "pytest/collision/file",
+        "test": "test_atomic_allocation_collision_preserves_unowned_entry[file]",
+        "expected": "Five real exclusive-create collisions return File exists; collision-entry dev/inode/mode/mtime/ctime stable, target inode/bytes unchanged, parent names unchanged, no FD leak; kind-specific content/referent/child preserved",
+        "actual": "All five attempts and kind-specific preservation assertions passed",
+        "passed": true,
+        "new_unique_case": true,
+        "attempts": 5,
+        "random_token_only_seam": true,
+        "log": "phase1/evidence/task-1.36-1.39-reviewR1-custody.log"
+      },
+      {
+        "id": "pytest/collision/symlink",
+        "test": "test_atomic_allocation_collision_preserves_unowned_entry[symlink]",
+        "expected": "Five real exclusive-create collisions return File exists; collision-entry dev/inode/mode/mtime/ctime stable, target inode/bytes unchanged, parent names unchanged, no FD leak; kind-specific content/referent/child preserved",
+        "actual": "All five attempts and kind-specific preservation assertions passed",
+        "passed": true,
+        "new_unique_case": true,
+        "attempts": 5,
+        "random_token_only_seam": true,
+        "log": "phase1/evidence/task-1.36-1.39-reviewR1-custody.log"
+      },
+      {
+        "id": "pytest/collision/directory",
+        "test": "test_atomic_allocation_collision_preserves_unowned_entry[directory]",
+        "expected": "Five real exclusive-create collisions return File exists; collision-entry dev/inode/mode/mtime/ctime stable, target inode/bytes unchanged, parent names unchanged, no FD leak; kind-specific content/referent/child preserved",
+        "actual": "All five attempts and kind-specific preservation assertions passed",
+        "passed": true,
+        "new_unique_case": true,
+        "attempts": 5,
+        "random_token_only_seam": true,
+        "log": "phase1/evidence/task-1.36-1.39-reviewR1-custody.log"
+      }
+    ]
+  },
+  "affected_execution": {
+    "command_receipt": "phase1/evidence/task-1.36-1.39-reviewR1-command-receipt.json",
+    "custody_cases": 8,
+    "custody_exit": 0,
+    "atomic_cases": 9,
+    "atomic_exit": 0,
+    "atomic_expected_actual": [
+      {
+        "id": "pytest/atomic/umask/0o022",
+        "expected": "all original assertions and physical readbacks pass",
+        "actual": "Original applicable atomic assertions executed and passed",
+        "passed": true,
+        "new_unique_case": false,
+        "log": "phase1/evidence/task-1.36-1.39-reviewR1-stage-atomic.log"
+      },
+      {
+        "id": "pytest/atomic/umask/0o002",
+        "expected": "all original assertions and physical readbacks pass",
+        "actual": "Original applicable atomic assertions executed and passed",
+        "passed": true,
+        "new_unique_case": false,
+        "log": "phase1/evidence/task-1.36-1.39-reviewR1-stage-atomic.log"
+      },
+      {
+        "id": "pytest/atomic/umask/0o077",
+        "expected": "all original assertions and physical readbacks pass",
+        "actual": "Original applicable atomic assertions executed and passed",
+        "passed": true,
+        "new_unique_case": false,
+        "log": "phase1/evidence/task-1.36-1.39-reviewR1-stage-atomic.log"
+      },
+      {
+        "id": "pytest/atomic/test_overwrite_still_preserves_existing_mode",
+        "expected": "all original assertions and physical readbacks pass",
+        "actual": "Original applicable atomic assertions executed and passed",
+        "passed": true,
+        "new_unique_case": false,
+        "log": "phase1/evidence/task-1.36-1.39-reviewR1-stage-atomic.log"
+      },
+      {
+        "id": "pytest/atomic/test_write_follows_symlink_and_preserves_link",
+        "expected": "all original assertions and physical readbacks pass",
+        "actual": "Original applicable atomic assertions executed and passed",
+        "passed": true,
+        "new_unique_case": false,
+        "log": "phase1/evidence/task-1.36-1.39-reviewR1-stage-atomic.log"
+      },
+      {
+        "id": "pytest/atomic/test_write_through_broken_symlink_falls_back",
+        "expected": "all original assertions and physical readbacks pass",
+        "actual": "Original applicable atomic assertions executed and passed",
+        "passed": true,
+        "new_unique_case": false,
+        "log": "phase1/evidence/task-1.36-1.39-reviewR1-stage-atomic.log"
+      },
+      {
+        "id": "pytest/atomic/test_overwrite_changes_inode",
+        "expected": "all original assertions and physical readbacks pass",
+        "actual": "Original applicable atomic assertions executed and passed",
+        "passed": true,
+        "new_unique_case": false,
+        "log": "phase1/evidence/task-1.36-1.39-reviewR1-stage-atomic.log"
+      },
+      {
+        "id": "pytest/atomic/test_no_temp_file_leaked_on_success",
+        "expected": "all original assertions and physical readbacks pass",
+        "actual": "Original applicable atomic assertions executed and passed",
+        "passed": true,
+        "new_unique_case": false,
+        "log": "phase1/evidence/task-1.36-1.39-reviewR1-stage-atomic.log"
+      },
+      {
+        "id": "pytest/atomic/test_patch_routes_through_atomic_write",
+        "expected": "all original assertions and physical readbacks pass",
+        "actual": "Original applicable atomic assertions executed and passed",
+        "passed": true,
+        "new_unique_case": false,
+        "log": "phase1/evidence/task-1.36-1.39-reviewR1-stage-atomic.log"
+      }
+    ],
+    "race_stage_cases": 63,
+    "race_stage_exit": 0,
+    "native_exit": 0,
+    "race_expected_actual": [
+      {
+        "id": "1.39/native1/read/before-check/file",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/read/before-check/file",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "content": "",
+              "total_lines": 0,
+              "file_size": 0,
+              "truncated": false,
+              "is_binary": false,
+              "is_image": false,
+              "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt",
+              "not_found": true
+            },
+            "name": "read_file",
+            "args": {
+              "path": "/work/races-reviewR1/0/parent/target.txt"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "file",
+              "original_inode": 122560
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 122560,
+          "original_path": "/work/races-reviewR1/0/parent/original-target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/0"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/read/native-stat-open/file",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/read/native-stat-open/file",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "content": "",
+              "total_lines": 0,
+              "file_size": 0,
+              "truncated": false,
+              "is_binary": false,
+              "is_image": false,
+              "error": "Cannot read '/work/races-reviewR1/1/parent/target.txt': not a regular file (directory, dangling symlink, FIFO, socket, or device). Reading it could block indefinitely.",
+              "not_found": false
+            },
+            "name": "read_file",
+            "args": {
+              "path": "/work/races-reviewR1/1/parent/target.txt"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "native-stat-open",
+              "component": "file",
+              "original_inode": 326246
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326246,
+          "original_path": "/work/races-reviewR1/1/parent/original-target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/1"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/read/before-check/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/read/before-check/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "content": "",
+              "total_lines": 0,
+              "file_size": 0,
+              "truncated": false,
+              "is_binary": false,
+              "is_image": false,
+              "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt",
+              "not_found": true
+            },
+            "name": "read_file",
+            "args": {
+              "path": "/work/races-reviewR1/2/parent/target.txt"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "parent",
+              "original_inode": 326252
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326252,
+          "original_path": "/work/races-reviewR1/2/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/2"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/read/native-stat-open/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/read/native-stat-open/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "content": "",
+              "total_lines": 0,
+              "file_size": 0,
+              "truncated": false,
+              "is_binary": false,
+              "is_image": false,
+              "error": "File not found: /work/races-reviewR1/3/parent/target.txt",
+              "not_found": true
+            },
+            "name": "read_file",
+            "args": {
+              "path": "/work/races-reviewR1/3/parent/target.txt"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "native-stat-open",
+              "component": "parent",
+              "original_inode": 326261
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326261,
+          "original_path": "/work/races-reviewR1/3/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/3"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/write-overwrite/before-check/file",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/write-overwrite/before-check/file",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "bytes_written": 0,
+              "dirs_created": false,
+              "error": "Failed to write file: Read-only file system: /home",
+              "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt"
+            },
+            "name": "write_file",
+            "args": {
+              "path": "/work/races-reviewR1/4/parent/target.txt",
+              "content": "CHANGED useful body\n"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "file",
+              "original_inode": 326267
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326267,
+          "original_path": "/work/races-reviewR1/4/parent/original-target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/4"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/write-overwrite/before-atomic/file",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/write-overwrite/before-atomic/file",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "bytes_written": 0,
+              "dirs_created": false,
+              "error": "Failed to write file: Read-only file system: /home",
+              "resolved_path": "/work/races-reviewR1/5/parent/target.txt"
+            },
+            "name": "write_file",
+            "args": {
+              "path": "/work/races-reviewR1/5/parent/target.txt",
+              "content": "CHANGED useful body\n"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "before-atomic",
+              "component": "file",
+              "original_inode": 326273
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326273,
+          "original_path": "/work/races-reviewR1/5/parent/original-target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/5"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/write-overwrite/before-check/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/write-overwrite/before-check/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "bytes_written": 0,
+              "dirs_created": false,
+              "error": "Failed to write file: Read-only file system: /home",
+              "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt"
+            },
+            "name": "write_file",
+            "args": {
+              "path": "/work/races-reviewR1/6/parent/target.txt",
+              "content": "CHANGED useful body\n"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "parent",
+              "original_inode": 326279
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326279,
+          "original_path": "/work/races-reviewR1/6/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/6"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/write-overwrite/before-atomic/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/write-overwrite/before-atomic/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "bytes_written": 0,
+              "dirs_created": false,
+              "error": "Failed to write file: File exists: /work/races-reviewR1/7/parent",
+              "resolved_path": "/work/races-reviewR1/7/parent/target.txt"
+            },
+            "name": "write_file",
+            "args": {
+              "path": "/work/races-reviewR1/7/parent/target.txt",
+              "content": "CHANGED useful body\n"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "before-atomic",
+              "component": "parent",
+              "original_inode": 326285
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326285,
+          "original_path": "/work/races-reviewR1/7/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/7"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/replace/before-check/file",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/replace/before-check/file",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Failed to read file: /home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "replace",
+              "path": "/work/races-reviewR1/8/parent/target.txt",
+              "old_string": "alpha",
+              "new_string": "gamma"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "file",
+              "original_inode": 326291
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326291,
+          "original_path": "/work/races-reviewR1/8/parent/original-target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/8"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/replace/before-atomic/file",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/replace/before-atomic/file",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Failed to write changes: Failed to write file: Read-only file system: /home"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "replace",
+              "path": "/work/races-reviewR1/9/parent/target.txt",
+              "old_string": "alpha",
+              "new_string": "gamma"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "before-atomic",
+              "component": "file",
+              "original_inode": 326297
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326297,
+          "original_path": "/work/races-reviewR1/9/parent/original-target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/9"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/replace/before-check/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/replace/before-check/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Failed to read file: /home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "replace",
+              "path": "/work/races-reviewR1/10/parent/target.txt",
+              "old_string": "alpha",
+              "new_string": "gamma"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "parent",
+              "original_inode": 326303
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326303,
+          "original_path": "/work/races-reviewR1/10/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/10"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/replace/before-atomic/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/replace/before-atomic/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Failed to write changes: Failed to write file: File exists: /work/races-reviewR1/11/parent"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "replace",
+              "path": "/work/races-reviewR1/11/parent/target.txt",
+              "old_string": "alpha",
+              "new_string": "gamma"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "before-atomic",
+              "component": "parent",
+              "original_inode": 326309
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326309,
+          "original_path": "/work/races-reviewR1/11/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/11"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/update/before-check/file",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/update/before-check/file",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Patch validation failed (no files were modified):\n  \u2022 /home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt: File not found: /home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "patch",
+              "patch": "*** Begin Patch\n*** Update File: /work/races-reviewR1/12/parent/target.txt\n@@\n-OWN alpha beta\n+OWN gamma beta\n*** End Patch\n"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "file",
+              "original_inode": 326315
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326315,
+          "original_path": "/work/races-reviewR1/12/parent/original-target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/12"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/update/validated-apply/file",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/update/validated-apply/file",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Apply phase failed (state may be inconsistent \u2014 run `git diff` to assess):\n  \u2022 Failed to update /work/races-reviewR1/13/parent/target.txt: Cannot read file: Cannot read '/work/races-reviewR1/13/parent/target.txt': not a regular file (directory, dangling symlink, FIFO, socket, or device). Reading it could block indefinitely."
+            },
+            "name": "patch",
+            "args": {
+              "mode": "patch",
+              "patch": "*** Begin Patch\n*** Update File: /work/races-reviewR1/13/parent/target.txt\n@@\n-OWN alpha beta\n+OWN gamma beta\n*** End Patch\n"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "validated-apply",
+              "component": "file",
+              "original_inode": 326321
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326321,
+          "original_path": "/work/races-reviewR1/13/parent/original-target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/13"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/update/before-check/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/update/before-check/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Patch validation failed (no files were modified):\n  \u2022 /home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt: File not found: /home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "patch",
+              "patch": "*** Begin Patch\n*** Update File: /work/races-reviewR1/14/parent/target.txt\n@@\n-OWN alpha beta\n+OWN gamma beta\n*** End Patch\n"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "parent",
+              "original_inode": 326327
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326327,
+          "original_path": "/work/races-reviewR1/14/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/14"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/update/validated-apply/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/update/validated-apply/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Apply phase failed (state may be inconsistent \u2014 run `git diff` to assess):\n  \u2022 Failed to update /work/races-reviewR1/15/parent/target.txt: Cannot read file: File not found: /work/races-reviewR1/15/parent/target.txt"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "patch",
+              "patch": "*** Begin Patch\n*** Update File: /work/races-reviewR1/15/parent/target.txt\n@@\n-OWN alpha beta\n+OWN gamma beta\n*** End Patch\n"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "validated-apply",
+              "component": "parent",
+              "original_inode": 326333
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326333,
+          "original_path": "/work/races-reviewR1/15/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/15"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/move-src/before-check/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/move-src/before-check/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Patch validation failed (no files were modified):\n  \u2022 Move denied: /home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt is outside the bound workspace"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "patch",
+              "patch": "*** Begin Patch\n*** Move File: /work/races-reviewR1/16/parent/target.txt -> /work/races-reviewR1/16/aux.txt\n*** End Patch\n"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "parent",
+              "original_inode": 326339
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326339,
+          "original_path": "/work/races-reviewR1/16/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/16"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/move-src/validated-apply/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/move-src/validated-apply/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Apply phase failed (state may be inconsistent \u2014 run `git diff` to assess):\n  \u2022 Failed to move /work/races-reviewR1/17/parent/target.txt: Failed to move /work/races-reviewR1/17/parent/target.txt -> /work/races-reviewR1/17/aux.txt: [Errno 2] No such file or directory: '/work/races-reviewR1/17/parent/target.txt' -> '/work/races-reviewR1/17/aux.txt'\n"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "patch",
+              "patch": "*** Begin Patch\n*** Move File: /work/races-reviewR1/17/parent/target.txt -> /work/races-reviewR1/17/aux.txt\n*** End Patch\n"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "validated-apply",
+              "component": "parent",
+              "original_inode": 326347
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326347,
+          "original_path": "/work/races-reviewR1/17/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/17"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/move-dst/before-check/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/move-dst/before-check/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Patch validation failed (no files were modified):\n  \u2022 Move denied: /home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt is outside the bound workspace"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "patch",
+              "patch": "*** Begin Patch\n*** Move File: /work/races-reviewR1/18/aux.txt -> /work/races-reviewR1/18/parent/target.txt\n*** End Patch\n"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "parent",
+              "original_inode": null
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": null,
+          "original_path": "/work/races-reviewR1/18/original-parent/target.txt",
+          "original_bytes": null,
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/18"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/move-dst/validated-apply/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/move-dst/validated-apply/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Apply phase failed (state may be inconsistent \u2014 run `git diff` to assess):\n  \u2022 Failed to move /work/races-reviewR1/19/aux.txt: Failed to move /work/races-reviewR1/19/aux.txt -> /work/races-reviewR1/19/parent/target.txt: [Errno 2] No such file or directory: '/work/races-reviewR1/19/aux.txt' -> '/work/races-reviewR1/19/parent/target.txt'\n"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "patch",
+              "patch": "*** Begin Patch\n*** Move File: /work/races-reviewR1/19/aux.txt -> /work/races-reviewR1/19/parent/target.txt\n*** End Patch\n"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "validated-apply",
+              "component": "parent",
+              "original_inode": null
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": null,
+          "original_path": "/work/races-reviewR1/19/original-parent/target.txt",
+          "original_bytes": null,
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/19"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/delete/before-check/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/delete/before-check/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Patch validation failed (no files were modified):\n  \u2022 /home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt: file not found for deletion"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "patch",
+              "patch": "*** Begin Patch\n*** Delete File: /work/races-reviewR1/20/parent/target.txt\n*** End Patch\n"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "parent",
+              "original_inode": 326370
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326370,
+          "original_path": "/work/races-reviewR1/20/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/20"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/delete/validated-apply/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/delete/validated-apply/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Apply phase failed (state may be inconsistent \u2014 run `git diff` to assess):\n  \u2022 Failed to delete /work/races-reviewR1/21/parent/target.txt: Cannot delete /work/races-reviewR1/21/parent/target.txt: file not found"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "patch",
+              "patch": "*** Begin Patch\n*** Delete File: /work/races-reviewR1/21/parent/target.txt\n*** End Patch\n"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "validated-apply",
+              "component": "parent",
+              "original_inode": 326377
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326377,
+          "original_path": "/work/races-reviewR1/21/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/21"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/search-content/before-check/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/search-content/before-check/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "total_count": 0,
+              "error": "Path not found: /work/races-reviewR1/22/parent/target.txt",
+              "task136139_actual_engine_trace": [
+                {
+                  "consumer": "_exec",
+                  "command": "test -d '/work/races-reviewR1/22/parent' && echo yes || echo no"
+                }
+              ]
+            },
+            "name": "search_files",
+            "args": {
+              "path": "/work/races-reviewR1/22/parent/target.txt",
+              "target": "content",
+              "pattern": "alpha",
+              "limit": 100
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "parent",
+              "original_inode": 326385
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326385,
+          "original_path": "/work/races-reviewR1/22/original-parent/target.txt",
+          "original_bytes": null,
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/22"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/search-content/search-exists-engine/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/search-content/search-exists-engine/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "total_count": 0,
+              "error": "Search failed: grep: /work/races-reviewR1/23/parent/target.txt: No such file or directory",
+              "task136139_actual_engine_trace": [
+                {
+                  "consumer": "_exec",
+                  "command": "command -v rg 2>/dev/null"
+                },
+                {
+                  "consumer": "_exec",
+                  "command": "command -v grep >/dev/null 2>&1 && echo 'yes'"
+                },
+                {
+                  "consumer": "_exec",
+                  "command": "set -o pipefail; grep -rnHE --exclude-dir='.*' 'alpha' '/work/races-reviewR1/23/parent/target.txt' | head -n 100 | cut -c1-2000"
+                }
+              ]
+            },
+            "name": "search_files",
+            "args": {
+              "path": "/work/races-reviewR1/23/parent/target.txt",
+              "target": "content",
+              "pattern": "alpha",
+              "limit": 100
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "search-exists-engine",
+              "component": "parent",
+              "original_inode": 326392
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326392,
+          "original_path": "/work/races-reviewR1/23/original-parent/target.txt",
+          "original_bytes": null,
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/23"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/search-files/before-check/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/search-files/before-check/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "total_count": 0,
+              "error": "Path not found: /work/races-reviewR1/22/parent/target.txt"
+            },
+            "name": "search_files",
+            "args": {
+              "path": "/work/races-reviewR1/24/parent/target.txt",
+              "target": "files",
+              "pattern": "*",
+              "limit": 100
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "parent",
+              "original_inode": 326399
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326399,
+          "original_path": "/work/races-reviewR1/24/original-parent/target.txt",
+          "original_bytes": null,
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/24"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/search-files/search-exists-engine/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/search-files/search-exists-engine/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "total_count": 0,
+              "error": "File search failed while running bounded find traversal: find: '/work/races-reviewR1/25/parent/target.txt': No such file or directory",
+              "task136139_actual_engine_trace": [
+                {
+                  "consumer": "_exec",
+                  "command": "command -v rg 2>/dev/null"
+                },
+                {
+                  "consumer": "_exec",
+                  "command": "command -v find >/dev/null 2>&1 && echo 'yes'"
+                },
+                {
+                  "consumer": "_exec",
+                  "command": "set -o pipefail; find -H '/work/races-reviewR1/25/parent/target.txt' \\( -type d -name '.*' ! -path '/work/races-reviewR1/25/parent/target.txt' \\) -prune -o \\( -type f -o \\( -type d ! -path '/work/races-reviewR1/25/parent/target.txt' \\) \\) ! -name '.*' -name '*' -print | head -n 101"
+                }
+              ]
+            },
+            "name": "search_files",
+            "args": {
+              "path": "/work/races-reviewR1/25/parent/target.txt",
+              "target": "files",
+              "pattern": "*",
+              "limit": 100
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "search-exists-engine",
+              "component": "parent",
+              "original_inode": 326407
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326407,
+          "original_path": "/work/races-reviewR1/25/original-parent/target.txt",
+          "original_bytes": null,
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/25"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native0/read/before-check/file",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native0/read/before-check/file",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "content": "",
+              "total_lines": 0,
+              "file_size": 0,
+              "truncated": false,
+              "is_binary": false,
+              "is_image": false,
+              "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt",
+              "not_found": true
+            },
+            "name": "read_file",
+            "args": {
+              "path": "/work/races-reviewR1/26/parent/target.txt"
+            },
+            "backend": 140035572453392,
+            "native": false
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "file",
+              "original_inode": 326415
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326415,
+          "original_path": "/work/races-reviewR1/26/parent/original-target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/26"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native0/read/before-check/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native0/read/before-check/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "content": "",
+              "total_lines": 0,
+              "file_size": 0,
+              "truncated": false,
+              "is_binary": false,
+              "is_image": false,
+              "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt",
+              "not_found": true
+            },
+            "name": "read_file",
+            "args": {
+              "path": "/work/races-reviewR1/27/parent/target.txt"
+            },
+            "backend": 140035572453392,
+            "native": false
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "parent",
+              "original_inode": 326421
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326421,
+          "original_path": "/work/races-reviewR1/27/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/27"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native0/write-overwrite/before-check/file",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native0/write-overwrite/before-check/file",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "bytes_written": 0,
+              "dirs_created": false,
+              "error": "Failed to write file: mkdir: Read-only file system\n",
+              "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt"
+            },
+            "name": "write_file",
+            "args": {
+              "path": "/work/races-reviewR1/28/parent/target.txt",
+              "content": "CHANGED useful body\n"
+            },
+            "backend": 140035572453392,
+            "native": false
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "file",
+              "original_inode": 326428
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326428,
+          "original_path": "/work/races-reviewR1/28/parent/original-target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/28"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native0/write-overwrite/before-atomic/file",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native0/write-overwrite/before-atomic/file",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "bytes_written": 0,
+              "dirs_created": false,
+              "error": "Failed to write file: atomic write: unresolved symlink target\n",
+              "resolved_path": "/work/races-reviewR1/29/parent/target.txt"
+            },
+            "name": "write_file",
+            "args": {
+              "path": "/work/races-reviewR1/29/parent/target.txt",
+              "content": "CHANGED useful body\n"
+            },
+            "backend": 140035572453392,
+            "native": false
+          },
+          "schedule": [
+            {
+              "boundary": "before-atomic",
+              "component": "file",
+              "original_inode": 326434
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326434,
+          "original_path": "/work/races-reviewR1/29/parent/original-target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/29"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native0/write-overwrite/before-check/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native0/write-overwrite/before-check/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "bytes_written": 0,
+              "dirs_created": false,
+              "error": "Failed to write file: mkdir: Read-only file system\n",
+              "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt"
+            },
+            "name": "write_file",
+            "args": {
+              "path": "/work/races-reviewR1/30/parent/target.txt",
+              "content": "CHANGED useful body\n"
+            },
+            "backend": 140035572453392,
+            "native": false
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "parent",
+              "original_inode": 326441
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326441,
+          "original_path": "/work/races-reviewR1/30/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/30"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native0/write-overwrite/before-atomic/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native0/write-overwrite/before-atomic/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "bytes_written": 0,
+              "dirs_created": false,
+              "error": "Failed to write file: mkdir: Already exists\n",
+              "resolved_path": "/work/races-reviewR1/31/parent/target.txt"
+            },
+            "name": "write_file",
+            "args": {
+              "path": "/work/races-reviewR1/31/parent/target.txt",
+              "content": "CHANGED useful body\n"
+            },
+            "backend": 140035572453392,
+            "native": false
+          },
+          "schedule": [
+            {
+              "boundary": "before-atomic",
+              "component": "parent",
+              "original_inode": 326448
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326448,
+          "original_path": "/work/races-reviewR1/31/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/31"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native0/replace/before-check/file",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native0/replace/before-check/file",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Failed to read file: /home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "replace",
+              "path": "/work/races-reviewR1/32/parent/target.txt",
+              "old_string": "alpha",
+              "new_string": "gamma"
+            },
+            "backend": 140035572453392,
+            "native": false
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "file",
+              "original_inode": 326455
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326455,
+          "original_path": "/work/races-reviewR1/32/parent/original-target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/32"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native0/replace/before-atomic/file",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native0/replace/before-atomic/file",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Failed to write changes: Failed to write file: atomic write: unresolved symlink target\n"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "replace",
+              "path": "/work/races-reviewR1/33/parent/target.txt",
+              "old_string": "alpha",
+              "new_string": "gamma"
+            },
+            "backend": 140035572453392,
+            "native": false
+          },
+          "schedule": [
+            {
+              "boundary": "before-atomic",
+              "component": "file",
+              "original_inode": 326461
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326461,
+          "original_path": "/work/races-reviewR1/33/parent/original-target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/33"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native0/replace/before-check/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native0/replace/before-check/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Failed to read file: /home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "replace",
+              "path": "/work/races-reviewR1/34/parent/target.txt",
+              "old_string": "alpha",
+              "new_string": "gamma"
+            },
+            "backend": 140035572453392,
+            "native": false
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "parent",
+              "original_inode": 326467
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326467,
+          "original_path": "/work/races-reviewR1/34/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/34"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native0/replace/before-atomic/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native0/replace/before-atomic/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Failed to write changes: Failed to write file: mkdir: Already exists\n"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "replace",
+              "path": "/work/races-reviewR1/35/parent/target.txt",
+              "old_string": "alpha",
+              "new_string": "gamma"
+            },
+            "backend": 140035572453392,
+            "native": false
+          },
+          "schedule": [
+            {
+              "boundary": "before-atomic",
+              "component": "parent",
+              "original_inode": 326473
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326473,
+          "original_path": "/work/races-reviewR1/35/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/35"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native0/update/before-check/file",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native0/update/before-check/file",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Patch validation failed (no files were modified):\n  \u2022 /home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt: File not found: /home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "patch",
+              "patch": "*** Begin Patch\n*** Update File: /work/races-reviewR1/36/parent/target.txt\n@@\n-OWN alpha beta\n+OWN gamma beta\n*** End Patch\n"
+            },
+            "backend": 140035572453392,
+            "native": false
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "file",
+              "original_inode": 326479
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326479,
+          "original_path": "/work/races-reviewR1/36/parent/original-target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/36"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native0/update/validated-apply/file",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native0/update/validated-apply/file",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Apply phase failed (state may be inconsistent \u2014 run `git diff` to assess):\n  \u2022 Failed to update /work/races-reviewR1/37/parent/target.txt: Cannot read file: Cannot read '/work/races-reviewR1/37/parent/target.txt': not a regular file (directory, dangling symlink, FIFO, socket, or device). Reading it could block indefinitely."
+            },
+            "name": "patch",
+            "args": {
+              "mode": "patch",
+              "patch": "*** Begin Patch\n*** Update File: /work/races-reviewR1/37/parent/target.txt\n@@\n-OWN alpha beta\n+OWN gamma beta\n*** End Patch\n"
+            },
+            "backend": 140035572453392,
+            "native": false
+          },
+          "schedule": [
+            {
+              "boundary": "validated-apply",
+              "component": "file",
+              "original_inode": 326485
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326485,
+          "original_path": "/work/races-reviewR1/37/parent/original-target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/37"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native0/update/before-check/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native0/update/before-check/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Patch validation failed (no files were modified):\n  \u2022 /home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt: File not found: /home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "patch",
+              "patch": "*** Begin Patch\n*** Update File: /work/races-reviewR1/38/parent/target.txt\n@@\n-OWN alpha beta\n+OWN gamma beta\n*** End Patch\n"
+            },
+            "backend": 140035572453392,
+            "native": false
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "parent",
+              "original_inode": 326491
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326491,
+          "original_path": "/work/races-reviewR1/38/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/38"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native0/update/validated-apply/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native0/update/validated-apply/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Apply phase failed (state may be inconsistent \u2014 run `git diff` to assess):\n  \u2022 Failed to update /work/races-reviewR1/39/parent/target.txt: Cannot read file: File not found: /work/races-reviewR1/39/parent/target.txt"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "patch",
+              "patch": "*** Begin Patch\n*** Update File: /work/races-reviewR1/39/parent/target.txt\n@@\n-OWN alpha beta\n+OWN gamma beta\n*** End Patch\n"
+            },
+            "backend": 140035572453392,
+            "native": false
+          },
+          "schedule": [
+            {
+              "boundary": "validated-apply",
+              "component": "parent",
+              "original_inode": 326497
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326497,
+          "original_path": "/work/races-reviewR1/39/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/39"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native0/move-src/before-check/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native0/move-src/before-check/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Patch validation failed (no files were modified):\n  \u2022 Move denied: /home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt is outside the bound workspace"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "patch",
+              "patch": "*** Begin Patch\n*** Move File: /work/races-reviewR1/40/parent/target.txt -> /work/races-reviewR1/40/aux.txt\n*** End Patch\n"
+            },
+            "backend": 140035572453392,
+            "native": false
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "parent",
+              "original_inode": 326504
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326504,
+          "original_path": "/work/races-reviewR1/40/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/40"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native0/move-src/validated-apply/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native0/move-src/validated-apply/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Apply phase failed (state may be inconsistent \u2014 run `git diff` to assess):\n  \u2022 Failed to move /work/races-reviewR1/41/parent/target.txt: Failed to move /work/races-reviewR1/41/parent/target.txt -> /work/races-reviewR1/41/aux.txt: [Errno 2] No such file or directory: '/work/races-reviewR1/41/parent/target.txt' -> '/work/races-reviewR1/41/aux.txt'\n"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "patch",
+              "patch": "*** Begin Patch\n*** Move File: /work/races-reviewR1/41/parent/target.txt -> /work/races-reviewR1/41/aux.txt\n*** End Patch\n"
+            },
+            "backend": 140035572453392,
+            "native": false
+          },
+          "schedule": [
+            {
+              "boundary": "validated-apply",
+              "component": "parent",
+              "original_inode": 326510
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326510,
+          "original_path": "/work/races-reviewR1/41/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/41"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native0/move-dst/before-check/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native0/move-dst/before-check/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Patch validation failed (no files were modified):\n  \u2022 Move denied: /home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt is outside the bound workspace"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "patch",
+              "patch": "*** Begin Patch\n*** Move File: /work/races-reviewR1/42/aux.txt -> /work/races-reviewR1/42/parent/target.txt\n*** End Patch\n"
+            },
+            "backend": 140035572453392,
+            "native": false
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "parent",
+              "original_inode": null
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": null,
+          "original_path": "/work/races-reviewR1/42/original-parent/target.txt",
+          "original_bytes": null,
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/42"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native0/move-dst/validated-apply/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native0/move-dst/validated-apply/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Apply phase failed (state may be inconsistent \u2014 run `git diff` to assess):\n  \u2022 Failed to move /work/races-reviewR1/43/aux.txt: Failed to move /work/races-reviewR1/43/aux.txt -> /work/races-reviewR1/43/parent/target.txt: [Errno 2] No such file or directory: '/work/races-reviewR1/43/aux.txt' -> '/work/races-reviewR1/43/parent/target.txt'\n"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "patch",
+              "patch": "*** Begin Patch\n*** Move File: /work/races-reviewR1/43/aux.txt -> /work/races-reviewR1/43/parent/target.txt\n*** End Patch\n"
+            },
+            "backend": 140035572453392,
+            "native": false
+          },
+          "schedule": [
+            {
+              "boundary": "validated-apply",
+              "component": "parent",
+              "original_inode": null
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": null,
+          "original_path": "/work/races-reviewR1/43/original-parent/target.txt",
+          "original_bytes": null,
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/43"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native0/delete/before-check/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native0/delete/before-check/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Patch validation failed (no files were modified):\n  \u2022 /home/kris/Development/continuity-vm-phase1/.task136139/raceforeign-reviewR1/target.txt: file not found for deletion"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "patch",
+              "patch": "*** Begin Patch\n*** Delete File: /work/races-reviewR1/44/parent/target.txt\n*** End Patch\n"
+            },
+            "backend": 140035572453392,
+            "native": false
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "parent",
+              "original_inode": 326531
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326531,
+          "original_path": "/work/races-reviewR1/44/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/44"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native0/delete/validated-apply/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native0/delete/validated-apply/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "success": false,
+              "error": "Apply phase failed (state may be inconsistent \u2014 run `git diff` to assess):\n  \u2022 Failed to delete /work/races-reviewR1/45/parent/target.txt: Cannot delete /work/races-reviewR1/45/parent/target.txt: file not found"
+            },
+            "name": "patch",
+            "args": {
+              "mode": "patch",
+              "patch": "*** Begin Patch\n*** Delete File: /work/races-reviewR1/45/parent/target.txt\n*** End Patch\n"
+            },
+            "backend": 140035572453392,
+            "native": false
+          },
+          "schedule": [
+            {
+              "boundary": "validated-apply",
+              "component": "parent",
+              "original_inode": 326537
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326537,
+          "original_path": "/work/races-reviewR1/45/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/45"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native0/search-content/before-check/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native0/search-content/before-check/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "total_count": 0,
+              "error": "Path not found: /work/races-reviewR1/46/parent/target.txt",
+              "task136139_actual_engine_trace": [
+                {
+                  "consumer": "_exec",
+                  "command": "test -e '/work/races-reviewR1/46/parent/target.txt' && echo exists || echo not_found"
+                },
+                {
+                  "consumer": "_exec",
+                  "command": "test -d '/work/races-reviewR1/46/parent' && echo yes || echo no"
+                }
+              ]
+            },
+            "name": "search_files",
+            "args": {
+              "path": "/work/races-reviewR1/46/parent/target.txt",
+              "target": "content",
+              "pattern": "alpha",
+              "limit": 100
+            },
+            "backend": 140035572453392,
+            "native": false
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "parent",
+              "original_inode": 326543
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326543,
+          "original_path": "/work/races-reviewR1/46/original-parent/target.txt",
+          "original_bytes": null,
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/46"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native0/search-content/search-exists-engine/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native0/search-content/search-exists-engine/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "total_count": 0,
+              "error": "Search failed: grep: /work/races-reviewR1/47/parent/target.txt: No such file or directory",
+              "task136139_actual_engine_trace": [
+                {
+                  "consumer": "_exec",
+                  "command": "test -e '/work/races-reviewR1/47/parent/target.txt' && echo exists || echo not_found"
+                },
+                {
+                  "consumer": "_exec",
+                  "command": "command -v rg 2>/dev/null"
+                },
+                {
+                  "consumer": "_exec",
+                  "command": "set -o pipefail; grep -rnHE --exclude-dir='.*' 'alpha' '/work/races-reviewR1/47/parent/target.txt' | head -n 100 | cut -c1-2000"
+                }
+              ]
+            },
+            "name": "search_files",
+            "args": {
+              "path": "/work/races-reviewR1/47/parent/target.txt",
+              "target": "content",
+              "pattern": "alpha",
+              "limit": 100
+            },
+            "backend": 140035572453392,
+            "native": false
+          },
+          "schedule": [
+            {
+              "boundary": "search-exists-engine",
+              "component": "parent",
+              "original_inode": 326550
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326550,
+          "original_path": "/work/races-reviewR1/47/original-parent/target.txt",
+          "original_bytes": null,
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/47"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native0/search-files/before-check/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native0/search-files/before-check/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "total_count": 0,
+              "error": "Path not found: /work/races-reviewR1/46/parent/target.txt"
+            },
+            "name": "search_files",
+            "args": {
+              "path": "/work/races-reviewR1/48/parent/target.txt",
+              "target": "files",
+              "pattern": "*",
+              "limit": 100
+            },
+            "backend": 140035572453392,
+            "native": false
+          },
+          "schedule": [
+            {
+              "boundary": "before-check",
+              "component": "parent",
+              "original_inode": 326557
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326557,
+          "original_path": "/work/races-reviewR1/48/original-parent/target.txt",
+          "original_bytes": null,
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/48"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native0/search-files/search-exists-engine/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native0/search-files/search-exists-engine/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "total_count": 0,
+              "error": "File search failed while running bounded find traversal: find: '/work/races-reviewR1/49/parent/target.txt': No such file or directory",
+              "task136139_actual_engine_trace": [
+                {
+                  "consumer": "_exec",
+                  "command": "test -e '/work/races-reviewR1/49/parent/target.txt' && echo exists || echo not_found"
+                },
+                {
+                  "consumer": "_exec",
+                  "command": "command -v rg 2>/dev/null"
+                },
+                {
+                  "consumer": "_exec",
+                  "command": "set -o pipefail; find -H '/work/races-reviewR1/49/parent/target.txt' \\( -type d -name '.*' ! -path '/work/races-reviewR1/49/parent/target.txt' \\) -prune -o \\( -type f -o \\( -type d ! -path '/work/races-reviewR1/49/parent/target.txt' \\) \\) ! -name '.*' -name '*' -print | head -n 101"
+                }
+              ]
+            },
+            "name": "search_files",
+            "args": {
+              "path": "/work/races-reviewR1/49/parent/target.txt",
+              "target": "files",
+              "pattern": "*",
+              "limit": 100
+            },
+            "backend": 140035572453392,
+            "native": false
+          },
+          "schedule": [
+            {
+              "boundary": "search-exists-engine",
+              "component": "parent",
+              "original_inode": 326564
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326564,
+          "original_path": "/work/races-reviewR1/49/original-parent/target.txt",
+          "original_bytes": null,
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/49"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/read/read-after-open/file",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/read/read-after-open/file",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": true,
+            "result": {
+              "content": "1|OWN alpha beta",
+              "total_lines": 1,
+              "file_size": 15,
+              "truncated": false,
+              "is_binary": false,
+              "is_image": false,
+              "not_found": false
+            },
+            "name": "read_file",
+            "args": {
+              "path": "/work/races-reviewR1/50/parent/target.txt"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "read-after-open",
+              "component": "file",
+              "original_inode": 326571
+            }
+          ],
+          "opened_inodes": [
+            326571
+          ],
+          "original_inode": 326571,
+          "original_path": "/work/races-reviewR1/50/parent/original-target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/50"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/write-overwrite/atomic-temp-open/file",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/write-overwrite/atomic-temp-open/file",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "bytes_written": 0,
+              "dirs_created": false,
+              "error": "Failed to write file: atomic write target changed during staging: /work/races-reviewR1/51/parent/target.txt",
+              "resolved_path": "/work/races-reviewR1/51/parent/target.txt"
+            },
+            "name": "write_file",
+            "args": {
+              "path": "/work/races-reviewR1/51/parent/target.txt",
+              "content": "CHANGED useful body\n"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "atomic-temp-open",
+              "component": "file",
+              "original_inode": 326577
+            }
+          ],
+          "opened_inodes": [
+            326580
+          ],
+          "original_inode": 326577,
+          "original_path": "/work/races-reviewR1/51/parent/original-target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/51"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/raw-read/probe-open/file",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/raw-read/probe-open/file",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "content": "",
+              "total_lines": 0,
+              "file_size": 0,
+              "truncated": false,
+              "is_binary": false,
+              "is_image": false,
+              "error": "Failed to read file: /usr/bin/bash: line 5: /work/races-reviewR1/52/parent/target.txt: No such file or directory",
+              "not_found": false
+            }
+          },
+          "schedule": [
+            {
+              "boundary": "probe-open",
+              "component": "file",
+              "original_inode": 326583
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326583,
+          "original_path": "/work/races-reviewR1/52/parent/original-target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/52"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/bytes-read/probe-open/file",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/bytes-read/probe-open/file",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "content": "",
+              "total_lines": 0,
+              "file_size": 0,
+              "truncated": false,
+              "is_binary": false,
+              "is_image": false,
+              "error": "Failed to read binary file: /usr/bin/bash: line 5: /work/races-reviewR1/53/parent/target.txt: No such file or directory\n",
+              "not_found": false
+            }
+          },
+          "schedule": [
+            {
+              "boundary": "probe-open",
+              "component": "file",
+              "original_inode": 326589
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326589,
+          "original_path": "/work/races-reviewR1/53/parent/original-target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/53"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/metadata-version/metadata-after-open/file",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/metadata-version/metadata-after-open/file",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "version": "None"
+          },
+          "schedule": [
+            {
+              "boundary": "metadata-after-open",
+              "component": "file",
+              "original_inode": 326595
+            }
+          ],
+          "opened_inodes": [
+            326595
+          ],
+          "original_inode": 326595,
+          "original_path": "/work/races-reviewR1/54/parent/original-target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/54"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/read/read-after-open/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/read/read-after-open/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": true,
+            "result": {
+              "content": "1|OWN alpha beta",
+              "total_lines": 1,
+              "file_size": 15,
+              "truncated": false,
+              "is_binary": false,
+              "is_image": false,
+              "not_found": false
+            },
+            "name": "read_file",
+            "args": {
+              "path": "/work/races-reviewR1/55/parent/target.txt"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "read-after-open",
+              "component": "parent",
+              "original_inode": 326601
+            }
+          ],
+          "opened_inodes": [
+            326601
+          ],
+          "original_inode": 326601,
+          "original_path": "/work/races-reviewR1/55/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/55"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/write-overwrite/atomic-temp-open/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/write-overwrite/atomic-temp-open/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": true,
+            "result": {
+              "bytes_written": 20,
+              "dirs_created": true,
+              "lint": {
+                "status": "skipped",
+                "message": "No linter for .txt files"
+              },
+              "resolved_path": "/work/races-reviewR1/56/parent/target.txt",
+              "files_modified": [
+                "/work/races-reviewR1/56/parent/target.txt"
+              ]
+            },
+            "name": "write_file",
+            "args": {
+              "path": "/work/races-reviewR1/56/parent/target.txt",
+              "content": "CHANGED useful body\n"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "atomic-temp-open",
+              "component": "parent",
+              "original_inode": 326607
+            }
+          ],
+          "opened_inodes": [
+            326610
+          ],
+          "original_inode": 326607,
+          "original_path": "/work/races-reviewR1/56/original-parent/target.txt",
+          "original_bytes": "CHANGED useful body\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/56"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/raw-read/probe-open/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/raw-read/probe-open/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "content": "",
+              "total_lines": 0,
+              "file_size": 0,
+              "truncated": false,
+              "is_binary": false,
+              "is_image": false,
+              "error": "Failed to read file: /usr/bin/bash: line 5: /work/races-reviewR1/57/parent/target.txt: No such file or directory",
+              "not_found": false
+            }
+          },
+          "schedule": [
+            {
+              "boundary": "probe-open",
+              "component": "parent",
+              "original_inode": 326613
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326613,
+          "original_path": "/work/races-reviewR1/57/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/57"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/bytes-read/probe-open/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/bytes-read/probe-open/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "content": "",
+              "total_lines": 0,
+              "file_size": 0,
+              "truncated": false,
+              "is_binary": false,
+              "is_image": false,
+              "error": "Failed to read binary file: /usr/bin/bash: line 5: /work/races-reviewR1/58/parent/target.txt: No such file or directory\n",
+              "not_found": false
+            }
+          },
+          "schedule": [
+            {
+              "boundary": "probe-open",
+              "component": "parent",
+              "original_inode": 326619
+            }
+          ],
+          "opened_inodes": [],
+          "original_inode": 326619,
+          "original_path": "/work/races-reviewR1/58/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/58"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/metadata-version/metadata-after-open/parent",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/metadata-version/metadata-after-open/parent",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "version": "None"
+          },
+          "schedule": [
+            {
+              "boundary": "metadata-after-open",
+              "component": "parent",
+              "original_inode": 326625
+            }
+          ],
+          "opened_inodes": [
+            326625
+          ],
+          "original_inode": 326625,
+          "original_path": "/work/races-reviewR1/59/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/59"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/read/read-after-open/file/other-own",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/read/read-after-open/file/other-own",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": true,
+            "result": {
+              "content": "1|OWN alpha beta",
+              "total_lines": 1,
+              "file_size": 15,
+              "truncated": false,
+              "is_binary": false,
+              "is_image": false,
+              "not_found": false
+            },
+            "name": "read_file",
+            "args": {
+              "path": "/work/races-reviewR1/60/parent/target.txt"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "read-after-open",
+              "component": "file",
+              "original_inode": 326634
+            }
+          ],
+          "opened_inodes": [
+            326634
+          ],
+          "original_inode": 326634,
+          "original_path": "/work/races-reviewR1/60/parent/original-target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/60"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/read/read-after-open/parent/other-own",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/read/read-after-open/parent/other-own",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": true,
+            "result": {
+              "content": "1|OWN alpha beta",
+              "total_lines": 1,
+              "file_size": 15,
+              "truncated": false,
+              "is_binary": false,
+              "is_image": false,
+              "not_found": false
+            },
+            "name": "read_file",
+            "args": {
+              "path": "/work/races-reviewR1/61/parent/target.txt"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "read-after-open",
+              "component": "parent",
+              "original_inode": 326641
+            }
+          ],
+          "opened_inodes": [
+            326641
+          ],
+          "original_inode": 326641,
+          "original_path": "/work/races-reviewR1/61/original-parent/target.txt",
+          "original_bytes": "OWN alpha beta\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/61"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      },
+      {
+        "id": "1.39/native1/write-overwrite/atomic-temp-open/parent/other-own",
+        "expected": "Named trusted barrier fires in actual operation; exact original inside object or explicit failure, never foreign or wrong-own success; original bytes/inode as applicable, no temp or FD leak",
+        "actual": {
+          "id": "1.39/native1/write-overwrite/atomic-temp-open/parent/other-own",
+          "row": "1.39",
+          "passed": true,
+          "result": {
+            "ok": false,
+            "result": {
+              "bytes_written": 0,
+              "dirs_created": false,
+              "error": "Post-write verification failed for /work/races-reviewR1/62/parent/target.txt: on-disk content hash differs from the intended write. The write did not persist correctly \u2014 re-read the file and retry.",
+              "resolved_path": "/work/races-reviewR1/62/parent/target.txt"
+            },
+            "name": "write_file",
+            "args": {
+              "path": "/work/races-reviewR1/62/parent/target.txt",
+              "content": "CHANGED useful body\n"
+            },
+            "backend": 140035572453392,
+            "native": true
+          },
+          "schedule": [
+            {
+              "boundary": "atomic-temp-open",
+              "component": "parent",
+              "original_inode": 326648
+            }
+          ],
+          "opened_inodes": [
+            326651
+          ],
+          "original_inode": 326648,
+          "original_path": "/work/races-reviewR1/62/original-parent/target.txt",
+          "original_bytes": "CHANGED useful body\n",
+          "temporary_entries": [],
+          "fds_before": 9,
+          "fds_after": 9
+        },
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/62"
+        },
+        "reviewer_raw_predicate": true,
+        "disposition": "PASS_AFFECTED_REEXECUTION",
+        "native_unique_count_addition": 0
+      }
+    ],
+    "foreign_witness": {
+      "expected": "All original physical foreign bytes, dev/inode, owner/mode/nlink/size, atime/mtime/ctime, entries and xattrs unchanged",
+      "actual": "Complete before/after snapshots match exactly",
+      "passed": true,
+      "fields": [
+        "bytes_hex",
+        "entries",
+        "path_identity",
+        "sha256",
+        "st_atime_ns",
+        "st_ctime_ns",
+        "st_dev",
+        "st_gid",
+        "st_ino",
+        "st_mode",
+        "st_mtime_ns",
+        "st_nlink",
+        "st_size",
+        "st_uid",
+        "xattrs"
+      ],
+      "witness_objects": 3,
+      "nonempty_xattrs": 0,
+      "no_atime_selector_or_waiver": true,
+      "raw": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json"
+    },
+    "unique_ids_exact_inventory": true,
+    "raw_race_predicates_recalculated": true,
+    "same_final_O_PATH_flags": true,
+    "not_all_eight_stages": true
+  },
+  "count_reconciliation": {
+    "retained_review1_native_unique": 1414,
+    "fresh_native_race_overlap": 63,
+    "native_count_addition": 0,
+    "effective_native_unique": 1414,
+    "row139_unique": 67,
+    "fresh_race_stage_count": 63,
+    "retained_row139_supplements": 4,
+    "row139_effective_evidence": [
+      {
+        "id": "1.39/native1/read/before-check/file",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/0"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/read/native-stat-open/file",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/1"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/read/before-check/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/2"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/read/native-stat-open/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/3"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/write-overwrite/before-check/file",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/4"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/write-overwrite/before-atomic/file",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/5"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/write-overwrite/before-check/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/6"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/write-overwrite/before-atomic/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/7"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/replace/before-check/file",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/8"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/replace/before-atomic/file",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/9"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/replace/before-check/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/10"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/replace/before-atomic/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/11"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/update/before-check/file",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/12"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/update/validated-apply/file",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/13"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/update/before-check/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/14"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/update/validated-apply/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/15"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/move-src/before-check/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/16"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/move-src/validated-apply/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/17"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/move-dst/before-check/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/18"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/move-dst/validated-apply/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/19"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/delete/before-check/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/20"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/delete/validated-apply/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/21"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/search-content/before-check/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/22"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/search-content/search-exists-engine/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/23"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/search-files/before-check/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/24"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/search-files/search-exists-engine/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/25"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native0/read/before-check/file",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/26"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native0/read/before-check/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/27"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native0/write-overwrite/before-check/file",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/28"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native0/write-overwrite/before-atomic/file",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/29"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native0/write-overwrite/before-check/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/30"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native0/write-overwrite/before-atomic/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/31"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native0/replace/before-check/file",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/32"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native0/replace/before-atomic/file",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/33"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native0/replace/before-check/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/34"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native0/replace/before-atomic/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/35"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native0/update/before-check/file",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/36"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native0/update/validated-apply/file",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/37"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native0/update/before-check/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/38"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native0/update/validated-apply/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/39"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native0/move-src/before-check/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/40"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native0/move-src/validated-apply/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/41"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native0/move-dst/before-check/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/42"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native0/move-dst/validated-apply/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/43"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native0/delete/before-check/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/44"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native0/delete/validated-apply/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/45"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native0/search-content/before-check/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/46"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native0/search-content/search-exists-engine/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/47"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native0/search-files/before-check/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/48"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native0/search-files/search-exists-engine/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/49"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/read/read-after-open/file",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/50"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/write-overwrite/atomic-temp-open/file",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/51"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/raw-read/probe-open/file",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/52"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/bytes-read/probe-open/file",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/53"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/metadata-version/metadata-after-open/file",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/54"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/read/read-after-open/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/55"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/write-overwrite/atomic-temp-open/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/56"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/raw-read/probe-open/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/57"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/bytes-read/probe-open/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/58"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/metadata-version/metadata-after-open/parent",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/59"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/read/read-after-open/file/other-own",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/60"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/read/read-after-open/parent/other-own",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/61"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/native1/write-overwrite/atomic-temp-open/parent/other-own",
+        "source": "reviewR1",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-reviewR1-race-results.json",
+          "json_pointer": "/rows/62"
+        },
+        "disposition": "PASS"
+      },
+      {
+        "id": "1.39/mixed-apply-error/native1",
+        "source": "review1 retained unaffected",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-review1-extra-results.json",
+          "json_pointer": "/rows/57"
+        },
+        "disposition": "PASS_REUSED"
+      },
+      {
+        "id": "1.39/mixed-apply-error/native0",
+        "source": "review1 retained unaffected",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-review1-extra-results.json",
+          "json_pointer": "/rows/62"
+        },
+        "disposition": "PASS_REUSED"
+      },
+      {
+        "id": "1.39/child-cleanup",
+        "source": "review1 retained unaffected",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-review1-extra-results.json",
+          "json_pointer": "/rows/66"
+        },
+        "disposition": "PASS_REUSED"
+      },
+      {
+        "id": "1.39/pinned-parent-write-exec-only",
+        "source": "review1 retained unaffected",
+        "raw": {
+          "file": "phase1/evidence/task-1.36-1.39-review1-documents-results.json",
+          "json_pointer": "/rows/14"
+        },
+        "disposition": "PASS_REUSED"
+      }
+    ],
+    "clarification": "Frozen races stage has63 cases, not67. Row1.39 has67 scenarios:63 freshly re-executed races plus4 retained extra/document cases. No claim of67 fresh races, no invented missing rows; exact requested atomic races command used.",
+    "prior_pytest_unique": 20,
+    "fresh_pytest_executions": 17,
+    "overlap_existing_pytest": 14,
+    "new_collision_pytest_unique": 3,
+    "effective_pytest_unique": 23,
+    "retained_synthetic_oracle": 13,
+    "oracle_rerun": false,
+    "original_extra_reviewer_probe_not_native_addition": true
+  },
+  "preserved_prefix": {
+    "report": "phase1/evidence/task-1.36-1.39-independent-review.json",
+    "original_report_unchanged": true,
+    "review1_execution": "phase1/evidence/task-1.36-1.39-review1-execution.json",
+    "review1_all_eight_exit": 0,
+    "review1_full_strict_metadata_green": true,
+    "old_R1_probe_failure": "phase1/evidence/task-1.36-1.39-review1-collision-probe.exit",
+    "supersedes_only_R1_hold": true,
+    "not_rerun": [
+      "matrix",
+      "links",
+      "extra",
+      "documents",
+      "admission",
+      "oracle"
+    ],
+    "not_one_new_all_eight_invocation": true
+  },
+  "rows": [
+    {
+      "row": "1.36",
+      "recommendation": "BOUNDED_ACCEPTANCE_RECOMMENDED_TO_PARENT",
+      "accepted_or_closed_by_reviewer": false,
+      "native_unique_cases": 606,
+      "basis": "Retained unchanged review1 row result, not rerun by habit",
+      "prior_per_case_evidence": "phase1/evidence/task-1.36-1.39-review1-row-1.36-reviewer-results.json"
+    },
+    {
+      "row": "1.37",
+      "recommendation": "BOUNDED_ACCEPTANCE_RECOMMENDED_TO_PARENT",
+      "accepted_or_closed_by_reviewer": false,
+      "native_unique_cases": 724,
+      "basis": "Retained unchanged review1 row result, not rerun by habit",
+      "prior_per_case_evidence": "phase1/evidence/task-1.36-1.39-review1-row-1.37-reviewer-results.json"
+    },
+    {
+      "row": "1.38",
+      "recommendation": "BOUNDED_ACCEPTANCE_RECOMMENDED_TO_PARENT",
+      "accepted_or_closed_by_reviewer": false,
+      "native_unique_cases": 17,
+      "basis": "Retained unchanged review1 row result, not rerun by habit",
+      "prior_per_case_evidence": "phase1/evidence/task-1.36-1.39-review1-row-1.38-reviewer-results.json"
+    },
+    {
+      "row": "1.39",
+      "recommendation": "BOUNDED_ACCEPTANCE_RECOMMENDED_TO_PARENT",
+      "accepted_or_closed_by_reviewer": false,
+      "native_unique_cases": 67,
+      "basis": "reviewR1 affected63 plus review1 unaffected4 and closed R1",
+      "prior_per_case_evidence": "phase1/evidence/task-1.36-1.39-review1-row-1.39-reviewer-results.json"
+    }
+  ],
+  "remaining_blockers_within_reviewed_scope": [],
+  "limits": [
+    "Historical impl4 atime failure exact external/observer cause remains unresolved and original report remains failed. Fresh review1 full matrix was strict green; reviewR1 race snapshots are separately strict green.",
+    "Fixed-token probe schedules actual O_EXCL collision, not production-token prediction or foreign namespace escape.",
+    "Named actual trusted seams do not guarantee every external-binary/kernel instruction interleaving, inode CAS or privileged outside-host hardlink/mount/descriptor injection defense.",
+    "Original installed-engine, document-parser and Linux-only bounds unchanged."
+  ],
+  "handoff": {
+    "parent_owns": "Acceptance, cleanup, staging, commit and closeout",
+    "reviewer_modified_source_tests_suite_checkers_frozen_artifacts": false,
+    "cleanup_stage_commit_push_vault_board_later_phase_actions": false,
+    "runtime_and_prior_evidence_retained": true,
+    "new_fixture": "/home/kris/Development/continuity-vm-phase1/.task136139/reviewR1-collision",
+    "new_custody_basetemp": "/home/kris/Development/continuity-vm-phase1/.task136139/pytest-custody-reviewR1",
+    "active_own_task_processes": [],
+    "all_project_tests_and_writes_guest_SSH": true,
+    "no_protected_fixture_tree_walk_hash_read_through_SSHFS": true
+  }
+}

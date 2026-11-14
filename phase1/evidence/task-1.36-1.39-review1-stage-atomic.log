@@ -1,0 +1,22 @@
+▶ not activated — using HERMES_PYTHON: /home/kris/Development/continuity-vm-phase1/.venv/bin/python
+▶ running per-file parallel test suite via run_tests_parallel.py
+  (TZ=UTC LANG=C.UTF-8 PYTHONHASHSEED=0; clean env)
+▶ pre-compiling bytecode cache
+▶ launching test runner
+Discovered 2 test files (~129 tests) under ['tests/tools/test_file_operations.py', 'tests/tools/test_file_write_safety.py']; running with -j 1
+[ 53.5% |    69/~129 | ✓3 | ✗0] ✓ tests/tools/test_file_write_safety.py (3✓, 35.5s)
+[100.0% |   129/~129 | ✓9 | ✗0] ✓ tests/tools/test_file_operations.py (6✓, 29.3s)
+
+=== Summary: 2 files, 9 tests passed, 0 failed (100% complete) in 65.1s (1 workers) ===
+
+  note: platforms('windows') tests (in 1 file) were SKIPPED on this host (linux); they run on the Windows Python-tests lane.
+  Durations cached to /home/kris/Development/continuity-vm-phase1/.task136139/test_durations.json (2 files)
+
+=== Per-file subprocess time distribution ===
+  Files:   2
+  Total subprocess CPU-wall: 64.8s  (runner wall: 65.1s, parallelism: 1x)
+  P50: 35.54s  P90: 35.54s  P95: 35.54s  P99: 35.54s  Max: 35.54s
+  <1s: 0 files (0%)  <2s: 0 files (0%)
+  Top 10 slowest:
+     35.54s  tests/tools/test_file_write_safety.py
+     29.29s  tests/tools/test_file_operations.py

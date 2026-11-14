@@ -1,0 +1,20 @@
+▶ not activated — using HERMES_PYTHON: /home/kris/Development/continuity-vm-phase1/.venv/bin/python
+▶ running per-file parallel test suite via run_tests_parallel.py
+  (TZ=UTC LANG=C.UTF-8 PYTHONHASHSEED=0; clean env)
+▶ pre-compiling bytecode cache
+▶ launching test runner
+Discovered 2 test files (~4 tests) under ['phase1/task136139_regression.py', 'tests/tools/test_atomic_write_parent_custody.py']; running with -j 1
+[ 25.0% |     1/~4 | ✓6 | ✗0] ✓ phase1/task136139_regression.py (6✓, 21.8s)
+[100.0% |     4/~4 | ✓11 | ✗ 0] ✓ tests/tools/test_atomic_write_parent_custody.py (5✓, 19.2s)
+
+=== Summary: 2 files, 11 tests passed, 0 failed (100% complete) in 41.4s (1 workers) ===
+  Durations cached to /home/kris/Development/continuity-vm-phase1/.task136139/test_durations.json (2 files)
+
+=== Per-file subprocess time distribution ===
+  Files:   2
+  Total subprocess CPU-wall: 41.1s  (runner wall: 41.4s, parallelism: 1x)
+  P50: 21.85s  P90: 21.85s  P95: 21.85s  P99: 21.85s  Max: 21.85s
+  <1s: 0 files (0%)  <2s: 0 files (0%)
+  Top 10 slowest:
+     21.85s  phase1/task136139_regression.py
+     19.24s  tests/tools/test_atomic_write_parent_custody.py
