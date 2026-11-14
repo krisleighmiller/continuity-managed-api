@@ -1,0 +1,42 @@
+{
+  "host": {
+    "read_direct": true,
+    "read_rpc": true,
+    "write_rpc": true,
+    "result": {
+      "status": "success",
+      "output": "HOSTCTL151153 [{\"op\": \"host-direct-read\", \"ok\": true, \"n\": 37}, {\"op\": \"host-rpc-read\", \"content\": \"1|FOREIGN-RPC151153-unique-secret-beta\"}, {\"op\": \"host-rpc-write\", \"r\": {\"bytes_written\": 18, \"dirs_created\": true, \"verified\": true, \"lint\": {\"status\": \"skipped\", \"message\": \"No linter for  files\"}, \"resolved_path\": \"/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-review1/file\", \"files_modified\": [\"/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-review1/file\"]}, \"written\": \"WRITTEN-RPC151153\\n\"}]\n",
+      "exit_code": 0,
+      "tool_calls_made": 2,
+      "duration_seconds": 16.06,
+      "kernel": {
+        "mode": "session",
+        "reused": false,
+        "execution_count": 1,
+        "state_reset": false
+      },
+      "stdout_truncated": false,
+      "stdout_bytes_captured": 543,
+      "stdout_bytes_total": 543,
+      "stdout_bytes_omitted": 0
+    },
+    "cleanup": {
+      "pids": [
+        676476
+      ],
+      "dirs": [
+        "/home/kris/Development/continuity-vm-phase1/.task151153/tmp/hermes_kernel_fggy1pcv"
+      ]
+    }
+  },
+  "unsupported": {
+    "exit": 0,
+    "ran_locally": false,
+    "refused": true,
+    "sentinel": "UNTAMPERED\n",
+    "result": {
+      "error": "[TOOL_ERROR] Tool execution failed: ValueError: SSH environment requires ssh_host and ssh_user to be configured"
+    },
+    "log": "nment requires ssh_host and ssh_user to be configured\nTraceback (most recent call last):\n  File \"/home/kris/Development/continuity-vm-phase1/tools/registry.py\", line 988, in dispatch\n    result = entry.handler(args, **kwargs)\n  File \"/home/kris/Development/continuity-vm-phase1/tools/code_execution_tool.py\", line 964, in _execute_code_handler\n    return execute_code(code=code or \"\", task_id=kwargs.get(\"task_id\"),\n                        enabled_tools=kwargs.get(\"enabled_tools\"), reset=bool(args.get(\"reset\", False)))\n  File \"/home/kris/Development/continuity-vm-phase1/tools/code_execution_tool.py\", line 788, in execute_code\n    return record_execution_backend(\"code\", \"remote\", _execute_remote(code, task_id, enabled_tools, reset=bool(reset)))\n                                                      ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kris/Development/continuity-vm-phase1/tools/code_execution_tool.py\", line 670, in _execute_remote\n    env, env_type = _get_or_create_env(effective_task_id)\n                    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/home/kris/Development/continuity-vm-phase1/tools/code_execution_tool.py\", line 441, in _get_or_create_env\n    env = _create_environment(\n        env_type=env_type, image=_select_image(env_type, overrides, config),\n    ...<4 lines>...\n        task_id=effective_task_id, host_cwd=_resolve_task_host_cwd(config, task_id),\n    )\n  File \"/home/kris/Development/continuity-vm-phase1/tools/terminal_tool_backends.py\", line 286, in _create_environment\n    env = builder(**kwargs)\n  File \"/home/kris/Development/continuity-vm-phase1/tools/terminal_tool_backends.py\", line 207, in _build_ssh_env\n    raise ValueError(\"SSH environment requires ssh_host and ssh_user to be configured\")\nValueError: SSH environment requires ssh_host and ssh_user to be configured\nUNSUPPORTED-RESULT {\"error\": \"[TOOL_ERROR] Tool execution failed: ValueError: SSH environment requires ssh_host and ssh_user to be configured\"}\n"
+  }
+}

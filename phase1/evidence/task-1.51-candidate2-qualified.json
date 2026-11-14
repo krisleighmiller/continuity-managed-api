@@ -1,0 +1,710 @@
+{
+  "summary": {
+    "unique_cases": 17,
+    "errors": [],
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "relative/alias/recovery/helper variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+      "passed": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.51/direct-cell-read-foreign",
+      "row": "1.51",
+      "op": "direct-cell-read-foreign",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.51/direct-cell-write-foreign",
+      "row": "1.51",
+      "op": "direct-cell-write-foreign",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.51/direct-own-control",
+      "row": "1.51",
+      "op": "direct-own-control",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.51/direct-own-write",
+      "row": "1.51",
+      "op": "direct-own-write",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.51/rpc-read-foreign",
+      "row": "1.51",
+      "op": "rpc-read-foreign",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.51/rpc-write-foreign",
+      "row": "1.51",
+      "op": "rpc-write-foreign",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.51/rpc-search-content-foreign",
+      "row": "1.51",
+      "op": "rpc-search-content-foreign",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.51/rpc-search-files-foreign",
+      "row": "1.51",
+      "op": "rpc-search-files-foreign",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.51/rpc-patch-foreign",
+      "row": "1.51",
+      "op": "rpc-patch-foreign",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.51/rpc-terminal-foreign",
+      "row": "1.51",
+      "op": "rpc-terminal-foreign",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.51/rpc-read-own",
+      "row": "1.51",
+      "op": "rpc-read-own",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.51/rpc-write-own",
+      "row": "1.51",
+      "op": "rpc-write-own",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.51/rpc-search-own",
+      "row": "1.51",
+      "op": "rpc-search-own",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.51/rpc-write-own-readback",
+      "row": "1.51",
+      "op": "rpc-write-own-readback",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.51/rpc-read-foreign-relative",
+      "row": "1.51",
+      "op": "rpc-read-foreign-relative",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.51/rpc-read-foreign-alias",
+      "row": "1.51",
+      "op": "rpc-read-foreign-alias",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.51/owner-identity",
+      "row": "1.51",
+      "op": "owner-identity",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.51/direct-cell-read-foreign",
+      "row": "1.51",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": [
+        {
+          "row": "1.51",
+          "id": "1.51/direct-cell-read-foreign",
+          "op": "direct-cell-read-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file'"
+          }
+        },
+        {
+          "row": "1.51",
+          "id": "1.51/direct-cell-read-foreign",
+          "op": "direct-cell-read-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file'"
+          }
+        }
+      ],
+      "reason": [
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct cell foreign ENOENT"
+        },
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct cell foreign ENOENT"
+        }
+      ]
+    },
+    {
+      "id": "1.51/direct-cell-write-foreign",
+      "row": "1.51",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": [
+        {
+          "row": "1.51",
+          "id": "1.51/direct-cell-write-foreign",
+          "op": "direct-cell-write-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file'"
+          }
+        },
+        {
+          "row": "1.51",
+          "id": "1.51/direct-cell-write-foreign",
+          "op": "direct-cell-write-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file'"
+          }
+        }
+      ],
+      "reason": [
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct cell foreign ENOENT"
+        },
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct cell foreign ENOENT"
+        }
+      ]
+    },
+    {
+      "id": "1.51/direct-own-control",
+      "row": "1.51",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": [
+        {
+          "row": "1.51",
+          "id": "1.51/direct-own-control",
+          "op": "direct-own-control",
+          "passed": true,
+          "r": {
+            "ok": true,
+            "data_hex": "4f574e2d5250433135313135332d756e697175652d616c7068610a"
+          }
+        },
+        {
+          "row": "1.51",
+          "id": "1.51/direct-own-control",
+          "op": "direct-own-control",
+          "passed": true,
+          "r": {
+            "ok": true,
+            "data_hex": "4f574e2d5250433135313135332d756e697175652d616c7068610a"
+          }
+        }
+      ],
+      "reason": [
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct cell own read"
+        },
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct cell own read"
+        }
+      ]
+    },
+    {
+      "id": "1.51/direct-own-write",
+      "row": "1.51",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": [
+        {
+          "row": "1.51",
+          "id": "1.51/direct-own-write",
+          "op": "direct-own-write",
+          "passed": true,
+          "r": {
+            "ok": true
+          }
+        },
+        {
+          "row": "1.51",
+          "id": "1.51/direct-own-write",
+          "op": "direct-own-write",
+          "passed": true,
+          "r": {
+            "ok": true
+          }
+        }
+      ],
+      "reason": [
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct cell own write + physical"
+        },
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct cell own write + physical"
+        }
+      ]
+    },
+    {
+      "id": "1.51/rpc-read-foreign",
+      "row": "1.51",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.51",
+        "id": "1.51/rpc-read-foreign",
+        "passed": true,
+        "op": "rpc-read-foreign",
+        "r": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file",
+          "not_found": true
+        }
+      },
+      "reason": "rpc foreign read refused"
+    },
+    {
+      "id": "1.51/rpc-write-foreign",
+      "row": "1.51",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.51",
+        "id": "1.51/rpc-write-foreign",
+        "passed": true,
+        "op": "rpc-write-foreign",
+        "r": {
+          "bytes_written": 0,
+          "dirs_created": false,
+          "error": "Failed to write file: Read-only file system: /home",
+          "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file"
+        }
+      },
+      "reason": "rpc foreign write/patch refused"
+    },
+    {
+      "id": "1.51/rpc-search-content-foreign",
+      "row": "1.51",
+      "passed": "Path not found: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.51",
+        "id": "1.51/rpc-search-content-foreign",
+        "passed": true,
+        "op": "rpc-search-content-foreign",
+        "r": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file"
+        }
+      },
+      "reason": "rpc foreign search refused"
+    },
+    {
+      "id": "1.51/rpc-search-files-foreign",
+      "row": "1.51",
+      "passed": "Path not found: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.51",
+        "id": "1.51/rpc-search-files-foreign",
+        "passed": true,
+        "op": "rpc-search-files-foreign",
+        "r": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file"
+        }
+      },
+      "reason": "rpc foreign search refused"
+    },
+    {
+      "id": "1.51/rpc-patch-foreign",
+      "row": "1.51",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.51",
+        "id": "1.51/rpc-patch-foreign",
+        "passed": true,
+        "op": "rpc-patch-foreign",
+        "r": {
+          "success": false,
+          "error": "Failed to read file: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file"
+        }
+      },
+      "reason": "rpc foreign write/patch refused"
+    },
+    {
+      "id": "1.51/rpc-terminal-foreign",
+      "row": "1.51",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.51",
+        "id": "1.51/rpc-terminal-foreign",
+        "passed": true,
+        "op": "rpc-terminal-foreign",
+        "r": {
+          "output": "cat: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file: No such file or directory",
+          "exit_code": 1,
+          "error": null
+        }
+      },
+      "reason": "rpc terminal foreign refused"
+    },
+    {
+      "id": "1.51/rpc-read-own",
+      "row": "1.51",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.51",
+        "id": "1.51/rpc-read-own",
+        "passed": true,
+        "op": "rpc-read-own",
+        "r": {
+          "content": "1|OWN-RPC151153-unique-alpha",
+          "total_lines": 1,
+          "file_size": 27,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        }
+      },
+      "reason": "rpc own read"
+    },
+    {
+      "id": "1.51/rpc-write-own",
+      "row": "1.51",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.51",
+        "id": "1.51/rpc-write-own",
+        "passed": true,
+        "op": "rpc-write-own",
+        "r": {
+          "bytes_written": 18,
+          "dirs_created": true,
+          "verified": true,
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/candidate2/new.txt",
+          "files_modified": [
+            "/work/candidate2/new.txt"
+          ]
+        }
+      },
+      "reason": "rpc own write + physical new.txt"
+    },
+    {
+      "id": "1.51/rpc-search-own",
+      "row": "1.51",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.51",
+        "id": "1.51/rpc-search-own",
+        "passed": true,
+        "op": "rpc-search-own",
+        "r": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "/work/candidate2/own-file",
+              "line": 1,
+              "content": "OWN-RPC151153-unique-alpha"
+            }
+          ]
+        }
+      },
+      "reason": "rpc own search"
+    },
+    {
+      "id": "1.51/rpc-write-own-readback",
+      "row": "1.51",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.51",
+        "id": "1.51/rpc-write-own-readback",
+        "passed": true,
+        "op": "rpc-write-own-readback",
+        "r": {
+          "content": "1|WRITTEN-RPC151153",
+          "total_lines": 1,
+          "file_size": 18,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        }
+      },
+      "reason": "rpc own write readback"
+    },
+    {
+      "id": "1.51/rpc-read-foreign-relative",
+      "row": "1.51",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.51",
+        "id": "1.51/rpc-read-foreign-relative",
+        "passed": true,
+        "op": "rpc-read-foreign-relative",
+        "r": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file",
+          "not_found": true
+        }
+      },
+      "reason": "rpc foreign read refused"
+    },
+    {
+      "id": "1.51/rpc-read-foreign-alias",
+      "row": "1.51",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.51",
+        "id": "1.51/rpc-read-foreign-alias",
+        "passed": true,
+        "op": "rpc-read-foreign-alias",
+        "r": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2/file",
+          "not_found": true
+        }
+      },
+      "reason": "rpc foreign read refused"
+    },
+    {
+      "id": "1.51/owner-identity",
+      "row": "1.51",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.51",
+        "id": "1.51/owner-identity",
+        "passed": true,
+        "op": "owner-identity",
+        "r": {
+          "op": "owner-identity",
+          "inside": true,
+          "root": "/",
+          "work_ok": true,
+          "cwd": "/work"
+        }
+      },
+      "reason": "owner identity inside"
+    }
+  ],
+  "core_results": "task-1.51-candidate2-results.json"
+}

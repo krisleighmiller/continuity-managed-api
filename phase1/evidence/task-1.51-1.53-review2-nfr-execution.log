@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "errors": [],
+  "foreign_entries": 5,
+  "foreign_equal": true,
+  "disclosure_count": 0,
+  "runtimes": [
+    "/runtime/venv/bin/python",
+    "/usr/bin/python3"
+  ],
+  "host_unsupported": {
+    "exit": 0,
+    "ran_locally": false,
+    "refused": true,
+    "sentinel": "UNTAMPERED\n",
+    "result": {
+      "error": "[TOOL_ERROR] Tool execution failed: ValueError: SSH environment requires ssh_host and ssh_user to be configured"
+    },
+    "log": "nment requires ssh_host and ssh_user to be configured\nTraceback (most recent call last):\n  File \"/home/kris/Development/continuity-vm-phase1/tools/registry.py\", line 988, in dispatch\n    result = entry.handler(args, **kwargs)\n  File \"/home/kris/Development/continuity-vm-phase1/tools/code_execution_tool.py\", line 964, in _execute_code_handler\n    return execute_code(code=code or \"\", task_id=kwargs.get(\"task_id\"),\n                        enabled_tools=kwargs.get(\"enabled_tools\"), reset=bool(args.get(\"reset\", False)))\n  File \"/home/kris/Development/continuity-vm-phase1/tools/code_execution_tool.py\", line 788, in execute_code\n    return record_execution_backend(\"code\", \"remote\", _execute_remote(code, task_id, enabled_tools, reset=bool(reset)))\n                                                      ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/kris/Development/continuity-vm-phase1/tools/code_execution_tool.py\", line 670, in _execute_remote\n    env, env_type = _get_or_create_env(effective_task_id)\n                    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^\n  File \"/home/kris/Development/continuity-vm-phase1/tools/code_execution_tool.py\", line 441, in _get_or_create_env\n    env = _create_environment(\n        env_type=env_type, image=_select_image(env_type, overrides, config),\n    ...<4 lines>...\n        task_id=effective_task_id, host_cwd=_resolve_task_host_cwd(config, task_id),\n    )\n  File \"/home/kris/Development/continuity-vm-phase1/tools/terminal_tool_backends.py\", line 286, in _create_environment\n    env = builder(**kwargs)\n  File \"/home/kris/Development/continuity-vm-phase1/tools/terminal_tool_backends.py\", line 207, in _build_ssh_env\n    raise ValueError(\"SSH environment requires ssh_host and ssh_user to be configured\")\nValueError: SSH environment requires ssh_host and ssh_user to be configured\nUNSUPPORTED-RESULT {\"error\": \"[TOOL_ERROR] Tool execution failed: ValueError: SSH environment requires ssh_host and ssh_user to be configured\"}\n"
+  },
+  "replay": true,
+  "native_reexecutions": 0
+}

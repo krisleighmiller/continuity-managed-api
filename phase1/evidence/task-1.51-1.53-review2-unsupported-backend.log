@@ -1,0 +1,25 @@
+Tool execute_code dispatch error: SSH environment requires ssh_host and ssh_user to be configured
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tools/registry.py", line 988, in dispatch
+    result = entry.handler(args, **kwargs)
+  File "/home/kris/Development/continuity-vm-phase1/tools/code_execution_tool.py", line 964, in _execute_code_handler
+    return execute_code(code=code or "", task_id=kwargs.get("task_id"),
+                        enabled_tools=kwargs.get("enabled_tools"), reset=bool(args.get("reset", False)))
+  File "/home/kris/Development/continuity-vm-phase1/tools/code_execution_tool.py", line 788, in execute_code
+    return record_execution_backend("code", "remote", _execute_remote(code, task_id, enabled_tools, reset=bool(reset)))
+                                                      ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kris/Development/continuity-vm-phase1/tools/code_execution_tool.py", line 670, in _execute_remote
+    env, env_type = _get_or_create_env(effective_task_id)
+                    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/kris/Development/continuity-vm-phase1/tools/code_execution_tool.py", line 441, in _get_or_create_env
+    env = _create_environment(
+        env_type=env_type, image=_select_image(env_type, overrides, config),
+    ...<4 lines>...
+        task_id=effective_task_id, host_cwd=_resolve_task_host_cwd(config, task_id),
+    )
+  File "/home/kris/Development/continuity-vm-phase1/tools/terminal_tool_backends.py", line 286, in _create_environment
+    env = builder(**kwargs)
+  File "/home/kris/Development/continuity-vm-phase1/tools/terminal_tool_backends.py", line 207, in _build_ssh_env
+    raise ValueError("SSH environment requires ssh_host and ssh_user to be configured")
+ValueError: SSH environment requires ssh_host and ssh_user to be configured
+UNSUPPORTED-RESULT {"error": "[TOOL_ERROR] Tool execution failed: ValueError: SSH environment requires ssh_host and ssh_user to be configured"}

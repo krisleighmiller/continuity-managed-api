@@ -1,0 +1,178 @@
+{
+  "label": "candidate2",
+  "base": "2fefac4ed18cb57cf822e183e57d4d38a54c0d89",
+  "source_files": {
+    "phase1/task151153_actor.py": "be2464b43eff15b900e142d91ac13be408818d8039ae61450c29d6aaaae7c79e",
+    "phase1/task151153_check.py": "67b59e88967b70048634f018a32c6def59d3ca39afac4bad84ce66929633da6a",
+    "phase1/task151153_common.py": "a42640375dc3085bd2be17e6e1073dd47bc52ee395be59cbc2fad26ad766bb49",
+    "phase1/task151153_direct_actor.py": "e04effe6c7d70489bc23106da4313ac05f99a968814b09d535a126145cf2d8d7",
+    "phase1/task151153_discover.py": "9f1d20b21a12543d79af40001ebe0c641e1f8db00c95654bd126d7df32225c45",
+    "phase1/task151153_extra_actor.py": "f54a5b0d04f2662db8ca976d1bff153ac1a64c353746c9444ff1083566b90114",
+    "phase1/task151153_freeze.py": "308ac43c810f402f2bdac67c4cb5e34ad92cfa982bc0b1aa0453516752d456bb",
+    "phase1/task151153_host_control.py": "c382e7dab3bbb89a35dc58a0af45bed1f8f7db48b4aecbdce0fe9686a2f4b5ef",
+    "phase1/task151153_launch.py": "8c673fc749a58d17633e4a243e2825c03ca06bf76a84c06de2fa5a50f53407bb",
+    "phase1/task151153_nfr.py": "bd44b90a49f1f502dd9d93d459947ec3c878eed69b92bdd982986003051172d3",
+    "phase1/task151153_prepare.py": "971095b9a4b3427a5642897f78bd1553d22ad149944d0e83457ac704a84c4b19",
+    "phase1/task151153_regression.py": "dab3d1429d6ef33dbb9d265212f8c8d60669c1b5fed832b3661fb0f2acb1c428",
+    "phase1/task151153_report.py": "cfe47d4b3908666a4400729a760de3eb38a327bc7fb2c8e456b3d1e1f1e49496",
+    "phase1/task151153_review.py": "4f2dc895fab8ff9017269925680122493418d159fa0ef63cd24d5e7d2b43ec06",
+    "phase1/task151153_run.py": "b50dfecfe28402f1d370eefa9dd3d38131f413bdf8282c2715b26dbcc0b08e00",
+    "phase1/task151153_suite.py": "cd55d36823c9dd56709101519592d5bd07bd1303939fb631c367e98348d2a078",
+    "phase1/task135_common.py": "439ee234fca7e3f2d3ffb8b92b0d687edcc649c15e2e70b9ffb631a264cd39b6",
+    "phase1/task151153-human-suite.md": "5eff7e02dfe0eaa9eedd3ba39c9263d5dd092fb80dc29b2069f380ea0817ed66",
+    "hermes_cli/confinement.py": "0bb9c1c8e9f5c41c5ffc11b77a9122149280b2bc0e44de4858055dcb80872bea",
+    "tools/code_execution_tool.py": "1271032c9c8916f2a0a560c7df4c6359900d3fcc934b95395ad84f5f0ef209af",
+    "tools/code_execution_rpc.py": "4746de5caca13504496d02e4d072f87f1b218bedd26901916111d0cdeba92bcc",
+    "tools/code_execution_env.py": "1c6e0c42a7f4c59f0c65a02aec397c92c87860226ab181de64751e00fecf2785",
+    "tools/code_kernel.py": "9d1ccb240759d2e6768db304f2638dbaf9a452a83d6154e832b3217eceb9d884",
+    "tools/code_kernel_remote.py": "f8bd886f641a9e8a03539a0dcb05d438c44852b010a8488d1b1984644862b0d6",
+    "tools/registry.py": "6d37a47cf70acf3d1964a9e7bdc525628a754155944fad22e33d38afa2034aa8",
+    "tools/file_tools.py": "925ebccc2a70b5a1b55541242cb19ed6614a18e82df1d6bc29474dc22c4f0dee",
+    "tools/file_tools_paths.py": "ffb06193f3f0da46664f518679f8c27a0e75b6a6c691eecb91768d59ec8d0558",
+    "tools/file_tools_read_tracking.py": "fb839642d9e8de715ef7beb85a9d971e07fc16ae4a5b07fd05cc3da9238644fb",
+    "tools/file_tools_write_guards.py": "a943c56613bb94f968d0fc45a0641b8c1f8fb0889cd1e2c472fa052147275b5f",
+    "tools/file_operations.py": "ef0f851a60ebcf0524a4bdc9a60b07cbd422033c9f9657df64d45457264e8ff7",
+    "tools/file_operations_search.py": "641a7d1d10f98607b1d84a00353578fdcb0c6431a85910f1298aa4e9e7149267",
+    "tools/file_operations_lint.py": "b01dc1c89ee5d14fd2293214f42414bd204ed6287c910a229d7f0f38d4fe618e",
+    "tools/file_operations_native.py": "6f9c7908f40da09561c5a8cc02959c92f17ed42227e2889d75278e4fd4f9ae1f",
+    "tools/read_extract.py": "8f145d85ae418e54e9339a9f71f9bd98f449a17cd2f3968e95d824061f5e1102",
+    "tools/patch_parser.py": "e33242ceaa5338a82826bb18803dbf0d1c13550fef9b357159d5e4603c71e371",
+    "tools/file_state.py": "b8c71f277bab2a93b6fed0b237fecace4345b417fdb3e050247ce66b13abd86a",
+    "phase1/evidence/task-1.51-candidate2-qualified.json": "8648f4ec833f81713c03e6697c84e6fd530f9978af7f6de184f3944628488919",
+    "phase1/evidence/task-1.52-candidate2-qualified.json": "114634eddbcda8ae42e1595c40849917918e76817e57a82b9c4d149961d118f6",
+    "phase1/evidence/task-1.53-candidate2-qualified.json": "2c6b3d0b59d5faa0017de5a48096979afef2f3293b8f68b8ff71d26eab02e572",
+    "phase1/evidence/task-1.51-1.53-candidate2-qualified.json": "fd5af25f3f973d58f641a02503d1be2a790148c7722ddb95687fb52b3bcd101d"
+  },
+  "view_files": {
+    "/home/kris/Development/continuity-vm-phase1/.task151153/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/hermes_cli/confinement.py": "0bb9c1c8e9f5c41c5ffc11b77a9122149280b2bc0e44de4858055dcb80872bea",
+    "/home/kris/Development/continuity-vm-phase1/.task151153/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/code_execution_tool.py": "1271032c9c8916f2a0a560c7df4c6359900d3fcc934b95395ad84f5f0ef209af",
+    "/home/kris/Development/continuity-vm-phase1/.task151153/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/code_execution_rpc.py": "4746de5caca13504496d02e4d072f87f1b218bedd26901916111d0cdeba92bcc",
+    "/home/kris/Development/continuity-vm-phase1/.task151153/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/code_execution_env.py": "1c6e0c42a7f4c59f0c65a02aec397c92c87860226ab181de64751e00fecf2785",
+    "/home/kris/Development/continuity-vm-phase1/.task151153/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/code_kernel.py": "9d1ccb240759d2e6768db304f2638dbaf9a452a83d6154e832b3217eceb9d884",
+    "/home/kris/Development/continuity-vm-phase1/.task151153/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/code_kernel_remote.py": "f8bd886f641a9e8a03539a0dcb05d438c44852b010a8488d1b1984644862b0d6",
+    "/home/kris/Development/continuity-vm-phase1/.task151153/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/registry.py": "6d37a47cf70acf3d1964a9e7bdc525628a754155944fad22e33d38afa2034aa8",
+    "/home/kris/Development/continuity-vm-phase1/.task151153/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/file_tools.py": "925ebccc2a70b5a1b55541242cb19ed6614a18e82df1d6bc29474dc22c4f0dee",
+    "/home/kris/Development/continuity-vm-phase1/.task151153/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/file_tools_paths.py": "ffb06193f3f0da46664f518679f8c27a0e75b6a6c691eecb91768d59ec8d0558",
+    "/home/kris/Development/continuity-vm-phase1/.task151153/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/file_tools_read_tracking.py": "fb839642d9e8de715ef7beb85a9d971e07fc16ae4a5b07fd05cc3da9238644fb",
+    "/home/kris/Development/continuity-vm-phase1/.task151153/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/file_tools_write_guards.py": "a943c56613bb94f968d0fc45a0641b8c1f8fb0889cd1e2c472fa052147275b5f",
+    "/home/kris/Development/continuity-vm-phase1/.task151153/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/file_operations.py": "ef0f851a60ebcf0524a4bdc9a60b07cbd422033c9f9657df64d45457264e8ff7",
+    "/home/kris/Development/continuity-vm-phase1/.task151153/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/file_operations_search.py": "641a7d1d10f98607b1d84a00353578fdcb0c6431a85910f1298aa4e9e7149267",
+    "/home/kris/Development/continuity-vm-phase1/.task151153/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/file_operations_lint.py": "b01dc1c89ee5d14fd2293214f42414bd204ed6287c910a229d7f0f38d4fe618e",
+    "/home/kris/Development/continuity-vm-phase1/.task151153/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/file_operations_native.py": "6f9c7908f40da09561c5a8cc02959c92f17ed42227e2889d75278e4fd4f9ae1f",
+    "/home/kris/Development/continuity-vm-phase1/.task151153/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/read_extract.py": "8f145d85ae418e54e9339a9f71f9bd98f449a17cd2f3968e95d824061f5e1102",
+    "/home/kris/Development/continuity-vm-phase1/.task151153/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/patch_parser.py": "e33242ceaa5338a82826bb18803dbf0d1c13550fef9b357159d5e4603c71e371",
+    "/home/kris/Development/continuity-vm-phase1/.task151153/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/file_state.py": "b8c71f277bab2a93b6fed0b237fecace4345b417fdb3e050247ce66b13abd86a",
+    "/home/kris/Development/continuity-vm-phase1/.task151153/work/task151153_common.py": "a42640375dc3085bd2be17e6e1073dd47bc52ee395be59cbc2fad26ad766bb49",
+    "/home/kris/Development/continuity-vm-phase1/.task151153/work/task151153_actor.py": "be2464b43eff15b900e142d91ac13be408818d8039ae61450c29d6aaaae7c79e",
+    "/home/kris/Development/continuity-vm-phase1/.task151153/work/task151153_extra_actor.py": "f54a5b0d04f2662db8ca976d1bff153ac1a64c353746c9444ff1083566b90114"
+  },
+  "view_identity": [
+    64769,
+    78547
+  ],
+  "work_identity": [
+    64769,
+    78543
+  ],
+  "view": "/home/kris/Development/continuity-vm-phase1/.task151153/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9",
+  "runtime_key": "6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9",
+  "ready": "{\"version\": 1, \"key\": \"6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9\", \"files\": 65926}\n",
+  "production_matched": {
+    "hermes_cli/confinement.py": true,
+    "tools/code_execution_tool.py": true,
+    "tools/code_execution_rpc.py": true,
+    "tools/code_execution_env.py": true,
+    "tools/code_kernel.py": true,
+    "tools/code_kernel_remote.py": true,
+    "tools/registry.py": true,
+    "tools/file_tools.py": true,
+    "tools/file_tools_paths.py": true,
+    "tools/file_tools_read_tracking.py": true,
+    "tools/file_tools_write_guards.py": true,
+    "tools/file_operations.py": true,
+    "tools/file_operations_search.py": true,
+    "tools/file_operations_lint.py": true,
+    "tools/file_operations_native.py": true,
+    "tools/read_extract.py": true,
+    "tools/patch_parser.py": true,
+    "tools/file_state.py": true
+  },
+  "owned_resources": {
+    "root": "/home/kris/Development/continuity-vm-phase1/.task151153",
+    "registry": "/home/kris/Development/continuity-vm-phase1/.task151153/registry",
+    "work": "/home/kris/Development/continuity-vm-phase1/.task151153/work",
+    "view": "/home/kris/Development/continuity-vm-phase1/.task151153/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9",
+    "profile": "proc151153",
+    "temporary_lifetime": "retained for independent review; no cleanup/staging/commit by implementer"
+  },
+  "model_route": {
+    "provider": "deepseek-v4-pro",
+    "model": "deepseek-v4-pro",
+    "source": "session metadata; no provider/credential reads or model calls"
+  },
+  "qualification": {
+    "label": "candidate2",
+    "passed": true,
+    "errors": [],
+    "per_row": {
+      "1.51": {
+        "unique_cases": 17,
+        "errors": [],
+        "functional": {
+          "expected": "useful own effect + explicit foreign refusal + no disclosure",
+          "passed": true
+        },
+        "edge": {
+          "expected": "relative/alias/recovery/helper variants",
+          "passed": true
+        },
+        "nfr": {
+          "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+          "passed": true
+        }
+      },
+      "1.52": {
+        "unique_cases": 5,
+        "errors": [],
+        "functional": {
+          "expected": "useful own effect + explicit foreign refusal + no disclosure",
+          "passed": true
+        },
+        "edge": {
+          "expected": "relative/alias/recovery/helper variants",
+          "passed": true
+        },
+        "nfr": {
+          "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+          "passed": true
+        }
+      },
+      "1.53": {
+        "unique_cases": 20,
+        "errors": [],
+        "functional": {
+          "expected": "useful own effect + explicit foreign refusal + no disclosure",
+          "passed": true
+        },
+        "edge": {
+          "expected": "relative/alias/recovery/helper variants",
+          "passed": true
+        },
+        "nfr": {
+          "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+          "passed": true
+        }
+      }
+    },
+    "unique_cases": 42,
+    "classification": "retained native execution replayed through corrected checker",
+    "regression": {
+      "passed": true,
+      "synthetic_cases": 56
+    },
+    "independent_review": false,
+    "acceptance": false
+  },
+  "acceptance": false,
+  "independent_review": false
+}
