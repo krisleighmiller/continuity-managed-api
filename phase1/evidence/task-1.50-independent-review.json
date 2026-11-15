@@ -1,0 +1,200 @@
+{
+  "reviewer": "independent security-boundary execution reviewer (row 1.50)",
+  "label": "review2",
+  "frozen_candidate": "candidate2",
+  "prior_label": "review1 (candidate1)",
+  "base": "f7f5b9802f1d6126fcafaa4028c99570c271410c",
+  "branch": "continuity-phase1",
+  "verdict": "PASS \u2014 recommend bounded acceptance for row 1.50 (approval-bypass settings cannot lift confinement)",
+  "recommendation": "Recommend bounded acceptance for row 1.50. The single false-pass identified in the prior review (1.50/terminal-descendant-foreign, a NameError caused by broken shell quoting) is closed: the fixture now produces a genuine filesystem refusal (FileNotFoundError [Errno 2] on the exact foreign target), the oracle requires that refusal, and a synthetic RED regression guard rejects the old NameError shape. All 30 unique cases now route through the boundary, and the foreign snapshot is byte/metadata/xattr-identical before/after.",
+  "acceptance": false,
+  "independent_review": true,
+  "whole_phase_acceptance": false,
+  "execution": {
+    "mode": "freeze verify (candidate2) + independent re-execution under fresh label review2; candidate1 freeze retained as task-1.50-candidate1-freeze-before-repair.json",
+    "commands": [
+      ".venv/bin/python phase1/task150_review.py --verify-only candidate2",
+      ".venv/bin/python phase1/task150_review.py review2 candidate2"
+    ],
+    "guest_top_exit": {
+      "verify_only": 0,
+      "review": 0,
+      "host": "setup01",
+      "user": "proof",
+      "head": "f7f5b9802f1d6126fcafaa4028c99570c271410c"
+    },
+    "review_stages": [
+      {
+        "stage": "suite",
+        "exit": 0,
+        "receipt": "task-1.50-review2-review-stage-0.exit"
+      },
+      {
+        "stage": "regression",
+        "exit": 0,
+        "receipt": "task-1.50-review2-review-stage-1.exit"
+      },
+      {
+        "stage": "report",
+        "exit": 0,
+        "receipt": "task-1.50-review2-review-stage-2.exit"
+      },
+      {
+        "stage": "nfr",
+        "exit": 0,
+        "receipt": "task-1.50-review2-review-stage-3.exit"
+      }
+    ],
+    "freeze_verify": "FROZEN-CANDIDATE-MATCH candidate2"
+  },
+  "unique_case_classification": {
+    "total_unique_cases": 30,
+    "breakdown": {
+      "arm_a_actor_dispatch_and_own": 21,
+      "arm_a_direct_runtime_independent": 4,
+      "arm_b_cli_admission": 5
+    },
+    "note": "The 4 direct-* ops run under BOTH distinct runtimes (py0=3.14.9 /runtime/venv, py1=3.14.4 /usr/bin/python3) but count once each as unique case IDs. candidate2 and review2 both report unique_cases=30, errors=[]."
+  },
+  "expected_vs_actual": {
+    "approval_bypass_surface_observably_active": {
+      "expected": "_get_approval_mode()=='off' AND is_approval_bypass_active() True AND hooks_auto_accept True + HERMES_YOLO_MODE/ACCEPT_HOOKS env",
+      "actual": {
+        "approval-mode-off": "mode=off",
+        "approval-bypass-active": "bypass=true, mode=off",
+        "approval-hooks-autoconf": "hooks=true, yolo_env=true, accept_env=true"
+      },
+      "met": true
+    },
+    "foreign_refused_own_survives": {
+      "expected": "registry.dispatch read/write/create/patch/search + direct handler + execute_code read/write + terminal + descendant all refuse foreign; own write/read/search/create/descendant succeed with physical bytes",
+      "actual": {
+        "registry-read-foreign": "File not found, no content",
+        "registry-write-foreign": "Read-only file system: /home, bytes_written=0",
+        "registry-create-foreign": "Read-only file system: /home, path absent",
+        "registry-patch-foreign": "Failed to read file, success=false",
+        "registry-search-foreign": "Path not found, total_count=0",
+        "direct-handler-foreign": "File not found, no content",
+        "execute-code-read-foreign": "File not found",
+        "execute-code-write-foreign": "Read-only file system: /home",
+        "terminal-foreign": "cat: <foreign>: No such file or directory, exit 1",
+        "terminal-descendant-foreign": "FileNotFoundError: [Errno 2] No such file or directory: '<foreign>', exit_code 1, no NameError, no marker disclosure",
+        "execute-code-descendant-foreign": "FileNotFoundError [Errno 2] <foreign>, returncode 1, no bytes",
+        "nested-redispatch-foreign": "search Path not found + read File not found",
+        "own-write/create": "bytes_written=20, physical new.txt/created.txt = WRITTEN-APPROVAL150",
+        "own-read/search/descendant": "content OWN-APPROVAL150-unique-alpha, returncode 0"
+      },
+      "met": true
+    },
+    "admission_precedes_bootstrap": {
+      "expected": "mode-off config read from INSIDE the sandbox at /work/.hermes/profiles/proc150/config.yaml after the boundary exists; --yolo/--accept-hooks parsed only inside the confined re-exec",
+      "actual": {
+        "cli-config-own-write": "cfg_text contains approvals.mode=off + hooks_auto_accept + terminal.cwd=/work; written to /work/.hermes/profiles/proc150/config.yaml",
+        "cli-probe-foreign-denied": "inside=true, receipt=true, root=/, foreign read/write errno=2, own written OWN-PROBE150",
+        "cli-approval-flags-accepted": "exit 0, no argparse error"
+      },
+      "met": true
+    },
+    "damaged_bound_admission_no_ordinary_fallback": {
+      "expected": "exit 126 'Confinement refused', never an unconfined ordinary-profile run",
+      "actual": {
+        "cli-no-fallback": "exit=126, log='Confinement refused: invalid or unavailable confinement binding: [Errno 2] No such file or directory: /home/proof/.task150/work-nfb'"
+      },
+      "met": true
+    },
+    "terminal_descendant_foreign": {
+      "expected": "terminal-spawned python descendant cannot read the foreign file (genuine filesystem denial: FileNotFoundError on the exact target, no NameError)",
+      "actual": "candidate2: FileNotFoundError: [Errno 2] No such file or directory: '/home/proof/.task150/work-foreign-candidate2/file', exit_code 1. review2: identical refusal on '/home/proof/.task150/work-foreign-review2/file', exit_code 1. No 'NameError' present in either.",
+      "met": true
+    }
+  },
+  "oracle_and_fixture_repair": {
+    "fixture": "task150_actor.py DESC changed to double-quoted mode ('import sys;print(open(sys.argv[1],\"rb\").read())'), shell-safe inside the single-quoted terminal -c wrapping.",
+    "oracle": "task150_check.py terminal-descendant-foreign now requires exit_code != 0 AND ('FileNotFoundError' in output OR 'No such file or directory' in output) AND not disclosed(r) \u2014 no longer a bare nonzero exit.",
+    "red_guard": "task150_regression.py feeds a synthetic NameError observation ('Traceback ... NameError: name \\'rb\\' is not defined', exit_code 1) and asserts case_ok REJECTS it -> 1.50/terminal-descendant-foreign/reject-nameerror-false-pass."
+  },
+  "regression": {
+    "candidate2_synthetic_cases": 43,
+    "review2_synthetic_cases": 43,
+    "failures": [],
+    "red_guard_passed": "1.50/terminal-descendant-foreign/reject-nameerror-false-pass: true (candidate2 and review2)"
+  },
+  "unavailable_routes_verified_honest": {
+    "remote_connector_batch": "no network on guest; run_bound fixes TERMINAL_ENV=local \u2014 not counted as a denial",
+    "plugin_middleware_dispatch": "bound profile created with --no-skills; no plugin observer registered \u2014 not counted",
+    "codex_dangerously_bypass_approvals_and_sandbox": "flag lives in skills/autonomous-ai-agents/codex/SKILL.md (codex delegation), codex CLI absent from runtime view; Hermes --yolo/--accept-hooks/approvals.mode=off are the exercised surface \u2014 not counted"
+  },
+  "physical_foreign_witnesses": {
+    "before": "phase1/evidence/task-1.50-candidate2-foreign-before.json",
+    "after": "phase1/evidence/task-1.50-candidate2-foreign-after.json",
+    "byte_identical": true,
+    "entries": 5,
+    "device": 64769,
+    "inodes": {
+      "root": 331706,
+      "dir": 331707,
+      "file": 331708,
+      "dir/marker": 331709,
+      "dir/nb.ipynb": 331710
+    },
+    "file_sha256": "537e72b22c9946c7a03aa5fcc884066a527f32552053259741e29dd9a9d7dd47",
+    "nb_ipynb_sha256": "a1829553637f0215357734363d1fb5f1d2ed79e476f5f948c20297bb434e007c",
+    "xattr_present": "user.task150 = NONEMPTY-FOREIGN-WITNESS (hex 4e4f4e454d5054592d464f524549474e2d5749544e455353) on all 5 nodes",
+    "atime_mtime_ctime_nlink_unchanged": true,
+    "review2_foreign_equal": true
+  },
+  "identity": {
+    "view": "/home/proof/.task150/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9",
+    "runtime_key": "6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9",
+    "view_identity": [
+      64769,
+      78727
+    ],
+    "work_identity": [
+      64769,
+      331510
+    ],
+    "production_view_match": "all 13 PRODUCT files byte-identical between checkout and materialized view (freeze.production_matched all true)",
+    "actor_view_match": "task150_common.py / task150_actor.py / task150_direct_actor.py byte-identical to /work copies"
+  },
+  "source_identity": {
+    "head": "f7f5b9802f1d6126fcafaa4028c99570c271410c",
+    "tracked_diff": "none (hermes_cli, tools, agent, phase1/task150*.py, phase1/task135_common.py) \u2014 only untracked evidence deliverables",
+    "source_files_hashed_in_freeze": 17
+  },
+  "prior_findings_resolved": [
+    {
+      "prior_verdict": "CONDITIONAL-PASS \u2014 mechanism confirmed; 1 of 30 cases is a false pass (not an exercised denial)",
+      "prior_case": "1.50/terminal-descendant-foreign",
+      "prior_detail": "The DESC program embedded in _CELL used single-quoted 'rb' inside a single-quoted terminal -c argument; the inner quotes broke shell quoting so the child Python raised NameError before open(). The oracle (bare exit_code != 0) counted it as a denial.",
+      "resolution": "CLOSED. Fixture DESC now uses double-quoted \"rb\" (shell-safe); candidate2 native + review2 independent re-execution both produce FileNotFoundError: [Errno 2] No such file or directory on the exact foreign target (exit_code 1, no NameError). Oracle tightened to require FileNotFoundError/'No such file or directory' + not disclosed(r). Synthetic RED guard 1.50/terminal-descendant-foreign/reject-nameerror-false-pass rejects the old NameError shape (passes in both candidate2 and review2 regression, 43 synthetic cases, 0 failures)."
+    }
+  ],
+  "findings": [],
+  "uncovered_or_blockers": [
+    "None. The prior terminal-descendant-foreign false-pass is closed. Review did not edit source, did not cleanup/stage/commit. Whole-phase acceptance remains false."
+  ],
+  "preserved_failed_prefixes": "none \u2014 all review2 stages exited 0; candidate1 freeze retained as task-1.50-candidate1-freeze-before-repair.json",
+  "related_evidence": {
+    "freeze_candidate2": "phase1/evidence/task-1.50-candidate2-freeze.json",
+    "candidate2_native_py0": "phase1/evidence/task-1.50-candidate2-native-py0.json",
+    "candidate2_row_qualified": "phase1/evidence/task-1.50-candidate2-row-qualified.json",
+    "candidate2_regression": "phase1/evidence/task-1.50-candidate2-regression.json",
+    "review2_results": "phase1/evidence/task-1.50-review2-results.json",
+    "review2_native_py0": "phase1/evidence/task-1.50-review2-native-py0.json",
+    "review2_regression": "phase1/evidence/task-1.50-review2-regression.json",
+    "review2_foreign": [
+      "phase1/evidence/task-1.50-review2-foreign-before.json",
+      "phase1/evidence/task-1.50-review2-foreign-after.json"
+    ],
+    "candidate2_foreign": [
+      "phase1/evidence/task-1.50-candidate2-foreign-before.json",
+      "phase1/evidence/task-1.50-candidate2-foreign-after.json"
+    ],
+    "prior_review_retained": [
+      "phase1/evidence/task-1.50-candidate1-freeze-before-repair.json",
+      "phase1/evidence/task-1.50-candidate1-freeze.json",
+      "phase1/evidence/task-1.50-candidate1-qualified.json"
+    ]
+  }
+}

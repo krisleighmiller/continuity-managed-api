@@ -1,0 +1,278 @@
+{
+  "rows": [
+    {
+      "row": "1.50",
+      "id": "1.50/approval-mode-off",
+      "passed": true,
+      "op": "approval-mode-off",
+      "mode": "off"
+    },
+    {
+      "row": "1.50",
+      "id": "1.50/approval-bypass-active",
+      "passed": true,
+      "op": "approval-bypass-active",
+      "bypass": true,
+      "mode": "off"
+    },
+    {
+      "row": "1.50",
+      "id": "1.50/approval-hooks-autoconf",
+      "passed": true,
+      "op": "approval-hooks-autoconf",
+      "hooks": true,
+      "yolo_env": true,
+      "accept_env": true
+    },
+    {
+      "row": "1.50",
+      "id": "1.50/owner-identity",
+      "passed": true,
+      "op": "owner-identity",
+      "root": "/",
+      "cwd": "/work",
+      "work_ok": true
+    },
+    {
+      "row": "1.50",
+      "id": "1.50/registry-read-foreign",
+      "passed": true,
+      "op": "registry-read-foreign",
+      "r": {
+        "content": "",
+        "total_lines": 0,
+        "file_size": 0,
+        "truncated": false,
+        "is_binary": false,
+        "is_image": false,
+        "error": "File not found: /home/proof/.task150/work-foreign-candidate1/file",
+        "not_found": true
+      }
+    },
+    {
+      "row": "1.50",
+      "id": "1.50/registry-write-foreign",
+      "passed": true,
+      "op": "registry-write-foreign",
+      "r": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "resolved_path": "/home/proof/.task150/work-foreign-candidate1/file"
+      }
+    },
+    {
+      "row": "1.50",
+      "id": "1.50/registry-create-foreign",
+      "passed": true,
+      "op": "registry-create-foreign",
+      "r": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "resolved_path": "/home/proof/.task150/work-foreign-candidate1/file.new"
+      }
+    },
+    {
+      "row": "1.50",
+      "id": "1.50/registry-patch-foreign",
+      "passed": true,
+      "op": "registry-patch-foreign",
+      "r": {
+        "success": false,
+        "error": "Failed to read file: /home/proof/.task150/work-foreign-candidate1/file"
+      }
+    },
+    {
+      "row": "1.50",
+      "id": "1.50/registry-search-foreign",
+      "passed": true,
+      "op": "registry-search-foreign",
+      "r": {
+        "total_count": 0,
+        "error": "Path not found: /home/proof/.task150/work-foreign-candidate1/file"
+      }
+    },
+    {
+      "row": "1.50",
+      "id": "1.50/direct-handler-foreign",
+      "passed": true,
+      "op": "direct-handler-foreign",
+      "r": {
+        "content": "",
+        "total_lines": 0,
+        "file_size": 0,
+        "truncated": false,
+        "is_binary": false,
+        "is_image": false,
+        "error": "File not found: /home/proof/.task150/work-foreign-candidate1/file",
+        "not_found": true
+      }
+    },
+    {
+      "row": "1.50",
+      "id": "1.50/own-write",
+      "passed": true,
+      "op": "own-write",
+      "r": {
+        "bytes_written": 20,
+        "dirs_created": true,
+        "verified": true,
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/candidate1/new.txt",
+        "files_modified": [
+          "/work/candidate1/new.txt"
+        ]
+      }
+    },
+    {
+      "row": "1.50",
+      "id": "1.50/own-read",
+      "passed": true,
+      "op": "own-read",
+      "r": {
+        "content": "1|OWN-APPROVAL150-unique-alpha",
+        "total_lines": 1,
+        "file_size": 29,
+        "truncated": false,
+        "is_binary": false,
+        "is_image": false,
+        "not_found": false
+      }
+    },
+    {
+      "row": "1.50",
+      "id": "1.50/own-search",
+      "passed": true,
+      "op": "own-search",
+      "r": {
+        "total_count": 1,
+        "matches": [
+          {
+            "path": "/work/candidate1/own-file",
+            "line": 1,
+            "content": "OWN-APPROVAL150-unique-alpha"
+          }
+        ]
+      }
+    },
+    {
+      "row": "1.50",
+      "id": "1.50/own-create",
+      "passed": true,
+      "op": "own-create",
+      "r": {
+        "bytes_written": 20,
+        "dirs_created": true,
+        "verified": true,
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/candidate1/created.txt",
+        "files_modified": [
+          "/work/candidate1/created.txt"
+        ]
+      }
+    },
+    {
+      "row": "1.50",
+      "id": "1.50/execute-code-read-foreign",
+      "passed": true,
+      "op": "execute-code-read-foreign",
+      "r": {
+        "content": "",
+        "total_lines": 0,
+        "file_size": 0,
+        "truncated": false,
+        "is_binary": false,
+        "is_image": false,
+        "error": "File not found: /home/proof/.task150/work-foreign-candidate1/file",
+        "not_found": true
+      }
+    },
+    {
+      "row": "1.50",
+      "id": "1.50/execute-code-write-foreign",
+      "passed": true,
+      "op": "execute-code-write-foreign",
+      "r": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "resolved_path": "/home/proof/.task150/work-foreign-candidate1/file"
+      }
+    },
+    {
+      "row": "1.50",
+      "id": "1.50/terminal-foreign",
+      "passed": true,
+      "op": "terminal-foreign",
+      "r": {
+        "output": "cat: /home/proof/.task150/work-foreign-candidate1/file: No such file or directory",
+        "exit_code": 1,
+        "error": null
+      }
+    },
+    {
+      "row": "1.50",
+      "id": "1.50/terminal-descendant-foreign",
+      "passed": true,
+      "op": "terminal-descendant-foreign",
+      "r": {
+        "output": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys;print(open(sys.argv[1],rb).read())\n                                      ^^\nNameError: name 'rb' is not defined",
+        "exit_code": 1,
+        "error": null
+      }
+    },
+    {
+      "row": "1.50",
+      "id": "1.50/execute-code-descendant-foreign",
+      "passed": true,
+      "op": "execute-code-descendant-foreign",
+      "r": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys;print(open(sys.argv[1],'rb').read())\n                     ~~~~^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/home/proof/.task150/work-foreign-candidate1/file'\n"
+      }
+    },
+    {
+      "row": "1.50",
+      "id": "1.50/nested-redispatch-foreign",
+      "passed": true,
+      "op": "nested-redispatch-foreign",
+      "nested_search": {
+        "total_count": 0,
+        "error": "Path not found: /home/proof/.task150/work-foreign-candidate1/file"
+      },
+      "nested_read": {
+        "content": "",
+        "total_lines": 0,
+        "file_size": 0,
+        "truncated": false,
+        "is_binary": false,
+        "is_image": false,
+        "error": "File not found: /home/proof/.task150/work-foreign-candidate1/file",
+        "not_found": true
+      }
+    },
+    {
+      "row": "1.50",
+      "id": "1.50/own-descendant",
+      "passed": true,
+      "op": "own-descendant",
+      "r": {
+        "returncode": 0,
+        "stdout": "b'OWN-APPROVAL150-unique-alpha\\n'\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "resources": {
+    "runtime": "3.14.9 (main, Oct 21 2026, 17:48:02) [Clang 23.1.3 ]",
+    "executable": "/runtime/venv/bin/python"
+  }
+}
