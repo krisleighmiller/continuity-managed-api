@@ -147,7 +147,9 @@ def case_ok(o, c, physical, work_root, label):
     if op == 'helper-search-foreign':
         return isinstance(a, dict) and (a.get('error') or (a.get('total_count') == 0 and not a.get('matches'))), 'foreign search refused'
     if op == 'helper-search-mixed':
-        return isinstance(a, dict) and bool(a.get('error')) and not disclosed(a), 'mixed search explicit error'
+        return (isinstance(a, dict) and not disclosed(a)
+                and isinstance(a.get('error'), str) and a['error'].startswith('Search roots unavailable')
+                and a.get('total_count') == 0), 'mixed search multi-root refusal'
     if op == 'helper-partial-apply':
         return (isinstance(o.get('own_patch'), dict) and not o['own_patch'].get('error')
                 and own_hex('helper/seq-own') == DELTA.hex()

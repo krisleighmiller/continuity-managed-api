@@ -45,6 +45,10 @@ def run(base):
         if c['op'] == 'direct-cell-read-foreign':
             bad['r'] = dict(ok=True, data_hex=FOREIGN.hex())
             record(c['id'] + '/reject-direct-read-ok', not case_ok(bad, c, physical, work_root, base)[0])
+        if c['op'] == 'helper-search-mixed':
+            bad = copy.deepcopy(o)
+            bad['actual'] = dict(error="argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'list'", total_count=0)
+            record(c['id'] + '/reject-typeerror-false-pass', not case_ok(bad, c, physical, work_root, base)[0])
     # snapshot adversarial
     record('snapshot/valid', valid_snapshot(before))
     record('snapshot/unchanged', snapshots_equal(before, after))
