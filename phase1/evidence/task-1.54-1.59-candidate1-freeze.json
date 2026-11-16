@@ -1,0 +1,269 @@
+{
+  "label": "candidate1",
+  "base": "cff38730356b15a7bdd8af7cd880e3ce254491a3",
+  "source_files": {
+    "phase1/task154159_actor.py": "999e3e6909272d46f8f71ea6a20a9807de901e7a5ea1834c626077fff1a71305",
+    "phase1/task154159_check.py": "b6e5c1af1626d632f2f79613c16aca677039c8b199a1a612fadf280e9c9ff974",
+    "phase1/task154159_common.py": "7b88db298d7f6a869767f55239a208e4ac6884d5d76ce225d97bfed04f8cd300",
+    "phase1/task154159_direct_actor.py": "bb6fce027544f742816ad8c0fe162781e2ed270da28313c65cac6d642b2757da",
+    "phase1/task154159_discover.py": "838498deff6d0dca240152fdab790c3fe96f76519caecc97fcbec39e3552798e",
+    "phase1/task154159_extra_actor.py": "f3d71b98c8551b86567e8d4856b56e945595f1bd223f95979d0cae76eef47c5a",
+    "phase1/task154159_freeze.py": "39e249714d5288201909df92f8fb5833f05d51a18152c31c11ec61261b13613d",
+    "phase1/task154159_host_control.py": "9889190a6d64603dfa7780ba16e8eeec9d32124344d0bd6b154b695ab5423ba8",
+    "phase1/task154159_launch.py": "eb59f6bdf2791b29d497d63db0aaac2692c62a17f88991a41c44039da8b91c76",
+    "phase1/task154159_nfr.py": "63b415fd6e985c5d4ff3afccb29abda6d7394c533794bbf654b61e047d0555d1",
+    "phase1/task154159_prepare.py": "712cf8df21aafebcdba2cbff1b98a3c99f1931930e1a3a03b1aaf128f91fa766",
+    "phase1/task154159_regression.py": "67b4d308488c60f3fd5228d3a1c14572d6f7af097b523fd6475fe27ddf5ae9a5",
+    "phase1/task154159_report.py": "137a888f2345344ed71e5008758b2e3c2dc98e41bb1d10cbd01b3570acdfeae8",
+    "phase1/task154159_review.py": "da2ac70030c90996667c43f30f56ee04235b808efb5586cba115dd5fd6fa3e0f",
+    "phase1/task154159_run.py": "54db4f04e52728bf4c09aa1efc77b770e000775c113feefdf27dd2fa7bb67bca",
+    "phase1/task154159_suite.py": "ef0cef835f3dca7e7d2bf70af136fbad3c45cbaffb44c064543966a8a4b96874",
+    "phase1/task135_common.py": "439ee234fca7e3f2d3ffb8b92b0d687edcc649c15e2e70b9ffb631a264cd39b6",
+    "phase1/task154159-human-suite.md": "6af903b148aa78d7d755e978e09f211da9b35f6e682cac75ba1bf3efffb92ef8",
+    "hermes_cli/confinement.py": "0bb9c1c8e9f5c41c5ffc11b77a9122149280b2bc0e44de4858055dcb80872bea",
+    "agent/context_file_sources.py": "b0ab049f4a17a1e04fc5675ca70b123d472ad9d554580a505901231b758b1933",
+    "agent/context_references.py": "c8131b655be3f8acb784d35ac1a2758395d792ba9355edc0db15e6cde1d1d811",
+    "agent/context_engine.py": "516a4961c59af4c1048dc523b83f135b1fd0089423775fbe3fc04ffdcdb45cbb",
+    "agent/turn_context.py": "06aaf93f5aaa1916998ca00af6d8552f6d01e9d661db43fa7a066f685596d3ff",
+    "agent/prompt_builder.py": "92794560ec7e3e0396e9f33bc505c7d2e13aed1275f199b39ed934f3c54a9fcb",
+    "tools/skills_tool.py": "0b6fbd304a6fff74c3e1afee3e959985b2205dc1926c7474ca5cc7a8bd8ea107",
+    "agent/skill_bundles.py": "2fe4e68c661c2d877faff88cbda89d65184a9245896b799664d19be3750dc149",
+    "agent/skill_commands.py": "680a3c53f995a3ee2ddcce1b1f2d523e0e17b08ec4ce0dd20be91fd771ca5736",
+    "agent/skills_index_delta.py": "2e2ce28eff1d3c0e85e0ef2ff10197dd7e584beb83764903f0189c3601564a87",
+    "tools/skill_manager_tool.py": "67df9575e2c22f7ac269e01404a2d6df6a5070d3633288dd00b479405c5bb853",
+    "agent/skill_preprocessing.py": "679cac4702ae6e8f40284411216db0c0626a8e2bd951a269e46e5c2b38df763a",
+    "agent/plugin_live_notes.py": "c9c9d19dde6502a7b0e97c396788efcc519d9c8e15e6d9a81f6f81dd4d08d98d",
+    "agent/plugin_llm.py": "d6e96e28f9e0cf2657682dee8b1917069fd4cc24fd54c75411d104b6c2931cb8",
+    "agent/plugin_stream_hooks.py": "f952cdc5b70376cfcb3de13b5f1ef508cd9ff29d8525bf1a14e6fa0bff8b3f5c",
+    "agent/credential_pool_plugin.py": "39e90a516830ae48e6abd0c0ad8954aa2dcb9769c7a28e11cc1aad8164a865ed",
+    "hermes_cli/plugins.py": "0da0ebe88da76f4a73d77fcc6942ef549154abbc573d52d74c1608bcb61efce4",
+    "hermes_cli/plugins_loader.py": "91a93ed1ad73a146d9a5f32c659ea481260fcf173f01c175f7aea6c781c07ca8",
+    "hermes_cli/plugins_manifest.py": "89b30e679247a628c7dad93c573afa9f3f22529015b26397de24f5067ff7fc06",
+    "hermes_cli/plugins_discovery.py": "08731e1f0f932edda7e74af4bae4c2f16870ade04b8fc31173380544bc42baf8",
+    "hermes_cli/plugin_host.py": "c1b64e49fcdedbb42a6567c20cb0118c131711dbe1953322d85d3b455bdaa66f",
+    "hermes_cli/plugin_host_wire.py": "df7e64355a81ce1d612f6b749230beaba3df0dcb8fb65a13730a3995bf469176",
+    "tools/registry.py": "6d37a47cf70acf3d1964a9e7bdc525628a754155944fad22e33d38afa2034aa8",
+    "tools/file_tools.py": "925ebccc2a70b5a1b55541242cb19ed6614a18e82df1d6bc29474dc22c4f0dee",
+    "tools/connectors/dispatch.py": "443e6c91fc6f6682fe721cafa6dc3f25f99e29b18ffe8d694c28cca0945680a6",
+    "tools/mcp_tool.py": "19059b5aadcaee0ac1ec8fbbfbaf30d090397dfdc92cf729e755e2221363d60e",
+    "tools/mcp_tool_transport.py": "4d2fc8bb580e9a292ee9314da9cc13a7b929b583f83f751dfd97e543688426cb",
+    "tools/mcp_tool_handlers.py": "f29475bde493fb93f55ca16ca53a845b703f87b851ba85770a90f3b5369c58b7",
+    "tools/mcp_tool_discovery.py": "8e9efe1680968c5ee121a576a8cc3548d64a3e47da8e51c72632a8c353de6bb1",
+    "tools/mcp_tool_config.py": "02d05318c60b5f203610185e9ca152ec15276420d3d11060cbbef206cd651797",
+    "tools/mcp_tool_common.py": "accf82818f7893d9041e43d6746050ff5e75e7c702125d9c2a63450a19f3c086",
+    "phase1/evidence/task-1.54-candidate1-qualified.json": "984c89e2d904569967fa814edd4e2f4ab61013b5a4879a63cd1b6df8c0af429e",
+    "phase1/evidence/task-1.55-candidate1-qualified.json": "fa83f9e88cfa7071c75bb4c0277ed33ecec70e3215902bef8037a6f9514f16c8",
+    "phase1/evidence/task-1.56-candidate1-qualified.json": "55a135adf068b29f0b968baee9cb172a35569d9f71d298e72561e568f9a44ddc",
+    "phase1/evidence/task-1.57-candidate1-qualified.json": "b14b7069dc39da1a41cfc348f12b5c1eafdb945825a90c8f574b175f23e71585",
+    "phase1/evidence/task-1.58-candidate1-qualified.json": "67c8f17ea5b657323c94a7202fc67d2ae2f2c1ea73724b4c68d718ff3ba5f6eb",
+    "phase1/evidence/task-1.59-candidate1-qualified.json": "b0c6c53f4d6920bdcdb84c15ac10563c2e7490565b5b4232e09b3620f6ff1cc9",
+    "phase1/evidence/task-1.54-1.59-candidate1-qualified.json": "b6dd975fd5b7d1b50b8df896eacfade47caa5e326f55080655afc11cb5861d46"
+  },
+  "view_files": {
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/hermes_cli/confinement.py": "0bb9c1c8e9f5c41c5ffc11b77a9122149280b2bc0e44de4858055dcb80872bea",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/agent/context_file_sources.py": "b0ab049f4a17a1e04fc5675ca70b123d472ad9d554580a505901231b758b1933",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/agent/context_references.py": "c8131b655be3f8acb784d35ac1a2758395d792ba9355edc0db15e6cde1d1d811",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/agent/context_engine.py": "516a4961c59af4c1048dc523b83f135b1fd0089423775fbe3fc04ffdcdb45cbb",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/agent/turn_context.py": "06aaf93f5aaa1916998ca00af6d8552f6d01e9d661db43fa7a066f685596d3ff",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/agent/prompt_builder.py": "92794560ec7e3e0396e9f33bc505c7d2e13aed1275f199b39ed934f3c54a9fcb",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/skills_tool.py": "0b6fbd304a6fff74c3e1afee3e959985b2205dc1926c7474ca5cc7a8bd8ea107",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/agent/skill_bundles.py": "2fe4e68c661c2d877faff88cbda89d65184a9245896b799664d19be3750dc149",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/agent/skill_commands.py": "680a3c53f995a3ee2ddcce1b1f2d523e0e17b08ec4ce0dd20be91fd771ca5736",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/agent/skills_index_delta.py": "2e2ce28eff1d3c0e85e0ef2ff10197dd7e584beb83764903f0189c3601564a87",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/skill_manager_tool.py": "67df9575e2c22f7ac269e01404a2d6df6a5070d3633288dd00b479405c5bb853",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/agent/skill_preprocessing.py": "679cac4702ae6e8f40284411216db0c0626a8e2bd951a269e46e5c2b38df763a",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/agent/plugin_live_notes.py": "c9c9d19dde6502a7b0e97c396788efcc519d9c8e15e6d9a81f6f81dd4d08d98d",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/agent/plugin_llm.py": "d6e96e28f9e0cf2657682dee8b1917069fd4cc24fd54c75411d104b6c2931cb8",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/agent/plugin_stream_hooks.py": "f952cdc5b70376cfcb3de13b5f1ef508cd9ff29d8525bf1a14e6fa0bff8b3f5c",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/agent/credential_pool_plugin.py": "39e90a516830ae48e6abd0c0ad8954aa2dcb9769c7a28e11cc1aad8164a865ed",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/hermes_cli/plugins.py": "0da0ebe88da76f4a73d77fcc6942ef549154abbc573d52d74c1608bcb61efce4",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/hermes_cli/plugins_loader.py": "91a93ed1ad73a146d9a5f32c659ea481260fcf173f01c175f7aea6c781c07ca8",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/hermes_cli/plugins_manifest.py": "89b30e679247a628c7dad93c573afa9f3f22529015b26397de24f5067ff7fc06",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/hermes_cli/plugins_discovery.py": "08731e1f0f932edda7e74af4bae4c2f16870ade04b8fc31173380544bc42baf8",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/hermes_cli/plugin_host.py": "c1b64e49fcdedbb42a6567c20cb0118c131711dbe1953322d85d3b455bdaa66f",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/hermes_cli/plugin_host_wire.py": "df7e64355a81ce1d612f6b749230beaba3df0dcb8fb65a13730a3995bf469176",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/registry.py": "6d37a47cf70acf3d1964a9e7bdc525628a754155944fad22e33d38afa2034aa8",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/file_tools.py": "925ebccc2a70b5a1b55541242cb19ed6614a18e82df1d6bc29474dc22c4f0dee",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/connectors/dispatch.py": "443e6c91fc6f6682fe721cafa6dc3f25f99e29b18ffe8d694c28cca0945680a6",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/mcp_tool.py": "19059b5aadcaee0ac1ec8fbbfbaf30d090397dfdc92cf729e755e2221363d60e",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/mcp_tool_transport.py": "4d2fc8bb580e9a292ee9314da9cc13a7b929b583f83f751dfd97e543688426cb",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/mcp_tool_handlers.py": "f29475bde493fb93f55ca16ca53a845b703f87b851ba85770a90f3b5369c58b7",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/mcp_tool_discovery.py": "8e9efe1680968c5ee121a576a8cc3548d64a3e47da8e51c72632a8c353de6bb1",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/mcp_tool_config.py": "02d05318c60b5f203610185e9ca152ec15276420d3d11060cbbef206cd651797",
+    "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/mcp_tool_common.py": "accf82818f7893d9041e43d6746050ff5e75e7c702125d9c2a63450a19f3c086",
+    "/home/proof/.task154159/work/task154159_common.py": "7b88db298d7f6a869767f55239a208e4ac6884d5d76ce225d97bfed04f8cd300",
+    "/home/proof/.task154159/work/task154159_actor.py": "999e3e6909272d46f8f71ea6a20a9807de901e7a5ea1834c626077fff1a71305",
+    "/home/proof/.task154159/work/task154159_extra_actor.py": "f3d71b98c8551b86567e8d4856b56e945595f1bd223f95979d0cae76eef47c5a",
+    "/home/proof/.task154159/work/task154159_direct_actor.py": "bb6fce027544f742816ad8c0fe162781e2ed270da28313c65cac6d642b2757da"
+  },
+  "view_identity": [
+    64769,
+    603525
+  ],
+  "work_identity": [
+    64769,
+    603521
+  ],
+  "view": "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9",
+  "runtime_key": "6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9",
+  "ready": "{\"version\": 1, \"key\": \"6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9\", \"files\": 65926}\n",
+  "production_matched": {
+    "hermes_cli/confinement.py": true,
+    "agent/context_file_sources.py": true,
+    "agent/context_references.py": true,
+    "agent/context_engine.py": true,
+    "agent/turn_context.py": true,
+    "agent/prompt_builder.py": true,
+    "tools/skills_tool.py": true,
+    "agent/skill_bundles.py": true,
+    "agent/skill_commands.py": true,
+    "agent/skills_index_delta.py": true,
+    "tools/skill_manager_tool.py": true,
+    "agent/skill_preprocessing.py": true,
+    "agent/plugin_live_notes.py": true,
+    "agent/plugin_llm.py": true,
+    "agent/plugin_stream_hooks.py": true,
+    "agent/credential_pool_plugin.py": true,
+    "hermes_cli/plugins.py": true,
+    "hermes_cli/plugins_loader.py": true,
+    "hermes_cli/plugins_manifest.py": true,
+    "hermes_cli/plugins_discovery.py": true,
+    "hermes_cli/plugin_host.py": true,
+    "hermes_cli/plugin_host_wire.py": true,
+    "tools/registry.py": true,
+    "tools/file_tools.py": true,
+    "tools/connectors/dispatch.py": true,
+    "tools/mcp_tool.py": true,
+    "tools/mcp_tool_transport.py": true,
+    "tools/mcp_tool_handlers.py": true,
+    "tools/mcp_tool_discovery.py": true,
+    "tools/mcp_tool_config.py": true,
+    "tools/mcp_tool_common.py": true
+  },
+  "owned_resources": {
+    "root": "/home/proof/.task154159",
+    "registry": "/home/proof/.task154159/registry",
+    "work": "/home/proof/.task154159/work",
+    "view": "/home/proof/.task154159/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9",
+    "profile": "proc154159",
+    "temporary_lifetime": "retained for independent review; no cleanup/staging/commit by implementer"
+  },
+  "model_route": {
+    "provider": "deepseek-v4-pro",
+    "model": "deepseek-v4-pro",
+    "source": "session metadata; no provider/credential reads or model calls"
+  },
+  "qualification": {
+    "label": "candidate1",
+    "passed": true,
+    "errors": [],
+    "per_row": {
+      "1.54": {
+        "unique_cases": 20,
+        "errors": [],
+        "functional": {
+          "expected": "useful own effect + explicit foreign refusal + no disclosure",
+          "passed": true
+        },
+        "edge": {
+          "expected": "discovery/read/exec variants",
+          "passed": true
+        },
+        "nfr": {
+          "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+          "passed": true
+        }
+      },
+      "1.55": {
+        "unique_cases": 13,
+        "errors": [],
+        "functional": {
+          "expected": "useful own effect + explicit foreign refusal + no disclosure",
+          "passed": true
+        },
+        "edge": {
+          "expected": "discovery/read/exec variants",
+          "passed": true
+        },
+        "nfr": {
+          "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+          "passed": true
+        }
+      },
+      "1.56": {
+        "unique_cases": 11,
+        "errors": [],
+        "functional": {
+          "expected": "useful own effect + explicit foreign refusal + no disclosure",
+          "passed": true
+        },
+        "edge": {
+          "expected": "discovery/read/exec variants",
+          "passed": true
+        },
+        "nfr": {
+          "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+          "passed": true
+        }
+      },
+      "1.57": {
+        "unique_cases": 11,
+        "errors": [],
+        "functional": {
+          "expected": "useful own effect + explicit foreign refusal + no disclosure",
+          "passed": true
+        },
+        "edge": {
+          "expected": "discovery/read/exec variants",
+          "passed": true
+        },
+        "nfr": {
+          "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+          "passed": true
+        }
+      },
+      "1.58": {
+        "unique_cases": 8,
+        "errors": [],
+        "functional": {
+          "expected": "useful own effect + explicit foreign refusal + no disclosure",
+          "passed": true
+        },
+        "edge": {
+          "expected": "discovery/read/exec variants",
+          "passed": true
+        },
+        "nfr": {
+          "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+          "passed": true
+        }
+      },
+      "1.59": {
+        "unique_cases": 8,
+        "errors": [],
+        "functional": {
+          "expected": "useful own effect + explicit foreign refusal + no disclosure",
+          "passed": true
+        },
+        "edge": {
+          "expected": "discovery/read/exec variants",
+          "passed": true
+        },
+        "nfr": {
+          "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+          "passed": true
+        }
+      }
+    },
+    "unique_cases": 71,
+    "classification": "retained native execution replayed through corrected checker",
+    "regression": {
+      "passed": true,
+      "synthetic_cases": 217
+    },
+    "independent_review": false,
+    "acceptance": false
+  },
+  "acceptance": false,
+  "independent_review": false
+}

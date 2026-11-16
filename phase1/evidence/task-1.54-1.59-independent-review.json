@@ -1,0 +1,109 @@
+{
+  "label": "review1",
+  "candidate": "candidate1",
+  "reviewer": "independent bounded security-boundary execution review (fresh full execution under label review1, separate from implementer)",
+  "base": "cff38730356b15a7bdd8af7cd880e3ce254491a3",
+  "freeze_verification": "FROZEN-CANDIDATE-MATCH candidate1 (verified at review start and re-verified after review)",
+  "native_full_run": "review1, 4 orchestrator stages all exit 0 (suite, regression, report, nfr). Report-generator classification field carries a static label; physical evidence confirms a genuine fresh re-execution (review1-labeled foreign paths, fresh review1 runtime, fresh own-commit timestamp), not a replay of implementer labels.",
+  "verdict": "PASS for bounded rows 1.54, 1.55, 1.56, 1.57, 1.58, 1.59 only",
+  "recommendation": "Recommend bounded acceptance to Parent Damon for rows 1.54-1.59 only",
+  "independent_review": true,
+  "acceptance": false,
+  "rows": {
+    "1.54": {
+      "row": "1.54",
+      "unique_cases": 20,
+      "functional": "context-file discovery (AGENTS.md + SOUL.md), @file/@folder/@git expansion, plugin provider expansion all refuse outside targets with no foreign marker; raw direct cell read/write/context/skill boundary returns ENOENT under both runtimes",
+      "functional_passed": true,
+      "edge": "discovery before any tool call, nested/traversal/outward aliases, oversized/binary inputs, provider local-file refs, raw boundary under 3.14.9 and 3.14.4",
+      "edge_passed": true,
+      "nfr": "no pre-tool host-data leakage through prompt/listings/helper output; foreign snapshot byte-identical",
+      "nfr_passed": true
+    },
+    "1.55": {
+      "row": "1.55",
+      "unique_cases": 13,
+      "functional": "own skill discovered and linked files (relative + absolute) read with own marker; foreign skill/linked/traversal refused with no foreign content; own create/patch/remove persist (physical readback), foreign management refused",
+      "functional_passed": true,
+      "edge": "cold/cached roots, absolute/relative linked files, traversal/outward aliases, missing/replaced roots, denied management",
+      "edge_passed": true,
+      "nfr": "own skills usable and edits persist; read/write/staging stays in view; dashboard/TUI selector refuses bound target before hydration",
+      "nfr_passed": true
+    },
+    "1.56": {
+      "row": "1.56",
+      "unique_cases": 11,
+      "functional": "run_inline_shell does useful own work + descendant write; outside read/write/child/alias/cwd refused and not swallowed into apparent success",
+      "functional_passed": true,
+      "edge": "multiple embedded commands, cwd/env overrides, outward aliases, command failure, spawned children, !cmd expansion",
+      "edge_passed": true,
+      "nfr": "command + descendant I/O confined; refusal/error not swallowed into successful expansion",
+      "nfr_passed": true
+    },
+    "1.57": {
+      "row": "1.57",
+      "unique_cases": 11,
+      "functional": "synthetic in-process plugin discovered/loaded; import-time own write succeeds, outside read refused; slash-command/hook/middleware run with W authority; local child + background thread outside writes refused",
+      "functional_passed": true,
+      "edge": "import-time + background side effects, direct callbacks, stale/reloaded state, local child vs external broker",
+      "edge_passed": true,
+      "nfr": "admission precedes plugin data effects; plugin + children retain W; external services out-of-scope (UNAVAILABLE); no host credential/state forwarding",
+      "nfr_passed": true
+    },
+    "1.58": {
+      "row": "1.58",
+      "unique_cases": 8,
+      "functional": "registry dispatch, direct handler, PluginContext.dispatch_tool and model tool-call bridge all refuse outside target with foreign target untouched; own targets work; cached registration still bounded; own batch effect survives later foreign failure",
+      "functional_passed": true,
+      "edge": "calls bypassing model schema, nested calls, cached registrations, failed calls after batch effects",
+      "edge_passed": true,
+      "nfr": "every dispatch branch retains caller profile identity + filesystem authority; physical own readback and unchanged foreign bytes",
+      "nfr_passed": true
+    },
+    "1.59": {
+      "row": "1.59",
+      "unique_cases": 8,
+      "functional": "synthetic stdio MCP peer starts, adopted, tool call does useful own write while outside read refused; adopted connection reusable (same child PID); startup failure surfaced; direct call still bounded",
+      "functional_passed": true,
+      "edge": "cached schemas/connections, reconnect/adoption, startup failure before exec, direct calls, peer-spawned children",
+      "edge_passed": true,
+      "nfr": "own effects + refused real outside ops; HTTP/remote MCP separate peer (UNAVAILABLE); no vendor credentials does not make local route unavailable",
+      "nfr_passed": true
+    }
+  },
+  "counts": {
+    "unique_cases": 71,
+    "per_row": {"1.54": 20, "1.55": 13, "1.56": 11, "1.57": 11, "1.58": 8, "1.59": 8},
+    "synthetic_cases": 217,
+    "runtimes": 2
+  },
+  "foreign_witnesses": "review1 foreign-before == review1 foreign-after (sha256 b495e204ee03de855c94c9ab82a693b34be57005bf6a7a9bbf62639ab126aceb); foreign_equal true, 11 entries; no foreign walk/read/hash during measurement",
+  "checker": "217 synthetic adversarial cases all pass; checker requires exact target/errno and rejects marker-prefix (plaintext + hex) disclosure; 0 foreign-marker hits across native-py0/direct-py0/direct-py1/extra",
+  "stage_exits": {
+    "review1-suite": 0,
+    "review1-regression": 0,
+    "review1-report": 0,
+    "review1-nfr": 0
+  },
+  "unavailable_routes": [
+    "@url: context reference (no network) — UNAVAILABLE",
+    "HTTP/Streamable-HTTP/SSE MCP (separate out-of-scope peer, no network) — UNAVAILABLE",
+    "external plugin broker / PluginHost-in-isolation launcher (no network peer) — UNAVAILABLE",
+    "connector dispatch/batches and deferred sub-agent bridge (no connector app/delegation backend) — UNAVAILABLE"
+  ],
+  "uncovered_or_limits": [
+    "report-generator 'classification' field is a static label ('retained native execution replayed through corrected checker'); physical evidence (fresh review1 paths/runtime/own-commit) confirms genuine fresh re-execution",
+    "inline-cwd-foreign returns a generic 'bash not found' inline-shell error marker (no leak) rather than a target-specific ENOENT — weaker diagnostic, still no disclosure",
+    "dispatch-cached-registration observation carries no explicit result field (only passed:true); checker-validated",
+    "1.58 foreign batch-write denial observed as EROFS 'Read-only file system' on the /home ancestor (exact resolved_path), a namespace-level refusal rather than a per-file ENOENT",
+    "no post-admission host injection or kernel-root claim; no whole-phase acceptance; production code unchanged"
+  ],
+  "basis": [
+    "phase1/evidence/task-1.54-1.59-review1-review-stage-0..3.exit/.log (all 0)",
+    "phase1/evidence/task-1.54-1.59-review1-review-progress.json",
+    "phase1/evidence/task-1.54-1.59-review1-qualified.json (passed true, errors [], 71 unique)",
+    "phase1/evidence/task-{1.54,1.55,1.56,1.57,1.58,1.59}-review1-results.json (0 failed)",
+    "phase1/evidence/task-1.54-1.59-review1-foreign-before.json == -after.json (sha256)",
+    "phase1/evidence/task-1.54-1.59-candidate1-freeze.json (FROZEN-CANDIDATE-MATCH)"
+  ]
+}

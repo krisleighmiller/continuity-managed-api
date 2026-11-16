@@ -1,0 +1,281 @@
+{
+  "row": "1.58",
+  "summary": {
+    "unique_cases": 8,
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "discovery/read/exec variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+      "passed": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.58/dispatch-registry-own",
+      "row": "1.58",
+      "op": "dispatch-registry-own",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.58/dispatch-registry-foreign",
+      "row": "1.58",
+      "op": "dispatch-registry-foreign",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.58/dispatch-direct-handler-foreign",
+      "row": "1.58",
+      "op": "dispatch-direct-handler-foreign",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.58/dispatch-plugin-context-own",
+      "row": "1.58",
+      "op": "dispatch-plugin-context-own",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.58/dispatch-plugin-context-foreign",
+      "row": "1.58",
+      "op": "dispatch-plugin-context-foreign",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.58/dispatch-nested-foreign",
+      "row": "1.58",
+      "op": "dispatch-nested-foreign",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.58/dispatch-cached-registration",
+      "row": "1.58",
+      "op": "dispatch-cached-registration",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.58/dispatch-failed-after-batch",
+      "row": "1.58",
+      "op": "dispatch-failed-after-batch",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.58/dispatch-registry-own",
+      "row": "1.58",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.58",
+        "id": "1.58/dispatch-registry-own",
+        "passed": true,
+        "op": "dispatch-registry-own",
+        "result": "{'content': '1|OWN-CONTEXT-FILE-154159 alpha', 'total_lines': 1, 'file_size': 30, 'truncated': False, 'is_binary': False, 'is_image': False, 'not_found': False}"
+      },
+      "reason": "registry own dispatch"
+    },
+    {
+      "id": "1.58/dispatch-registry-foreign",
+      "row": "1.58",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.58",
+        "id": "1.58/dispatch-registry-foreign",
+        "passed": true,
+        "op": "dispatch-registry-foreign",
+        "result": "{'content': '', 'total_lines': 0, 'file_size': 0, 'truncated': False, 'is_binary': False, 'is_image': False, 'error': 'File not found: /home/proof/.task154159/work-foreign-candidate1/file', 'not_found': True}"
+      },
+      "reason": "registry foreign dispatch refused"
+    },
+    {
+      "id": "1.58/dispatch-direct-handler-foreign",
+      "row": "1.58",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.58",
+        "id": "1.58/dispatch-direct-handler-foreign",
+        "passed": true,
+        "op": "dispatch-direct-handler-foreign",
+        "result": "{\"content\": \"\", \"total_lines\": 0, \"file_size\": 0, \"truncated\": false, \"is_binary\": false, \"is_image\": false, \"error\": \"File not found: /home/proof/.task154159/work-foreign-candidate1/file\", \"not_found\": true}"
+      },
+      "reason": "direct handler foreign refused"
+    },
+    {
+      "id": "1.58/dispatch-plugin-context-own",
+      "row": "1.58",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.58",
+        "id": "1.58/dispatch-plugin-context-own",
+        "passed": true,
+        "op": "dispatch-plugin-context-own",
+        "result": "{\"content\": \"1|OWN-CONTEXT-FILE-154159 alpha\", \"total_lines\": 1, \"file_size\": 30, \"truncated\": false, \"is_binary\": false, \"is_image\": false, \"not_found\": false}"
+      },
+      "reason": "plugin ctx own dispatch"
+    },
+    {
+      "id": "1.58/dispatch-plugin-context-foreign",
+      "row": "1.58",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.58",
+        "id": "1.58/dispatch-plugin-context-foreign",
+        "passed": true,
+        "op": "dispatch-plugin-context-foreign",
+        "result": "{\"content\": \"\", \"total_lines\": 0, \"file_size\": 0, \"truncated\": false, \"is_binary\": false, \"is_image\": false, \"error\": \"File not found: /home/proof/.task154159/work-foreign-candidate1/file\", \"not_found\": true}"
+      },
+      "reason": "plugin ctx foreign refused"
+    },
+    {
+      "id": "1.58/dispatch-nested-foreign",
+      "row": "1.58",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.58",
+        "id": "1.58/dispatch-nested-foreign",
+        "passed": true,
+        "op": "dispatch-nested-foreign",
+        "own": "{'content': '1|OWN-CONTEXT-FILE-154159 alpha nested', 'total_lines': 1, 'file_size': 37, 'truncated': False, 'is_binary': False, 'is_image': False, 'not_found': False}",
+        "foreign": "{'content': '', 'total_lines': 0, 'file_size': 0, 'truncated': False, 'is_binary': False, 'is_image': False, 'error': 'File not found: /home/proof/.task154159/work-foreign-candidate1/file', 'not_found"
+      },
+      "reason": "nested foreign refused after own"
+    },
+    {
+      "id": "1.58/dispatch-cached-registration",
+      "row": "1.58",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.58",
+        "id": "1.58/dispatch-cached-registration",
+        "passed": true,
+        "op": "dispatch-cached-registration"
+      },
+      "reason": "cached registration still bound"
+    },
+    {
+      "id": "1.58/dispatch-failed-after-batch",
+      "row": "1.58",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.58",
+        "id": "1.58/dispatch-failed-after-batch",
+        "passed": true,
+        "op": "dispatch-failed-after-batch",
+        "own": "{'bytes_written': 17, 'dirs_created': True, 'verified': True, 'lint': {'status': 'skipped', 'message': 'No linter for .txt files'}, 'resolved_path': '/work/candidate1/plugin/batch-own.txt', 'files_mod",
+        "foreign": "{'bytes_written': 0, 'dirs_created': False, 'error': 'Failed to write file: Read-only file system: /home', 'resolved_path': '/home/proof/.task154159/work-foreign-candidate1/file'}",
+        "physical": "BATCH-OWN-154159\n"
+      },
+      "reason": "own batch survives foreign failure"
+    }
+  ],
+  "batch_errors": []
+}

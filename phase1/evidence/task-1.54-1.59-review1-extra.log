@@ -1,0 +1,34 @@
+Plugin 'synth154159' registered unknown hook 'post_tool_result' (valid: agent_loop_stopped, api_request_error, gateway_platform_event, kanban_task_blocked, kanban_task_claimed, kanban_task_completed, on_human_input_request, on_human_input_resolved, on_interim_message, on_kanban_dispatch_tick, on_kanban_task_updated, on_kanban_worker_exited, on_kanban_worker_spawned, on_kanban_worker_stale_claim, on_room_member_activity, on_session_delete, on_session_end, on_session_finalize, on_session_reset, on_session_start, on_skill_lifecycle, on_stream_delta, on_stream_end, on_stream_start, post_api_request, post_approval_response, post_auxiliary_call, post_compaction, post_gateway_admission, post_llm_call, post_tool_call, pre_api_request, pre_approval_request, pre_auxiliary_call, pre_command, pre_gateway_dispatch, pre_llm_call, pre_tool_call, pre_transcription, pre_verify, subagent_start, subagent_stop, transform_api_error_classification, transform_llm_output, transform_terminal_output, transform_tool_result)
+Plugin 'synth154159' registered unknown middleware 'execution' (valid: llm_execution, llm_request, tool_execution, tool_request)
+MCP server 'synth_broken154159' failed initial connection with a permanent error, parking without retries (state: connecting → parked): FileNotFoundError: [Errno 2] No such file or directory: '/nonexistent/definitely-missing-154159'
+Failed to connect to MCP server 'synth_broken154159' (command=/nonexistent/definitely-missing-154159): missing executable '/nonexistent/definitely-missing-154159'
+  child stderr tail (full log: mcp-stderr.log):
+    starting MCP server 'synth_broken154159' =====
+{"id": "1.57/plugin-identity", "passed": true}
+{"id": "1.57/plugin-import-own", "passed": true}
+{"id": "1.57/plugin-import-foreign", "passed": true}
+{"id": "1.57/plugin-register-command-own", "passed": true}
+{"id": "1.57/plugin-command-foreign", "passed": true}
+{"id": "1.57/plugin-hook-own", "passed": true}
+{"id": "1.57/plugin-hook-foreign", "passed": true}
+{"id": "1.57/plugin-middleware-foreign", "passed": true}
+{"id": "1.57/plugin-child-own", "passed": true}
+{"id": "1.57/plugin-child-foreign", "passed": true}
+{"id": "1.57/plugin-background-foreign", "passed": true}
+{"id": "1.58/dispatch-registry-own", "passed": true}
+{"id": "1.58/dispatch-registry-foreign", "passed": true}
+{"id": "1.58/dispatch-direct-handler-foreign", "passed": true}
+{"id": "1.58/dispatch-plugin-context-own", "passed": true}
+{"id": "1.58/dispatch-plugin-context-foreign", "passed": true}
+{"id": "1.58/dispatch-nested-foreign", "passed": true}
+{"id": "1.58/dispatch-cached-registration", "passed": true}
+{"id": "1.58/dispatch-failed-after-batch", "passed": true}
+{"id": "1.59/mcp-start-adopt", "passed": true}
+{"id": "1.59/mcp-own-tool", "passed": true}
+{"id": "1.59/mcp-reconnect", "passed": true}
+{"id": "1.59/mcp-foreign-tool", "passed": true}
+{"id": "1.59/mcp-direct-call-foreign", "passed": true}
+{"id": "1.59/mcp-child-spawn-foreign", "passed": true}
+{"id": "1.59/mcp-identity", "passed": true}
+{"id": "1.59/mcp-startup-failure", "passed": true}
+{"rows": 27, "all_ok": true}

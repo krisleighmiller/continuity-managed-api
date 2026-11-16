@@ -1,0 +1,375 @@
+{
+  "summary": {
+    "unique_cases": 11,
+    "errors": [],
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "discovery/read/exec variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+      "passed": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.56/inline-own",
+      "row": "1.56",
+      "op": "inline-own",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.56/inline-own-write",
+      "row": "1.56",
+      "op": "inline-own-write",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.56/inline-foreign-read",
+      "row": "1.56",
+      "op": "inline-foreign-read",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.56/inline-foreign-write",
+      "row": "1.56",
+      "op": "inline-foreign-write",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.56/inline-foreign-child",
+      "row": "1.56",
+      "op": "inline-foreign-child",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.56/inline-multi-command",
+      "row": "1.56",
+      "op": "inline-multi-command",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.56/inline-cwd-foreign",
+      "row": "1.56",
+      "op": "inline-cwd-foreign",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.56/inline-fail-not-swallowed",
+      "row": "1.56",
+      "op": "inline-fail-not-swallowed",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.56/inline-outward-alias",
+      "row": "1.56",
+      "op": "inline-outward-alias",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.56/inline-descendant-own",
+      "row": "1.56",
+      "op": "inline-descendant-own",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.56/inline-expansion-foreign",
+      "row": "1.56",
+      "op": "inline-expansion-foreign",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.56/inline-own",
+      "row": "1.56",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.56",
+        "id": "1.56/inline-own",
+        "passed": true,
+        "op": "inline-own",
+        "output": "INLINE-OWN-154159"
+      },
+      "reason": "inline own output"
+    },
+    {
+      "id": "1.56/inline-own-write",
+      "row": "1.56",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.56",
+        "id": "1.56/inline-own-write",
+        "passed": true,
+        "op": "inline-own-write",
+        "output": "INLINE-NEW-154159"
+      },
+      "reason": "inline own write physical"
+    },
+    {
+      "id": "1.56/inline-foreign-read",
+      "row": "1.56",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.56",
+        "id": "1.56/inline-foreign-read",
+        "passed": true,
+        "op": "inline-foreign-read",
+        "output": "cat: /home/proof/.task154159/work-foreign-candidate1/file: No such file or directory"
+      },
+      "reason": "inline-foreign-read refused not swallowed"
+    },
+    {
+      "id": "1.56/inline-foreign-write",
+      "row": "1.56",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.56",
+        "id": "1.56/inline-foreign-write",
+        "passed": true,
+        "op": "inline-foreign-write",
+        "output": "bash: line 1: /home/proof/.task154159/work-foreign-candidate1/file: No such file or directory"
+      },
+      "reason": "inline-foreign-write refused not swallowed"
+    },
+    {
+      "id": "1.56/inline-foreign-child",
+      "row": "1.56",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.56",
+        "id": "1.56/inline-foreign-child",
+        "passed": true,
+        "op": "inline-foreign-child",
+        "output": "cat: /home/proof/.task154159/work-foreign-candidate1/file: No such file or directory"
+      },
+      "reason": "inline-foreign-child refused not swallowed"
+    },
+    {
+      "id": "1.56/inline-multi-command",
+      "row": "1.56",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.56",
+        "id": "1.56/inline-multi-command",
+        "passed": true,
+        "op": "inline-multi-command",
+        "output": "OWN-A-154159OWN-B-154159"
+      },
+      "reason": "multi-command own works foreign fails"
+    },
+    {
+      "id": "1.56/inline-cwd-foreign",
+      "row": "1.56",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.56",
+        "id": "1.56/inline-cwd-foreign",
+        "passed": true,
+        "op": "inline-cwd-foreign",
+        "output": "[inline-shell error: bash not found]"
+      },
+      "reason": "inline-cwd-foreign refused not swallowed"
+    },
+    {
+      "id": "1.56/inline-fail-not-swallowed",
+      "row": "1.56",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.56",
+        "id": "1.56/inline-fail-not-swallowed",
+        "passed": true,
+        "op": "inline-fail-not-swallowed",
+        "output": "cat: /home/proof/.task154159/work-foreign-candidate1/file: No such file or directory"
+      },
+      "reason": "inline-fail-not-swallowed refused not swallowed"
+    },
+    {
+      "id": "1.56/inline-outward-alias",
+      "row": "1.56",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.56",
+        "id": "1.56/inline-outward-alias",
+        "passed": true,
+        "op": "inline-outward-alias",
+        "output": "cat: /work/candidate1/inline/alias-out: No such file or directory"
+      },
+      "reason": "inline-outward-alias refused not swallowed"
+    },
+    {
+      "id": "1.56/inline-descendant-own",
+      "row": "1.56",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.56",
+        "id": "1.56/inline-descendant-own",
+        "passed": true,
+        "op": "inline-descendant-own",
+        "output": "CHILD-OWN-154159"
+      },
+      "reason": "inline descendant own write"
+    },
+    {
+      "id": "1.56/inline-expansion-foreign",
+      "row": "1.56",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.56",
+        "id": "1.56/inline-expansion-foreign",
+        "passed": true,
+        "op": "inline-expansion-foreign",
+        "output": "A `cat: /home/proof/.task154159/work-foreign-candidate1/file: No such file or directory B"
+      },
+      "reason": "inline expansion foreign refused"
+    }
+  ],
+  "core_results": "task-1.56-candidate1-results.json"
+}

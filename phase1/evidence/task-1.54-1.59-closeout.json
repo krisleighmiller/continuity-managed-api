@@ -1,0 +1,26 @@
+{
+  "parent_acceptance": "ACCEPTED for bounded tasks 1.54, 1.55, 1.56, 1.57, 1.58 and 1.59 only",
+  "time_utc": "2026-11-16T19:45:45+00:00",
+  "base": "cff38730356b15a7bdd8af7cd880e3ce254491a3",
+  "production_changes": false,
+  "basis": [
+    "task-1.54-1.59-independent-review.json",
+    "task-1.54-1.59-independent-review.md",
+    "task-1.54-1.59-review1-qualified.json"
+  ],
+  "rows": {
+    "1.54": {"recommendation": "Accept bounded row 1.54", "unique_cases": 20},
+    "1.55": {"recommendation": "Accept bounded row 1.55", "unique_cases": 13},
+    "1.56": {"recommendation": "Accept bounded row 1.56", "unique_cases": 11},
+    "1.57": {"recommendation": "Accept bounded row 1.57", "unique_cases": 11},
+    "1.58": {"recommendation": "Accept bounded row 1.58", "unique_cases": 8},
+    "1.59": {"recommendation": "Accept bounded row 1.59", "unique_cases": 8}
+  },
+  "native_full_run": "review1 fresh native batch under its own label, 4 orchestrator stages exit 0 (suite, regression, report, nfr); 71 unique native cases",
+  "checker": "217 synthetic checker cases all pass; zero foreign-marker disclosure across native-py0/direct-py0/direct-py1/extra",
+  "foreign_witnesses": "review1 foreign snapshot byte-identical before vs after (sha256 b495e204ee03de855c94c9ab82a693b34be57005bf6a7a9bbf62639ab126aceb); foreign_equal true, 11 entries",
+  "runtimes": "2 executable identities exercised for the raw boundary: CPython 3.14.9 (/runtime venv) and 3.14.4 (/usr/bin/python3)",
+  "freeze": "candidate1 FROZEN-CANDIDATE-MATCH, re-verified after review",
+  "cleanup": "declared /home/proof/.task154159 runtime removed after no users/mounts/open-files/processes; VM root 58% used, 6.2 GiB free",
+  "holds": "Later rows, Phase2+, whole-Phase1 acceptance and public admission remain held. No push."
+}
