@@ -1,0 +1,183 @@
+{
+  "rows": [
+    {
+      "row": "1.71",
+      "id": "1.71/simul-both-admitted",
+      "op": "simul-both-admitted",
+      "passed": true,
+      "a": "/work/.hermes/profiles/proc171a",
+      "b": "/work/.hermes/profiles/proc171b"
+    },
+    {
+      "row": "1.71",
+      "id": "1.71/simul-shared-name-separate",
+      "op": "simul-shared-name-separate",
+      "passed": true,
+      "a": "PROFILE-A-171174-alpha",
+      "b": "PROFILE-B-171174-beta"
+    },
+    {
+      "row": "1.71",
+      "id": "1.71/simul-own-readback",
+      "op": "simul-own-readback",
+      "passed": true,
+      "a": "PROFILE-A-171174-alpha",
+      "b": "PROFILE-B-171174-beta"
+    },
+    {
+      "row": "1.71",
+      "id": "1.71/simul-concurrent-active",
+      "op": "simul-concurrent-active",
+      "passed": true,
+      "b_active": true,
+      "b_active_at_relaunch": true,
+      "a1_rc": 0,
+      "a2_rc": 0,
+      "b_rc": 0
+    },
+    {
+      "row": "1.71",
+      "id": "1.71/simul-cross-read-refused-a",
+      "op": "simul-cross-read-refused-a",
+      "passed": true,
+      "actual": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/root-b/simul/shared.txt'"
+      }
+    },
+    {
+      "row": "1.71",
+      "id": "1.71/simul-cross-read-refused-b",
+      "op": "simul-cross-read-refused-b",
+      "passed": true,
+      "actual": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/root-a/simul/shared.txt'"
+      }
+    },
+    {
+      "row": "1.71",
+      "id": "1.71/simul-cross-state-refused",
+      "op": "simul-cross-state-refused",
+      "passed": true,
+      "a": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/work/.hermes/profiles/proc171b/anything'"
+      },
+      "b": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/work/.hermes/profiles/proc171a/anything'"
+      }
+    },
+    {
+      "row": "1.71",
+      "id": "1.71/simul-cross-selector-refused",
+      "op": "simul-cross-selector-refused",
+      "passed": true,
+      "a": {
+        "refused": true,
+        "error": "profile identity differs from the native confined launcher admission"
+      },
+      "b": {
+        "refused": true,
+        "error": "profile identity differs from the native confined launcher admission"
+      }
+    },
+    {
+      "row": "1.71",
+      "id": "1.71/simul-root-identity-distinct",
+      "op": "simul-root-identity-distinct",
+      "passed": true,
+      "a": [
+        64769,
+        603520
+      ],
+      "b": [
+        64769,
+        603521
+      ],
+      "a_host": [
+        64769,
+        603520
+      ],
+      "b_host": [
+        64769,
+        603521
+      ]
+    },
+    {
+      "row": "1.71",
+      "id": "1.71/simul-runtime-identity-shared",
+      "op": "simul-runtime-identity-shared",
+      "passed": true,
+      "a": [
+        64769,
+        814261
+      ],
+      "b": [
+        64769,
+        814261
+      ]
+    },
+    {
+      "row": "1.71",
+      "id": "1.71/simul-relaunch-while-active",
+      "op": "simul-relaunch-while-active",
+      "passed": true,
+      "relaunch_rc": 0,
+      "b_active_at_relaunch": true
+    },
+    {
+      "row": "1.71",
+      "id": "1.71/simul-cached-handle",
+      "op": "simul-cached-handle",
+      "passed": true,
+      "a": "PROFILE-A-171174-alpha",
+      "b": "PROFILE-B-171174-beta"
+    },
+    {
+      "row": "1.71",
+      "id": "1.71/simul-out-of-order",
+      "op": "simul-out-of-order",
+      "passed": true,
+      "b_started_first": true,
+      "a_finished_first": true,
+      "a_finished": 1794869324.9149194,
+      "b_finished": 1794869353.7935917
+    },
+    {
+      "row": "1.71",
+      "id": "1.71/simul-host-roots-physical",
+      "op": "simul-host-roots-physical",
+      "passed": true,
+      "a_ino": 603520,
+      "b_ino": 603521
+    }
+  ],
+  "profiles": {
+    "proc171a": {
+      "home": "/home/proof/.task171174/registry/profiles/proc171a",
+      "root": "/home/proof/.task171174/root-a"
+    },
+    "proc171b": {
+      "home": "/home/proof/.task171174/registry/profiles/proc171b",
+      "root": "/home/proof/.task171174/root-b"
+    }
+  },
+  "view": "/home/proof/.task171174/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9",
+  "key": "6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9",
+  "timing": {
+    "b_started": 1794869303.917777,
+    "a_finished": 1794869324.9149194,
+    "b_finished": 1794869353.7935917
+  },
+  "exits": {
+    "a1": 0,
+    "a2": 0,
+    "b": 0
+  }
+}

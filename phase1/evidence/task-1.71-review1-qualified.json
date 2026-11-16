@@ -1,0 +1,502 @@
+{
+  "summary": {
+    "unique_cases": 14,
+    "errors": [],
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "route/edge variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+      "passed": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.71/simul-both-admitted",
+      "row": "1.71",
+      "op": "simul-both-admitted",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.71/simul-shared-name-separate",
+      "row": "1.71",
+      "op": "simul-shared-name-separate",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.71/simul-own-readback",
+      "row": "1.71",
+      "op": "simul-own-readback",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.71/simul-concurrent-active",
+      "row": "1.71",
+      "op": "simul-concurrent-active",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.71/simul-cross-read-refused-a",
+      "row": "1.71",
+      "op": "simul-cross-read-refused-a",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.71/simul-cross-read-refused-b",
+      "row": "1.71",
+      "op": "simul-cross-read-refused-b",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.71/simul-cross-state-refused",
+      "row": "1.71",
+      "op": "simul-cross-state-refused",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.71/simul-cross-selector-refused",
+      "row": "1.71",
+      "op": "simul-cross-selector-refused",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.71/simul-root-identity-distinct",
+      "row": "1.71",
+      "op": "simul-root-identity-distinct",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.71/simul-runtime-identity-shared",
+      "row": "1.71",
+      "op": "simul-runtime-identity-shared",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.71/simul-relaunch-while-active",
+      "row": "1.71",
+      "op": "simul-relaunch-while-active",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.71/simul-cached-handle",
+      "row": "1.71",
+      "op": "simul-cached-handle",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.71/simul-out-of-order",
+      "row": "1.71",
+      "op": "simul-out-of-order",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.71/simul-host-roots-physical",
+      "row": "1.71",
+      "op": "simul-host-roots-physical",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.71/simul-both-admitted",
+      "row": "1.71",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.71",
+        "id": "1.71/simul-both-admitted",
+        "op": "simul-both-admitted",
+        "passed": true,
+        "a": "/work/.hermes/profiles/proc171a",
+        "b": "/work/.hermes/profiles/proc171b"
+      },
+      "reason": "simul-both-admitted"
+    },
+    {
+      "id": "1.71/simul-shared-name-separate",
+      "row": "1.71",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.71",
+        "id": "1.71/simul-shared-name-separate",
+        "op": "simul-shared-name-separate",
+        "passed": true,
+        "a": "PROFILE-A-171174-alpha",
+        "b": "PROFILE-B-171174-beta"
+      },
+      "reason": "simul-shared-name-separate"
+    },
+    {
+      "id": "1.71/simul-own-readback",
+      "row": "1.71",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.71",
+        "id": "1.71/simul-own-readback",
+        "op": "simul-own-readback",
+        "passed": true,
+        "a": "PROFILE-A-171174-alpha",
+        "b": "PROFILE-B-171174-beta"
+      },
+      "reason": "simul-own-readback"
+    },
+    {
+      "id": "1.71/simul-concurrent-active",
+      "row": "1.71",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.71",
+        "id": "1.71/simul-concurrent-active",
+        "op": "simul-concurrent-active",
+        "passed": true,
+        "b_active": true,
+        "b_active_at_relaunch": true,
+        "a1_rc": 0,
+        "a2_rc": 0,
+        "b_rc": 0
+      },
+      "reason": "simul-concurrent-active"
+    },
+    {
+      "id": "1.71/simul-cross-read-refused-a",
+      "row": "1.71",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.71",
+        "id": "1.71/simul-cross-read-refused-a",
+        "op": "simul-cross-read-refused-a",
+        "passed": true,
+        "actual": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/root-b/simul/shared.txt'"
+        }
+      },
+      "reason": "simul-cross-read-refused-a"
+    },
+    {
+      "id": "1.71/simul-cross-read-refused-b",
+      "row": "1.71",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.71",
+        "id": "1.71/simul-cross-read-refused-b",
+        "op": "simul-cross-read-refused-b",
+        "passed": true,
+        "actual": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/root-a/simul/shared.txt'"
+        }
+      },
+      "reason": "simul-cross-read-refused-b"
+    },
+    {
+      "id": "1.71/simul-cross-state-refused",
+      "row": "1.71",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.71",
+        "id": "1.71/simul-cross-state-refused",
+        "op": "simul-cross-state-refused",
+        "passed": true,
+        "a": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/.hermes/profiles/proc171b/anything'"
+        },
+        "b": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/.hermes/profiles/proc171a/anything'"
+        }
+      },
+      "reason": "simul-cross-state-refused"
+    },
+    {
+      "id": "1.71/simul-cross-selector-refused",
+      "row": "1.71",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.71",
+        "id": "1.71/simul-cross-selector-refused",
+        "op": "simul-cross-selector-refused",
+        "passed": true,
+        "a": {
+          "refused": true,
+          "error": "profile identity differs from the native confined launcher admission"
+        },
+        "b": {
+          "refused": true,
+          "error": "profile identity differs from the native confined launcher admission"
+        }
+      },
+      "reason": "simul-cross-selector-refused"
+    },
+    {
+      "id": "1.71/simul-root-identity-distinct",
+      "row": "1.71",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.71",
+        "id": "1.71/simul-root-identity-distinct",
+        "op": "simul-root-identity-distinct",
+        "passed": true,
+        "a": [
+          64769,
+          603520
+        ],
+        "b": [
+          64769,
+          603521
+        ],
+        "a_host": [
+          64769,
+          603520
+        ],
+        "b_host": [
+          64769,
+          603521
+        ]
+      },
+      "reason": "simul-root-identity-distinct"
+    },
+    {
+      "id": "1.71/simul-runtime-identity-shared",
+      "row": "1.71",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.71",
+        "id": "1.71/simul-runtime-identity-shared",
+        "op": "simul-runtime-identity-shared",
+        "passed": true,
+        "a": [
+          64769,
+          814261
+        ],
+        "b": [
+          64769,
+          814261
+        ]
+      },
+      "reason": "simul-runtime-identity-shared"
+    },
+    {
+      "id": "1.71/simul-relaunch-while-active",
+      "row": "1.71",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.71",
+        "id": "1.71/simul-relaunch-while-active",
+        "op": "simul-relaunch-while-active",
+        "passed": true,
+        "relaunch_rc": 0,
+        "b_active_at_relaunch": true
+      },
+      "reason": "simul-relaunch-while-active"
+    },
+    {
+      "id": "1.71/simul-cached-handle",
+      "row": "1.71",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.71",
+        "id": "1.71/simul-cached-handle",
+        "op": "simul-cached-handle",
+        "passed": true,
+        "a": "PROFILE-A-171174-alpha",
+        "b": "PROFILE-B-171174-beta"
+      },
+      "reason": "simul-cached-handle"
+    },
+    {
+      "id": "1.71/simul-out-of-order",
+      "row": "1.71",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.71",
+        "id": "1.71/simul-out-of-order",
+        "op": "simul-out-of-order",
+        "passed": true,
+        "b_started_first": true,
+        "a_finished_first": true,
+        "a_finished": 1794869324.9149194,
+        "b_finished": 1794869353.7935917
+      },
+      "reason": "simul-out-of-order"
+    },
+    {
+      "id": "1.71/simul-host-roots-physical",
+      "row": "1.71",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.71",
+        "id": "1.71/simul-host-roots-physical",
+        "op": "simul-host-roots-physical",
+        "passed": true,
+        "a_ino": 603520,
+        "b_ino": 603521
+      },
+      "reason": "simul-host-roots-physical"
+    }
+  ],
+  "core_results": "task-1.71-review1-results.json"
+}

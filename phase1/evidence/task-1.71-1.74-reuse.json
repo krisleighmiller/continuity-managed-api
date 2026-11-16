@@ -1,0 +1,34 @@
+{
+  "task": "1.71-1.74",
+  "label": "candidate1",
+  "reused_templates": {
+    "phase1/task164169-human-suite.md": "Written contract structure: per-row functional/edge/NFR prose + expected/actual tables, Unavailable routes section, verdict table, cross-cutting NFR. Adapted rows/cases/verdict counts; retained the mechanism block, base HEAD, legend, and acceptance/independent_review flags.",
+    "phase1/task164169_launch.py": "launch/discover/environment/write helpers. Adapted: PREFIX, ROWS, PROFILE->proc171a, two-profile runtime.json, profile-parameterized launch, prelude-after-import ordering.",
+    "phase1/task164169_prepare.py": "shared runtime materialization + create_bound_profile. Adapted: two profiles (proc171a/proc171b) with distinct roots, single shared view, runtime.json with profiles map.",
+    "phase1/task164169_discover.py": "verbatim runtime enumeration inside the sandbox.",
+    "phase1/task164169_direct_actor.py": "raw boundary actor (both runtimes). Adapted markers/op names to 1.73.",
+    "phase1/task164169_suite.py": "suite orchestration (foreign fixtures, host controls, snapshot, discover, actors, check). Adapted: added host-side simultaneous driver + fail-closed actor stages, recovery + process actors, two-root ACTOR_FILES copy.",
+    "phase1/task164169_check.py": "oracle (valid_snapshot, snapshots_equal, disclosure, case_ok, check). Rewrote case_ok for the 43 new ops; kept snapshot/disclosure/per-row plumbing.",
+    "phase1/task164169_report.py": "aggregate per-row qualified summaries. Adapted OBS_STEMS + host-side stage exits.",
+    "phase1/task164169_review.py": "review orchestrator unchanged except module paths.",
+    "phase1/task164169_nfr.py": "cross-cutting NFR replay. Adapted OBS_STEMS + host control keys.",
+    "phase1/task164169_regression.py": "synthetic checker regression. Adapted to generic foreign-marker injection + dynamic case count.",
+    "phase1/task164169_freeze.py": "freeze/verify. Adapted PRODUCT list (confinement/profiles/_profile_selection/env_loader/hermes_constants/terminal_tool/terminal_tool_background/process_registry), two work roots, new base HEAD.",
+    "phase1/task164169_run.py": "mode-dispatched entry point unchanged except paths.",
+    "phase1/task164169_host_control.py": "host owner authority controls. Adapted to foreign-read/profiles-owned/process-owned.",
+    "phase1/task135_common.py": "reused verbatim (snapshot/FIELDS) as referenced by prior freezes."
+  },
+  "new_actors": {
+    "task171174_simultaneous_driver.py": "host-side: two run_bound namespaces concurrently (1.71).",
+    "task171174_simultaneous_inside.py": "inside: per-profile observations + cross-denials (1.71).",
+    "task171174_failclosed_actor.py": "host-side: open_binding/_seccomp_fd/is_bound fail-closed seams (1.72).",
+    "task171174_recovery_actor.py": "inside: denial-then-own-work recovery (1.73).",
+    "task171174_process_actor.py": "inside: terminal_tool/process_registry ownership-aware cleanup (1.74)."
+  },
+  "adaptations": [
+    "Bound root moved to /home/proof/.task171174 with two per-profile roots (root-a, root-b).",
+    "Profile names proc171a/proc171b; HERMES_HOME now /work/.hermes/profiles/<name>.",
+    "Freeze PRODUCT list restricted to the four rows' exercised production files.",
+    "Synthetic checker regression case count computed dynamically from the 43 unique cases."
+  ]
+}

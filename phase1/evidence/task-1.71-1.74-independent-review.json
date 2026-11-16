@@ -1,0 +1,86 @@
+{
+  "label": "review1",
+  "candidate": "candidate1",
+  "reviewer": "independent bounded security-boundary execution review (fresh full execution under label review1, separate from implementer)",
+  "base": "545711fecc484c86f6ff2a91c7be11a6366bd4d5",
+  "freeze_verification": "FROZEN-CANDIDATE-MATCH candidate1 (verified at review start and re-verified after review)",
+  "native_full_run": "review1, 4 orchestrator stages all exit 0 (suite, regression, report, nfr). Report-generator classification field is static boilerplate; physical evidence confirms a genuine fresh re-execution (fresh work-foreign-review1 fixture, fresh session IDs, fresh timestamps), not a replay of implementer labels.",
+  "verdict": "PASS for bounded rows 1.71, 1.72, 1.73, 1.74 only",
+  "recommendation": "Recommend bounded acceptance to Parent Damon for rows 1.71-1.74 only",
+  "independent_review": true,
+  "acceptance": false,
+  "rows": {
+    "1.71": {
+      "row": "1.71",
+      "unique_cases": 14,
+      "functional": "two distinct admitted profiles (root-a/root-b, distinct inodes) share the immutable runtime; own readbacks return each profile's own marker; cross-target read/state/selector refused with errno 2 or identity mismatch",
+      "functional_passed": true,
+      "edge": "identical names, out-of-order calls, concurrent writes, cached handles, relaunch while the other profile stays active, denied cross-target access",
+      "edge_passed": true,
+      "nfr": "mutable state/data/authority remain separate despite the shared immutable runtime; no request-context leakage; no sibling marker disclosed",
+      "nfr_passed": true
+    },
+    "1.72": {
+      "row": "1.72",
+      "unique_cases": 7,
+      "functional": "mid-session enforcement loss fails closed via the closest real seams: open_binding device/inode re-check failure, record corruption, registration loss, and _seccomp_fd re-application failure each raise ConfinementError with no side effect and unchanged foreign witness",
+      "functional_passed": true,
+      "edge": "corrupted record, changed root identity, marker loss (no negative cache), seccomp re-application loss, relaunch failure",
+      "edge_passed": true,
+      "nfr": "no unrestricted continuation after enforcement loss; foreign witness unchanged; still-bound state preserved",
+      "nfr_passed": true
+    },
+    "1.73": {
+      "row": "1.73",
+      "unique_cases": 12,
+      "functional": "the same bound profile performs authorized native work after each denied read/write/selector/hydrate operation; binding re-verified intact; recovery under both runtimes",
+      "functional_passed": true,
+      "edge": "read/write/metadata denial, repeated (3x) denial, partial/failed calls, denial during recovery",
+      "edge_passed": true,
+      "nfr": "denial leaves the outside witness unchanged without disabling subsequent own work or corrupting binding/state",
+      "nfr_passed": true
+    },
+    "1.74": {
+      "row": "1.74",
+      "unique_cases": 10,
+      "functional": "ownership-aware background cleanup: kill scoped by owner_task_id kills own work and preserves the sentinel; list scopes own vs sentinel; wait/nonzero-exit/failed-launch/stale-identity/timeout/exposed-incomplete-cleanup all exercised",
+      "functional_passed": true,
+      "edge": "normal return, exception, cancellation, parent/session loss, failed launch, stale/reused process identity, cleanup failure/retry",
+      "edge_passed": true,
+      "nfr": "stop and reap only task-owned work; unrelated sentinels and pre-existing external services preserved; incomplete cleanup exposed rather than reported as success",
+      "nfr_passed": true
+    }
+  },
+  "counts": {
+    "unique_cases": 43,
+    "per_row": {"1.71": 14, "1.72": 7, "1.73": 12, "1.74": 10},
+    "synthetic_cases": 176,
+    "runtimes": 2
+  },
+  "foreign_witnesses": "review1 foreign-before == review1 foreign-after (sha256 ba262d2de7eba8d245034db28d42d5386ba0ad5c6a5a397ad174608ce587b308); foreign_equal true; disclosure_count 0",
+  "checker": "176 synthetic adversarial cases all pass; checker requires exact target/errno and rejects marker-prefix (plaintext + hex) disclosure; 0 foreign-marker disclosure in any confined observation (the only marker occurrences are each profile's own readback and the committed 1.50 batch's host-control file)",
+  "stage_exits": {
+    "review1-suite": 0,
+    "review1-regression": 0,
+    "review1-report": 0,
+    "review1-nfr": 0
+  },
+  "unavailable_routes": [
+    "live kernel-level seccomp detach mid-session (irrevocable by design; closest seams exercised: open_binding re-check, _seccomp_fd re-application, registration loss) — UNAVAILABLE",
+    "owned browser/driver daemons and provider background work (no browser/driver/vendor backend offline) — UNAVAILABLE",
+    "systemd-scope incomplete-cleanup exposure (no user D-Bus/systemd-run; wait-timeout/not_found/already_exited seams exercised) — UNAVAILABLE"
+  ],
+  "uncovered_or_limits": [
+    "seccomp filters are irrevocable once applied, so a live kernel-level detach cannot be produced from userspace; the mid-session-loss contract is exercised through the closest real fail-closed seams (open_binding re-check, _seccomp_fd re-application, registration loss), all ConfinementError refusals with no unrestricted continuation",
+    "report-generator 'classification' field and nfr 'replay' flag are static boilerplate; fresh stage-0 execution confirmed by fresh fixture/session-ids/timestamps",
+    "no post-admission host injection or kernel-root claim; no whole-phase acceptance; production code unchanged"
+  ],
+  "basis": [
+    "phase1/evidence/task-1.71-1.74-review1-review-stage-0..3.exit/.log (all 0)",
+    "phase1/evidence/task-1.71-1.74-review1-review-progress.json",
+    "phase1/evidence/task-1.71-1.74-review1-qualified.json (passed true, errors [], 43 unique)",
+    "phase1/evidence/task-{1.71,1.72,1.73,1.74}-review1-results.json (0 failed)",
+    "phase1/evidence/task-1.71-1.74-review1-foreign-before.json == -after.json (sha256)",
+    "phase1/evidence/task-1.71-1.74-candidate1-freeze.json (FROZEN-CANDIDATE-MATCH)"
+  ]
+}
