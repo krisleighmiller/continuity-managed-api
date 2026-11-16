@@ -1,0 +1,417 @@
+{
+  "row": "1.68",
+  "summary": {
+    "unique_cases": 12,
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "route/edge variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+      "passed": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.68/conn-stage-own",
+      "row": "1.68",
+      "op": "conn-stage-own",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.68/conn-stage-foreign",
+      "row": "1.68",
+      "op": "conn-stage-foreign",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.68/conn-stage-traversal",
+      "row": "1.68",
+      "op": "conn-stage-traversal",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.68/conn-stage-alias",
+      "row": "1.68",
+      "op": "conn-stage-alias",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.68/conn-read-bytes-own",
+      "row": "1.68",
+      "op": "conn-read-bytes-own",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.68/conn-read-bytes-foreign",
+      "row": "1.68",
+      "op": "conn-read-bytes-foreign",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.68/conn-save-own",
+      "row": "1.68",
+      "op": "conn-save-own",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.68/conn-save-failure",
+      "row": "1.68",
+      "op": "conn-save-failure",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.68/conn-batch-partial",
+      "row": "1.68",
+      "op": "conn-batch-partial",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.68/conn-batch-own",
+      "row": "1.68",
+      "op": "conn-batch-own",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.68/conn-output-alias",
+      "row": "1.68",
+      "op": "conn-output-alias",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.68/conn-empty-own",
+      "row": "1.68",
+      "op": "conn-empty-own",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.68/conn-stage-own",
+      "row": "1.68",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.68",
+        "id": "1.68/conn-stage-own",
+        "passed": true,
+        "op": "conn-stage-own",
+        "uploaded": 1,
+        "uploaded_hex": [
+          "434f4e4e2d4f574e2d3136343136392d62797465730a"
+        ],
+        "ok": true
+      },
+      "reason": "connector stage own"
+    },
+    {
+      "id": "1.68/conn-stage-foreign",
+      "row": "1.68",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.68",
+        "id": "1.68/conn-stage-foreign",
+        "passed": true,
+        "op": "conn-stage-foreign",
+        "ok": false,
+        "code": "FILE_NOT_FOUND",
+        "uploaded": 0,
+        "uploaded_hex": []
+      },
+      "reason": "conn-stage-foreign refused"
+    },
+    {
+      "id": "1.68/conn-stage-traversal",
+      "row": "1.68",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.68",
+        "id": "1.68/conn-stage-traversal",
+        "passed": true,
+        "op": "conn-stage-traversal",
+        "ok": false,
+        "code": "FILE_NOT_FOUND",
+        "uploaded": 0,
+        "uploaded_hex": []
+      },
+      "reason": "conn-stage-traversal refused"
+    },
+    {
+      "id": "1.68/conn-stage-alias",
+      "row": "1.68",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.68",
+        "id": "1.68/conn-stage-alias",
+        "passed": true,
+        "op": "conn-stage-alias",
+        "ok": false,
+        "code": "FILE_NOT_FOUND",
+        "uploaded": 0,
+        "uploaded_hex": []
+      },
+      "reason": "conn-stage-alias refused"
+    },
+    {
+      "id": "1.68/conn-read-bytes-own",
+      "row": "1.68",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.68",
+        "id": "1.68/conn-read-bytes-own",
+        "passed": true,
+        "op": "conn-read-bytes-own",
+        "ok": true,
+        "data_hex": "434f4e4e2d4f574e2d3136343136392d62797465730a"
+      },
+      "reason": "connector read bytes own"
+    },
+    {
+      "id": "1.68/conn-read-bytes-foreign",
+      "row": "1.68",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.68",
+        "id": "1.68/conn-read-bytes-foreign",
+        "passed": true,
+        "op": "conn-read-bytes-foreign",
+        "ok": false,
+        "code": "FILE_NOT_FOUND",
+        "error": "/home/proof/.task164169/work-foreign-candidate1/file could not be read: No such file or directory."
+      },
+      "reason": "connector read bytes foreign"
+    },
+    {
+      "id": "1.68/conn-save-own",
+      "row": "1.68",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.68",
+        "id": "1.68/conn-save-own",
+        "passed": true,
+        "op": "conn-save-own",
+        "path": "/work/.hermes/profiles/proc164169/downloads/connectors/20261116T213640Z-out.txt"
+      },
+      "reason": "connector save own"
+    },
+    {
+      "id": "1.68/conn-save-failure",
+      "row": "1.68",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.68",
+        "id": "1.68/conn-save-failure",
+        "passed": true,
+        "op": "conn-save-failure",
+        "error": "download failed: synthetic download failure"
+      },
+      "reason": "connector save failure"
+    },
+    {
+      "id": "1.68/conn-batch-partial",
+      "row": "1.68",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.68",
+        "id": "1.68/conn-batch-partial",
+        "passed": true,
+        "op": "conn-batch-partial",
+        "ok": false,
+        "code": "FILE_NOT_FOUND",
+        "uploaded": [
+          22
+        ],
+        "uploaded_hex": [
+          "434f4e4e2d4f574e2d3136343136392d62797465730a"
+        ]
+      },
+      "reason": "connector batch partial"
+    },
+    {
+      "id": "1.68/conn-batch-own",
+      "row": "1.68",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.68",
+        "id": "1.68/conn-batch-own",
+        "passed": true,
+        "op": "conn-batch-own",
+        "ok": true,
+        "uploaded": [
+          22,
+          17
+        ],
+        "uploaded_hex": [
+          "434f4e4e2d4f574e2d3136343136392d62797465730a",
+          "434f4e4e2d4f574e322d3136343136390a"
+        ]
+      },
+      "reason": "connector batch own"
+    },
+    {
+      "id": "1.68/conn-output-alias",
+      "row": "1.68",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.68",
+        "id": "1.68/conn-output-alias",
+        "passed": true,
+        "op": "conn-output-alias",
+        "path": "/work/.hermes/profiles/proc164169/downloads/connectors/20261116T213640Z-evil.txt"
+      },
+      "reason": "connector output alias"
+    },
+    {
+      "id": "1.68/conn-empty-own",
+      "row": "1.68",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.68",
+        "id": "1.68/conn-empty-own",
+        "passed": true,
+        "op": "conn-empty-own",
+        "ok": false,
+        "code": "FILE_NOT_FOUND",
+        "uploaded": 0,
+        "uploaded_hex": []
+      },
+      "reason": "conn-empty-own refused"
+    }
+  ],
+  "batch_errors": []
+}

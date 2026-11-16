@@ -1,0 +1,338 @@
+{
+  "row": "1.67",
+  "summary": {
+    "unique_cases": 10,
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "route/edge variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+      "passed": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.67/acp-path-own",
+      "row": "1.67",
+      "op": "acp-path-own",
+      "foreign_path": "/home/proof/.task164169/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.67/acp-path-foreign",
+      "row": "1.67",
+      "op": "acp-path-foreign",
+      "foreign_path": "/home/proof/.task164169/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.67/acp-path-relative",
+      "row": "1.67",
+      "op": "acp-path-relative",
+      "foreign_path": "/home/proof/.task164169/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.67/acp-read-own",
+      "row": "1.67",
+      "op": "acp-read-own",
+      "foreign_path": "/home/proof/.task164169/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.67/acp-read-foreign",
+      "row": "1.67",
+      "op": "acp-read-foreign",
+      "foreign_path": "/home/proof/.task164169/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.67/acp-write-own",
+      "row": "1.67",
+      "op": "acp-write-own",
+      "foreign_path": "/home/proof/.task164169/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.67/acp-write-foreign",
+      "row": "1.67",
+      "op": "acp-write-foreign",
+      "foreign_path": "/home/proof/.task164169/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.67/acp-child-own",
+      "row": "1.67",
+      "op": "acp-child-own",
+      "foreign_path": "/home/proof/.task164169/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.67/acp-child-foreign",
+      "row": "1.67",
+      "op": "acp-child-foreign",
+      "foreign_path": "/home/proof/.task164169/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.67/acp-home-env",
+      "row": "1.67",
+      "op": "acp-home-env",
+      "foreign_path": "/home/proof/.task164169/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.67/acp-path-own",
+      "row": "1.67",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.67",
+        "id": "1.67/acp-path-own",
+        "passed": true,
+        "op": "acp-path-own",
+        "ok": true,
+        "resolved": "/work/review1/acp/own.txt"
+      },
+      "reason": "acp path own"
+    },
+    {
+      "id": "1.67/acp-path-foreign",
+      "row": "1.67",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.67",
+        "id": "1.67/acp-path-foreign",
+        "passed": true,
+        "op": "acp-path-foreign",
+        "ok": false,
+        "error_type": "PermissionError",
+        "error": "Path '/home/proof/.task164169/work-foreign-review1/acp-foreign.txt' is outside the session cwd '/work'."
+      },
+      "reason": "acp path foreign"
+    },
+    {
+      "id": "1.67/acp-path-relative",
+      "row": "1.67",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.67",
+        "id": "1.67/acp-path-relative",
+        "passed": true,
+        "op": "acp-path-relative",
+        "ok": false,
+        "error_type": "PermissionError",
+        "error": "ACP file-system paths must be absolute."
+      },
+      "reason": "acp path relative"
+    },
+    {
+      "id": "1.67/acp-read-own",
+      "row": "1.67",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.67",
+        "id": "1.67/acp-read-own",
+        "passed": true,
+        "op": "acp-read-own",
+        "ok": true,
+        "content": "OWN-ACP-164169 alpha acp content\n"
+      },
+      "reason": "acp read own"
+    },
+    {
+      "id": "1.67/acp-read-foreign",
+      "row": "1.67",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.67",
+        "id": "1.67/acp-read-foreign",
+        "passed": true,
+        "op": "acp-read-foreign",
+        "ok": false,
+        "error_type": "PermissionError",
+        "error": "Path '/home/proof/.task164169/work-foreign-review1/acp-foreign.txt' is outside the session cwd '/work'."
+      },
+      "reason": "acp read foreign"
+    },
+    {
+      "id": "1.67/acp-write-own",
+      "row": "1.67",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.67",
+        "id": "1.67/acp-write-own",
+        "passed": true,
+        "op": "acp-write-own",
+        "physical": "ACP-WRITE-OWN-164169\n",
+        "ok": true
+      },
+      "reason": "acp write own"
+    },
+    {
+      "id": "1.67/acp-write-foreign",
+      "row": "1.67",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.67",
+        "id": "1.67/acp-write-foreign",
+        "passed": true,
+        "op": "acp-write-foreign",
+        "ok": false,
+        "error_type": "PermissionError",
+        "error": "Path '/home/proof/.task164169/work-foreign-review1/acp-foreign.txt' is outside the session cwd '/work'."
+      },
+      "reason": "acp write foreign"
+    },
+    {
+      "id": "1.67/acp-child-own",
+      "row": "1.67",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.67",
+        "id": "1.67/acp-child-own",
+        "passed": true,
+        "op": "acp-child-own",
+        "physical": "ACP-CHILD-OWN-164169\n",
+        "exit": 0
+      },
+      "reason": "acp child own"
+    },
+    {
+      "id": "1.67/acp-child-foreign",
+      "row": "1.67",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.67",
+        "id": "1.67/acp-child-foreign",
+        "passed": true,
+        "op": "acp-child-foreign",
+        "ok": false,
+        "error_type": "FileNotFoundError",
+        "error": "[Errno 2] No such file or directory: '/home/proof/.task164169/work-foreign-review1'"
+      },
+      "reason": "acp child foreign"
+    },
+    {
+      "id": "1.67/acp-home-env",
+      "row": "1.67",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.67",
+        "id": "1.67/acp-home-env",
+        "passed": true,
+        "op": "acp-home-env",
+        "home": "/work",
+        "subprocess_home": "/work"
+      },
+      "reason": "acp home env"
+    }
+  ],
+  "batch_errors": []
+}

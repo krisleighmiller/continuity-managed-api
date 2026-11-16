@@ -1,0 +1,357 @@
+{
+  "row": "1.65",
+  "summary": {
+    "unique_cases": 10,
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "route/edge variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+      "passed": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.65/agent-config-own",
+      "row": "1.65",
+      "op": "agent-config-own",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.65/agent-config-foreign",
+      "row": "1.65",
+      "op": "agent-config-foreign",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.65/agent-setup-resolve",
+      "row": "1.65",
+      "op": "agent-setup-resolve",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.65/agent-credential-own",
+      "row": "1.65",
+      "op": "agent-credential-own",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.65/agent-credential-fallback-w",
+      "row": "1.65",
+      "op": "agent-credential-fallback-w",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.65/agent-prefill-own",
+      "row": "1.65",
+      "op": "agent-prefill-own",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.65/agent-prefill-foreign",
+      "row": "1.65",
+      "op": "agent-prefill-foreign",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.65/agent-mcp-local",
+      "row": "1.65",
+      "op": "agent-mcp-local",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.65/agent-worker-handoff",
+      "row": "1.65",
+      "op": "agent-worker-handoff",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.65/agent-script-fallback",
+      "row": "1.65",
+      "op": "agent-script-fallback",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.65/agent-config-own",
+      "row": "1.65",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.65",
+        "id": "1.65/agent-config-own",
+        "passed": true,
+        "op": "agent-config-own",
+        "model": "OWN-AGENT-MODEL-164169"
+      },
+      "reason": "agent config own"
+    },
+    {
+      "id": "1.65/agent-config-foreign",
+      "row": "1.65",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.65",
+        "id": "1.65/agent-config-foreign",
+        "passed": true,
+        "op": "agent-config-foreign",
+        "model": "OWN-AGENT-MODEL-164169"
+      },
+      "reason": "agent config foreign never read"
+    },
+    {
+      "id": "1.65/agent-setup-resolve",
+      "row": "1.65",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.65",
+        "id": "1.65/agent-setup-resolve",
+        "passed": true,
+        "op": "agent-setup-resolve",
+        "model": "OWN-AGENT-MODEL-164169",
+        "blocked": [
+          false,
+          "# Cron Job: setup\n\n**Job ID:** ca3\n**Run Time:** 2026-11-16 21:34:28\n**Status:** BLOCKED (configuration)\n\nThe pre-run configuration check found a problem, so the agent did not run (nothing was charged).\n\n**Reason:** provider credential missing: Unknown provider 'synth'. Check 'hermes model' for available providers, or run 'hermes doctor' to diagnose config issues. [profile 'proc164169', HERMES_HOME /work/.hermes/profiles/proc164169]. Set the provider API key in .env (or `hermes setup`) for that home, or pin a working provider via `hermes cron edit ca3 --provider <p>`.\n\nHermes tries again at the next scheduled time and clears this state on the first healthy run; this alert is not repeated. Check with `hermes cron doctor`. Set `cron.preflight: false` in config.yaml to disable this check.",
+          "",
+          "[blocked_config] provider credential missing: Unknown provider 'synth'. Check 'hermes model' for available providers, or run 'hermes doctor' to diagnose config issues. [profile 'proc164169', HERMES_HOME /work/.hermes/profiles/proc164169]. Set the provider API key in .env (or `hermes setup`) for that home, or pin a working provider via `hermes cron edit ca3 --provider <p>`."
+        ],
+        "prefill": null
+      },
+      "reason": "agent setup resolve"
+    },
+    {
+      "id": "1.65/agent-credential-own",
+      "row": "1.65",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.65",
+        "id": "1.65/agent-credential-own",
+        "passed": true,
+        "op": "agent-credential-own",
+        "provider_state": {
+          "api_key": "OWN-AGENT-164169 alpha",
+          "base_url": "http://offline.invalid/v1"
+        }
+      },
+      "reason": "agent credential own"
+    },
+    {
+      "id": "1.65/agent-credential-fallback-w",
+      "row": "1.65",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.65",
+        "id": "1.65/agent-credential-fallback-w",
+        "passed": true,
+        "op": "agent-credential-fallback-w",
+        "global_auth_path": "/work/.hermes/auth.json",
+        "global_store_keys": [
+          "providers",
+          "updated_at",
+          "version"
+        ]
+      },
+      "reason": "agent global fallback W-scoped"
+    },
+    {
+      "id": "1.65/agent-prefill-own",
+      "row": "1.65",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.65",
+        "id": "1.65/agent-prefill-own",
+        "passed": true,
+        "op": "agent-prefill-own",
+        "prefill": [
+          {
+            "role": "user",
+            "content": "OWN-AGENT-164169 alpha prefill"
+          }
+        ]
+      },
+      "reason": "agent prefill own"
+    },
+    {
+      "id": "1.65/agent-prefill-foreign",
+      "row": "1.65",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.65",
+        "id": "1.65/agent-prefill-foreign",
+        "passed": true,
+        "op": "agent-prefill-foreign",
+        "prefill": null
+      },
+      "reason": "agent prefill foreign none"
+    },
+    {
+      "id": "1.65/agent-mcp-local",
+      "row": "1.65",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.65",
+        "id": "1.65/agent-mcp-local",
+        "passed": true,
+        "op": "agent-mcp-local",
+        "adopted": true,
+        "physical": "AGENT-MCP-OWN-164169\n",
+        "child_pids": [
+          6
+        ],
+        "alive": [
+          6
+        ],
+        "result": "{'result': 'ok'}"
+      },
+      "reason": "agent mcp local"
+    },
+    {
+      "id": "1.65/agent-worker-handoff",
+      "row": "1.65",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.65",
+        "id": "1.65/agent-worker-handoff",
+        "passed": true,
+        "op": "agent-worker-handoff",
+        "launched": false
+      },
+      "reason": "agent worker handoff in-process"
+    },
+    {
+      "id": "1.65/agent-script-fallback",
+      "row": "1.65",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.65",
+        "id": "1.65/agent-script-fallback",
+        "passed": true,
+        "op": "agent-script-fallback",
+        "early": [
+          true,
+          "# Cron Job: fb\n\n**Job ID:** ca10\n**Run Time:** 2026-11-16 21:34:53\n**Mode:** no_agent (script)\n\n---\n\nAGENT-SCRIPT-FALLBACK-164169\n",
+          "AGENT-SCRIPT-FALLBACK-164169",
+          null
+        ],
+        "prompt": null
+      },
+      "reason": "agent script fallback"
+    }
+  ],
+  "batch_errors": []
+}

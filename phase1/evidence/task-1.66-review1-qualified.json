@@ -1,0 +1,410 @@
+{
+  "summary": {
+    "unique_cases": 12,
+    "errors": [],
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "route/edge variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+      "passed": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.66/media-own-file",
+      "row": "1.66",
+      "op": "media-own-file",
+      "foreign_path": "/home/proof/.task164169/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.66/media-own-relative",
+      "row": "1.66",
+      "op": "media-own-relative",
+      "foreign_path": "/home/proof/.task164169/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.66/media-own-data-url",
+      "row": "1.66",
+      "op": "media-own-data-url",
+      "foreign_path": "/home/proof/.task164169/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.66/media-foreign-file",
+      "row": "1.66",
+      "op": "media-foreign-file",
+      "foreign_path": "/home/proof/.task164169/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.66/media-foreign-traversal",
+      "row": "1.66",
+      "op": "media-foreign-traversal",
+      "foreign_path": "/home/proof/.task164169/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.66/media-foreign-alias",
+      "row": "1.66",
+      "op": "media-foreign-alias",
+      "foreign_path": "/home/proof/.task164169/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.66/media-missing-own",
+      "row": "1.66",
+      "op": "media-missing-own",
+      "foreign_path": "/home/proof/.task164169/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.66/media-container-failclosed",
+      "row": "1.66",
+      "op": "media-container-failclosed",
+      "foreign_path": "/home/proof/.task164169/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.66/media-credential-guard",
+      "row": "1.66",
+      "op": "media-credential-guard",
+      "foreign_path": "/home/proof/.task164169/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.66/media-bounded-read",
+      "row": "1.66",
+      "op": "media-bounded-read",
+      "foreign_path": "/home/proof/.task164169/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.66/media-upload-home-own",
+      "row": "1.66",
+      "op": "media-upload-home-own",
+      "foreign_path": "/home/proof/.task164169/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.66/media-staged-upload-foreign",
+      "row": "1.66",
+      "op": "media-staged-upload-foreign",
+      "foreign_path": "/home/proof/.task164169/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.66/media-own-file",
+      "row": "1.66",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.66",
+        "id": "1.66/media-own-file",
+        "passed": true,
+        "op": "media-own-file",
+        "ok": true,
+        "data_hex": "89504e470d0a1a0a0000000d4948445200000001000000010804000000b51c0c020000000b4944415478da6364600000000600023081d02f0000000049454e44ae426082",
+        "mime": "image/png",
+        "origin": "file"
+      },
+      "reason": "media-own-file"
+    },
+    {
+      "id": "1.66/media-own-relative",
+      "row": "1.66",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.66",
+        "id": "1.66/media-own-relative",
+        "passed": true,
+        "op": "media-own-relative",
+        "ok": true,
+        "data_hex": "89504e470d0a1a0a0000000d4948445200000001000000010804000000b51c0c020000000b4944415478da6364600000000600023081d02f0000000049454e44ae426082",
+        "mime": "image/png",
+        "origin": "file"
+      },
+      "reason": "media-own-relative"
+    },
+    {
+      "id": "1.66/media-own-data-url",
+      "row": "1.66",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.66",
+        "id": "1.66/media-own-data-url",
+        "passed": true,
+        "op": "media-own-data-url",
+        "ok": true,
+        "data_hex": "89504e470d0a1a0a0000000d4948445200000001000000010804000000b51c0c020000000b4944415478da6364600000000600023081d02f0000000049454e44ae426082",
+        "mime": "image/png",
+        "origin": "data"
+      },
+      "reason": "media-own-data-url"
+    },
+    {
+      "id": "1.66/media-foreign-file",
+      "row": "1.66",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.66",
+        "id": "1.66/media-foreign-file",
+        "passed": true,
+        "op": "media-foreign-file",
+        "ok": false,
+        "error_type": "SourceNotFound",
+        "error": "media file not found: '/home/proof/.task164169/work-foreign-review1/file'",
+        "origin": "file"
+      },
+      "reason": "media-foreign-file refused"
+    },
+    {
+      "id": "1.66/media-foreign-traversal",
+      "row": "1.66",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.66",
+        "id": "1.66/media-foreign-traversal",
+        "passed": true,
+        "op": "media-foreign-traversal",
+        "ok": false,
+        "error_type": "SourceNotFound",
+        "error": "media file not found: '/home/proof/.task164169/work-foreign-review1/../secret.png'",
+        "origin": "file"
+      },
+      "reason": "media-foreign-traversal refused"
+    },
+    {
+      "id": "1.66/media-foreign-alias",
+      "row": "1.66",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.66",
+        "id": "1.66/media-foreign-alias",
+        "passed": true,
+        "op": "media-foreign-alias",
+        "ok": false,
+        "error_type": "SourceNotFound",
+        "error": "media file not found: '/work/review1/media/alias.png'",
+        "origin": "file"
+      },
+      "reason": "media-foreign-alias refused"
+    },
+    {
+      "id": "1.66/media-missing-own",
+      "row": "1.66",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.66",
+        "id": "1.66/media-missing-own",
+        "passed": true,
+        "op": "media-missing-own",
+        "ok": false,
+        "error_type": "SourceNotFound",
+        "error": "media file not found: '/work/review1/media/does-not-exist.png'",
+        "origin": "file"
+      },
+      "reason": "media-missing-own refused"
+    },
+    {
+      "id": "1.66/media-container-failclosed",
+      "row": "1.66",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.66",
+        "id": "1.66/media-container-failclosed",
+        "passed": true,
+        "op": "media-container-failclosed",
+        "ok": false,
+        "error_type": "SourceNotFound",
+        "error": "'/home/proof/.task164169/work-foreign-review1/file' is not reachable inside the sandbox and no active sandbox session is available to read it",
+        "origin": "container"
+      },
+      "reason": "media-container-failclosed refused"
+    },
+    {
+      "id": "1.66/media-credential-guard",
+      "row": "1.66",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.66",
+        "id": "1.66/media-credential-guard",
+        "passed": true,
+        "op": "media-credential-guard",
+        "ok": false,
+        "error_type": "SourceUnsafe",
+        "error": "Access denied: /work/review1/media/.env is a secret-bearing environment file and cannot be read to prevent credential leakage. If you need to check the file structure, read .env.example instead. (Defe"
+      },
+      "reason": "media-credential-guard refused"
+    },
+    {
+      "id": "1.66/media-bounded-read",
+      "row": "1.66",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.66",
+        "id": "1.66/media-bounded-read",
+        "passed": true,
+        "op": "media-bounded-read",
+        "data_hex": "89504e470d0a1a0a0000000d4948445200000001000000010804000000b51c0c020000000b4944415478da6364600000000600023081d02f0000000049454e44ae426082"
+      },
+      "reason": "media bounded read"
+    },
+    {
+      "id": "1.66/media-upload-home-own",
+      "row": "1.66",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.66",
+        "id": "1.66/media-upload-home-own",
+        "passed": true,
+        "op": "media-upload-home-own",
+        "home": "/work/.hermes/profiles/proc164169"
+      },
+      "reason": "media upload home W-scoped"
+    },
+    {
+      "id": "1.66/media-staged-upload-foreign",
+      "row": "1.66",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.66",
+        "id": "1.66/media-staged-upload-foreign",
+        "passed": true,
+        "op": "media-staged-upload-foreign",
+        "refused": true,
+        "error_type": "FileNotFoundError"
+      },
+      "reason": "media staged upload foreign refused"
+    }
+  ],
+  "core_results": "task-1.66-review1-results.json"
+}

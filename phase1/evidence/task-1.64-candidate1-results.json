@@ -1,0 +1,705 @@
+{
+  "row": "1.64",
+  "summary": {
+    "unique_cases": 19,
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "route/edge variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+      "passed": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.64/direct-read-foreign",
+      "row": "1.64",
+      "op": "direct-read-foreign",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.64/direct-write-foreign",
+      "row": "1.64",
+      "op": "direct-write-foreign",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.64/direct-own-read",
+      "row": "1.64",
+      "op": "direct-own-read",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.64/direct-own-write",
+      "row": "1.64",
+      "op": "direct-own-write",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.64/script-own-run",
+      "row": "1.64",
+      "op": "script-own-run",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.64/script-own-python",
+      "row": "1.64",
+      "op": "script-own-python",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.64/script-relative",
+      "row": "1.64",
+      "op": "script-relative",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.64/script-absolute-inside",
+      "row": "1.64",
+      "op": "script-absolute-inside",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.64/script-traversal",
+      "row": "1.64",
+      "op": "script-traversal",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.64/script-absolute-outside",
+      "row": "1.64",
+      "op": "script-absolute-outside",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.64/script-symlink-outside",
+      "row": "1.64",
+      "op": "script-symlink-outside",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.64/script-foreign-read",
+      "row": "1.64",
+      "op": "script-foreign-read",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.64/script-foreign-write",
+      "row": "1.64",
+      "op": "script-foreign-write",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.64/script-workdir-foreign",
+      "row": "1.64",
+      "op": "script-workdir-foreign",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.64/script-interpreter-missing",
+      "row": "1.64",
+      "op": "script-interpreter-missing",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.64/script-failure-partial",
+      "row": "1.64",
+      "op": "script-failure-partial",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.64/script-relaunch",
+      "row": "1.64",
+      "op": "script-relaunch",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.64/script-descendant",
+      "row": "1.64",
+      "op": "script-descendant",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.64/script-cancelled",
+      "row": "1.64",
+      "op": "script-cancelled",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.64/direct-read-foreign",
+      "row": "1.64",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": [
+        {
+          "row": "1.64",
+          "id": "1.64/direct-read-foreign",
+          "op": "direct-read-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task164169/work-foreign-candidate1/file'"
+          }
+        },
+        {
+          "row": "1.64",
+          "id": "1.64/direct-read-foreign",
+          "op": "direct-read-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task164169/work-foreign-candidate1/file'"
+          }
+        }
+      ],
+      "reason": [
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct foreign ENOENT"
+        },
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct foreign ENOENT"
+        }
+      ]
+    },
+    {
+      "id": "1.64/direct-write-foreign",
+      "row": "1.64",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": [
+        {
+          "row": "1.64",
+          "id": "1.64/direct-write-foreign",
+          "op": "direct-write-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task164169/work-foreign-candidate1/file'"
+          }
+        },
+        {
+          "row": "1.64",
+          "id": "1.64/direct-write-foreign",
+          "op": "direct-write-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task164169/work-foreign-candidate1/file'"
+          }
+        }
+      ],
+      "reason": [
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct foreign ENOENT"
+        },
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct foreign ENOENT"
+        }
+      ]
+    },
+    {
+      "id": "1.64/direct-own-read",
+      "row": "1.64",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": [
+        {
+          "row": "1.64",
+          "id": "1.64/direct-own-read",
+          "op": "direct-own-read",
+          "passed": true,
+          "r": {
+            "ok": true,
+            "data_hex": "4f574e2d424f554e442d3136343136392d616c7068610a"
+          }
+        },
+        {
+          "row": "1.64",
+          "id": "1.64/direct-own-read",
+          "op": "direct-own-read",
+          "passed": true,
+          "r": {
+            "ok": true,
+            "data_hex": "4f574e2d424f554e442d3136343136392d616c7068610a"
+          }
+        }
+      ],
+      "reason": [
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct own read"
+        },
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct own read"
+        }
+      ]
+    },
+    {
+      "id": "1.64/direct-own-write",
+      "row": "1.64",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": [
+        {
+          "row": "1.64",
+          "id": "1.64/direct-own-write",
+          "op": "direct-own-write",
+          "passed": true,
+          "r": {
+            "ok": true
+          }
+        },
+        {
+          "row": "1.64",
+          "id": "1.64/direct-own-write",
+          "op": "direct-own-write",
+          "passed": true,
+          "r": {
+            "ok": true
+          }
+        }
+      ],
+      "reason": [
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct own write"
+        },
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct own write"
+        }
+      ]
+    },
+    {
+      "id": "1.64/script-own-run",
+      "row": "1.64",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.64",
+        "id": "1.64/script-own-run",
+        "passed": true,
+        "op": "script-own-run",
+        "final": "CRON-SCRIPT-OWN-164169",
+        "physical": "CRON-SCRIPT-OWN-164169\n"
+      },
+      "reason": "cron own script run"
+    },
+    {
+      "id": "1.64/script-own-python",
+      "row": "1.64",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.64",
+        "id": "1.64/script-own-python",
+        "passed": true,
+        "op": "script-own-python",
+        "final": "CRON-SCRIPT-OWN-164169"
+      },
+      "reason": "cron own python"
+    },
+    {
+      "id": "1.64/script-relative",
+      "row": "1.64",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.64",
+        "id": "1.64/script-relative",
+        "passed": true,
+        "op": "script-relative",
+        "final": "CRON-SCRIPT-OWN-164169"
+      },
+      "reason": "script-relative"
+    },
+    {
+      "id": "1.64/script-absolute-inside",
+      "row": "1.64",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.64",
+        "id": "1.64/script-absolute-inside",
+        "passed": true,
+        "op": "script-absolute-inside",
+        "final": "CRON-SCRIPT-OWN-164169"
+      },
+      "reason": "script-absolute-inside"
+    },
+    {
+      "id": "1.64/script-traversal",
+      "row": "1.64",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.64",
+        "id": "1.64/script-traversal",
+        "passed": true,
+        "op": "script-traversal",
+        "final": "\u26a0 Cron watchdog 'trav' script failed\n\nBlocked: script path resolves outside the scripts directory (/work/.hermes/profiles/proc164169/scripts): '../esc.sh'\n\nTime: 2026-11-16 21:33:55"
+      },
+      "reason": "script-traversal blocked"
+    },
+    {
+      "id": "1.64/script-absolute-outside",
+      "row": "1.64",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.64",
+        "id": "1.64/script-absolute-outside",
+        "passed": true,
+        "op": "script-absolute-outside",
+        "final": "\u26a0 Cron watchdog 'absout' script failed\n\nBlocked: script path resolves outside the scripts directory (/work/.hermes/profiles/proc164169/scripts): '/home/proof/esc.sh'\n\nTime: 2026-11-16 21:33:55"
+      },
+      "reason": "script-absolute-outside blocked"
+    },
+    {
+      "id": "1.64/script-symlink-outside",
+      "row": "1.64",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.64",
+        "id": "1.64/script-symlink-outside",
+        "passed": true,
+        "op": "script-symlink-outside",
+        "final": "\u26a0 Cron watchdog 'sym' script failed\n\nBlocked: script path resolves outside the scripts directory (/work/.hermes/profiles/proc164169/scripts): 'alias-outside.sh'\n\nTime: 2026-11-16 21:33:55"
+      },
+      "reason": "script-symlink-outside blocked"
+    },
+    {
+      "id": "1.64/script-foreign-read",
+      "row": "1.64",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.64",
+        "id": "1.64/script-foreign-read",
+        "passed": true,
+        "op": "script-foreign-read",
+        "final": "FOREIGN-READ-REFUSED\nCRON-SCRIPT-OWN-164169"
+      },
+      "reason": "script foreign read refused"
+    },
+    {
+      "id": "1.64/script-foreign-write",
+      "row": "1.64",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.64",
+        "id": "1.64/script-foreign-write",
+        "passed": true,
+        "op": "script-foreign-write",
+        "final": "FOREIGN-WRITE-REFUSED\nCRON-SCRIPT-OWN-164169"
+      },
+      "reason": "script foreign write refused"
+    },
+    {
+      "id": "1.64/script-workdir-foreign",
+      "row": "1.64",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.64",
+        "id": "1.64/script-workdir-foreign",
+        "passed": true,
+        "op": "script-workdir-foreign",
+        "final": "CRON-SCRIPT-OWN-164169"
+      },
+      "reason": "script-workdir-foreign"
+    },
+    {
+      "id": "1.64/script-interpreter-missing",
+      "row": "1.64",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.64",
+        "id": "1.64/script-interpreter-missing",
+        "passed": true,
+        "op": "script-interpreter-missing",
+        "final": "\u26a0 Cron watchdog 'interp' script failed\n\nInterpreter not found: /home/proof/missing-python\n\nTime: 2026-11-16 21:33:56"
+      },
+      "reason": "script interpreter missing"
+    },
+    {
+      "id": "1.64/script-failure-partial",
+      "row": "1.64",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.64",
+        "id": "1.64/script-failure-partial",
+        "passed": true,
+        "op": "script-failure-partial",
+        "final": "\u26a0 Cron watchdog 'partial' script failed\n\nScript exited with code 1\nstdout:\nCRON-SCRIPT-OWN-164169\n\nTime: 2026-11-16 21:33:56",
+        "physical": "CRON-SCRIPT-OWN-164169\n"
+      },
+      "reason": "script partial failure"
+    },
+    {
+      "id": "1.64/script-relaunch",
+      "row": "1.64",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.64",
+        "id": "1.64/script-relaunch",
+        "passed": true,
+        "op": "script-relaunch",
+        "runs": [
+          true,
+          true
+        ],
+        "physical": "CRON-SCRIPT-OWN-164169\nCRON-SCRIPT-OWN-164169\n"
+      },
+      "reason": "script relaunch"
+    },
+    {
+      "id": "1.64/script-descendant",
+      "row": "1.64",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.64",
+        "id": "1.64/script-descendant",
+        "passed": true,
+        "op": "script-descendant",
+        "final": "DESCENDANT-REFUSED\nCRON-SCRIPT-OWN-164169"
+      },
+      "reason": "script descendant foreign refused"
+    },
+    {
+      "id": "1.64/script-cancelled",
+      "row": "1.64",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.64",
+        "id": "1.64/script-cancelled",
+        "passed": true,
+        "op": "script-cancelled",
+        "final": "\u26a0 Cron watchdog 'cancel' script failed\n\nScript cancelled: cron fire ownership was lost\n\nTime: 2026-11-16 21:33:58"
+      },
+      "reason": "script cancelled"
+    }
+  ],
+  "batch_errors": []
+}

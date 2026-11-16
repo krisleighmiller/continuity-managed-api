@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+    "-c",
+    "from pathlib import Path;from hermes_cli import confinement as c;c._runtime_key=lambda:'6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9';p=c.run_bound(Path('/home/proof/.task164169/registry/profiles/proc164169'),['/runtime/venv/bin/python', '/work/task164169_cron_script_actor.py', 'candidate1', '/work/candidate1-config.json'],timeout=900);print(p.stdout,end=\"\");print(p.stderr,end=\"\",file=__import__(\"sys\").stderr);raise SystemExit(p.returncode)"
+  ],
+  "cwd": "/home/proof/.task164169",
+  "exit": 0,
+  "command": [
+    "/runtime/venv/bin/python",
+    "/work/task164169_cron_script_actor.py",
+    "candidate1",
+    "/work/candidate1-config.json"
+  ]
+}

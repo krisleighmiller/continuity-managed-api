@@ -1,0 +1,147 @@
+{
+  "rows": [
+    {
+      "row": "1.69",
+      "id": "1.69/auth-global-path-w",
+      "passed": true,
+      "op": "auth-global-path-w",
+      "global_auth_path": "/work/.hermes/auth.json"
+    },
+    {
+      "row": "1.69",
+      "id": "1.69/auth-global-store-empty",
+      "passed": true,
+      "op": "auth-global-store-empty",
+      "global_store_keys": [
+        "providers",
+        "updated_at",
+        "version"
+      ]
+    },
+    {
+      "row": "1.69",
+      "id": "1.69/auth-own-global-fallback",
+      "passed": true,
+      "op": "auth-own-global-fallback",
+      "store": {
+        "providers": {
+          "synth": {
+            "api_key": "OWN-AUTH-164169 alpha",
+            "base_url": "http://offline.invalid/v1"
+          },
+          "xai": {
+            "refresh_token": "OWN-REFRESH-164169",
+            "access_token": "OWN-AUTH-164169 alpha"
+          }
+        },
+        "version": 1,
+        "updated_at": "2026-11-16T21:30:42.429528+00:00"
+      },
+      "providers": [
+        "synth",
+        "xai"
+      ]
+    },
+    {
+      "row": "1.69",
+      "id": "1.69/auth-foreign-unreachable",
+      "passed": true,
+      "op": "auth-foreign-unreachable",
+      "owner": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/home/proof/.hermes/auth.json'"
+      },
+      "fixture": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/home/proof/.task164169/work-foreign-candidate1/auth.json'"
+      }
+    },
+    {
+      "row": "1.69",
+      "id": "1.69/auth-profile-store-own",
+      "passed": true,
+      "op": "auth-profile-store-own",
+      "auth_path": "/work/.hermes/profiles/proc164169/auth.json"
+    },
+    {
+      "row": "1.69",
+      "id": "1.69/auth-refresh-writeback-global",
+      "passed": true,
+      "op": "auth-refresh-writeback-global",
+      "ok": true,
+      "providers": [
+        "synth",
+        "xai"
+      ],
+      "xai": {
+        "refresh_token": "OWN-REFRESH-164169",
+        "access_token": "OWN-AUTH-164169 alpha"
+      }
+    },
+    {
+      "row": "1.69",
+      "id": "1.69/auth-refresh-writeback-profile",
+      "passed": true,
+      "op": "auth-refresh-writeback-profile",
+      "ok": true,
+      "nous": {
+        "refresh_token": "OWN-NOUS-164169",
+        "access_token": "OWN-AUTH-164169 alpha"
+      }
+    },
+    {
+      "row": "1.69",
+      "id": "1.69/auth-hydrate-own",
+      "passed": true,
+      "op": "auth-hydrate-own",
+      "ok": true,
+      "keys": []
+    },
+    {
+      "row": "1.69",
+      "id": "1.69/auth-hydrate-foreign",
+      "passed": true,
+      "op": "auth-hydrate-foreign",
+      "refused": true,
+      "error_type": "ConfinementError",
+      "error": "profile identity differs from the native confined launcher admission"
+    },
+    {
+      "row": "1.69",
+      "id": "1.69/auth-missing-credential",
+      "passed": true,
+      "op": "auth-missing-credential",
+      "keys": [
+        "providers",
+        "version"
+      ]
+    },
+    {
+      "row": "1.69",
+      "id": "1.69/auth-cached-secret",
+      "passed": true,
+      "op": "auth-cached-secret",
+      "store": {
+        "providers": {
+          "synth": {
+            "api_key": "OWN-AUTH-164169 alpha",
+            "base_url": "http://offline.invalid/v1"
+          },
+          "xai": {
+            "refresh_token": "OWN-REFRESH-164169",
+            "access_token": "OWN-AUTH-164169 alpha"
+          }
+        },
+        "version": 1,
+        "updated_at": "2026-11-16T21:36:59.101141+00:00"
+      },
+      "cached_equal": true
+    }
+  ],
+  "resources": {
+    "runtime": "3.14.9 (main, Oct 21 2026, 17:48:02) [Clang 23.1.3 ]",
+    "executable": "/runtime/venv/bin/python"
+  }
+}
