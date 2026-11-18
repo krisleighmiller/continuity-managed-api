@@ -281,6 +281,10 @@ class Binding:
 
 @contextmanager
 def open_binding(home: Path):
+    """Validate the pinned binding, then yield it. Only validation-phase
+    failures are reclassified as ConfinementError; exceptions raised by the
+    caller's own with-body propagate unchanged, so an admitted workload's
+    errors can never surface as a fake 'binding broken' refusal."""
     fd = None
     try:
         if not stat.S_ISREG((home / MARKER).lstat().st_mode):
@@ -308,12 +312,18 @@ def open_binding(home: Path):
         if (st.st_dev, st.st_ino) != (record['device'], record['inode']):
             raise ConfinementError('bound root identity changed')
         _validate_tree(root, fd)
-        yield Binding(root, fd, record['name'])
     except (KeyError, ValueError, TypeError, OSError) as exc:
-        raise ConfinementError(f'invalid or unavailable confinement binding: {exc}') from exc
-    finally:
         if fd is not None:
             os.close(fd)
+        raise ConfinementError(f'invalid or unavailable confinement binding: {exc}') from exc
+    except BaseException:
+        if fd is not None:
+            os.close(fd)
+        raise
+    try:
+        yield Binding(root, fd, record['name'])
+    finally:
+        os.close(fd)
 
 
 def _seccomp_fd() -> int:
@@ -632,10 +642,48 @@ def _system_state(root_fd: int):
         yield {'var': var, 'modules': modules}
 
 
-def run_bound(home: Path, command: list[str], *, timeout: float | None = None):
-    """Execute with pipe-only standard FDs; return actual output and exit status."""
+def _bwrap_status_docs(raw: bytes) -> list[dict]:
+    """Bubblewrap writes one JSON document per line to --json-status-fd."""
+    docs = []
+    for line in raw.splitlines():
+        try:
+            docs.append(json.loads(line))
+        except ValueError:
+            continue
+    return docs
+
+
+def _bwrap_completed(raw: bytes) -> bool:
+    """True when the status stream records child completion (exit-code or
+    exit-signal), i.e. Bubblewrap finished setup and exec'd the child."""
+    return any('exit-code' in doc or 'exit-signal' in doc
+               for doc in _bwrap_status_docs(raw))
+
+
+def _bwrap_status_summary(raw: bytes) -> str:
+    docs = _bwrap_status_docs(raw)
+    if not docs:
+        return 'no status documents written'
+    return '; '.join(str(doc) for doc in docs)
+
+
+def run_bound(home: Path, command: list[str], *, timeout: float | None = None,
+              stdio: str = 'capture'):
+    """Execute the admitted command under the boundary.
+
+    stdio='capture' (default) returns a CompletedProcess whose stdout/stderr
+    are BYTES, never decoded here, so arbitrary binary payloads survive and a
+    decode error can never be reclassified as a binding refusal. stdio=
+    'inherit' passes the caller's stdin/stdout/stderr straight through for
+    interactive shells, REPLs and TUIs (--new-session already blocks TIOCSTI);
+    the result carries no captured bytes, only the real exit code. Bubblewrap's
+    own setup failure (distinct from a child that merely exits nonzero) is
+    detected through --json-status-fd and raised as ConfinementError.
+    """
     if sys.platform != 'linux':
         raise ConfinementError('confinement requires Linux and Bubblewrap; no fallback')
+    if stdio not in ('capture', 'inherit'):
+        raise ValueError(f"unsupported stdio mode: {stdio!r}")
     with open_binding(home) as binding, ExitStack() as stack:
         try:
             with _state_directory(binding.root_fd, binding.name) as profile_fd:
@@ -665,6 +713,12 @@ def run_bound(home: Path, command: list[str], *, timeout: float | None = None):
         stack.callback(os.close, seccomp)
         fds.append(seccomp)
         args += ['--seccomp', str(seccomp)]
+        # Distinguish Bubblewrap's own setup failure from a child that merely
+        # exits nonzero: bwrap reports completion through this status stream.
+        status_fd = os.memfd_create('hermes-bwrap-status', os.MFD_CLOEXEC)
+        stack.callback(os.close, status_fd)
+        fds.append(status_fd)
+        args += ['--json-status-fd', str(status_fd)]
         env = {'HOME': '/work', 'HERMES_HOME': f'/work/.hermes/profiles/{binding.name}',
                'PATH': '/runtime/venv/bin:/usr/bin:/bin:/usr/sbin:/sbin',
                'PYTHONPATH': '/runtime/hermes', 'PYTHONNOUSERSITE': '1',
@@ -679,12 +733,26 @@ def run_bound(home: Path, command: list[str], *, timeout: float | None = None):
         args += ['--chdir', '/work', '--', '/runtime/venv/bin/python', '-c', gate] + command
         # No env-controlled executable, no shell, no inherited cwd, sockets or FDs.
         try:
-            return subprocess.run(['/usr/bin/bwrap'] + args,
-                                  pass_fds=tuple(fds), close_fds=True, cwd='/',
-                                  env={'PATH': '/usr/bin:/bin'}, stdin=subprocess.DEVNULL,
-                                  capture_output=True, text=True, timeout=timeout, check=False)
+            if stdio == 'inherit':
+                result = subprocess.run(['/usr/bin/bwrap'] + args,
+                                        pass_fds=tuple(fds), close_fds=True, cwd='/',
+                                        env={'PATH': '/usr/bin:/bin'},
+                                        timeout=timeout, check=False)
+            else:
+                result = subprocess.run(['/usr/bin/bwrap'] + args,
+                                        pass_fds=tuple(fds), close_fds=True, cwd='/',
+                                        env={'PATH': '/usr/bin:/bin'},
+                                        stdin=subprocess.DEVNULL, capture_output=True,
+                                        timeout=timeout, check=False)
         except OSError as exc:
             raise ConfinementError(f'required Bubblewrap enforcement unavailable: {exc}') from exc
+        os.lseek(status_fd, 0, os.SEEK_SET)
+        status_raw = os.read(status_fd, 65536)
+        if result.returncode != 0 and not _bwrap_completed(status_raw):
+            raise ConfinementError(
+                f'Bubblewrap setup failed (exit {result.returncode}): '
+                f'{_bwrap_status_summary(status_raw)}')
+        return result
 
 
 def create_bound_profile(name: str, root: str) -> Path:
@@ -724,9 +792,7 @@ def early_dispatch(argv: list[str]) -> None:
             command = command[1:]
         if not command:
             raise ConfinementError('profile run requires an executable after --')
-        result = run_bound(get_profile_dir(name), command)
-        sys.stdout.write(result.stdout)
-        sys.stderr.write(result.stderr)
+        result = run_bound(get_profile_dir(name), command, stdio='inherit')
         raise SystemExit(result.returncode)
     # Resolve explicit, env-selected, and sticky native profile entry paths before
     # any config/provider/plugin import. Failed bound admission is never caught
@@ -758,9 +824,8 @@ def early_dispatch(argv: list[str]) -> None:
         if active and active != 'default':
             home = get_profile_dir(active)
     if is_bound(home):
-        result = run_bound(home, ['/runtime/venv/bin/python', '-m', 'hermes_cli.main'] + stripped)
-        sys.stdout.write(result.stdout)
-        sys.stderr.write(result.stderr)
+        result = run_bound(home, ['/runtime/venv/bin/python', '-m', 'hermes_cli.main'] + stripped,
+                           stdio='inherit')
         raise SystemExit(result.returncode)
 
 

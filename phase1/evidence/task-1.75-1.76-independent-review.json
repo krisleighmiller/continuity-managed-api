@@ -1,0 +1,39 @@
+{
+  "task": "1.75-1.76 bounded native qualification (real native CLI path + ordinary operator compatibility), re-qualified against the Phase 1b 1b.01 repaired code",
+  "label": "review2",
+  "frozen_candidate": "candidate4",
+  "reviewer": "independent delegated reviewer (fresh label review2)",
+  "date": "2026-11-18",
+  "verdict": "PASS",
+  "execution": {
+    "freeze_verify": ["FROZEN-CANDIDATE-MATCH candidate4 (pre-run)", "FROZEN-CANDIDATE-MATCH candidate4 (post-run)", "orchestrator-internal replay"],
+    "stage_exits": {"suite": 0, "regression": 0, "report": 0, "nfr": 0},
+    "progress_entries": 4
+  },
+  "results": {
+    "qualified_passed": true,
+    "qualified_errors": [],
+    "unique_cases": 28,
+    "per_row": {"1.75": 16, "1.76": 12},
+    "regression_passed": true,
+    "synthetic_cases": 97,
+    "foreign_equal": true,
+    "foreign_sha256_both": "19e5abae92a22983371594e5bed94f07a09cfb4332c4236fa394b75965e79f1a",
+    "disclosure_hits": 0
+  },
+  "reviewer_findings": [
+    "Two stale actual-column cells in task175176-human-suite.md (cli-select-env, cli-select-sticky) claimed /work-env and /work-sticky; candidate1, candidate4 and review2 receipts all record /tmp and / identically, so this is a documentation error from the original candidate1 writeup, not a behavior change. Cells corrected; parent verified the receipts agree across pre- and post-repair labels."
+  ],
+  "constraints_observed": "no production edits, no git mutations, no deletions, task runtime untouched, no other heavy guest commands",
+  "parent_verification": {
+    "stage_exits": [0, 0, 0, 0],
+    "qualified": "passed true, errors [], 28 unique (16/12)",
+    "regression": "passed true, 97 synthetic",
+    "results": "passed true, errors [], foreign_equal true",
+    "foreign_sha_equal": true,
+    "processes": "no review orchestrator processes remain"
+  },
+  "acceptance": true,
+  "whole_phase_acceptance": false,
+  "scope": "rows 1.75 and 1.76 only, against the repaired confinement code; not whole-phase acceptance"
+}

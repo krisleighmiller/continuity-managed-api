@@ -1,0 +1,18 @@
+{
+  "label": "review1",
+  "passed": true,
+  "errors": [],
+  "synthetic_cases": 8,
+  "per_row": {
+    "1b.01": {
+      "unique_cases": 18,
+      "functional": "stdin pipe/multi, pty shell, binary cat, real exit 7/1, p-path roundtrip, setup-fail distinct, body-error raw, capture bytes, create in prepare, foreign unchanged",
+      "edge": "stdin-eof, empty-stdin, status-parse child-1/mount-fail/empty, unknown-stdio",
+      "errors": [],
+      "passed": true
+    }
+  },
+  "classification": "retained native execution replayed through corrected checker",
+  "independent_review": false,
+  "acceptance": false
+}

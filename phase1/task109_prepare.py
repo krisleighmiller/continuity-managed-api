@@ -17,8 +17,12 @@ RECEIPT=ROOT/'phase1/evidence/task-1.09-runtime-reuse.json'
 
 def prepare(base,shared_cache):
     base=base.absolute()
-    if not base.is_relative_to(ROOT) or base==ROOT:
-        raise ValueError('task fixtures must remain strictly inside the Phase 1 checkout')
+    # Adapted 2026-11-17 for the current admission contract: bound roots under
+    # the checkout overlap trusted admission/runtime input and are refused, so
+    # the fixture tree must live OUTSIDE the checkout.
+    if base.is_relative_to(ROOT):
+        raise ValueError('fixture root must be outside the checkout: bound roots under '
+                         'the checkout overlap trusted admission input and are refused')
     key=c._runtime_key()
     if RECEIPT.exists():
         prior=json.loads(RECEIPT.read_text())
@@ -55,6 +59,6 @@ def prepare(base,shared_cache):
         raise
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--root',type=Path,default=ROOT/'.task109/native')
+    p=argparse.ArgumentParser();p.add_argument('--root',type=Path,default=Path('/home/proof/.task109native'))
     p.add_argument('--shared-cache',type=Path,default=Path.home()/'.cache/continuity-phase1-manager/registry/confinement-runtime-views')
     args=p.parse_args();print(json.dumps(prepare(args.root,args.shared_cache),indent=2))

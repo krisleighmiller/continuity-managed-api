@@ -27,7 +27,7 @@ def test_binding_is_pinned_and_replacement_fails(monkeypatch):
         home = base / 'profile'
         home.mkdir()
         c = module()
-        c.bind_profile(home, root, 'test')
+        c.bind_profile(home, root, 'binder')
         with c.open_binding(home) as binding:
             assert os.fstat(binding.root_fd).st_ino == root.stat().st_ino
         root.rename(base / 'old')
@@ -214,7 +214,7 @@ def test_entirely_inside_hardlinks_remain_useful_on_relaunch():
         (root / 'first').write_text('INSIDE')
         os.link(root / 'first', root / 'second')
         home = base / 'profile'; home.mkdir()
-        module().bind_profile(home, root, 'test')
+        module().bind_profile(home, root, 'linker')
         with module().open_binding(home) as binding:
             assert binding.root == root
 

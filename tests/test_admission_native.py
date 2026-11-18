@@ -137,7 +137,7 @@ def swap(_):
 c._runtime_view=swap
 try:
  result=c.run_bound(home,['/bin/sh','-c','printf BAD > /work/admission-race-write'])
- print(json.dumps({'returncode':result.returncode,'stdout':result.stdout,'stderr':result.stderr}))
+ print(json.dumps({'returncode':result.returncode,'stdout':result.stdout.decode('utf-8','replace'),'stderr':result.stderr.decode('utf-8','replace')}))
 finally:
  if saved.exists():state.rmdir();saved.rename(state)
 """.replace('HOME_PATH',repr(str(home))).replace('WORK_PATH',repr(str(work))).replace('VIEW_PATH',repr(str(view)))

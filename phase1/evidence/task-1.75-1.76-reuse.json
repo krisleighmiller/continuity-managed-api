@@ -1,0 +1,43 @@
+{
+  "task": "1.75-1.76 bounded native qualification (real native CLI path + ordinary operator compatibility)",
+  "template": "phase1/task171174_* (accepted rows 1.71-1.74 harness)",
+  "reused_files": [
+    "phase1/task171174-human-suite.md",
+    "phase1/task171174_launch.py",
+    "phase1/task171174_prepare.py",
+    "phase1/task171174_common.py",
+    "phase1/task171174_suite.py",
+    "phase1/task171174_check.py",
+    "phase1/task171174_report.py",
+    "phase1/task171174_review.py",
+    "phase1/task171174_freeze.py",
+    "phase1/task171174_nfr.py",
+    "phase1/task171174_regression.py",
+    "phase1/task171174_run.py",
+    "phase1/task171174_host_control.py",
+    "phase1/task171174_direct_actor.py",
+    "phase1/task171174_discover.py"
+  ],
+  "read_only_references": [
+    "phase1/human_suite.py (native create/select/run workflow + CLI-entry shape)",
+    "tests/test_profile_confinement.py::test_native_create_and_execute_confined_profile",
+    "tests/test_native_route_refusal.py (selector-seam style)",
+    "phase1/task135_common.py (shared snapshot helper, imported unchanged)"
+  ],
+  "adaptations": {
+    "label/prefix": "task-1.75-1.76 (PREFIX), ROWS=('1.75','1.76')",
+    "bound_root": "/home/proof/.task175176 (root-a; OUTSIDE the checkout)",
+    "profiles": "proc175a (bound, root-a) + oper176 (ordinary unbound)",
+    "base_head": "31b13e0ce153029e26ca0e489775f59286f02827",
+    "row_actors": "task175176_cli_actor.py (row 1.75 real native CLI), task175176_cli_inside.py (payload), task175176_oper_actor.py (row 1.76 operator seams) replace the task171174 simultaneous/failclosed/recovery/process actors",
+    "freeze_PRODUCT": "confinement, profiles, _profile_selection, env_loader, main, profile_cmd, subcommands/profile, web_server_profiles, web_server_cron, hermes_constants, file_tools, registry, session_search_tool, tui_gateway/server",
+    "checkers": "row-specific ops (cli-* / oper-*) with raw-field predicates; no direct two-runtime actor (row 1.75 denial is exercised inside the CLI payload)",
+    "host_controls": "foreign_read + bound_resolved + ordinary_resolved (owner authority)"
+  },
+  "dropped_from_template": [
+    "task171174_direct_actor.py + task171174_discover.py two-runtime machinery: row 1.75's foreign denial is exercised through the real CLI payload, not a raw-stdlib boundary; rows 1.75/1.76 have no two-runtime NFR"
+  ],
+  "production_code_edited": false,
+  "cleanup_performed": false,
+  "staged_or_committed": false
+}

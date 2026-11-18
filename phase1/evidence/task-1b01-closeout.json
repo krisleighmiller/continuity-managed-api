@@ -1,0 +1,17 @@
+{
+  "task": "1b.01 closeout",
+  "date": "2026-11-18",
+  "accepted": true,
+  "verdict_docs": [
+    "phase1/evidence/task-1b01-independent-review.json",
+    "phase1/evidence/task-1b01-independent-review.md"
+  ],
+  "cleanup": {
+    "removed": ["/home/proof/.task1b01", "/home/proof/.task175176", "task-owned stray launch receipts at HOME level"],
+    "retained": ["/home/proof/.task109native (1.09 fixture runtime view referenced by the committed test fixture receipt)"],
+    "preflight": "findmnt/lsof/pgrep clean before removal"
+  },
+  "commit": "see board 'Latest scoped result'",
+  "board": "exact-map rows 1.75/1.76 flipped P->F; Phase 1b map row 1b.01 marked F",
+  "not_whole_phase_acceptance": true
+}

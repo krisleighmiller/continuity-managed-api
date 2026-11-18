@@ -1,0 +1,49 @@
+{
+  "label": "candidate4",
+  "base": "31b13e0ce153029e26ca0e489775f59286f02827",
+  "source_files": {
+    "phase1/task1b01_check.py": "b1bc339536b0111815f91be7f47cbca2f6ac5c184752f4478bfb17260bc9cb66",
+    "phase1/task1b01_common.py": "dba42bcc6d7e512300cb4e16565233e777144778366d53d48afe36abbe4f47c5",
+    "phase1/task1b01_freeze.py": "d6d9d41949cb4775dab35303fe97d4261faeb23b07d5fc78688412937eb31bf0",
+    "phase1/task1b01_launch.py": "a6afbb588fcaf44221f95ea432ba3fca4d7e517cbf8f1438f1fe7b7d0a90836c",
+    "phase1/task1b01_prepare.py": "b2c9650c371af977f61c3e39110879325229a7787c805dab235a827d4e003fab",
+    "phase1/task1b01_pty.py": "1ebc4a6eeef4b2d0faff90c853454001751230fde700c2a1afd9d0f913656cf5",
+    "phase1/task1b01_review.py": "857bbe4f492c6ba151628e0ae2052d802c56178bfa93d5039a9756603a71865b",
+    "phase1/task1b01_run.py": "cbecff514d2466ea64086c1968d9c341c8be41176a1f6a508683038d8d12c34b",
+    "phase1/task1b01_suite.py": "0379fd19e57ae22e24f0875c61a64f44961bbc0941555aef0a9812369d87ddd0",
+    "phase1/task1b01-human-suite.md": "d754d5769de619dd58b53ba7e2cc1e92b701328c47bc71a21c438484978126b7",
+    "tests/test_bound_stdio.py": "57d88fa25ea430a4330464236fc2d3ebed3c17ab272bb03e002f7e7ab533ba9b",
+    "hermes_cli/confinement.py": "20f67680edd22c131969282f7880cb899c7c6b02deaf668fdfb614f240e809eb",
+    "phase1/evidence/task-1b01-candidate4-qualified.json": "394e2778bbdb80cb05cf797b1db032c8ae5bf56e860571fa16cd7b50664bccae"
+  },
+  "view_files": {},
+  "work_root": "/home/proof/.task1b01/root-a",
+  "work_identity": [
+    64769,
+    603519
+  ],
+  "profile": "/home/proof/.task1b01/registry/profiles/proc1b01b",
+  "production_matched": {
+    "confined": "20f67680edd22c131969282f7880cb899c7c6b02deaf668fdfb614f240e809eb"
+  },
+  "qualification": {
+    "label": "candidate4",
+    "passed": true,
+    "errors": [],
+    "synthetic_cases": 8,
+    "per_row": {
+      "1b.01": {
+        "unique_cases": 18,
+        "functional": "stdin pipe/multi, pty shell, binary cat, real exit 7/1, p-path roundtrip, setup-fail distinct, body-error raw, capture bytes, create in prepare, foreign unchanged",
+        "edge": "stdin-eof, empty-stdin, status-parse child-1/mount-fail/empty, unknown-stdio",
+        "errors": [],
+        "passed": true
+      }
+    },
+    "classification": "retained native execution replayed through corrected checker",
+    "independent_review": false,
+    "acceptance": false
+  },
+  "acceptance": false,
+  "independent_review": false
+}

@@ -95,7 +95,7 @@ def test_all_native_selectors_reach_the_same_admission_gate(registry,monkeypatch
     elif selection=='environment':monkeypatch.setenv('HERMES_HOME',str(sealed))
     else:(root/c.MARKER).write_text('1');expected=root
     calls=[]
-    monkeypatch.setattr(c,'run_bound',lambda home,command:calls.append((home,command)) or SimpleNamespace(returncode=0,stdout='',stderr=''))
+    monkeypatch.setattr(c,'run_bound',lambda home,command,*,timeout=None,stdio='capture':calls.append((home,command)) or SimpleNamespace(returncode=0,stdout='',stderr=''))
     with pytest.raises(SystemExit) as exit_:c.early_dispatch(argv)
     assert exit_.value.code==0
     assert len(calls)==1 and calls[0][0]==expected
@@ -106,7 +106,7 @@ def test_empty_environment_uses_the_native_default_not_cwd(registry,monkeypatch,
     from types import SimpleNamespace
     root=registry[0];(root/c.MARKER).write_text('1')
     monkeypatch.setenv('HERMES_HOME',env_value)
-    calls=[];monkeypatch.setattr(c,'run_bound',lambda home,command:calls.append(home) or SimpleNamespace(returncode=0,stdout='',stderr=''))
+    calls=[];monkeypatch.setattr(c,'run_bound',lambda home,command,*,timeout=None,stdio='capture':calls.append(home) or SimpleNamespace(returncode=0,stdout='',stderr=''))
     with pytest.raises(SystemExit):c.early_dispatch(['hermes','status'])
     assert calls==[root]
 

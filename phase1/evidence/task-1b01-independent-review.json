@@ -1,0 +1,42 @@
+{
+  "task": "1b.01 (Phase 1b) H2+L2 stdio/interactive/bwrap-setup-failure repair",
+  "label": "review1",
+  "frozen_candidate": "candidate4",
+  "date": "2026-11-18",
+  "verdict": "PASS",
+  "production_changes": "hermes_cli/confinement.py only: open_binding validation-narrowed (yield outside try); run_bound stdio='capture'|'inherit' with bytes capture; --json-status-fd setup-failure detection; early_dispatch uses inherit for profile run and the bound -p/sticky launch",
+  "execution": {
+    "freeze_verify": ["FROZEN-CANDIDATE-MATCH candidate4 (pre-run)", "FROZEN-CANDIDATE-MATCH candidate4 (post-run)"],
+    "stage_exits": {"suite": 0, "check": 0},
+    "progress_entries": 2
+  },
+  "results": {
+    "qualified_passed": true,
+    "qualified_errors": [],
+    "unique_cases": 18,
+    "synthetic_cases": 8,
+    "nfr_passed": 2,
+    "foreign_equal": true,
+    "foreign_sha256_both": "7e4a157ccf7f46705fa21be4b764d7f9fc7e5bc5b96951a534adc48e67368b72",
+    "disclosure_hits": 0
+  },
+  "reviewer_findings": [
+    "Orchestrator stale freeze default 'candidate1' (harness-only); review ran with the explicit frozen label candidate4. Default corrected to candidate4.",
+    "Human-suite md actual/verdict columns were unfilled at dispatch time; filled from review1 receipts by the parent."
+  ],
+  "suite_only_defects_fixed": [
+    "pty script stdin not dup'd to the pty (TIOCSCTTY hit a pipe)",
+    "checker format string mismatch (print separator space)",
+    "synthetic-check loop logic inverted (fakes never counted)",
+    "freeze receipt PosixPath not JSON-serializable"
+  ],
+  "documented_limit": "bwrap --new-session prevents the sandbox session from acquiring the pty as its controlling terminal, so interactive shells report 'can't access tty; job control turned off' while stdio tty passthrough, isatty, line reading and streaming all work (the REPL/TUI requirement).",
+  "regressions": {
+    "fast": "111 tests green (test_bound_stdio, test_admission_identity, test_admission_identity_edges, test_enforcement_failure)",
+    "heavy": "39 tests green (test_admission_native 20 + test_profile_confinement 19) after pre-existing-drift repairs: reserved-name test cases renamed, 1.09 fixture re-prepared outside the checkout, one bytes-capture decode adaptation",
+    "preexisting_drift": "_RESERVED_NAMES gained 'test' at HEAD; .task109/native fixture view had been cleaned"
+  },
+  "constraints_observed": "no production edits by reviewer, no git mutations, no deletions, task runtime untouched",
+  "acceptance": true,
+  "whole_phase_acceptance": false
+}
