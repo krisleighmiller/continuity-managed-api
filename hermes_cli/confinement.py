@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from contextlib import contextmanager, ExitStack
 from dataclasses import dataclass
+import asyncio
 import ctypes
 import errno
 import json
@@ -18,10 +19,12 @@ import os
 import shutil
 from pathlib import Path
 
+import socket
 import stat
 import subprocess
 import sys
 import tempfile
+import threading
 
 MARKER = '.confined-profile'
 RECORD = 'confinement.json'
@@ -517,6 +520,13 @@ def _runtime_files():
                     yield p, dest + '/' + p.relative_to(source).as_posix()
     for source, rel in sources:
         yield source, '/runtime/hermes/' + rel
+    # CA store (Phase 1b 1b.02 step 4): the sandbox terminates TLS to
+    # destinations through CONNECT, so its ssl default context needs the
+    # public CA bundle. dpkg-owned /usr files already bring the per-cert
+    # Mozilla store; this adds the bundle python's default cafile loads.
+    ca_bundle = Path('/etc/ssl/certs/ca-certificates.crt')
+    if ca_bundle.is_file():
+        yield ca_bundle, '/etc/ssl/certs/ca-certificates.crt'
 
 
 def _runtime_view(home: Path) -> Path:
@@ -667,8 +677,29 @@ def _bwrap_status_summary(raw: bytes) -> str:
     return '; '.join(str(doc) for doc in docs)
 
 
+def _read_w_config(root_fd: int, name: str) -> dict:
+    """Read the bound profile's W config.yaml through the pinned root FD
+    (never the host registration path). Missing file = {} (no config, no
+    egress); parse/IO failures raise ValueError so the launch refuses loudly
+    instead of silently disabling a declared boundary."""
+    try:
+        fd = os.open('.hermes/profiles/%s/config.yaml' % name,
+                     os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=root_fd)
+    except OSError:
+        return {}
+    try:
+        with os.fdopen(fd, encoding='utf-8') as stream:
+            import hermes_yaml as yaml
+            data = yaml.safe_load(stream)
+    except ImportError as exc:
+        raise ValueError('hermes_yaml unavailable for egress derivation: %s' % exc) from exc
+    except Exception as exc:
+        raise ValueError('config.yaml unreadable for egress derivation: %s' % exc) from exc
+    return data if isinstance(data, dict) else {}
+
+
 def run_bound(home: Path, command: list[str], *, timeout: float | None = None,
-              stdio: str = 'capture'):
+              stdio: str = 'capture', egress=None):
     """Execute the admitted command under the boundary.
 
     stdio='capture' (default) returns a CompletedProcess whose stdout/stderr
@@ -679,6 +710,16 @@ def run_bound(home: Path, command: list[str], *, timeout: float | None = None,
     the result carries no captured bytes, only the real exit code. Bubblewrap's
     own setup failure (distinct from a child that merely exits nonzero) is
     detected through --json-status-fd and raised as ConfinementError.
+
+    egress: None keeps the no-network posture exactly (no socketpair, no
+    proxy, no proxy environment); an EgressAllowlist enables the network half
+    of the boundary (Phase 1b row 1b.02); 'derive' reads the profile's W
+    config.yaml and derives the allowlist from its declared
+    `confinement.egress.allow` entries (empty/absent = no egress). One
+    SEQPACKET endpoint is inherited through bwrap (EGRESS_FD, never a
+    filesystem path), an in-netns forwarder binds netns loopback and relays
+    the payload's CONNECT traffic over it, and the host-side EgressProxy
+    enforces the allowlist with SSRF-guarded host DNS.
     """
     if sys.platform != 'linux':
         raise ConfinementError('confinement requires Linux and Bubblewrap; no fallback')
@@ -729,7 +770,42 @@ def run_bound(home: Path, command: list[str], *, timeout: float | None = None,
             args += ['--setenv', key, value]
         # Establish the receipt's profile-object identity inside the new kernel
         # view before *any* requested executable, not only Hermes-aware commands.
-        gate = "import os, sys\nfrom hermes_cli.confinement import inside_confinement\nif not inside_confinement():\n    print('Confinement refused: confined profile identity changed before exec', file=sys.stderr)\n    raise SystemExit(126)\ntry:\n    os.execvpe(sys.argv[1], sys.argv[1:], os.environ)\nexcept OSError as exc:\n    print(f'Confinement exec failed: {exc}', file=sys.stderr)\n    raise SystemExit(127 if isinstance(exc, FileNotFoundError) else 126)\n"
+        gate = "import os, sys\nfrom hermes_cli.confinement import inside_confinement\nif not inside_confinement():\n    print('Confinement refused: confined profile identity changed before exec', file=sys.stderr)\n    raise SystemExit(126)\nif os.environ.get('EGRESS_FD'):\n    import asyncio, threading, subprocess\n    from hermes_cli.egress import EgressForwarder, egress_environment\n    ready = threading.Event()\n    forwarder = EgressForwarder(int(os.environ['EGRESS_FD']))\n    def _serve():\n        try:\n            asyncio.run(forwarder.run(port_ready=ready))\n        except Exception:\n            pass\n    threading.Thread(target=_serve, daemon=True).start()\n    if not ready.wait(10):\n        print('Confinement refused: egress forwarder failed to bind', file=sys.stderr)\n        raise SystemExit(126)\n    env = dict(os.environ)\n    env.pop('EGRESS_FD', None)\n    env.update(egress_environment(forwarder.port))\n    try:\n        payload = subprocess.Popen([sys.argv[1]] + list(sys.argv[2:]), env=env, close_fds=True)\n    except OSError as exc:\n        print(f'Confinement exec failed: {exc}', file=sys.stderr)\n        raise SystemExit(127 if isinstance(exc, FileNotFoundError) else 126)\n    code = payload.wait()\n    raise SystemExit(code if code >= 0 else 128 - code)\ntry:\n    os.execvpe(sys.argv[1], sys.argv[1:], os.environ)\nexcept OSError as exc:\n    print(f'Confinement exec failed: {exc}', file=sys.stderr)\n    raise SystemExit(127 if isinstance(exc, FileNotFoundError) else 126)\n"
+        # Egress (1b.02): opt-in network half of the boundary. One SEQPACKET
+        # endpoint is inherited through bwrap (env EGRESS_FD, no filesystem
+        # path); the other end drives the host-side allowlist proxy in a
+        # daemon thread for the duration of the launch. All --setenv options
+        # must precede the -- separator and the sandbox command.
+        egress_stop = None
+        egress_pair = None
+        egress_thread = None
+        if egress == 'derive':
+            from hermes_cli.egress import egress_allowlist_from_config
+            try:
+                egress = egress_allowlist_from_config(
+                    _read_w_config(binding.root_fd, binding.name))
+            except ValueError as exc:
+                raise ConfinementError('invalid egress configuration: %s' % exc) from exc
+        if egress is not None and getattr(egress, 'entries', None):
+            from hermes_cli.egress import EgressProxy
+            egress_pair = socket.socketpair(socket.AF_UNIX, socket.SOCK_SEQPACKET)
+            os.set_inheritable(egress_pair[1].fileno(), True)
+            fds.append(egress_pair[1].fileno())
+            args += ['--setenv', 'EGRESS_FD', str(egress_pair[1].fileno())]
+            egress_stop = threading.Event()
+            proxy = EgressProxy(egress_pair[0].fileno(), egress, profile=binding.name)
+
+            def _serve_egress():
+                try:
+                    asyncio.run(proxy.run(stop=egress_stop))
+                finally:
+                    try:
+                        egress_pair[0].close()
+                    except OSError:
+                        pass
+
+            egress_thread = threading.Thread(target=_serve_egress, daemon=True)
+            egress_thread.start()
         args += ['--chdir', '/work', '--', '/runtime/venv/bin/python', '-c', gate] + command
         # No env-controlled executable, no shell, no inherited cwd, sockets or FDs.
         try:
@@ -746,6 +822,15 @@ def run_bound(home: Path, command: list[str], *, timeout: float | None = None,
                                         timeout=timeout, check=False)
         except OSError as exc:
             raise ConfinementError(f'required Bubblewrap enforcement unavailable: {exc}') from exc
+        finally:
+            if egress_stop is not None:
+                egress_stop.set()
+                try:
+                    egress_pair[1].close()
+                except OSError:
+                    pass
+                if egress_thread is not None:
+                    egress_thread.join(timeout=5)
         os.lseek(status_fd, 0, os.SEEK_SET)
         status_raw = os.read(status_fd, 65536)
         if result.returncode != 0 and not _bwrap_completed(status_raw):
@@ -792,7 +877,7 @@ def early_dispatch(argv: list[str]) -> None:
             command = command[1:]
         if not command:
             raise ConfinementError('profile run requires an executable after --')
-        result = run_bound(get_profile_dir(name), command, stdio='inherit')
+        result = run_bound(get_profile_dir(name), command, stdio='inherit', egress='derive')
         raise SystemExit(result.returncode)
     # Resolve explicit, env-selected, and sticky native profile entry paths before
     # any config/provider/plugin import. Failed bound admission is never caught
@@ -825,7 +910,7 @@ def early_dispatch(argv: list[str]) -> None:
             home = get_profile_dir(active)
     if is_bound(home):
         result = run_bound(home, ['/runtime/venv/bin/python', '-m', 'hermes_cli.main'] + stripped,
-                           stdio='inherit')
+                           stdio='inherit', egress='derive')
         raise SystemExit(result.returncode)
 
 

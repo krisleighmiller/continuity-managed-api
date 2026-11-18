@@ -1,0 +1,33 @@
+{
+  "label": "review1",
+  "unique_cases": 16,
+  "functional": 10,
+  "edge": 6,
+  "ok_cases": [
+    "1b.02/allow-flow",
+    "1b.02/refuse-nonallowlisted",
+    "1b.02/guard-localhost",
+    "1b.02/guard-ip-literal",
+    "1b.02/allowlisted-offline",
+    "1b.02/dns-less",
+    "1b.02/netns-direct",
+    "1b.02/no-egress-posture",
+    "1b.02/malformed-config",
+    "1b.02/concurrent-isolation",
+    "1b.02/env-hygiene",
+    "1b.02/ca-store",
+    "1b.02/exit-7",
+    "1b.02/exit-signal-15",
+    "1b.02/empty-allowlist",
+    "1b.02/foreign-unchanged"
+  ],
+  "failed_cases": [],
+  "nfr": {
+    "ok": [
+      "1b.02/nfr-posture",
+      "1b.02/nfr-disclosure"
+    ],
+    "failed": []
+  },
+  "foreign_equal": true
+}
