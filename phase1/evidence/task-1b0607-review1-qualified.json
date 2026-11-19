@@ -1,0 +1,19 @@
+{
+  "label": "review1",
+  "passed": true,
+  "errors": [],
+  "synthetic_cases": 8,
+  "per_row": {
+    "1b.0607": {
+      "unique_cases": 10,
+      "functional": "view build/reuse, GC removes obsolete/keeps live/keeps current, key timing, foreign unchanged",
+      "edge": "dot entries skipped, key stability, dependency-key unit coverage",
+      "nfr": "zero disclosure, no task-owned processes",
+      "errors": [],
+      "passed": true
+    }
+  },
+  "classification": "retained native execution replayed through corrected checker",
+  "independent_review": false,
+  "acceptance": false
+}

@@ -460,6 +460,42 @@ def _seccomp_fd() -> int:
 _SUPERCRONIC_VALIDATED = {}
 
 
+def _venv_dependency_identity(venv_prefix=None):
+    """Hash of every site-packages dist-info RECORD (dist name + RECORD
+    sha256). A `pip install -U foo` rewrites foo's RECORD and invalidates the
+    key; an unrelated file at the venv root does not (H4/1b.06)."""
+    import hashlib
+    prefix = Path(venv_prefix) if venv_prefix is not None else Path(sys.prefix)
+    site = prefix / 'lib' / ('python%d.%d' % sys.version_info[:2]) / 'site-packages'
+    parts = []
+    if site.is_dir():
+        for dist in sorted(site.glob('*.dist-info')):
+            rec = dist / 'RECORD'
+            if rec.is_file():
+                parts.append((dist.name + '|' + str(rec.stat().st_size),
+                              hashlib.sha256(rec.read_bytes()).hexdigest()))
+    return parts
+
+
+def _stdlib_listing(base_prefix=None):
+    """Listing (relpath, size, mtime_ns) of the stdlib tree, never its
+    contents; __pycache__ excluded (derived bytes, not shipped source)."""
+    prefix = Path(base_prefix) if base_prefix is not None else Path(sys.base_prefix)
+    base = prefix / 'lib' / ('python%d.%d' % sys.version_info[:2])
+    entries = []
+    if base.is_dir():
+        for dirpath, dirs, files in os.walk(base):
+            dirs[:] = [d for d in dirs if d != '__pycache__']
+            for name in files:
+                p = Path(dirpath) / name
+                try:
+                    st = p.stat()
+                except OSError:
+                    continue
+                entries.append((str(p.relative_to(base)), st.st_size, st.st_mtime_ns))
+    return entries
+
+
 def _validate_supercronic_inputs(vendor, helpers):
     """Pin the Supercronic release inputs once per process (stat-identity
     memo): the 15.5 MB engine and license are re-hashed only when their
@@ -599,13 +635,19 @@ def _runtime_key():
             ('tests/', 'website/', '.github/', 'docs/', 'vendor/', 'phase1/')))
     engine = repo / 'hermes_cli/_vendor/supercronic-linux-amd64'
     est = engine.lstat()
-    digest = hashlib.sha256(b'hermes-public-runtime-source-v3\0')
+    digest = hashlib.sha256(b'hermes-public-runtime-source-v4\0')
     digest.update(head)
     digest.update(diff)
     digest.update(untracked_recipe)
+    digest.update(repr(_venv_dependency_identity()).encode())
+    digest.update(repr(_stdlib_listing()).encode())
     digest.update(repr((est.st_dev, est.st_ino, est.st_size,
                         est.st_mtime_ns, est.st_ctime_ns)).encode())
-    for path in (Path(sys.prefix), Path(sys.base_prefix), Path('/var/lib/dpkg/status')):
+    # Dependency content is covered by the dist-info RECORD hashes and the
+    # stdlib listing above; root-dir stats are NOT keyed (a stray file at the
+    # venv root must not force a rebuild, H4/1b.06). System-package changes
+    # still invalidate via the dpkg status identity.
+    for path in (Path('/var/lib/dpkg/status'),):
         st = path.stat()
         digest.update(repr((str(path), st.st_dev, st.st_ino, st.st_mtime_ns,
                             st.st_ctime_ns, st.st_size)).encode())
@@ -683,6 +725,40 @@ def _runtime_files():
         yield ca_bundle, '/etc/ssl/certs/ca-certificates.crt'
 
 
+_VIEW_LOCK_NAME = '.inuse.lock'
+
+
+@contextmanager
+def _hold_view(view: Path):
+    """Hold a shared lock on the view for the duration of one launch; GC uses
+    an exclusive try-lock to find views with no live users (M5/1b.07)."""
+    import fcntl
+    with (view / _VIEW_LOCK_NAME).open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_SH)
+        yield
+
+
+def _gc_views(cache: Path, current_key: str):
+    """Remove sibling views whose key is not current and that no live sandbox
+    holds (an exclusive try-lock succeeds only once every user released)."""
+    import fcntl
+    for entry in cache.iterdir():
+        if not entry.is_dir() or entry.name.startswith('.'):
+            continue
+        if entry.name == current_key:
+            continue
+        lockfile = entry / _VIEW_LOCK_NAME
+        try:
+            with lockfile.open('a') as lock:
+                try:
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except OSError:
+                    continue  # a live sandbox holds it
+                shutil.rmtree(entry)
+        except OSError:
+            continue
+
+
 def _runtime_view(home: Path) -> Path:
     """One reusable public-byte view from the shared PM environment, not a new install."""
     import hashlib
@@ -700,6 +776,10 @@ def _runtime_view(home: Path) -> Path:
             return target_view
         if target_view.exists():
             raise ConfinementError(f'incomplete runtime view retained; no unsafe fallback: {target_view}')
+        # Make room before the build and clean up after it (1b.07): obsolete
+        # views with no live holder are removed; a live sandbox's view
+        # survives via its shared lock.
+        _gc_views(cache, key)
         snapshot = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix='owned-build-', dir=cache)))
         copied = {}
         destinations = set()
@@ -767,6 +847,7 @@ def _runtime_view(home: Path) -> Path:
         (snapshot / 'etc/hermes-confinement.json').touch()
         (snapshot / '.ready').write_text(json.dumps({'version': 1, 'key': key, 'files': len(destinations)}) + '\n')
         snapshot.rename(target_view)
+        _gc_views(cache, key)
         return target_view
 
 
@@ -886,6 +967,9 @@ def run_bound(home: Path, command: list[str], *, timeout: float | None = None,
         except OSError as exc:
             raise ConfinementError(f'admitted profile state identity unavailable: {exc}') from exc
         snapshot = _runtime_view(home)
+        # Hold the view for the launch (1b.07): GC can remove it only after
+        # every live holder releases.
+        stack.enter_context(_hold_view(snapshot))
         system = stack.enter_context(_system_state(binding.root_fd))
         st = os.fstat(binding.root_fd)
         receipt_fd = os.memfd_create('hermes-confinement-view', os.MFD_CLOEXEC)

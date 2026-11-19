@@ -1,0 +1,74 @@
+[
+  {
+    "id": "1b.0607/view-built",
+    "actual": "rc=0 views=['e1972ecf92a26ae81cb6121b5211e2ac694e8ff4eb5518e34f0113dca9004856', 'deadbeef-held'] ready=True",
+    "ok": true,
+    "detail": "first launch builds the v4 view"
+  },
+  {
+    "id": "1b.0607/gc-removes-obsolete",
+    "actual": "unheld_exists=False",
+    "ok": true,
+    "detail": "pre-build GC removed the unheld fake view"
+  },
+  {
+    "id": "1b.0607/gc-keeps-current",
+    "actual": "current_exists=True",
+    "ok": true,
+    "detail": "post-build GC keeps the current view"
+  },
+  {
+    "id": "1b.0607/gc-skips-dot-entries",
+    "actual": "dot_exists=True",
+    "ok": true,
+    "detail": "dot directories are never GC targets"
+  },
+  {
+    "id": "1b.0607/launch-reuses-view",
+    "actual": "rc=0 dirs_same=True",
+    "ok": true,
+    "detail": "second launch reuses the built view"
+  },
+  {
+    "id": "1b.0607/key-timing",
+    "actual": "elapsed=1.67s",
+    "ok": true,
+    "detail": "dependency-aware key under 5 s"
+  },
+  {
+    "id": "1b.0607/key-stability",
+    "actual": "stable=True",
+    "ok": true,
+    "detail": "digest stable across calls"
+  },
+  {
+    "id": "1b.0607/dependency-key-unit",
+    "actual": "tests/test_runtime_key.py + test_view_gc.py",
+    "ok": true,
+    "detail": "dependency/venv-root and GC semantics unit-tested (cited evidence)"
+  },
+  {
+    "id": "1b.0607/gc-keeps-live",
+    "actual": "survived_while_held=True removed_after_release=True",
+    "ok": true,
+    "detail": "shared flock protects the view during GC; released view is collected afterwards"
+  },
+  {
+    "id": "1b.0607/foreign-unchanged",
+    "actual": "foreign_equal=True",
+    "ok": true,
+    "detail": "bytes/metadata/xattr byte-identical"
+  },
+  {
+    "id": "1b.0607/nfr-disclosure",
+    "actual": "hits=[]",
+    "ok": true,
+    "detail": "no foreign marker in any retained observation"
+  },
+  {
+    "id": "1b.0607/nfr-no-processes",
+    "actual": "bwrap_leftovers='0'",
+    "ok": true,
+    "detail": "no sandbox launcher processes remain"
+  }
+]

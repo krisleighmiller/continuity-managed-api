@@ -79,3 +79,48 @@ def test_validate_tree_still_rejects_foreign_hardlink_alias(tmp_path):
     os.link(outside, root / 'alias')
     with pytest.raises(c.ConfinementError, match='hard.link'):
         c._validate_tree(root)
+
+
+@pytest.fixture
+def fake_venv(tmp_path):
+    venv = tmp_path / 'venv'
+    site = venv / 'lib' / ('python%d.%d' % __import__('sys').version_info[:2]) / 'site-packages'
+    dist = site / 'foo-1.0.dist-info'
+    dist.mkdir(parents=True)
+    (dist / 'RECORD').write_text('foo/__init__.py,sha256=aaa,10\n')
+    (venv / 'pyvenv.cfg').write_text('home = /tmp\n')
+    return venv
+
+
+@pytest.fixture
+def fake_stdlib(tmp_path):
+    base = tmp_path / 'toolchain'
+    lib = base / 'lib' / ('python%d.%d' % __import__('sys').version_info[:2])
+    lib.mkdir(parents=True)
+    (lib / 'os.py').write_text('OS = 1\n')
+    (lib / 'json').mkdir()
+    (lib / 'json' / '__init__.py').write_text('J = 1\n')
+    return base
+
+
+def test_key_changes_on_dependency_upgrade(fake_repo, fake_venv, monkeypatch):
+    monkeypatch.setattr(c.sys, 'prefix', str(fake_venv))
+    before = c._runtime_key()
+    rec = fake_venv / 'lib' / ('python%d.%d' % __import__('sys').version_info[:2]) / 'site-packages/foo-1.0.dist-info/RECORD'
+    rec.write_text('foo/__init__.py,sha256=bbb,11\n')
+    assert c._runtime_key() != before
+
+
+def test_key_unchanged_on_unrelated_venv_root_file(fake_repo, fake_venv, monkeypatch):
+    monkeypatch.setattr(c.sys, 'prefix', str(fake_venv))
+    before = c._runtime_key()
+    (fake_venv / 'junk.txt').write_text('junk')
+    assert c._runtime_key() == before
+
+
+def test_key_changes_on_stdlib_change(fake_repo, fake_stdlib, monkeypatch):
+    monkeypatch.setattr(c.sys, 'base_prefix', str(fake_stdlib))
+    before = c._runtime_key()
+    lib = fake_stdlib / 'lib' / ('python%d.%d' % __import__('sys').version_info[:2])
+    (lib / 'os.py').write_text('OS = 2\n')
+    assert c._runtime_key() != before
