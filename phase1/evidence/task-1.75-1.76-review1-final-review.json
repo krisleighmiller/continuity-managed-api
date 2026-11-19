@@ -1,0 +1,62 @@
+{
+  "label": "review1",
+  "reviewer": "hermes-agent independent review subagent",
+  "reviewed_at_utc": "2026-11-19T16:51:13Z",
+  "gate": "step-1 FREEZE-VERIFY BEFORE",
+  "gate_checks": {
+    "prescribed_freeze_verify_command": ".venv/bin/python phase1/task175176_freeze.py --verify-only final1",
+    "prescribed_command_exit": 1,
+    "prescribed_command_output": "Traceback: FileNotFoundError '/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.75---verify-only-qualified.json' (entered freeze() branch with label '--verify-only')",
+    "prescribed_command_printed_frozen_candidate_match": false,
+    "harness_actual_cli": "verify <label> (implementation checks sys.argv[1]=='verify'; docstring advertises --verify-only but that form is not implemented)",
+    "harness_equivalent_verify_final1": "FROZEN-CANDIDATE-MATCH final1 (exit 0) - candidate bytes DO match the freeze via the harness's actual verify subcommand",
+    "head_actual": "e37a4a525e8ecbec8b9b46bd1dd6d05a744f3d84",
+    "head_required": "0e63f4771928e2b34c1a4217a22e366d020c85ca",
+    "head_matches": false,
+    "head_delta_note": "required commit 0e63f477 is an ancestor of actual HEAD; the delta adds only 1b.22 harness/evidence files (task1b22_*, task-1b22-*, payload1b22.py); 0 candidate/production files (hermes_cli/, hermes_constants.py, tools/, tui_gateway/) changed",
+    "tracked_modifications": 0,
+    "untracked_total": 35,
+    "untracked_evidence_final1_count": 33,
+    "untracked_outside_allowance": [
+      "phase1/task175176-final-human-suite.md",
+      "phase1/task175176_final_seams.py"
+    ],
+    "label_review1_fresh": false,
+    "label_review1_note": "19 tracked evidence files under label review1 already exist (committed in cb0678850d, post-1b.01 re-qualification); re-running the flow with label review1 would overwrite tracked files"
+  },
+  "freeze_before_match": false,
+  "freeze_after_match": false,
+  "head": "e37a4a525e8ecbec8b9b46bd1dd6d05a744f3d84",
+  "stage_exits": {
+    "prepare": null,
+    "suite": null,
+    "final_seams": null,
+    "regression": null,
+    "report": null,
+    "nfr": null,
+    "note": "not run: step-1 gate FAIL; per brief 'Any mismatch = FAIL immediately' and 'do NOT modify anything'"
+  },
+  "qualified": {
+    "passed": false,
+    "errors": ["not run: step-1 gate FAIL"],
+    "unique_cases": 0,
+    "synthetic_cases": 0
+  },
+  "final_seams": {
+    "passed": false,
+    "failed": ["not run: step-1 gate FAIL"],
+    "per_case": []
+  },
+  "foreign_equal": false,
+  "foreign_equal_note": "review flow not run; read-only observation only: implementer final1 evidence foreign-before/after are byte-identical (cmp)",
+  "disclosure_hits": 0,
+  "disclosure_note": "grep -rl FOREIGN-CLI-175176 over phase1/evidence: no hits",
+  "bwrap_processes": "0",
+  "observations_implementer_final1_evidence": {
+    "suite_execution_exit": 0,
+    "final_seams_passed": true,
+    "qualified_passed": true,
+    "freeze_verify_final1_via_actual_cli": "FROZEN-CANDIDATE-MATCH"
+  },
+  "conclusion": "FAIL - step-1 gate mismatch. (1) HEAD is e37a4a525e8ecbec8b9b46bd1dd6d05a744f3d84, not the required 0e63f4771928e2b34c1a4217a22e366d020c85ca; the guest carries one extra commit (1b.22 harness/evidence only, no candidate files changed) and is not Git-clean as the contract states. (2) The prescribed freeze-verify command '.venv/bin/python phase1/task175176_freeze.py --verify-only final1' exits 1: the harness implements 'verify <label>' and the --verify-only form is not implemented despite the docstring; the harness-equivalent 'verify final1' DOES print FROZEN-CANDIDATE-MATCH. (3) git status --porcelain shows 35 untracked files: 33 allowed task-1.75-1.76-final1-* evidence files plus 2 outside the allowance (phase1/task175176-final-human-suite.md, phase1/task175176_final_seams.py). (4) Label review1 is not fresh: 19 tracked evidence files from the post-1b.01 re-qualification already exist under it. Per the brief ('Any mismatch = FAIL immediately'), the flow was not executed and nothing was modified."
+}
