@@ -1,0 +1,71 @@
+{
+  "label": "frev1",
+  "rows": [
+    {
+      "row": "1.76",
+      "id": "1.76/final-bound-export-refused",
+      "op": "final-bound-export-refused",
+      "passed": true,
+      "rc": 1,
+      "refused": true,
+      "archive_absent": true
+    },
+    {
+      "row": "1.76",
+      "id": "1.76/final-bound-rename-refused",
+      "op": "final-bound-rename-refused",
+      "passed": true,
+      "rc": 1,
+      "refused": true,
+      "unchanged": true
+    },
+    {
+      "row": "1.76",
+      "id": "1.76/final-bound-import-refused",
+      "op": "final-bound-import-refused",
+      "passed": true,
+      "rc": 1,
+      "refused": true,
+      "not_created": true
+    },
+    {
+      "row": "1.76",
+      "id": "1.76/final-ordinary-export-ok",
+      "op": "final-ordinary-export-ok",
+      "passed": true,
+      "rc": 0,
+      "archive_exists": true
+    },
+    {
+      "row": "1.75",
+      "id": "1.75/final-invalid-name-native",
+      "op": "final-invalid-name-native",
+      "passed": true,
+      "rc": 2,
+      "native_error": true
+    },
+    {
+      "row": "1.76",
+      "id": "1.76/final-repair-roundtrip",
+      "op": "final-repair-roundtrip",
+      "passed": true,
+      "create_rc": 0,
+      "run_rc": 126,
+      "repair_rc": 0,
+      "unpublished": true,
+      "marker_gone": true,
+      "record_gone": true
+    },
+    {
+      "row": "1.75-1.76",
+      "id": "1.75-1.76/final-foreign-unchanged",
+      "op": "final-foreign-unchanged",
+      "passed": true,
+      "foreign_equal": true
+    }
+  ],
+  "unique_cases": 7,
+  "passed": true,
+  "failed": [],
+  "foreign_equal": true
+}

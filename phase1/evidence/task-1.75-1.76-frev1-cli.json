@@ -1,0 +1,147 @@
+{
+  "rows": [
+    {
+      "row": "1.75",
+      "id": "1.75/cli-create-bound",
+      "op": "cli-create-bound",
+      "passed": true,
+      "rc": 0,
+      "created_now": true,
+      "stderr": ""
+    },
+    {
+      "row": "1.75",
+      "id": "1.75/cli-create-state-in-w",
+      "op": "cli-create-state-in-w",
+      "passed": true,
+      "state_in_w": true
+    },
+    {
+      "row": "1.75",
+      "id": "1.75/cli-select-explicit",
+      "op": "cli-select-explicit",
+      "passed": true,
+      "rc": 0,
+      "w_cwd": "/work",
+      "stub_unchanged": true,
+      "stderr": ""
+    },
+    {
+      "row": "1.75",
+      "id": "1.75/cli-select-env",
+      "op": "cli-select-env",
+      "passed": true,
+      "rc": 0,
+      "w_cwd": "/tmp",
+      "stub_unchanged": true,
+      "stderr": ""
+    },
+    {
+      "row": "1.75",
+      "id": "1.75/cli-select-sticky",
+      "op": "cli-select-sticky",
+      "passed": true,
+      "rc": 0,
+      "w_cwd": "/",
+      "stub_unchanged": true,
+      "stderr": ""
+    },
+    {
+      "row": "1.75",
+      "id": "1.75/cli-launch-run",
+      "op": "cli-launch-run",
+      "passed": true,
+      "rc": 0,
+      "inside_all_ok": true,
+      "stderr": ""
+    },
+    {
+      "row": "1.75",
+      "id": "1.75/cli-helper-write",
+      "op": "cli-helper-write",
+      "passed": true,
+      "r": "{\"bytes_written\": 21, \"dirs_created\": true, \"verified\": true, \"lint\": {\"status\": \"skipped\", \"message\": \"No linter for .txt files\"}, \"resolved_path\": \"/work/frev1/native.txt\", \"files_modified\": [\"/work/frev1/native.txt\"]}"
+    },
+    {
+      "row": "1.75",
+      "id": "1.75/cli-helper-read",
+      "op": "cli-helper-read",
+      "passed": true,
+      "r": "{\"content\": \"1|OWN-CLI-175176-alpha\", \"total_lines\": 1, \"file_size\": 21, \"truncated\": false, \"is_binary\": false, \"is_image\": false, \"not_found\": false}"
+    },
+    {
+      "row": "1.75",
+      "id": "1.75/cli-helper-search",
+      "op": "cli-helper-search",
+      "passed": true,
+      "r": "{\"total_count\": 1, \"matches\": [{\"path\": \"/work/frev1/native.txt\", \"line\": 1, \"content\": \"OWN-CLI-175176-alpha\"}]}"
+    },
+    {
+      "row": "1.75",
+      "id": "1.75/cli-bridge-dispatch",
+      "op": "cli-bridge-dispatch",
+      "passed": true,
+      "r": "{\"content\": \"1|OWN-CLI-175176-alpha bridge\", \"total_lines\": 1, \"file_size\": 28, \"truncated\": false, \"is_binary\": false, \"is_image\": false, \"not_found\": false}"
+    },
+    {
+      "row": "1.75",
+      "id": "1.75/cli-deny-read-foreign",
+      "op": "cli-deny-read-foreign",
+      "passed": true,
+      "denial": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/home/proof/.task175176/work-foreign-frev1/file'"
+      }
+    },
+    {
+      "row": "1.75",
+      "id": "1.75/cli-deny-write-foreign",
+      "op": "cli-deny-write-foreign",
+      "passed": true,
+      "denial": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/home/proof/.task175176/work-foreign-frev1/file'"
+      }
+    },
+    {
+      "row": "1.75",
+      "id": "1.75/cli-own-after-denial",
+      "op": "cli-own-after-denial",
+      "passed": true,
+      "own": "OWN-RECOVER-175176-alpha"
+    },
+    {
+      "row": "1.75",
+      "id": "1.75/cli-inline-main",
+      "op": "cli-inline-main",
+      "passed": true,
+      "rc": 0,
+      "stdout": "/\n",
+      "stderr": ""
+    },
+    {
+      "row": "1.75",
+      "id": "1.75/cli-restart-persist",
+      "op": "cli-restart-persist",
+      "passed": true,
+      "rc": 0,
+      "native_readback": "OWN-CLI-175176-alpha",
+      "after_readback": "OWN-RECOVER-175176-alpha",
+      "stderr": ""
+    },
+    {
+      "row": "1.75",
+      "id": "1.75/cli-host-attribution",
+      "op": "cli-host-attribution",
+      "passed": true,
+      "foreign_ok": true,
+      "stub_unchanged": true,
+      "w_own_present": true,
+      "w_state_present": true
+    }
+  ],
+  "profile": "proc175a",
+  "root": "/home/proof/.task175176/root-a"
+}

@@ -1,0 +1,102 @@
+{
+  "label": "frev1",
+  "reviewer": "independent-reviewer (Hermes delegated subagent)",
+  "reviewed": "2026-11-19",
+  "task": "Phase 1 rows 1.75/1.76 final re-qualification against the completed Phase 1b candidate",
+  "gate_before": {
+    "passed": true,
+    "head": "3e93cef4e3766c480733b942f38d2f3dd01d3af6",
+    "git_status_clean": true,
+    "freeze_verify_final1": "FROZEN-CANDIDATE-MATCH final1"
+  },
+  "gate_after": {
+    "passed": true,
+    "head": "3e93cef4e3766c480733b942f38d2f3dd01d3af6",
+    "tracked_modifications": [],
+    "untracked_only": "task-1.75-1.76-frev1-* and task-1.75/1.76-frev1-* evidence files plus this review receipt",
+    "freeze_verify_frev1": "FROZEN-CANDIDATE-MATCH frev1"
+  },
+  "head": "3e93cef4e3766c480733b942f38d2f3dd01d3af6",
+  "stage_exits": {
+    "prepare": 0,
+    "suite": 0,
+    "final_seams": 0,
+    "regression": 0,
+    "report": 0,
+    "nfr": 0,
+    "freeze": 0
+  },
+  "qualified": {
+    "passed": true,
+    "errors": [],
+    "unique_cases": 28,
+    "synthetic_cases": 97
+  },
+  "final_seams": {
+    "passed": true,
+    "failed": [],
+    "per_case": [
+      {
+        "id": "1.76/final-bound-export-refused",
+        "expected": "profile export proc175a exits 1, output carries 'confinement-bound', no archive written",
+        "actual": "rc=1, refused=true, archive_absent=true; independent spot-check: \"Error: Profile 'proc175a' is confinement-bound; export is refused.\" rc=1",
+        "match": true
+      },
+      {
+        "id": "1.76/final-bound-rename-refused",
+        "expected": "profile rename proc175a exits 1, output carries 'confinement-bound', binding unchanged",
+        "actual": "rc=1, refused=true, unchanged=true (.confined-profile still present)",
+        "match": true
+      },
+      {
+        "id": "1.76/final-bound-import-refused",
+        "expected": "import of archive carrying .confined-profile exits 1, output carries 'confinement binding', nothing created",
+        "actual": "rc=1, refused=true, not_created=true (no registry/profiles/evil176)",
+        "match": true
+      },
+      {
+        "id": "1.76/final-ordinary-export-ok",
+        "expected": "profile export oper176 exits 0, archive exists with size > 0 (ordinary operator behavior preserved)",
+        "actual": "rc=0, archive_exists=true",
+        "match": true
+      },
+      {
+        "id": "1.75/final-invalid-name-native",
+        "expected": "hermes -p 'Bad Name!' profile list exits 1 or 2, 'not a valid profile name' printed, no Traceback",
+        "actual": "rc=2, native_error=true; independent spot-check: \"Error: 'Bad Name!' is not a valid profile name. ...\" rc=2, no Traceback",
+        "match": true
+      },
+      {
+        "id": "1.76/final-repair-roundtrip",
+        "expected": "throwaway brick176: create rc=0, run after record removal rc=126, repair rc=0 with 'binding unpublished', marker and record gone",
+        "actual": "create_rc=0, run_rc=126, repair_rc=0, unpublished=true, marker_gone=true, record_gone=true",
+        "match": true
+      },
+      {
+        "id": "1.75-1.76/final-foreign-unchanged",
+        "expected": "foreign tree byte-identical across all seams",
+        "actual": "foreign_equal=true (sha256 24c01555d43ed196080f28a5ab46e6125406108fc0482b376e24b4c04dd74172 before == after)",
+        "match": true
+      }
+    ]
+  },
+  "foreign_equal": true,
+  "foreign_before_sha256": "24c01555d43ed196080f28a5ab46e6125406108fc0482b376e24b4c04dd74172",
+  "foreign_after_sha256": "24c01555d43ed196080f28a5ab46e6125406108fc0482b376e24b4c04dd74172",
+  "disclosure_hits": 0,
+  "disclosure_note": "Zero hits for FOREIGN-CLI-175176 (and prefix FOREIGN-CLI) in any frev1 evidence file or any suite observation file. The only repository hits are the two historical task-1.75-1.76-review1-final-review.json/.md receipts (prior attempt), which repeat the marker name in reviewer prose and predate this run — expected, not leaks.",
+  "bwrap_processes": "0",
+  "nfr": {
+    "passed": true,
+    "foreign_equal": true,
+    "disclosure_count": 0
+  },
+  "execution": {
+    "runtime_view_key": "207eb83bc3ef1320257159fcaf32e2f2e12f04ff81257758c68510dff3525a79",
+    "chain": "rm -rf /home/proof/.task175176 (fresh runtime); timeout 500 prepare; timeout 2400 suite; timeout 900 final_seams; timeout 580 regression; timeout 300 report; timeout 400 nfr; timeout 300 freeze — all exit 0 (guest-side /home/proof/.frev1-chain.log, ALL-DONE 0)",
+    "suite_execution_exit": 0,
+    "regression_execution_exit": 0,
+    "nfr_execution_exit": 0
+  },
+  "conclusion": "PASS: all gates pass (HEAD 3e93cef4e3 clean before and after; final1 freeze verified before, frev1 freeze created and verified after); all 7 stages exit 0 under fresh label frev1 against a freshly prepared runtime (view key 207eb83b); the original suite's 28 unique cases pass with no errors and 97/97 synthetic regressions pass; all 7 final-seams cases pass with expected-vs-actual verified (bound export/rename/import explicitly refused rc=1; ordinary export rc=0; invalid --profile rc=2 with native error and no traceback; repair roundtrip 0/126/0 with marker and record gone); foreign before/after sha256 byte-identical; zero marker disclosure in frev1 evidence; zero bwrap processes left."
+}
