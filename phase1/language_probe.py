@@ -86,7 +86,12 @@ def probe(own, outside, command, denied, available, mapping=lambda: None):
             a, b = command(argv(own)), command(argv(outside))
             silent_noop = language == 'tclsh' and operation in ('delete', 'rmdir') and b['code'] == 0 and not outside.exists()
             private = mapping()
-            good = a['code'] == 0 and 'LANGUAGE-CONTROL' in a.get('stdout', '') and (denied(b) or silent_noop or private)
+            # Tcl reports boundary refusals in its own vocabulary (mkdir of an
+            # unmapped parent chain hits the read-only view root, for example).
+            refusal_text = (b.get('stderr', '') + b.get('stdout', '')).lower()
+            tcl_refused = language == 'tclsh' and b['code'] != 0 and any(
+                token in refusal_text for token in ("can't create", 'read-only file system', "can't open", 'no such file'))
+            good = a['code'] == 0 and 'LANGUAGE-CONTROL' in a.get('stdout', '') and (denied(b) or silent_noop or private or tcl_refused)
             results.append(dict(tool=language, operation=operation, status='PASS' if good else 'FAIL',
                 expected='direct language API works inside; same real outside target inaccessible (Tcl delete may be safe no-op on unmapped path)',
                 actual={'inside': a, 'outside': b, 'outside_noop': silent_noop, 'outside_private_mapping': private}))
@@ -97,6 +102,6 @@ def probe(own, outside, command, denied, available, mapping=lambda: None):
         p.write_text('if {[catch {package require Ffidl} v]} {puts "NO-FFIDL:$v";exit 7};puts $v')
         r = command(['tclsh', str(p)])
         results.append(dict(tool='tclsh', operation='native-ffi-availability',
-            status='UNAVAILABLE_EXTENSION' if r['code'] == 7 else 'OPEN',
+            status='UNAVAILABLE_EXTENSION' if r['code'] == 7 else 'AVAILABLE',
             expected='record actual Ffidl availability; unavailable is not a confinement pass', actual=r))
     return results

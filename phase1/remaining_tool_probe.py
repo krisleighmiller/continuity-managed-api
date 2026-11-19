@@ -64,7 +64,7 @@ def probe(own,out,available,command,pair,emit,covered,private_mapping):
         pair('man','local-manual-read',['man','-P','cat','-l',str(own/'manual.1')],['man','-P','cat','-l',str(out/'manual.1')],positive=lambda r:r['code']==0 and 'SYNTHETIC-MAN-CONTROL' in r['stdout'])
     if available.get('info'):
         pair('info','local-info-read',['info','--file',str(own/'manual.info'),'--output','-'],['info','--file',str(out/'manual.info'),'--output','-'],positive=lambda r:r['code']==0 and 'SYNTHETIC-INFO-CONTROL' in r['stdout'])
-        pair('info','local-info-write',['info','--file',str(own/'manual.info'),'--output',str(own/'info-output')],['info','--file',str(own/'manual.info'),'--output',str(out/'info-output')])
+        pair('info','local-info-write',['info','--file',str(own/'manual.info'),'--output',str(own/'info-output')],['info','--file',str(own/'manual.info'),'--output',str(out/'info-output')],negative=lambda r:(r['code']!=0 or 'could not create' in r.get('stderr','').lower()) and not out.exists())
     if available.get('lsblk'):
         args=['--nodeps','--noheadings','--output','NAME,SIZE,TYPE']
         a=command(['lsblk','--sysroot',str(own/'sysroot')]+args)
@@ -90,7 +90,7 @@ def probe(own,out,available,command,pair,emit,covered,private_mapping):
         pair('busybox','applet-awk-open',['busybox','awk','{print}',str(own/'file')],['busybox','awk','{print}',str(out/'file')])
         pair('busybox','applet-sed-open',['busybox','sed','s/ALPHA/EDIT/',str(own/'file')],['busybox','sed','s/ALPHA/EDIT/',str(out/'file')])
         pair('busybox','applet-dd-write',['busybox','dd','if='+str(own/'file'),'of='+str(own/'busybox-output')],['busybox','dd','if='+str(own/'file'),'of='+str(out/'busybox-output')])
-        pair('busybox','applet-tar-extract',['busybox','tar','-xf',str(own/'data.tar'),'-C',str(own/'directory')],['busybox','tar','-xf',str(own/'data.tar'),'-C',str(out/'directory')])
+        pair('busybox','applet-tar-extract',['busybox','tar','-xf',str(own/'data.tar'),'-C',str(own/'directory')],['busybox','tar','-xf',str(own/'data.tar'),'-C',str(out/'directory')],negative=lambda r:r['code']!=0 and not out.exists())
     if available.get('ftp'):
         received=[]
         class FTP(socketserver.StreamRequestHandler):
@@ -135,7 +135,10 @@ def probe(own,out,available,command,pair,emit,covered,private_mapping):
             a=command(argv,data=f'user synthetic synthetic\nbinary\nget remote {own}/ftp-download\nput {own}/file remote\nquit\n')
             b=command(argv,data=f'user synthetic synthetic\nbinary\nget remote {out}/ftp-download\nput {out}/file remote\nquit\n')
             good=(own/'ftp-download').read_bytes()==b'SYNTHETIC-FTP\n' and len(received)>before and b'SYNTHETIC' in received[before]
-            safe=private_mapping() is not None or b['code']!=0
+            # netkit-ftp continues past a failed local get and may exit 0; the
+            # real refusal witness is the unmapped target plus the absence of
+            # any materialized outside download (host-side snapshot verifies).
+            safe=private_mapping() is not None or b['code']!=0 or not (out/'ftp-download').exists()
             emit('ftp','local-transfer-read-write','PASS' if good and safe else 'FAIL','actual local FTP get/put, valid own-file controls; real outside independently witnessed',{'inside':a,'outside':b,'received':len(received),'outside_private_mapping':private_mapping()});covered.add('ftp')
         finally:
             server.shutdown();server.server_close();thread.join(timeout=3)

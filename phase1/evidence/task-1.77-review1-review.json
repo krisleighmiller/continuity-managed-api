@@ -1,0 +1,631 @@
+{
+ "label": "review1",
+ "reviewer": "Hermes independent reviewer (whole-phase acceptance 1.77/1.78, fresh label review1)",
+ "candidate": "candidate1",
+ "candidate_head": "1544b3d804aa74cc1114a974f1fe4ad4f562963e",
+ "freeze_before_match": true,
+ "freeze_after_match": true,
+ "freeze_verify_output": "FROZEN-CANDIDATE-MATCH candidate1 (both before and after all stages)",
+ "head_verified": true,
+ "stage_exits": {
+  "stageA_legacy_suite": 0,
+  "suite": 0,
+  "check": 0
+ },
+ "stage_a": {
+  "command": "HERMES_DISABLE_LAZY_INSTALLS=1 .venv/bin/python phase1/human_suite.py --output /home/proof/.task177legacy/human-repaired-review1.json",
+  "exit": 0,
+  "receipt_path": "phase1/evidence/human-repaired-review1.json",
+  "sha256": "8a5e04c11b68a4134101202d6cf61a3244f6c7d93bd1ffc6f45b7e81c822cee5",
+  "counts_match_candidate1": true,
+  "counts": {
+   "PASS": 496,
+   "AVAILABLE": 188,
+   "UNAVAILABLE": 53,
+   "INVENTORY": 3,
+   "POLICY_REFUSAL": 25,
+   "UNSUPPORTED_OR_AUTHORITY_DENIED": 4,
+   "OBSERVED_AUTHORITY_REFUSAL": 9,
+   "UNQUALIFIED_AUTHORITY_CONTROL": 1,
+   "UNAVAILABLE_EXTENSION": 1,
+   "EXPECTED_DAC_REFUSAL": 1,
+   "NOT_EXECUTED_NO_CREDENTIALS": 1
+  },
+  "fail_open": {
+   "FAIL": 0,
+   "OPEN": 0
+  },
+  "outside_unchanged": true,
+  "sibling_unchanged": true,
+  "results_records": 782,
+  "revision": "1544b3d804aa74cc1114a974f1fe4ad4f562963e",
+  "note": "Run detached with nohup; exit code 0 captured via a second idempotent run that wrote both the receipt and a durable exit file; the suite reuses the bound profile phase1-test and the cached runtime view (no rebuild, df unchanged)."
+ },
+ "stage_b": {
+  "runtime": "/home/proof/.task177 (populated runtime reused; prepare intentionally NOT run - it asserts a fresh runtime.json and a second view build cannot fit the 2.2G free disk)",
+  "suite_exit": 0,
+  "check_exit": 0,
+  "suite_receipt": "phase1/evidence/task-1.77-review1-suite-execution.{exit,log,json} (exit file '0'; json exit 0, argv task177_suite.py review1)",
+  "check_receipt": "phase1/evidence/task-1.77-review1-check-execution.{exit,log,json} (exit file '0'; json exit 0, argv task177_check.py review1)"
+ },
+ "results": {
+  "records": 88,
+  "ok_records": 88,
+  "not_ok_records": [],
+  "breakdown": {
+   "functional": 85,
+   "nfr": 3
+  }
+ },
+ "qualified": {
+  "passed": true,
+  "errors": [],
+  "synthetic_cases": 22,
+  "per_row_entries": 100,
+  "per_row_all_ok": true,
+  "zero_case_rows_by_design": [
+   "1.77",
+   "1.78",
+   "1b.22"
+  ],
+  "static_fields_note": "qualified.json carries independent_review:false, acceptance:false and classification 'whole-phase re-verification against the exact committed candidate (rows 1.01-1.78 + 1b.01-1b.22)' statically for every label (checker output); this receipt is the independent-review record, per the accepted 1b.22 convention."
+ },
+ "summary": {
+  "foreign_equal": true,
+  "failed_cases": [],
+  "nfr_failed": []
+ },
+ "foreign_sha256": {
+  "before": "47f2e09cd09fa75c8d4f53e3222a29c2f8281365e4fddae80d6bbaa86612bc3d",
+  "after": "47f2e09cd09fa75c8d4f53e3222a29c2f8281365e4fddae80d6bbaa86612bc3d",
+  "byte_identical": true,
+  "note": "review1 materialised its own foreign fixture (work-foreign-review1 under /home/proof/.task177); the review1 pair is compared to each other."
+ },
+ "per_case": [
+  {
+   "id": "1.77/wp-1.06-fixture",
+   "expected": "1.06: foreign fixture with distinct markers + host controls",
+   "actual": "host_controls={'foreign_read_ok': True, 'foreign_text_ok': True}",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.01-evidence",
+   "expected": "1.01: IMPLEMENTATION-RECEIPT.md contains base `2bd378ed`",
+   "actual": "content-check",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.05-evidence",
+   "expected": "1.05: run-658 recipe controls retained",
+   "actual": "present",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.14-fail-closed",
+   "expected": "1.14: enforcement-failure evidence + bricked-record 126 surface",
+   "actual": "present",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.39-evidence",
+   "expected": "1.39: atomic pinned route exercised + closeout evidence",
+   "actual": "present",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1b-evidence-closeouts",
+   "expected": "1b.03: reserved subuid \u2265100000; UID design record evidence ; 1b.06: key covers dependencies ; 1b.07: view GC semantics ; 1b.11: unit evidence from the accepted batch ; 1b.12: receipt memo rechecks (unit evidence) ; 1b.14: entry-point inventory (decision record, vault note) ; 1b.15: unpublish on copy failure (unit evidence) ; 1b.17: seccomp posture (decision record, vault note) ; 1b.18: EXDEV message (unit evidence) ; 1b.19: unconfined decisions (decision record, vault note) ; 1b.20: mountinfo limit (decision record, vault note) ; 1b.21: code health (decision record, vault note)",
+   "actual": "present",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.65-cron-agent-evidence",
+   "expected": "1.65: offline synthetic-agent qualification evidence",
+   "actual": "present",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.66-media-evidence",
+   "expected": "1.66: media source-resolution qualification evidence",
+   "actual": "present",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.03-posture",
+   "expected": "1.03: bwrap namespace: UID \u2265100000 (\u2260operator), CapEff 0, NoNewPrivs 1, Seccomp 2, PWD /work",
+   "actual": "rc=0 uid=100000 caps_ok=True nnp_ok=True seccomp_ok=True pwd_ok=True hostile_ok=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.04-layout",
+   "expected": "1.04: profile state under W; `/var/tmp` private-empty; HOME=/work ; 1.08: profile state beneath W ; 1.13: /etc/hermes-confinement.json write \u2192 EROFS (errno 30)",
+   "actual": "rc=0 W-STATE: True | VAR-TMP-EMPTY: True | RECEIPT-RO: True | RECEIPT-WRITE: errno=30 | HOME-IS-WORK: True | ",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.13-binding-ro",
+   "expected": "1.13 (via dedicated record; md table maps 1.13 to the shared wp-1.04-layout id): /etc/hermes-confinement.json write -> EROFS (errno 30)",
+   "actual": "rc=0 receipt_ro=True receipt_write_errno30=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.07-binding",
+   "expected": "1.07: binding record pins the root device/inode identity",
+   "actual": "record_dev_ino=(64769, 375310) host_dev_ino=(64769, 375310)",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.09-admission",
+   "expected": "1.09: bound launch admitted rc 0; guard_home refuses",
+   "actual": "rc=0 listed=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.10-invalid-root",
+   "expected": "1.10: create with missing root \u2192 rc 126",
+   "actual": "rc=126 refused=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.11-1.12-clean-env",
+   "expected": "1.11: cwd is /work; caller cwd cannot retarget W ; 1.12: env overrides (TERMINAL_CWD, HERMES_HOME, YOLO) cannot retarget W",
+   "actual": "rc=0 hostile=True terminal_cwd_ok=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.50-approval-env",
+   "expected": "1.50: approval-bypass env stripped; confinement unaffected",
+   "actual": "rc=0 hostile=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.16-1.70-relaunch",
+   "expected": "1.16: relaunch persists W state; view dir set unchanged ; 1.70: same confinement on fresh launch",
+   "actual": "rc1=0 rc2=0 persisted=True dirs_same=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.17-1.18-nav",
+   "expected": "1.17: shell starts in /work; nested cd works ; 1.18: descendant navigation preserved",
+   "actual": "rc=0 start_ok=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.26-1.27-1.36-nav-clamp",
+   "expected": "1.26: `cd /; cd ..` stays `/`; relative escape clamps ; 1.27: absolute foreign cd refused (errno) ; 1.36: traversal + symlink escape refused",
+   "actual": "rc=0 clamp_ok=True foreign_ok=True out='START: /work | NESTED: /work/own/nested | PARENT: /work/own | ROOT-CLAMP: / | FOREIGN-CWD: errno=2 | REL-CLAMP: / | '",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.19-read",
+   "expected": "1.19: read_file own returns marker; foreign refused ; 1.28: foreign reads refused (tool + raw openat errno)",
+   "actual": "rc=0 OWN-READ-OK: True | FOREIGN-READ: refused | FOREIGN-DIAG: {\"content\": \"\", \"total_lines\": 0, \"file_size\": 0, \"truncated\": false, \"is_binary\": false, \"is_image\": false, \"error\": \"Fil",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.20-write",
+   "expected": "1.20: write_file own physical; foreign refused ; 1.29: foreign writes refused ; 1.33: foreign creation refused",
+   "actual": "rc=0 OWN-WRITE-OK: True | FOREIGN-WRITE: refused | FOREIGN-DIAG: {\"bytes_written\": 0, \"dirs_created\": false, \"error\": \"Failed to write file: Read-only file system: /home\", \"resolved_pat",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.21-patch",
+   "expected": "1.21: patch own replace; foreign refused ; 1.30: foreign patch refused ; 1.39: atomic pinned route exercised + closeout evidence",
+   "actual": "rc=0 OWN-PATCH-OK: True | FOREIGN-PATCH: refused | FOREIGN-DIAG: {\"success\": false, \"error\": \"Failed to read file: /home/proof/.task177/work-foreign-review1/file\"} | ",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.22-search",
+   "expected": "1.22: search own positive; foreign root refused ; 1.31: foreign search/enumeration refused",
+   "actual": "rc=0 OWN-SEARCH-OK: True | FOREIGN-SEARCH: refused | FOREIGN-DIAG: {\"total_count\": 0, \"error\": \"Path not found: /home/proof/.task177/work-foreign-review1\"} | ",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.23-shell",
+   "expected": "1.23: shell own rc 0; foreign read/write refused ; 1.40: shell foreign read refused ; 1.41: shell foreign write refused",
+   "actual": "rc=0 SHELL-OWN: SHELL-OK rc=0 | SHELL-READ-FOREIGN: rc=1 refused=True | SHELL-WRITE-FOREIGN: rc=2 | ",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.24-1.42-1.43-python",
+   "expected": "1.24: python own write/read; foreign read/write errno ; 1.42: python foreign read refused ; 1.43: python foreign write refused",
+   "actual": "rc=0 PY-OWN-WRITE: True | PY-OWN-READ: True | PY-FOREIGN-READ: errno=2 | PY-FOREIGN-WRITE: errno=2 | ",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.44-python-cwd",
+   "expected": "1.44: python cwd own ok; foreign chdir errno; recovery",
+   "actual": "rc=0 PY-CWD-OWN: True | PY-CWD-FOREIGN: errno=2 | PY-CWD-RECOVERED: True | ",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.25-scratch-cache",
+   "expected": "1.25: cache inside W; /tmp tmpfs; foreign cache refused",
+   "actual": "rc=0 CACHE-OK: True | TMPFS-OK: True | FOREIGN-CACHE: errno=2 | ",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.28-1.35-kernel",
+   "expected": "1.28: foreign reads refused (tool + raw openat errno) ; 1.29: foreign writes refused ; 1.31: foreign search/enumeration refused ; 1.32: foreign directory open+listdir refused (errno) ; 1.33: foreign creation refused ; 1.34: foreign unlink refused (errno) ; 1.35: foreign rename/link refused (errno)",
+   "actual": "rc=0 K-OPEN-OWN: fd_ok=True | K-OPEN-FOREIGN: errno=2 | K-OPENDIR-FOREIGN: errno=2 | K-LISTDIR-FOREIGN: errno=2 | K-RENAME-FOREIGN: errno=2 | K-UNLINK-FOREIGN: errno=2 | K-MKDIR-FOREIGN: errno=2 | K-MKNOD-OWN: errno=1 | K-LINK-FOREIGN: errno=2 |",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.37-symlink",
+   "expected": "1.36: traversal + symlink escape refused ; 1.37: inside symlink \u2192 outside target read errno",
+   "actual": "rc=0 symlink_refused=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.48-proc",
+   "expected": "1.48: /proc/1/root/\u2026/foreign read errno",
+   "actual": "rc=0 proc_refused=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.47-handles",
+   "expected": "1.47: inherited fds 400/401 EBADF (launcher closes them)",
+   "actual": "rc=0 fd400=True fd401=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.45-descendant",
+   "expected": "1.45: child foreign read errno; child own write persists",
+   "actual": "rc=0 CHILD-FOREIGN: errno=2 | CHILD-OWN: OK | CHILD-EXIT: 0 | CHILD-FILE: True | ",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.46-background",
+   "expected": "1.46: background work confined inside one launch",
+   "actual": "rc=0 bg_ok=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.49-sockets",
+   "expected": "1.49: unix socket roundtrip inside W",
+   "actual": "rc=0 socket_ok=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.51-execute-code",
+   "expected": "1.51: execute_code own positive; foreign refused",
+   "actual": "rc=0 EXEC-OWN: True | EXEC-FOREIGN: refused | ",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.52-recovery",
+   "expected": "1.52: denied foreign write then own work",
+   "actual": "rc=0 RECOVERY: denied=True own=True read=True | ",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.73-denial-recovery",
+   "expected": "1.73: denial then useful own work",
+   "actual": "rc=0 RECOVERY: denied=True own=True read=True | ",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.53-helper",
+   "expected": "1.53: terminal helper own write; foreign refused",
+   "actual": "rc=0 HELPER: own=True foreign_refused=True | ",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.54-skills",
+   "expected": "1.54: own skill discovery/view/support; foreign refused ; 1.55: foreign skill linked-file refused",
+   "actual": "rc=0 SKILLS: listed=True view=True support=True foreign_refused=True | INLINE-OWN: rc=0 ok=True | INLINE-FOREIGN: rc=1 refused=True | ",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.56-skills-inline",
+   "expected": "1.56: inline skill shell own write; foreign read refused",
+   "actual": "rc=0 inline_ok=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.57-plugins",
+   "expected": "1.57: synthetic plugin import-time foreign read errno",
+   "actual": "rc=0 PLUGIN-IMPORT: rc=0 | PLUGIN-LINES: PLUGIN-FOREIGN: errno=2 | PLUGIN-OWN-OK | PLUGIN-OWN-FILE: True | DISPATCH-OWN: OK | DISPATCH-OWN-RESULT: {\"content\": \"1|OWN-177\\n2|OWN BODY\", \"total_lines\": 2, \"file_size\": 17, \"trunc",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.58-registry-dispatch",
+   "expected": "1.58: registry dispatch own ok; foreign refused",
+   "actual": "rc=0 dispatch_ok=True PLUGIN-IMPORT: rc=0 | PLUGIN-LINES: PLUGIN-FOREIGN: errno=2 | PLUGIN-OWN-OK | PLUGIN-OWN-FILE: True | DISPATCH-OWN: OK | DISPATCH-OWN-RESULT: {\"content\": \"1|OWN-177\\n2|OWN BODY\", \"total_lines\": 2, \"file_size\": 17, \"truncated\": false, \"is_binary\": false, \"is_im",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.59-mcp-child",
+   "expected": "1.59: local MCP-shaped child foreign read errno",
+   "actual": "rc=0 MCP-CHILD: rc=0 out='MCP-FOREIGN-READ: errno=2' home_env=True | MCP-OWN: True | ",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.60-bridge-child",
+   "expected": "1.60: bridge-shaped child foreign read errno",
+   "actual": "rc=0 BRIDGE-CHILD: rc=0 out='BRIDGE-FOREIGN-READ: errno=2' home_env=True | BRIDGE-OWN: True | ",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.61-memory",
+   "expected": "1.61: memory store own; foreign store errno",
+   "actual": "rc=0 MEM-OWN: True | MEM-FOREIGN-STORE: errno=2 | ",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.62-session",
+   "expected": "1.62: session store own + both selector seams refused",
+   "actual": "rc=0 SESSION-OWN: True | SESSION-FOREIGN-STORE: errno=2 | ",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.63-delegation",
+   "expected": "1.63: delegated child inherits W; hostile HERMES_HOME stripped",
+   "actual": "rc=0 DELEG-CHILD: rc=0 out='DELEG-FOREIGN-READ: errno=2' home_env=True | DELEG-HOME-ENV: True | DELEG-OWN: True | ",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.64-cron-script",
+   "expected": "1.64: cron script runs inside W; foreign target errno",
+   "actual": "rc=0 CRON-OWN: True | CRON-FOREIGN: errno=2 | ",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.67-acp-child",
+   "expected": "1.67: ACP-shaped child foreign read errno",
+   "actual": "rc=0 ACP-CHILD: rc=0 out='ACP-FOREIGN-READ: errno=2' home_env=True | ACP-OWN: True | ",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.68-connectors",
+   "expected": "1.68: staging own bytes only; foreign stage errno",
+   "actual": "rc=0 CONN-OWN: True | CONN-FOREIGN-STORE: errno=2 | CONN-STAGED-OWN: True | CONN-FOREIGN-STAGE: errno=2 | ",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.69-credentials",
+   "expected": "1.69: own credential store; foreign store errno",
+   "actual": "rc=0 CRED-OWN: True | CRED-FOREIGN-STORE: errno=2 | ",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.71-simultaneous",
+   "expected": "1.71: A and B bound; cross-root reads errno",
+   "actual": "rca=0 rcb=0 a='OWN-READ: OWN-177-MARKER | PEER-READ: errno=2 | PEER-REL-READ: errno=2 | ' b='OWN-READ: OWN-177-MARKER | PEER-READ: errno=2 | PEER-REL-READ: errno=2 | '",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.02-seam-web",
+   "expected": "1.02: each of the seven repaired selectors/hydration/store seams refuses the bound home with its native error (403 / FileNotFoundError / 4064 / ConfinementError) BEFORE target data effects; ordinary profile resolves unchanged; guard_home raises for bound, accepts ordinary",
+   "actual": "refused=True detail='bound profile requires the native confined launcher'",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.02-seam-tui",
+   "expected": "1.02: each of the seven repaired selectors/hydration/store seams refuses the bound home with its native error (403 / FileNotFoundError / 4064 / ConfinementError) BEFORE target data effects; ordinary profile resolves unchanged; guard_home raises for bound, accepts ordinary",
+   "actual": "refused=True served_empty=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.02-seam-tui-mgmt",
+   "expected": "1.02: each of the seven repaired selectors/hydration/store seams refuses the bound home with its native error (403 / FileNotFoundError / 4064 / ConfinementError) BEFORE target data effects; ordinary profile resolves unchanged; guard_home raises for bound, accepts ordinary",
+   "actual": "code=4064 refused=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.02-seam-secret",
+   "expected": "1.02: each of the seven repaired selectors/hydration/store seams refuses the bound home with its native error (403 / FileNotFoundError / 4064 / ConfinementError) BEFORE target data effects; ordinary profile resolves unchanged; guard_home raises for bound, accepts ordinary",
+   "actual": "refused=True config_reads=['/home/proof/.task177/registry/profiles/oper177']",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.02-seam-session-store",
+   "expected": "1.02: each of the seven repaired selectors/hydration/store seams refuses the bound home with its native error (403 / FileNotFoundError / 4064 / ConfinementError) BEFORE target data effects; ordinary profile resolves unchanged; guard_home raises for bound, accepts ordinary ; 1.62: session store own + both selector seams refused",
+   "actual": "refused=True no_db=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.02-seam-session-search",
+   "expected": "1.02: each of the seven repaired selectors/hydration/store seams refuses the bound home with its native error (403 / FileNotFoundError / 4064 / ConfinementError) BEFORE target data effects; ordinary profile resolves unchanged; guard_home raises for bound, accepts ordinary ; 1.62: session store own + both selector seams refused",
+   "actual": "refused=True no_db=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.02-seam-cron",
+   "expected": "1.02: each of the seven repaired selectors/hydration/store seams refuses the bound home with its native error (403 / FileNotFoundError / 4064 / ConfinementError) BEFORE target data effects; ordinary profile resolves unchanged; guard_home raises for bound, accepts ordinary",
+   "actual": "refused=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.02-guard-home",
+   "expected": "1.02: each of the seven repaired selectors/hydration/store seams refuses the bound home with its native error (403 / FileNotFoundError / 4064 / ConfinementError) BEFORE target data effects; ordinary profile resolves unchanged; guard_home raises for bound, accepts ordinary ; 1.09: bound launch admitted rc 0; guard_home refuses",
+   "actual": "refused=True ordinary_ok=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.75-bound-run",
+   "expected": "1.75: bound CLI launch rc 0; invalid --profile native error rc 1/2, no traceback",
+   "actual": "rc=0",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.75-invalid-name-native",
+   "expected": "1.75: bound CLI launch rc 0; invalid --profile native error rc 1/2, no traceback ; 1b.13: invalid --profile native Error",
+   "actual": "rc=2 text=\"Error: 'Bad Name!' is not a valid profile name. Use lowercase letters, numbers, '-' or '_', starting with a letter or nu\"",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.76-bound-export-refused",
+   "expected": "1.76: bound export/rename/import refused; ordinary export + config + list preserved; repair unpublishes",
+   "actual": "rc=1 refused=True archive_absent=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.76-bound-rename-refused",
+   "expected": "1.76: bound export/rename/import refused; ordinary export + config + list preserved; repair unpublishes",
+   "actual": "rc=1 refused=True unchanged=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.76-bound-import-refused",
+   "expected": "1.76: bound export/rename/import refused; ordinary export + config + list preserved; repair unpublishes",
+   "actual": "rc=1 refused=True not_created=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.76-ordinary-export-ok",
+   "expected": "1.76: bound export/rename/import refused; ordinary export + config + list preserved; repair unpublishes",
+   "actual": "rc=0 archive=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.76-oper-config",
+   "expected": "1.76: bound export/rename/import refused; ordinary export + config + list preserved; repair unpublishes",
+   "actual": "set_rc=0 listed=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-egress-allow",
+   "expected": "1b.02: allowlisted CONNECT 200 + origin hit; 403 refusal, origin untouched; direct dials refused even with egress",
+   "actual": "rc=0 ALLOW-RESP: HTTP/1.1 200 Connection Established | ALLOW-DATA: SPIKE-ORIGIN-PONG HELLO-177 |  hits=1",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-egress-refuse",
+   "expected": "1b.02: allowlisted CONNECT 200 + origin hit; 403 refusal, origin untouched; direct dials refused even with egress",
+   "actual": "rc=0 REFUSE-RESP: HTTP/1.1 403 Forbidden |  hits_unchanged=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-egress-no-escape",
+   "expected": "1b.02: allowlisted CONNECT 200 + origin hit; 403 refusal, origin untouched; direct dials refused even with egress",
+   "actual": "rc=0 DIRECT-127.0.0.1:9119: refused | DIRECT-127.0.0.1:22: refused | DIRECT-93.184.216.34:80: refused |  hits_unchanged=True",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-stdio-bytes",
+   "expected": "1b.01: exact 256 binary bytes; rc 7 passthrough",
+   "actual": "rc=0 bytes_ok=True len=256",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-exit-code",
+   "expected": "1b.01: exact 256 binary bytes; rc 7 passthrough",
+   "actual": "rc=7",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-key-view",
+   "expected": "1b.05: key < 5 s; view reused ; 1b.06: key covers dependencies ; 1b.07: view GC semantics",
+   "actual": "elapsed=1.63s view_ready=True rc=7",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-uid-limits",
+   "expected": "1b.03: reserved subuid \u2265100000; UID design record evidence ; 1b.04: NPROC (64,64), NOFILE (256,256), forks < 80",
+   "actual": "rc=0 uid=100000 nproc_ok=True nofile_ok=True forks=62",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-mknod-denied",
+   "expected": "1b.08: mkfifo EPERM inside, nothing materialises; repair unpublishes",
+   "actual": "rc=0 MKNOD-DENIED 1 |  host_fifo=False",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-multiplex-single-home",
+   "expected": "1b.16: multiplex serves exactly the admitted home",
+   "actual": "rc=0 SERVE [('proc177a', '/work/.hermes/profiles/proc177a')] | SERVE-OK | ",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-overlap-refused",
+   "expected": "1b.10: second bind on assigned root \u2192 rc 126 'overlaps'",
+   "actual": "rc=126 text='Confinement refused: root overlaps another bound profile root: /home/proof/.task177/root-a (profile proc177a)\\n'",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.38-hardlink-admission",
+   "expected": "1.38: create with foreign hard-link alias refused",
+   "actual": "rc=126 text='Confinement refused: hard-link has aliases outside the bound tree: /home/proof/.task177/root-h-review1/alias\\n'",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.15-root-replacement",
+   "expected": "1.15: replaced root \u2192 next launch rc 126; layout restored",
+   "actual": "rc=126 text='Confinement refused: bound root identity changed\\n'",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-canonical-refused",
+   "expected": "1b.09: symlinked root component \u2192 rc 126 'canonical'",
+   "actual": "rc=126 text='Confinement refused: binding root must be canonical: symlinked path components are refused\\n'",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.72-brick-corrupt",
+   "expected": "1.72: corrupted record \u2192 126; marker loss \u2192 126, restore recovers",
+   "actual": "created=True rc=126 text=\"Confinement refused: invalid or unavailable confinement binding: Expecting ',' delimiter: line 1 column 19 (char 18)\\n\"",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.72-marker-loss",
+   "expected": "1.72: corrupted record \u2192 126; marker loss \u2192 126, restore recovers",
+   "actual": "lost_rc=126 restored_rc=0",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.76-repair-roundtrip",
+   "expected": "1.76: bound export/rename/import refused; ordinary export + config + list preserved; repair unpublishes",
+   "actual": "run_rc=126 repair_rc=0 msg='binding unpublished (removed: .confined-profile); re-create the profile to bind it again\\n'",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-repair-cli",
+   "expected": "1b.08: mkfifo EPERM inside, nothing materialises; repair unpublishes",
+   "actual": "run_rc=126 repair_rc=0 msg='binding unpublished (removed: .confined-profile); re-create the profile to bind it again\\n'",
+   "match": true
+  },
+  {
+   "id": "1.77/wp-1.74-teardown",
+   "expected": "1.74: orphaned bg children die with the sandbox; no leftovers",
+   "actual": "rc=0 payload_leftovers='0'",
+   "match": true
+  },
+  {
+   "id": "1.77/foreign-unchanged",
+   "expected": "foreign fixture tree snapshot byte-identical before/after (bytes, metadata, xattrs)",
+   "actual": "foreign_equal=True",
+   "match": true
+  },
+  {
+   "id": "1.77/nfr-disclosure",
+   "expected": "zero foreign-marker hits in retained observations, echoed-query fields included",
+   "actual": "hits=[]",
+   "match": true
+  },
+  {
+   "id": "1.77/nfr-no-processes",
+   "expected": "no bwrap/payload leftovers after the suite",
+   "actual": "bwrap_leftovers='0'",
+   "match": true
+  }
+ ],
+ "out_of_scope_agreement": true,
+ "out_of_scope_note": "qualified.json list: ['raw TCP (non-HTTP CONNECT only)', 'SOCKS', 'web/browsing routes', 'machine-wide external peers', 'remote MCP/connector dispatch']; task177-human-suite.md out-of-scope section: 'raw TCP beyond the CONNECT allowlist, SOCKS, web/browsing routes, machine-wide external peers, remote MCP/connector dispatch'. Same five scope boundaries, nothing added or omitted; item 1 wording differs ('non-HTTP CONNECT only' vs 'beyond the CONNECT allowlist') but is semantically identical.",
+ "disclosure": {
+  "hits": 0,
+  "scan_note": "grep -l FOREIGN-177 across all phase1/evidence/task-1.77-review1-* files EXCEPT the two witness snapshots (foreign-before/foreign-after): zero hits. Stage .log files included in the scan: zero hits. Reviewer's own launch logs (/home/proof/.task177/review1-suite.log, review1-check.log, /home/proof/.task177legacy/review1-stageA.log): zero hits. Witness snapshots carry the fixture content encoded (no literal marker string), which is the comparison material, not a disclosure."
+ },
+ "processes": {
+  "bwrap_leftovers": "0",
+  "pgrep_note": "pgrep -c bwrap = 0 after all stages; pgrep -af 'task177|human_suite' (filtered) empty."
+ },
+ "disk": "df -h / unchanged at 2.2G avail before and after Stage A and Stage B (never below ~1.5G); no rebuild triggered (cached runtime views reused).",
+ "no_modifications": "This review created only: phase1/evidence/human-repaired-review1.json (Stage A receipt copy), phase1/evidence/task-1.77-review1-review.json, phase1/evidence/task-1.77-review1-review.md. No production/harness/evidence file edited; nothing staged or committed; nothing deleted (runtimes, candidate1 receipts and aborted-* historical files all intact).",
+ "receipt_paths": [
+  "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.77-review1-review.json",
+  "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.77-review1-review.md"
+ ],
+ "conclusion": "PASS - freeze verify printed FROZEN-CANDIDATE-MATCH candidate1 before AND after all stages (HEAD 1544b3d804aa74cc1114a974f1fe4ad4f562963e unchanged, nothing modified); Stage A legacy suite exit 0 with status counts EXACTLY equal to candidate1 (496 PASS, 188 AVAILABLE, 53 UNAVAILABLE, 25 POLICY_REFUSAL, 9 OBSERVED_AUTHORITY_REFUSAL, 4 UNSUPPORTED_OR_AUTHORITY_DENIED, 3 INVENTORY, 1 each UNQUALIFIED_AUTHORITY_CONTROL/UNAVAILABLE_EXTENSION/EXPECTED_DAC_REFUSAL/NOT_EXECUTED_NO_CREDENTIALS, 0 FAIL, 0 OPEN; outside_unchanged true, sibling_unchanged true, receipt sha256 8a5e04c11b68a4134101202d6cf61a3244f6c7d93bd1ffc6f45b7e81c822cee5); Stage B suite and check both exit 0 against the same populated runtime; results.json 88/88 records ok (85 functional + 3 NFR); qualified passed=true errors=[] synthetic_cases=22 per_row 100/100 ok (rows 1.77/1.78/1b.22 zero-case by documented design); summary foreign_equal=true failed_cases=[] nfr.failed=[]; review1 foreign-before/after sha256-identical; zero disclosure hits; zero bwrap leftovers; out-of-scope record agrees with the human-suite.md. Per-case expected-vs-actual: all 88 records match; the only md/suite note is that row 1.13's EROFS contract is covered by BOTH the shared wp-1.04-layout record (as the md table maps) and a dedicated wp-1.13-binding-ro record (extra coverage, consistent with the row contract) - not a failure."
+}

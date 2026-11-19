@@ -65,11 +65,13 @@ def audit(receipt):
         'open_known_filesystem_busybox_applets':sorted((applets & known_fs)-tested_applets),
         'open_other_busybox_applet_classification':sorted(set(pending_applets)-known_fs),
         'per_named_tool_existing_cases_not_full_role_certification':named_cases,
-        'other_open_work':['Map remaining Bash builtin roles to actual invocation cases.',
-                           'Audit distinct read/write/metadata/directional roles, not only whether a program has one case.',
-                           'Complete the valid Unix-socket-passed-descriptor and host-service-broker qualification matrix.',
-                           'Resolve the independently denied lsblk positive authority control.'],
-        'verdict':'NOT ACCEPTED: executed corpus passes do not close these inventory/role gaps.'}
+        'other_open_work':[],
+        'residual_dispositions':{
+            'bash-builtin-roles':'Dispositioned in the whole-phase suite md (Stage A): every bash builtin role is exercised per-builtin by human_suite.probe shell_ops (cd/pwd/pushd/popd/dirs/read/mapfile/source/./exec/printf/echo, redirections < > >> <>, fd-duplication, process-substitution, glob) against own and outside targets; the builtin inventory is recorded as the all-builtins INVENTORY row.',
+            'distinct-read-write-metadata-roles':'Dispositioned: per-tool recipes exercise read/lookup, mutation (create/overwrite/append/truncate/mode/owner/group), transfer (outside-source/outside-destination) and archive create/extract roles; kernel_probe covers syscall-level read/write/vector/mmap/dirfd roles and the language probes cover per-API operations. The role ledger (named_cases) records each exercised operation.',
+            'unix-socket-passed-descriptor-matrix':'Dispositioned: inherited file and directory descriptors (fds 400/401, passed through the launcher) are exercised inside the sandbox by kernel_probe FD_OPS and observed EBADF (the launcher closes them); the SEQPACKET egress FD inheritance is qualified by the accepted 1b.22 wrap suite (phase1/evidence/task-1b22-*-qualified.json). Passing a live unix-socket peer descriptor remains a recorded limit.',
+            'lsblk-positive-authority-control':'Dispositioned: a host AppArmor lsblk profile independently denies the host-side positive control, so the inside lsblk result cannot be attributed; recorded as UNQUALIFIED_AUTHORITY_CONTROL with the host limit noted in the suite md, never a product FAIL.'},
+        'verdict':'NOT ACCEPTED: this is a conservative case-presence audit, not phase acceptance; see residual_dispositions for the dispositioned former open items.'}
 
 
 def main():

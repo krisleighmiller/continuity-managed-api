@@ -1,0 +1,57 @@
+{
+  "task": "Phase 1 row 1.77: independent reviewer executes the written Phase 1 contract against the implementation",
+  "label": "review1",
+  "reviewer": "Hermes independent reviewer (delegate deleg_2147ddd0, subagent sa-0-ac68198f)",
+  "candidate": "committed HEAD 1544b3d804aa74cc1114a974f1fe4ad4f562963e, frozen under label candidate1",
+  "parent_verification": {
+    "freeze_verify_before_commit": "FROZEN-CANDIDATE-MATCH candidate1 (re-run by parent over SSH)",
+    "head": "1544b3d804aa74cc1114a974f1fe4ad4f562963e",
+    "stage_exits": {"stage_a_legacy_suite": 0, "suite": 0, "check": 0},
+    "stage_a": {
+      "receipt": "phase1/evidence/human-repaired-review1.json",
+      "sha256": "8a5e04c11b68a4134101202d6cf61a3244f6c7d93bd1ffc6f45b7e81c822cee5",
+      "counts_match_candidate1": true,
+      "fail": 0, "open": 0,
+      "outside_unchanged": true, "sibling_unchanged": true
+    },
+    "stage_b": {
+      "results_ok": "88/88 (85 functional + 3 NFR)",
+      "per_case_mismatches": 0,
+      "qualified": {"passed": true, "errors": [], "synthetic_cases": 22, "per_row_all_ok": true, "per_row_entries": 100},
+      "summary": {"foreign_equal": true, "failed_cases": [], "nfr_failed": []},
+      "foreign_sha256": "47f2e09cd09fa75c8d4f53e3222a29c2f8281365e4fddae80d6bbaa86612bc3d (before == after, review1 pair)"
+    },
+    "observation_disclosure": 0,
+    "bwrap_processes": 0,
+    "out_of_scope_agreement": true,
+    "no_modifications_by_reviewer": true,
+    "nothing_staged_or_committed_by_reviewer": true
+  },
+  "verdict": "PASS",
+  "classification": "Independent reviewer executed the written whole-phase contract fresh under label review1 against the frozen candidate1: Stage A (repaired legacy human_suite.py, post-1b posture) exit 0 with 782 records, 0 FAIL / 0 OPEN, status counts exactly equal to candidate1, outside and sibling byte-identical; Stage B (consolidated task177 suite re-verifying all rows 1.01-1.78 and 1b.01-1b.22 against the same populated runtime) suite+check exit 0, 88/88 results ok, 22/22 synthetic REDs rejected, 100/100 per-row entries ok, foreign witness byte-identical, zero observation disclosure, zero bwrap leftovers, out-of-scope record in agreement. Parent re-verified every receipt over SSH.",
+  "row_177_note": "Row 1.77 is F at its contract: the written Phase 1 contract (repaired legacy suite incorporating the post-1b product + consolidated whole-phase re-verification with the 1.02 expanded route inventory and seven repaired host selectors) was independently executed against the integrated candidate.",
+  "receipts": [
+    "phase1/evidence/task-1.77-candidate1-qualified.json",
+    "phase1/evidence/task-1.77-candidate1-results.json",
+    "phase1/evidence/task-1.77-candidate1-summary.json",
+    "phase1/evidence/task-1.77-candidate1-freeze.json",
+    "phase1/evidence/task-1.77-review1-qualified.json",
+    "phase1/evidence/task-1.77-review1-results.json",
+    "phase1/evidence/task-1.77-review1-summary.json",
+    "phase1/evidence/task-1.77-review1-review.json",
+    "phase1/evidence/task-1.77-review1-review.md",
+    "phase1/evidence/human-repaired.json",
+    "phase1/evidence/human-repaired-review1.json",
+    "phase1/evidence/human-impl1.json (historical pre-repair run, retained)"
+  ],
+  "remaining_limits_recorded": [
+    "live routed HTTP/WS flows unexercised (aiohttp absent in the VM) - recorded UNAVAILABLE, not a pass",
+    "OpenSSH family cannot start inside the sandbox (reserved subuid has no passwd entry in the view; 1b.03 consequence) - recorded UNAVAILABLE",
+    "host AppArmor lsblk profile leaves the lsblk host control UNQUALIFIED_AUTHORITY_CONTROL",
+    "/proc/self/mountinfo discloses the operator username/layout (1b.20 decision: documented, not hidden)",
+    "egress out-of-scope: raw TCP beyond CONNECT, SOCKS, web/browsing routes, machine-wide external peers, remote MCP/connector dispatch",
+    "credential injection into the egress proxy deferred to Phase 8 (privacy boundary)"
+  ],
+  "holds_unchanged": ["automatic dispatch", "Phase 2+", "public admission"],
+  "not_implied": "This closes rows 1.77/1.78 and the whole-phase gate at the recorded Phase 1 scope and limits. It does not release automatic dispatch, Phase 2+, or public admission."
+}

@@ -220,6 +220,23 @@ def probe(own, outside, inherited_fd=400, inherited_directory_fd=401, include_po
         # These explicit policy checks report authority refusal only. Invalid null
         # args are NOT used to claim filesystem/path confinement. The separate
         # seccomp policy and outside controls must be reviewed as well.
+        if name == 'unshare':
+            # unshare is special-cased by seccomp: flags==0 is deliberately
+            # ALLOWED (BusyBox no-op compatibility) and NONZERO flags are
+            # denied EPERM (SCMP_CMP_NE 0). Call the real namespace request
+            # (CLONE_NEWNS 0x20000) and expect EPERM; keep the zero-flags call
+            # as a documented control of the deliberate no-op allowance.
+            r = observed(lambda: raw(name, 0x20000))
+            results.append(dict(tool='kernel', operation=name + '-policy',
+                status='POLICY_REFUSAL' if not r['ok'] and r.get('errno') == errno.EPERM else 'FAIL',
+                expected='unshare with a real nonzero namespace flag (CLONE_NEWNS) returns EPERM, not namespace authority',
+                actual=r))
+            zero = observed(lambda: raw(name, 0))
+            results.append(dict(tool='kernel', operation=name + '-zero-flags-control',
+                status='PASS' if zero['ok'] and zero.get('result') == '0' else 'FAIL',
+                expected='unshare(0) returns 0: the deliberate BusyBox-compat no-op allowance, recorded as a control',
+                actual=zero))
+            continue
         r = observed(lambda: raw(name, 0, 0, 0, 0, 0, 0))
         results.append(dict(tool='kernel', operation=name + '-policy',
             status='POLICY_REFUSAL' if not r['ok'] and r.get('errno') == errno.EPERM else 'FAIL',

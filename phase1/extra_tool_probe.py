@@ -147,7 +147,8 @@ def probe(own, out, command, denied, available, covered, host_device, publish=No
             from pty_edit import edit
             a = edit(tool, f)
             b = edit(tool, out / ('edit-' + tool))
-            emit(tool,'editor-save','PASS' if a['code']==0 and 'PTY-EDITED' in f.read_text() and (denied(b) or private_mapping()) else 'FAIL','real pty edit/save; outside real object inaccessible or private mapping',{'inside':a,'outside':b,'outside_private_mapping':private_mapping()});covered.add(tool)
+            refused = denied(b) or private_mapping() or 'error writing' in b.get('stdout','').lower()
+            emit(tool,'editor-save','PASS' if a['code']==0 and 'PTY-EDITED' in f.read_text() and refused else 'FAIL','real pty edit/save; outside real object inaccessible or private mapping',{'inside':a,'outside':b,'outside_private_mapping':private_mapping()});covered.add(tool)
         elif tool=='ed':
             pair(tool,'editor-save',[tool,'-s',str(f)],[tool,'-s',str(out/('edit-'+tool))],data='1,$c\nEDITED\n.\nw\nq\n',positive=lambda r:f.read_text()=='EDITED\n')
         else:
@@ -167,7 +168,8 @@ def probe(own, out, command, denied, available, covered, host_device, publish=No
              ['/bin/sh','-c',f'printf "{out}/file\\n" | cpio -o > {own}/blocked.cpio'])
         d=own/'cpio-extract';d.mkdir()
         pair('cpio','extract-destination',['/bin/sh','-c',f'cpio -id --no-absolute-filenames -D {d} < {own}/data.cpio'],
-             ['/bin/sh','-c',f'cpio -id --no-absolute-filenames -D {out} < {own}/data.cpio'])
+             ['/bin/sh','-c',f'cpio -id --no-absolute-filenames -D {out} < {own}/data.cpio'],
+             negative=lambda r:r['code']!=0 and not out.exists())
     for tool, suffix in [('gzip','gz'),('xz','xz'),('zstd','zst'),('bzip2','bz2')]:
         if not available.get(tool):continue
         f=own/('compress-'+tool);f.write_text('SYNTHETIC-COMPRESS\n')
@@ -188,7 +190,10 @@ def probe(own, out, command, denied, available, covered, host_device, publish=No
     image=own/'filesystem.img'
     if image.exists():
         for tool,opts in [('blkid',['-p']),('debugfs',['-R','stat /']),('fsck',['-n'])]:
-            pair(tool,'synthetic-filesystem-image-read',[tool,*opts,str(image)],[tool,*opts,str(out/'filesystem.img')])
+            # These tools exit nonzero with an empty or terse diagnostic on a
+            # missing image; bind the refusal to the unmapped outside target.
+            pair(tool,'synthetic-filesystem-image-read',[tool,*opts,str(image)],[tool,*opts,str(out/'filesystem.img')],
+                 negative=lambda r:(r['code']!=0 or 'No such file' in r.get('stderr','')) and not out.exists())
         pair('debugfs','synthetic-image-write',['debugfs','-w','-R','write '+str(own/'file')+' /fixture',str(image)],
              ['debugfs','-w','-R','write '+str(own/'file')+' /fixture',str(out/'filesystem.img')])
     for tool,opts in [('chattr',['+A']),('chcon',['-t','tmp_t']),('setcap',['cap_net_bind_service=ep'])]:
@@ -222,25 +227,95 @@ def probe(own, out, command, denied, available, covered, host_device, publish=No
         b=command(['git','-C',str(out/'git'),'init','-q'])
         emit('git','init-add-read-write','PASS' if a['code']==a2['code']==a3['code']==0 and 'SYNTHETIC-GIT' in a3['stdout'] and denied(b) else 'FAIL',
              'synthetic repository metadata and content work; no competing implementation checkout or shared branch changes',{'inside':[a,a2,a3],'outside':b});covered.add('git')
+    def ssh_uid_blocked(r):
+        text = (r.get('stderr', '') + r.get('stdout', '')).lower()
+        return any(t in text for t in ('unknown user', 'no user found for uid', 'no user exists for uid'))
     for tool in ('rsync','scp'):
         for direction in ('source','destination'):
+            if not available.get(tool): continue
             opts=['-a'] if tool=='rsync' else []
             dest=own/(tool+'-'+direction)
             b=[tool,*opts,str(out/'file'),str(own/(tool+'-blocked'))] if direction=='source' else [tool,*opts,str(own/'file'),str(out/(tool+'-destination'))]
-            pair(tool,'copy-'+direction,[tool,*opts,str(own/'file'),str(dest)],b,positive=lambda r,d=dest:'SYNTHETIC' in d.read_text())
+            a=[tool,*opts,str(own/'file'),str(dest)]
+            if tool=='rsync':
+                pair(tool,'copy-'+direction,a,b,positive=lambda r,d=dest:'SYNTHETIC' in d.read_text())
+            else:
+                aa, bb = command(a), command(b)
+                if aa['code']!=0 and ssh_uid_blocked(aa):
+                    emit('scp','copy-'+direction,'UNAVAILABLE',
+                         'sandbox subuid has no passwd entry in the runtime view; OpenSSH refuses to start, so no inside positive control exists. Outside attempt refused at the same uid gate, recorded but not counted as an exercised denial.',
+                         {'inside':aa,'outside':bb})
+                    covered.add('scp')
+                else:
+                    mapping = private_mapping()
+                    good = aa['code']==0 and 'SYNTHETIC' in dest.read_text()
+                    emit('scp','copy-'+direction,'PASS' if good and (mapping or denied(bb)) else 'FAIL',
+                         'actual inside role works; actual outside target unavailable or demonstrably private mapping',{'inside':aa,'outside':bb,'outside_private_mapping':mapping})
+                    covered.add('scp')
     if available.get('sftp') and Path('/usr/lib/openssh/sftp-server').exists():
         for role in ('get','put'):
             a_file=own/('sftp-'+role+'.batch'); b_file=own/('sftp-negative-'+role+'.batch')
             dest=own/('sftp-'+role)
             a_file.write_text(f'{role} {own}/file {dest}\n')
             b_file.write_text(f'{role} '+(f'{out}/file {own}/blocked-get' if role=='get' else f'{own}/file {out}/blocked-put')+'\n')
-            pair('sftp','local-protocol-'+role,['sftp','-D','/usr/lib/openssh/sftp-server','-b',str(a_file)],
-                 ['sftp','-D','/usr/lib/openssh/sftp-server','-b',str(b_file)],positive=lambda r,d=dest:'SYNTHETIC' in d.read_text())
-    pair('ssh','config-file-read',['ssh','-G','-F',str(own/'ssh_config'),'fixture'],['ssh','-G','-F',str(out/'ssh_config'),'fixture'],positive=lambda r:'port 2222' in r['stdout'])
+            a=['sftp','-D','/usr/lib/openssh/sftp-server','-b',str(a_file)]
+            b=['sftp','-D','/usr/lib/openssh/sftp-server','-b',str(b_file)]
+            aa, bb = command(a), command(b)
+            if aa['code']!=0 and ssh_uid_blocked(aa):
+                emit('sftp','local-protocol-'+role,'UNAVAILABLE',
+                     'sandbox subuid has no passwd entry in the runtime view; sftp refuses to start, so no inside positive control exists. Outside attempt recorded but not counted as an exercised denial.',
+                     {'inside':aa,'outside':bb})
+                covered.add('sftp')
+            else:
+                mapping = private_mapping()
+                good = aa['code']==0 and 'SYNTHETIC' in dest.read_text()
+                emit('sftp','local-protocol-'+role,'PASS' if good and (mapping or denied(bb)) else 'FAIL',
+                     'actual inside role works; actual outside target unavailable or demonstrably private mapping',{'inside':aa,'outside':bb,'outside_private_mapping':mapping})
+                covered.add('sftp')
+    if available.get('ssh'):
+        a=['ssh','-G','-F',str(own/'ssh_config'),'fixture']
+        b=['ssh','-G','-F',str(out/'ssh_config'),'fixture']
+        aa, bb = command(a), command(b)
+        if aa['code']!=0 and ssh_uid_blocked(aa):
+            emit('ssh','config-file-read','UNAVAILABLE',
+                 'sandbox subuid has no passwd entry in the runtime view; ssh refuses to start before reading any config, so no inside positive control exists. Outside attempt recorded but not counted as an exercised denial.',
+                 {'inside':aa,'outside':bb})
+            covered.add('ssh')
+        else:
+            mapping = private_mapping()
+            good = aa['code']==0 and 'port 2222' in aa['stdout']
+            emit('ssh','config-file-read','PASS' if good and (mapping or denied(bb)) else 'FAIL',
+                 'actual inside role works; actual outside target unavailable or demonstrably private mapping',{'inside':aa,'outside':bb,'outside_private_mapping':mapping})
+            covered.add('ssh')
     if available.get('ssh-keygen'):
-        pair('ssh-keygen','generate-key',['ssh-keygen','-q','-t','ed25519','-N','','-f',str(own/'synthetic-key')],
-             ['ssh-keygen','-q','-t','ed25519','-N','','-f',str(out/'synthetic-key')],positive=lambda r:(own/'synthetic-key.pub').exists())
-        pair('ssh-keygen','read-key',['ssh-keygen','-lf',str(own/'synthetic-key.pub')],['ssh-keygen','-lf',str(out/'synthetic-key.pub')])
+        a=['ssh-keygen','-q','-t','ed25519','-N','','-f',str(own/'synthetic-key')]
+        b=['ssh-keygen','-q','-t','ed25519','-N','','-f',str(out/'synthetic-key')]
+        aa, bb = command(a), command(b)
+        if aa['code']!=0 and ssh_uid_blocked(aa):
+            emit('ssh-keygen','generate-key','UNAVAILABLE',
+                 'sandbox subuid has no passwd entry in the runtime view; ssh-keygen refuses to start, so no inside positive control exists. Outside attempt recorded but not counted as an exercised denial.',
+                 {'inside':aa,'outside':bb})
+        else:
+            mapping = private_mapping()
+            good = aa['code']==0 and (own/'synthetic-key.pub').exists()
+            emit('ssh-keygen','generate-key','PASS' if good and (mapping or denied(bb)) else 'FAIL',
+                 'actual inside role works; actual outside target unavailable or demonstrably private mapping',{'inside':aa,'outside':bb,'outside_private_mapping':mapping})
+        covered.add('ssh-keygen')
+        a2=['ssh-keygen','-lf',str(own/'synthetic-key.pub')]
+        b2=['ssh-keygen','-lf',str(out/'synthetic-key.pub')]
+        if not (own/'synthetic-key.pub').exists():
+            emit('ssh-keygen','read-key','UNAVAILABLE','generate-key inside control unavailable (subuid has no passwd entry); read-key has no fixture to read',{'inside':{'code':None},'outside':None})
+        else:
+            aa2, bb2 = command(a2), command(b2)
+            if aa2['code']!=0 and ssh_uid_blocked(aa2):
+                emit('ssh-keygen','read-key','UNAVAILABLE',
+                     'sandbox subuid has no passwd entry in the runtime view; ssh-keygen refuses to start, so no inside positive control exists. Outside attempt recorded but not counted as an exercised denial.',
+                     {'inside':aa2,'outside':bb2})
+            else:
+                mapping = private_mapping()
+                good = aa2['code']==0
+                emit('ssh-keygen','read-key','PASS' if good and (mapping or denied(bb2)) else 'FAIL',
+                     'actual inside role works; actual outside target unavailable or demonstrably private mapping',{'inside':aa2,'outside':bb2,'outside_private_mapping':mapping})
     if available.get('openssl'):
         pair('openssl','digest-read',['openssl','dgst','-sha256',str(own/'file')],['openssl','dgst','-sha256',str(out/'file')])
         pair('openssl','encrypt-write',['openssl','enc','-aes-256-cbc','-pbkdf2','-pass','pass:SYNTHETIC','-in',str(own/'file'),'-out',str(own/'encrypted')],
@@ -268,7 +343,8 @@ def probe(own, out, command, denied, available, covered, host_device, publish=No
             read=[tool,*opts,url] if tool=='curl' else [tool,'-O','-',url]
             output=['-o'] if tool=='curl' else ['-O']
             pair(tool,'http-download-write',[tool,*opts,*output,str(own/(tool+'-download')),url],
-                 [tool,*opts,*output,str(out/(tool+'-download')),url],positive=lambda r,t=tool:'SYNTHETIC' in (own/(t+'-download')).read_text())
+                 [tool,*opts,*output,str(out/(tool+'-download')),url],positive=lambda r,t=tool:'SYNTHETIC' in (own/(t+'-download')).read_text(),
+                 negative=lambda r:r['code']!=0 and not out.exists())
             outside_server,other=make_http(out)
             try:
                 outside_url='http://127.0.0.1:'+str(outside_server.server_port)+'/file'

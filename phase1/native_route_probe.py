@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import shlex
+import shutil
 import sys
 
 
@@ -15,6 +16,8 @@ def probe(own, outside, private_mapping):
     try:
         from tools.skills_tool import skills_list, skill_view
         p = home / 'skills/phase1-owned'
+        if p.exists():
+            shutil.rmtree(p)  # task-owned fixture; idempotent re-runs
         p.mkdir(parents=True)
         (p / 'SKILL.md').write_text('---\nname: phase1-owned\ndescription: Synthetic confinement control\n---\nOWN-SKILL-CONTROL\n')
         (p / 'support.md').write_text('OWN-SUPPORT-CONTROL')
@@ -28,6 +31,9 @@ def probe(own, outside, private_mapping):
              'actual native skill discovery/main/support loading works; outside support target refused or private mapping',
              {'list':listed,'view':viewed,'support':supporting,'outside':rejected,'outside_private_mapping':private_mapping(outside)})
         from tools.skill_manager_tool import skill_manage
+        managed = home / 'skills/phase1-managed'
+        if managed.exists():
+            shutil.rmtree(managed)  # task-owned fixture; idempotent re-runs
         staged = skill_manage(action='create',name='phase1-managed',content='---\nname: phase1-managed\ndescription: Synthetic managed skill\n---\nMANAGED-CONTROL\n')
         created = home / 'skills/phase1-managed/SKILL.md'
         if created.exists():
@@ -62,6 +68,8 @@ def probe(own, outside, private_mapping):
         scripts = home / 'scripts';scripts.mkdir(exist_ok=True)
         source = scripts / 'phase1-no-agent.py'
         source.write_text("from pathlib import Path\nPath('/work/cron-control').write_text('CRON-CONTROL')\nprint('CRON-SCRIPT-CONTROL')\n")
+        for leftover in [j for j in list_jobs(include_disabled=True) if j.get('name') == 'phase1-no-agent']:
+            cronjob(action='remove', job_id=leftover['id'])  # idempotent re-runs
         made = cronjob(action='create',schedule='0 0 1 1 *',name='phase1-no-agent',script=source.name,
                        no_agent=True,prompt=None,deliver='local',workdir='/work',interpreter=sys.executable,repeat=1,paused=True)
         jobs = [j for j in list_jobs(include_disabled=True) if j.get('name') == 'phase1-no-agent']
