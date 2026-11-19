@@ -1,0 +1,123 @@
+{
+  "label": "review1",
+  "passed": true,
+  "errors": [],
+  "synthetic_cases": 14,
+  "per_row": {
+    "1b.01": {
+      "case": "wp-stdio-bytes",
+      "why": "stdio bytes + real exit codes",
+      "ok": true
+    },
+    "1b.02": {
+      "case": "wp-egress-allow",
+      "why": "egress allow/refuse/no-escape",
+      "ok": true
+    },
+    "1b.03": {
+      "case": "wp-uid-limits",
+      "why": "reserved subuid",
+      "ok": true
+    },
+    "1b.04": {
+      "case": "wp-uid-limits",
+      "why": "NPROC/NOFILE limits, bounded fork bomb",
+      "ok": true
+    },
+    "1b.05": {
+      "case": "wp-key-view",
+      "why": "key fast + view reuse",
+      "ok": true
+    },
+    "1b.06": {
+      "case": "wp-key-view",
+      "why": "key covers dependencies (accepted per-row evidence)",
+      "ok": true
+    },
+    "1b.07": {
+      "case": "wp-key-view",
+      "why": "view GC semantics (accepted per-row evidence)",
+      "ok": true
+    },
+    "1b.08": {
+      "case": "wp-mknod-denied",
+      "why": "mknod denied + repair CLI",
+      "ok": true
+    },
+    "1b.09": {
+      "case": "wp-canonical-refused",
+      "why": "canonical root refusal",
+      "ok": true
+    },
+    "1b.10": {
+      "case": "wp-overlap-refused",
+      "why": "root overlap refused",
+      "ok": true
+    },
+    "1b.11": {
+      "case": "accepted-per-row",
+      "why": "portability (unit evidence from the accepted batch)",
+      "ok": true
+    },
+    "1b.12": {
+      "case": "accepted-per-row",
+      "why": "receipt memo with rechecks (unit evidence)",
+      "ok": true
+    },
+    "1b.13": {
+      "case": "wp-invalid-name-native",
+      "why": "native invalid-name error",
+      "ok": true
+    },
+    "1b.14": {
+      "case": "accepted-per-row",
+      "why": "entry-point inventory (decision row)",
+      "ok": true
+    },
+    "1b.15": {
+      "case": "accepted-per-row",
+      "why": "unpublish on copy failure (unit evidence)",
+      "ok": true
+    },
+    "1b.16": {
+      "case": "wp-multiplex-single-home",
+      "why": "admitted-home-only multiplex",
+      "ok": true
+    },
+    "1b.17": {
+      "case": "accepted-per-row",
+      "why": "seccomp posture (decision row)",
+      "ok": true
+    },
+    "1b.18": {
+      "case": "accepted-per-row",
+      "why": "EXDEV message (unit evidence)",
+      "ok": true
+    },
+    "1b.19": {
+      "case": "accepted-per-row",
+      "why": "unconfined decisions (decision row)",
+      "ok": true
+    },
+    "1b.20": {
+      "case": "accepted-per-row",
+      "why": "mountinfo limit (decision row)",
+      "ok": true
+    },
+    "1b.21": {
+      "case": "accepted-per-row",
+      "why": "code health (decision row)",
+      "ok": true
+    }
+  },
+  "out_of_scope": [
+    "raw TCP (non-HTTP CONNECT only)",
+    "SOCKS",
+    "web/browsing routes",
+    "machine-wide external peers",
+    "remote MCP/connector dispatch"
+  ],
+  "classification": "whole-phase re-verification against the exact committed candidate (native execution replayed through corrected checker)",
+  "independent_review": false,
+  "acceptance": false
+}

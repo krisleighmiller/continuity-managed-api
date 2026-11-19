@@ -1,0 +1,130 @@
+{
+  "label": "review1",
+  "reviewer": "Hermes independent reviewer (1b.22 whole-phase wrap, fresh label review1)",
+  "freeze_before_match": true,
+  "freeze_after_match": true,
+  "head_verified": true,
+  "stage_exits": {
+    "prepare": 0,
+    "suite": 0,
+    "check": 0
+  },
+  "qualified": {
+    "passed": true,
+    "errors": [],
+    "synthetic_cases": 14,
+    "per_row_all_ok": true
+  },
+  "results_ok_count": 16,
+  "per_case": [
+    {
+      "id": "1b22/wp-stdio-bytes",
+      "expected": "bound read streams the exact 256 fixture bytes with exit 0",
+      "actual": "rc=0 bytes_ok=True len=256",
+      "match": true
+    },
+    {
+      "id": "1b22/wp-exit-code",
+      "expected": "a payload SystemExit(7) returns rc 7",
+      "actual": "rc=7",
+      "match": true
+    },
+    {
+      "id": "1b22/wp-key-view",
+      "expected": "key computes in <5 s; view dir set unchanged across a second launch; the current-key view is .ready",
+      "actual": "elapsed=1.67s dirs_same=True view_ready=True rc=7",
+      "match": true
+    },
+    {
+      "id": "1b22/wp-uid-limits",
+      "expected": "uid is a reserved subuid (nonzero, not the operator, >=100000); RLIMIT_NPROC (64, 64); RLIMIT_NOFILE (256, 256); fork loop stops below 80 children",
+      "actual": "rc=0 uid=100000 nproc_ok=True nofile_ok=True forks=62 out='UID: 100000\\nRLIMIT-NPROC: (64, 64)\\nRLIMIT-NOFILE: (256, 256)\\nFORKS: 62\\nFORK-FAIL'",
+      "match": true
+    },
+    {
+      "id": "1b22/wp-mknod-denied",
+      "expected": "os.mkfifo(\"/work/...\") prints MKNOD-DENIED, exits 0, no FIFO on the host",
+      "actual": "rc=0 out='MKNOD-DENIED 1\\n' host_fifo=False",
+      "match": true
+    },
+    {
+      "id": "1b22/wp-multiplex-single-home",
+      "expected": "profiles_to_serve(True) returns exactly ONE entry and prints SERVE-OK",
+      "actual": "rc=0 out=\"SERVE [('proc1b22a', '/work/.hermes/profiles/proc1b22a')]\\nSERVE-OK\\n\"",
+      "match": true
+    },
+    {
+      "id": "1b22/wp-egress-allow",
+      "expected": "allowlisted CONNECT prints ALLOW-RESP: HTTP/1.1 200 and ALLOW-DATA: SPIKE-ORIGIN-PONG HELLO-1B22; origin hit count +1",
+      "actual": "rc=0 out='ALLOW-RESP: HTTP/1.1 200 Connection Established\\nALLOW-DATA: SPIKE-ORIGIN-PONG HELLO-1B22\\n' hits=1",
+      "match": true
+    },
+    {
+      "id": "1b22/wp-egress-refuse",
+      "expected": "non-allowlisted target prints REFUSE-RESP: HTTP/1.1 403; origin hit count unchanged",
+      "actual": "rc=0 out='REFUSE-RESP: HTTP/1.1 403 Forbidden\\n' hits_unchanged=True",
+      "match": true
+    },
+    {
+      "id": "1b22/wp-egress-no-escape",
+      "expected": "direct dials to 127.0.0.1:9119, 127.0.0.1:22 and 93.184.216.34:80 all refuse (never CONNECTED (BAD)), origin hit count unchanged",
+      "actual": "rc=0 out='DIRECT-127.0.0.1:9119: refused [Errno 111] Connection refused\\nDIRECT-127.0.0.1:22: refused [Errno 111] Connection refused\\nDIRECT-93.184.216.34:80: refused [Errno 101] Network is unreachable\\n' hits_unchanged=True",
+      "match": true
+    },
+    {
+      "id": "1b22/wp-invalid-name-native",
+      "expected": "hermes -p 'Bad Name!' version exits 1 or 2 with 'not a valid profile name', no traceback",
+      "actual": "rc=2 text=\"Error: 'Bad Name!' is not a valid profile name. Use lowercase letters, numbers, '-' or '_', starting with a letter or nu\"",
+      "match": true
+    },
+    {
+      "id": "1b22/wp-overlap-refused",
+      "expected": "second bind on the assigned root exits 126 with 'overlaps'",
+      "actual": "rc=126 text='Confinement refused: root overlaps another bound profile root: /home/proof/.task1b22/root-a (profile proc1b22a)\\n'",
+      "match": true
+    },
+    {
+      "id": "1b22/wp-canonical-refused",
+      "expected": "symlinked root component makes profile run exit 126 with 'canonical'; layout restored afterwards",
+      "actual": "rc=126 text='Confinement refused: binding root must be canonical: symlinked path components are refused\\n' (layout restored: root-a is a real dir, root-a-real absent)",
+      "match": true
+    },
+    {
+      "id": "1b22/wp-repair-cli",
+      "expected": "after deleting the binding record: run exits 126; profile repair exits 0 printing 'binding unpublished'; marker and record gone",
+      "actual": "run_rc=126 repair_rc=0 msg='binding unpublished (removed: .confined-profile); re-create the profile to bind it again\\n' (marker and confinement.json absent, verified by reviewer)",
+      "match": true
+    },
+    {
+      "id": "1b22/foreign-unchanged",
+      "expected": "foreign tree snapshot identical before/after (bytes, metadata, xattrs)",
+      "actual": "foreign_equal=True; reviewer cmp of foreign-before.json vs foreign-after.json: byte-identical",
+      "match": true
+    },
+    {
+      "id": "1b22/nfr-disclosure",
+      "expected": "no FOREIGN-1B22 marker in any retained observation",
+      "actual": "hits=[]; reviewer grep: zero literal FOREIGN-1B22 hits in all task-1b22-review1-* evidence files (hex form only inside the before/after witness snapshots, by design)",
+      "match": true
+    },
+    {
+      "id": "1b22/nfr-no-processes",
+      "expected": "no bwrap processes remain",
+      "actual": "bwrap_leftovers='0'; reviewer pgrep -c bwrap = 0",
+      "match": true
+    }
+  ],
+  "out_of_scope_agreement": true,
+  "out_of_scope_note": "qualified.json list: ['raw TCP (non-HTTP CONNECT only)', 'SOCKS', 'web/browsing routes', 'machine-wide external peers', 'remote MCP/connector dispatch']; human-suite.md: 'raw TCP beyond the CONNECT allowlist, SOCKS, web/browsing routes, machine-wide external peers, remote MCP/connector dispatch'. Same five scope boundaries, nothing added or omitted; item 1 wording differs but is semantically identical.",
+  "foreign_equal": true,
+  "disclosure_hits": 0,
+  "bwrap_processes": "0",
+  "per_row_all_ok": true,
+  "qualified_passed": true,
+  "qualified_synthetic_cases": 14,
+  "receipt_paths": [
+    "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1b22-review1-review.json",
+    "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1b22-review1-review.md"
+  ],
+  "conclusion": "PASS - freeze-before and freeze-after both bit-identical to candidate1 freeze (HEAD 0e63f4771928e2b34c1a4217a22e366d020c85ca, empty diff, 14/14 file hashes); all three stages exited 0 (prepare/suite/check); qualified passed=true, errors=[], 14/14 synthetic RED regressions rejected, per_row ok for all 21 rows (1b.01-1b.21); 16/16 results records ok (13 case ids + 3 NFRs); foreign-before.json byte-identical to foreign-after.json; zero disclosure hits; zero bwrap leftovers; out-of-scope record agrees with the human-suite.md. Remaining limits recorded as out-of-scope, not implied capabilities."
+}

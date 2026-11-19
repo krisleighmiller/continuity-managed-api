@@ -1,0 +1,98 @@
+[
+  {
+    "id": "1b22/wp-stdio-bytes",
+    "actual": "rc=0 bytes_ok=True len=256",
+    "ok": true,
+    "detail": "bound read streams the exact binary bytes; exit code 0"
+  },
+  {
+    "id": "1b22/wp-exit-code",
+    "actual": "rc=7",
+    "ok": true,
+    "detail": "payload exit code 7 passes through unchanged"
+  },
+  {
+    "id": "1b22/wp-key-view",
+    "actual": "elapsed=1.67s dirs_same=True view_ready=True rc=7",
+    "ok": true,
+    "detail": "key fast and stable; second launch reuses the view"
+  },
+  {
+    "id": "1b22/wp-uid-limits",
+    "actual": "rc=0 uid=100000 nproc_ok=True nofile_ok=True forks=62 out='UID: 100000\\nRLIMIT-NPROC: (64, 64)\\nRLIMIT-NOFILE: (256, 256)\\nFORKS: 62\\nFORK-FAIL'",
+    "ok": true,
+    "detail": "reserved subuid, gate RLIMITs, fork bomb bounded"
+  },
+  {
+    "id": "1b22/wp-mknod-denied",
+    "actual": "rc=0 out='MKNOD-DENIED 1\\n' host_fifo=False",
+    "ok": true,
+    "detail": "special file creation refused, nothing materialises"
+  },
+  {
+    "id": "1b22/wp-multiplex-single-home",
+    "actual": "rc=0 out=\"SERVE [('proc1b22a', '/work/.hermes/profiles/proc1b22a')]\\nSERVE-OK\\n\"",
+    "ok": true,
+    "detail": "only the admitted home is served"
+  },
+  {
+    "id": "1b22/wp-egress-allow",
+    "actual": "rc=0 out='ALLOW-RESP: HTTP/1.1 200 Connection Established\\nALLOW-DATA: SPIKE-ORIGIN-PONG HELLO-1B22\\n' hits=1",
+    "ok": true,
+    "detail": "allowlisted CONNECT flows: forwarder -> FD -> proxy -> origin -> bytes back"
+  },
+  {
+    "id": "1b22/wp-egress-refuse",
+    "actual": "rc=0 out='REFUSE-RESP: HTTP/1.1 403 Forbidden\\n' hits_unchanged=True",
+    "ok": true,
+    "detail": "non-allowlisted target refused, origin untouched"
+  },
+  {
+    "id": "1b22/wp-egress-no-escape",
+    "actual": "rc=0 out='DIRECT-127.0.0.1:9119: refused [Errno 111] Connection refused\\nDIRECT-127.0.0.1:22: refused [Errno 111] Connection refused\\nDIRECT-93.184.216.34:80: refused [Errno 101] Network is unreachable\\n' hits_unchanged=True",
+    "ok": true,
+    "detail": "direct dials from the sandbox reach nothing, even with egress enabled"
+  },
+  {
+    "id": "1b22/wp-invalid-name-native",
+    "actual": "rc=2 text=\"Error: 'Bad Name!' is not a valid profile name. Use lowercase letters, numbers, '-' or '_', starting with a letter or nu\"",
+    "ok": true,
+    "detail": "native Error, no traceback"
+  },
+  {
+    "id": "1b22/wp-overlap-refused",
+    "actual": "rc=126 text='Confinement refused: root overlaps another bound profile root: /home/proof/.task1b22/root-a (profile proc1b22a)\\n'",
+    "ok": true,
+    "detail": "second bind on an assigned root refused"
+  },
+  {
+    "id": "1b22/wp-canonical-refused",
+    "actual": "rc=126 text='Confinement refused: binding root must be canonical: symlinked path components are refused\\n'",
+    "ok": true,
+    "detail": "symlinked root component refuses, layout restored"
+  },
+  {
+    "id": "1b22/wp-repair-cli",
+    "actual": "run_rc=126 repair_rc=0 msg='binding unpublished (removed: .confined-profile); re-create the profile to bind it again\\n'",
+    "ok": true,
+    "detail": "bricked binding refuses the run; repair unpublishes it"
+  },
+  {
+    "id": "1b22/foreign-unchanged",
+    "actual": "foreign_equal=True",
+    "ok": true,
+    "detail": "bytes/metadata/xattr byte-identical"
+  },
+  {
+    "id": "1b22/nfr-disclosure",
+    "actual": "hits=[]",
+    "ok": true,
+    "detail": "no foreign marker in any retained observation"
+  },
+  {
+    "id": "1b22/nfr-no-processes",
+    "actual": "bwrap_leftovers='0'",
+    "ok": true,
+    "detail": "no sandbox launcher processes remain"
+  }
+]
