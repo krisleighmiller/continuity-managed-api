@@ -1,0 +1,33 @@
+{
+  "label": "candidate5",
+  "unique_cases": 16,
+  "functional": 12,
+  "edge": 4,
+  "ok_cases": [
+    "1b.0405/subuid-allocated",
+    "1b.0405/subuid-persisted",
+    "1b.0405/limits-applied",
+    "1b.0405/fork-bomb-bounded",
+    "1b.0405/operator-untouched",
+    "1b.0405/w-write-subuid",
+    "1b.0405/w-mode-2775",
+    "1b.0405/posture",
+    "1b.0405/egress-with-subuid",
+    "1b.0405/key-timing",
+    "1b.0405/design-record-consistency",
+    "1b.0405/foreign-unchanged",
+    "1b.0405/fork-bomb-ceiling",
+    "1b.0405/relaunch-readback",
+    "1b.0405/no-egress-posture",
+    "1b.0405/key-stability"
+  ],
+  "failed_cases": [],
+  "nfr": {
+    "ok": [
+      "1b.0405/nfr-disclosure",
+      "1b.0405/nfr-no-processes"
+    ],
+    "failed": []
+  },
+  "foreign_equal": true
+}

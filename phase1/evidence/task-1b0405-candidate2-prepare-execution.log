@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/phase1/task1b0405_prepare.py", line 36, in <module>
+    main(sys.argv[1])
+    ~~~~^^^^^^^^^^^^^
+  File "/home/kris/Development/continuity-vm-phase1/phase1/task1b0405_prepare.py", line 22, in main
+    assert r.returncode == 0, (name, r.returncode, r.stdout, r.stderr)
+           ^^^^^^^^^^^^^^^^^
+AssertionError: ('proc1b0405a', 126, b'Confinement refused: profile is already bound; retargeting is not supported\n', b'')

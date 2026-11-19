@@ -28,6 +28,14 @@ import threading
 
 MARKER = '.confined-profile'
 RECORD = 'confinement.json'
+_SUBUID_FIELD = 'subuid'
+# Per-profile process limits applied by the gate before the payload runs
+# (1b.04). NPROC is per-host-kuid, so it is only safe because each profile
+# launches under its reserved subuid (1b.03); NOFILE/AS/FSIZE/CPU bound
+# resource exhaustion per process.
+PAYLOAD_RLIMITS = (('RLIMIT_NPROC', 64), ('RLIMIT_NOFILE', 256),
+                   ('RLIMIT_AS', 8 * 1024 ** 3), ('RLIMIT_FSIZE', 2 * 1024 ** 3),
+                   ('RLIMIT_CPU', 7200))
 # A process that observed a registration must not later reinterpret its loss as
 # permission to serve that same path as an ordinary profile. No negative cache.
 _KNOWN_BOUND_HOMES: set[str] = set()
@@ -151,9 +159,12 @@ def _validate_tree(root: Path, root_fd: int | None = None):
             st = os.stat(name, dir_fd=directory_fd, follow_symlinks=False)
             p = label / name  # diagnostic only, never used for I/O
             if stat.S_ISREG(st.st_mode):
-                identity = (st.st_dev, st.st_ino)
-                count, expected, example = links.get(identity, (0, st.st_nlink, p))
-                links[identity] = (count + 1, expected, example)
+                # Only multi-link files can hide aliases outside the tree;
+                # single-link files never enter the table (H3/1b.05).
+                if st.st_nlink > 1:
+                    identity = (st.st_dev, st.st_ino)
+                    count, expected, example = links.get(identity, (0, st.st_nlink, p))
+                    links[identity] = (count + 1, expected, example)
             elif stat.S_ISDIR(st.st_mode):
                 child = os.open(name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=directory_fd)
                 stack.append((child, p, None))
@@ -184,6 +195,47 @@ def _check_root_location(home: Path, root: Path):
         raise ConfinementError('trusted profile registration must be outside the writable bound tree')
 
 
+def _subuid_range():
+    """The operator's /etc/subuid range as (start, count), else None."""
+    import pwd
+    try:
+        username = pwd.getpwuid(os.getuid()).pw_name
+        for line in Path('/etc/subuid').read_text().splitlines():
+            line = line.split('#', 1)[0].strip()
+            if not line:
+                continue
+            user, start, count = line.split(':')
+            if user == username:
+                return int(start), int(count)
+    except (OSError, ValueError):
+        pass
+    return None
+
+
+def _allocate_subuid(registry: Path) -> int:
+    """Next free subuid from the operator's range, based on the sibling
+    profile records already present in the registry (1b.03/1b.04)."""
+    rng = _subuid_range()
+    if rng is None:
+        raise ConfinementError('no /etc/subuid range for the operator')
+    start, count = rng
+    used = set()
+    profiles = registry / 'profiles'
+    if profiles.is_dir():
+        for entry in profiles.iterdir():
+            try:
+                rec = json.loads((entry / RECORD).read_text())
+                su = rec.get(_SUBUID_FIELD)
+                if isinstance(su, int) and not isinstance(su, bool):
+                    used.add(su)
+            except (OSError, ValueError, TypeError):
+                continue
+    for candidate in range(start, start + count):
+        if candidate not in used:
+            return candidate
+    raise ConfinementError('subuid pool exhausted')
+
+
 def bind_profile(home: Path, root: Path, name: str, expected_identity=None) -> None:
     root, home = Path(root), Path(home)
     if is_bound(home):
@@ -204,7 +256,19 @@ def bind_profile(home: Path, root: Path, name: str, expected_identity=None) -> N
     (home / MARKER).write_text('1\n')
     record = {'version': 1, 'root': str(root), 'device': st.st_dev,
               'inode': st.st_ino, 'name': name}
+    try:
+        record[_SUBUID_FIELD] = _allocate_subuid(home.parent.parent)
+    except ConfinementError:
+        # No subuid range on this host: legacy shared-uid posture. Binding
+        # still works; launches run as the operator uid (documented 1b.03
+        # condition: public admission requires per-profile subuids).
+        record[_SUBUID_FIELD] = None
     (home / RECORD).write_text(json.dumps(record, sort_keys=True) + '\n')
+    if record.get(_SUBUID_FIELD) is not None:
+        # W contract under the subuid model (1b.03): the sandbox runs as
+        # subuid:operator-gid, so the bound root must be group-writable with
+        # setgid so its writes stay operator-manageable.
+        os.chmod(root, 0o2775)
 
 
 @contextmanager
@@ -214,9 +278,11 @@ def _state_directory(root_fd: int, name: str, create=False):
     try:
         for part in ('.hermes','profiles',name):
             if create:
-                try: os.mkdir(part, mode=0o700, dir_fd=fd)
+                try: os.mkdir(part, mode=0o2775, dir_fd=fd)
                 except FileExistsError:
                     if part == name: raise
+                else:
+                    os.chmod(part, 0o2775, dir_fd=fd)
             child = os.open(part, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=fd)
             os.close(fd)
             fd = child
@@ -253,7 +319,8 @@ def _copy_profile_state(home: Path, root_fd: int, name: str):
             for entry in entries:
                 info = entry.stat(follow_symlinks=False)
                 if stat.S_ISDIR(info.st_mode):
-                    os.mkdir(entry.name, mode=0o700, dir_fd=destination_fd)
+                    os.mkdir(entry.name, mode=0o2775, dir_fd=destination_fd)
+                    os.chmod(entry.name, 0o2775, dir_fd=destination_fd)
                     child = os.open(entry.name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=destination_fd)
                     try: copy(Path(entry.path), child)
                     finally: os.close(child)
@@ -280,6 +347,7 @@ class Binding:
     root: Path
     root_fd: int
     name: str
+    subuid: int | None = None
 
 
 @contextmanager
@@ -306,6 +374,9 @@ def open_binding(home: Path):
             raise ConfinementError('invalid confinement binding schema')
         from hermes_cli.profiles import validate_profile_name
         validate_profile_name(record['name'])
+        subuid = record.get(_SUBUID_FIELD)
+        if subuid is not None and (type(subuid) is not int or subuid < 0):
+            raise ConfinementError('invalid confinement binding schema')
         root = Path(record['root'])
         if not root.is_absolute():
             raise ConfinementError('binding root must be absolute')
@@ -324,7 +395,7 @@ def open_binding(home: Path):
             os.close(fd)
         raise
     try:
-        yield Binding(root, fd, record['name'])
+        yield Binding(root, fd, record['name'], subuid=record.get(_SUBUID_FIELD))
     finally:
         os.close(fd)
 
@@ -386,34 +457,41 @@ def _seccomp_fd() -> int:
         lib.seccomp_release(ctx)
 
 
-def _runtime_sources():
-    """The public application recipe, excluding development-only evidence/tests."""
-    repo = Path(__file__).resolve().parents[1]
+_SUPERCRONIC_VALIDATED = {}
+
+
+def _validate_supercronic_inputs(vendor, helpers):
+    """Pin the Supercronic release inputs once per process (stat-identity
+    memo): the 15.5 MB engine and license are re-hashed only when their
+    identity changes (H3/1b.05)."""
     import hashlib
-    vendor = repo / 'hermes_cli/_vendor'
+    expected = {
+        'name': 'Supercronic', 'version': 'v0.2.51',
+        'platform': 'linux', 'architecture': 'x86_64',
+        'asset': 'supercronic-linux-amd64', 'size': 15507435,
+        'sha256': 'cc232108374e8e2b537045f2d5eaa1229f619db314c3ba6a14d38b35dc0aa123',
+        'license_file': 'LICENSE-supercronic.md',
+        'license_sha256': 'f61b5a0800deae2cca667eaf6429e92613db156226eaa7cdb139dbc803001ae3',
+        'source_repository': 'https://github.com/aptible/supercronic',
+        'source_url': 'https://github.com/aptible/supercronic/releases/download/v0.2.51/supercronic-linux-amd64',
+        'license_url': 'https://raw.githubusercontent.com/aptible/supercronic/v0.2.51/LICENSE.md',
+        'release_metadata_url': 'https://api.github.com/repos/aptible/supercronic/releases/tags/v0.2.51',
+    }
     try:
         if not stat.S_ISREG((vendor / 'supercronic.json').lstat().st_mode):
             raise ValueError('manifest must be a regular file')
         manifest = json.loads((vendor / 'supercronic.json').read_text())
-        expected = {
-            'name': 'Supercronic', 'version': 'v0.2.51',
-            'platform': 'linux', 'architecture': 'x86_64',
-            'asset': 'supercronic-linux-amd64', 'size': 15507435,
-            'sha256': 'cc232108374e8e2b537045f2d5eaa1229f619db314c3ba6a14d38b35dc0aa123',
-            'license_file': 'LICENSE-supercronic.md',
-            'license_sha256': 'f61b5a0800deae2cca667eaf6429e92613db156226eaa7cdb139dbc803001ae3',
-            'source_repository': 'https://github.com/aptible/supercronic',
-            'source_url': 'https://github.com/aptible/supercronic/releases/download/v0.2.51/supercronic-linux-amd64',
-            'license_url': 'https://raw.githubusercontent.com/aptible/supercronic/v0.2.51/LICENSE.md',
-            'release_metadata_url': 'https://api.github.com/repos/aptible/supercronic/releases/tags/v0.2.51',
-        }
+        engine = vendor / expected['asset']
+        engine_identity = (lambda st: (st.st_dev, st.st_ino, st.st_size,
+                                       st.st_mtime_ns, st.st_ctime_ns))(engine.lstat())
+        if _SUPERCRONIC_VALIDATED.get('engine_identity') == engine_identity:
+            return
         if (not isinstance(manifest, dict) or
                 any(manifest.get(k) != v for k, v in expected.items()) or
                 type(manifest.get('size')) is not int):
             raise ValueError('manifest does not match pinned release')
         if sys.platform != 'linux' or os.uname().machine != manifest['architecture']:
             raise ValueError('engine requires native linux x86_64')
-        engine = vendor / expected['asset']
         info = engine.lstat()
         if (not stat.S_ISREG(info.st_mode) or not info.st_mode & 0o111 or
                 info.st_size != expected['size'] or
@@ -425,12 +503,19 @@ def _runtime_sources():
         if hashlib.sha256((vendor / expected['license_file']).read_bytes()).hexdigest() != expected['license_sha256']:
             raise ValueError('license does not match pinned release')
         for filename in ('rootless_crond.py', 'rootless_crond'):
-            helper = repo / 'hermes_cli' / filename
+            helper = helpers / filename
             mode = helper.lstat().st_mode
             if not stat.S_ISREG(mode) or (filename == 'rootless_crond' and not mode & 0o111):
                 raise ValueError('rootless wrapper/helper missing or non-executable')
+        _SUPERCRONIC_VALIDATED.update(engine_identity=engine_identity)
     except (OSError, ValueError, TypeError, KeyError) as exc:
         raise ConfinementError(f'Supercronic runtime input rejected: {exc}') from exc
+
+
+def _runtime_sources():
+    """The public application recipe, excluding development-only evidence/tests."""
+    repo = Path(__file__).resolve().parents[1]
+    _validate_supercronic_inputs(repo / 'hermes_cli/_vendor', repo / 'hermes_cli')
     tracked = subprocess.check_output(['/usr/bin/git', '-C', str(repo), 'ls-files', '-z'],
         env={'PATH': '/usr/bin:/bin', 'HOME': '/nonexistent', 'GIT_CONFIG_NOSYSTEM': '1', 'GIT_CONFIG_GLOBAL': '/dev/null'}).decode().split('\0')
     tracked += ['hermes_cli/confinement.py', 'hermes_cli/_profile_selection.py',
@@ -445,16 +530,85 @@ def _runtime_sources():
                 yield source, rel
 
 
+_GIT_ENV = {'PATH': '/usr/bin:/bin', 'HOME': '/nonexistent',
+            'GIT_CONFIG_NOSYSTEM': '1', 'GIT_CONFIG_GLOBAL': '/dev/null'}
+_RECIPE_PATHSPECS = None
+
+
+def _recipe_pathspecs(repo):
+    """Every recipe-relative path, computed once per process."""
+    global _RECIPE_PATHSPECS
+    if _RECIPE_PATHSPECS is None:
+        tracked = subprocess.check_output(['/usr/bin/git', '-C', str(repo),
+                                           'ls-files', '-z'],
+                                          env=_GIT_ENV).decode().split('\0')
+        tracked += ['hermes_cli/confinement.py', 'hermes_cli/_profile_selection.py',
+                    'hermes_cli/rootless_crond.py', 'hermes_cli/rootless_crond',
+                    'hermes_cli/_vendor/supercronic-linux-amd64',
+                    'hermes_cli/_vendor/supercronic.json',
+                    'hermes_cli/_vendor/LICENSE-supercronic.md']
+        specs = []
+        for rel in sorted(set(tracked)):
+            if rel and not rel.startswith(('tests/', 'website/', '.github/',
+                                           'docs/', 'vendor/', 'phase1/')):
+                specs.append(rel)
+        _RECIPE_PATHSPECS = specs
+    return _RECIPE_PATHSPECS
+
+
 def _runtime_key():
-    """Invalidate for shipped source/dependency changes, not Git/evidence bookkeeping."""
+    """Invalidate for shipped source/dependency changes, not Git/evidence
+    bookkeeping. Cheap on the common path: HEAD + recipe-scoped working-tree
+    diff (reads only dirty files) + untracked recipe inventory + Supercronic
+    stat identity (H3/1b.05)."""
     import hashlib
-    digest = hashlib.sha256(b'hermes-public-runtime-source-v2\0')
-    for source, rel in _runtime_sources():
-        digest.update(rel.encode() + b'\0')
-        digest.update(hashlib.sha256(source.read_bytes()).digest())
+    repo = Path(__file__).resolve().parents[1]
+    specs = _recipe_pathspecs(repo)
+    head = subprocess.check_output(['/usr/bin/git', '-C', str(repo),
+                                    'rev-parse', 'HEAD'], env=_GIT_ENV)
+    # git diff does not accept --pathspec-from-file: enumerate dirty paths via
+    # status (one spawn), filter to the recipe, then diff only those (reads
+    # dirty recipe files only).
+    status = subprocess.check_output(['/usr/bin/git', '-C', str(repo), 'status',
+                                      '--porcelain=v1', '-z', '--untracked-files=no'],
+                                     env=_GIT_ENV)
+    records = [p for p in status.split(b'\0') if p]
+    dirty = []
+    i = 0
+    while i < len(records):
+        st = records[i][:2]
+        dirty.append(records[i][3:].decode('utf-8', 'surrogateescape'))
+        if st[:1] in (b'R', b'C') and i + 1 < len(records):
+            i += 1  # next NUL record is the pre-rename path (no status prefix)
+            dirty.append(records[i].decode('utf-8', 'surrogateescape'))
+        i += 1
+    spec_set = set(specs)
+    dirty_recipe = [n for n in dirty if n in spec_set]
+    diff = subprocess.check_output(['/usr/bin/git', '-C', str(repo), 'diff', 'HEAD',
+                                    '--binary', '--'] + dirty_recipe,
+                                   env=_GIT_ENV) if dirty_recipe else b''
+    untracked_all = subprocess.check_output(['/usr/bin/git', '-C', str(repo),
+                                             'ls-files', '--others',
+                                             '--exclude-standard', '-z'],
+                                            env=_GIT_ENV)
+    # Same exclusion predicate as the recipe: an untracked file counts only
+    # where a tracked file would belong to the recipe too.
+    untracked_recipe = b'\0'.join(
+        p for p in untracked_all.split(b'\0')
+        if p and not p.decode('utf-8', 'surrogateescape').startswith(
+            ('tests/', 'website/', '.github/', 'docs/', 'vendor/', 'phase1/')))
+    engine = repo / 'hermes_cli/_vendor/supercronic-linux-amd64'
+    est = engine.lstat()
+    digest = hashlib.sha256(b'hermes-public-runtime-source-v3\0')
+    digest.update(head)
+    digest.update(diff)
+    digest.update(untracked_recipe)
+    digest.update(repr((est.st_dev, est.st_ino, est.st_size,
+                        est.st_mtime_ns, est.st_ctime_ns)).encode())
     for path in (Path(sys.prefix), Path(sys.base_prefix), Path('/var/lib/dpkg/status')):
         st = path.stat()
-        digest.update(repr((str(path), st.st_dev, st.st_ino, st.st_mtime_ns, st.st_ctime_ns, st.st_size)).encode())
+        digest.update(repr((str(path), st.st_dev, st.st_ino, st.st_mtime_ns,
+                            st.st_ctime_ns, st.st_size)).encode())
     return digest.hexdigest()
 
 
@@ -743,13 +897,19 @@ def run_bound(home: Path, command: list[str], *, timeout: float | None = None,
         os.lseek(receipt_fd, 0, os.SEEK_SET)
         fds = [binding.root_fd, receipt_fd, system['var'], system['modules']]
         args = ['--unshare-all', '--unshare-user', '--die-with-parent', '--new-session',
-                '--cap-drop', 'ALL', '--disable-userns', '--clearenv',
-                '--ro-bind', str(snapshot), '/',
-                '--ro-bind-data', str(receipt_fd), '/etc/hermes-confinement.json',
-                '--bind-fd', str(binding.root_fd), '/work', '--proc', '/proc', '--dev', '/dev',
-                '--bind-fd', str(system['var']), '/var',
-                '--bind-fd', str(system['modules']), '/usr/lib/modules',
-                '--tmpfs', '/tmp']
+                '--cap-drop', 'ALL', '--disable-userns', '--clearenv']
+        if binding.subuid is not None:
+            # Per-profile reserved host kuid (1b.03/1b.04): host services that
+            # authenticate the operator's uid no longer recognize the sandbox,
+            # and RLIMIT_NPROC becomes per-profile. Group stays the operator's
+            # so W stays operator-manageable (setgid trees).
+            args += ['--uid', str(binding.subuid), '--gid', str(os.getgid())]
+        args += ['--ro-bind', str(snapshot), '/',
+                 '--ro-bind-data', str(receipt_fd), '/etc/hermes-confinement.json',
+                 '--bind-fd', str(binding.root_fd), '/work', '--proc', '/proc', '--dev', '/dev',
+                 '--bind-fd', str(system['var']), '/var',
+                 '--bind-fd', str(system['modules']), '/usr/lib/modules',
+                 '--tmpfs', '/tmp']
         seccomp = _seccomp_fd()
         stack.callback(os.close, seccomp)
         fds.append(seccomp)
@@ -770,7 +930,9 @@ def run_bound(home: Path, command: list[str], *, timeout: float | None = None,
             args += ['--setenv', key, value]
         # Establish the receipt's profile-object identity inside the new kernel
         # view before *any* requested executable, not only Hermes-aware commands.
-        gate = "import os, sys\nfrom hermes_cli.confinement import inside_confinement\nif not inside_confinement():\n    print('Confinement refused: confined profile identity changed before exec', file=sys.stderr)\n    raise SystemExit(126)\nif os.environ.get('EGRESS_FD'):\n    import asyncio, threading, subprocess\n    from hermes_cli.egress import EgressForwarder, egress_environment\n    ready = threading.Event()\n    forwarder = EgressForwarder(int(os.environ['EGRESS_FD']))\n    def _serve():\n        try:\n            asyncio.run(forwarder.run(port_ready=ready))\n        except Exception:\n            pass\n    threading.Thread(target=_serve, daemon=True).start()\n    if not ready.wait(10):\n        print('Confinement refused: egress forwarder failed to bind', file=sys.stderr)\n        raise SystemExit(126)\n    env = dict(os.environ)\n    env.pop('EGRESS_FD', None)\n    env.update(egress_environment(forwarder.port))\n    try:\n        payload = subprocess.Popen([sys.argv[1]] + list(sys.argv[2:]), env=env, close_fds=True)\n    except OSError as exc:\n        print(f'Confinement exec failed: {exc}', file=sys.stderr)\n        raise SystemExit(127 if isinstance(exc, FileNotFoundError) else 126)\n    code = payload.wait()\n    raise SystemExit(code if code >= 0 else 128 - code)\ntry:\n    os.execvpe(sys.argv[1], sys.argv[1:], os.environ)\nexcept OSError as exc:\n    print(f'Confinement exec failed: {exc}', file=sys.stderr)\n    raise SystemExit(127 if isinstance(exc, FileNotFoundError) else 126)\n"
+        rlimits_code = ';'.join('resource.setrlimit(resource.%s, (%d, %d))' % (name, value, value)
+                                for name, value in PAYLOAD_RLIMITS)
+        gate = "import os, sys, resource\nfrom hermes_cli.confinement import inside_confinement\nif not inside_confinement():\n    print('Confinement refused: confined profile identity changed before exec', file=sys.stderr)\n    raise SystemExit(126)\n" + rlimits_code + "\nif os.environ.get('EGRESS_FD'):\n    import asyncio, threading, subprocess\n    from hermes_cli.egress import EgressForwarder, egress_environment\n    ready = threading.Event()\n    forwarder = EgressForwarder(int(os.environ['EGRESS_FD']))\n    def _serve():\n        try:\n            asyncio.run(forwarder.run(port_ready=ready))\n        except Exception:\n            pass\n    threading.Thread(target=_serve, daemon=True).start()\n    if not ready.wait(10):\n        print('Confinement refused: egress forwarder failed to bind', file=sys.stderr)\n        raise SystemExit(126)\n    env = dict(os.environ)\n    env.pop('EGRESS_FD', None)\n    env.update(egress_environment(forwarder.port))\n    try:\n        payload = subprocess.Popen([sys.argv[1]] + list(sys.argv[2:]), env=env, close_fds=True)\n    except OSError as exc:\n        print(f'Confinement exec failed: {exc}', file=sys.stderr)\n        raise SystemExit(127 if isinstance(exc, FileNotFoundError) else 126)\n    code = payload.wait()\n    raise SystemExit(code if code >= 0 else 128 - code)\ntry:\n    os.execvpe(sys.argv[1], sys.argv[1:], os.environ)\nexcept OSError as exc:\n    print(f'Confinement exec failed: {exc}', file=sys.stderr)\n    raise SystemExit(127 if isinstance(exc, FileNotFoundError) else 126)\n"
         # Egress (1b.02): opt-in network half of the boundary. One SEQPACKET
         # endpoint is inherited through bwrap (env EGRESS_FD, no filesystem
         # path); the other end drives the host-side allowlist proxy in a
