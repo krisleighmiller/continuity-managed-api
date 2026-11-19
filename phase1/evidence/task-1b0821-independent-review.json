@@ -1,0 +1,29 @@
+{
+  "label": "review1",
+  "task": "Phase 1b rows 1b.08-1b.21 (small reversible repairs)",
+  "delegate": "deleg_45132e69",
+  "reviewer_verdict": "PASS",
+  "reviewer_mismatches": 0,
+  "parent_verification": {
+    "stages": {"prepare": 0, "suite": 0, "check": 0},
+    "qualified": {"passed": true, "errors": [], "synthetic_cases": 9},
+    "results": {"ok": 14, "total": 14},
+    "summary": {"failed_cases": [], "nfr_failed": [], "foreign_equal": true},
+    "foreign_byte_identical": true,
+    "foreign_sha256": "b581ceda781a30c50fc45ee77f8b7f3cc9bfaa249ec8a10044d77cef366ceb36",
+    "disclosure_files": 0,
+    "bwrap_processes": 0,
+    "freeze_diff_hash_after": "401360678b38df3e6a29581f5e2b9d5c7535fd96bdd5f5c5eea5c8ecd045e510"
+  },
+  "decision_rows": {
+    "1b.17": "agreed - default-allow posture retained, allow-list deferred to Phase 2+",
+    "1b.19": "agreed - lightpanda zero-exit probe and atomic_write hard-fail kept",
+    "1b.20": "agreed - mountinfo disclosure documented as a phase limit",
+    "1b.21": "agreed - two documented _PROFILE_NAME_RE mirrors kept, harness commons not refactored"
+  },
+  "review_receipts": [
+    "phase1/evidence/task-1b0821-review1-review.json",
+    "phase1/evidence/task-1b0821-review1-review.md"
+  ],
+  "classification": "independent reviewer executed the written human suite fresh (label review1, fresh task runtime); parent re-verified every receipt over SSH"
+}

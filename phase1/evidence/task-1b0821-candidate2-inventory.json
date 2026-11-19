@@ -1,0 +1,68 @@
+[
+  {
+    "id": "1b.14/entry-dispatch",
+    "kind": "functional",
+    "summary": "bound `version` dispatch through a guarded entry point",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1b.16/gateway-native",
+    "kind": "functional",
+    "summary": "confined multiplex serves only the admitted home",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1b.08/mknod-denied",
+    "kind": "functional",
+    "summary": "special files cannot be created inside W",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1b.13/invalid-name",
+    "kind": "functional",
+    "summary": "invalid --profile prints native Error, no traceback",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1b.10/overlap-native",
+    "kind": "functional",
+    "summary": "second bind on an overlapping root is refused",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1b.18/exdev-native",
+    "kind": "functional",
+    "summary": "confined cross-boundary rename fails with EXDEV",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1b.09/canonical-native",
+    "kind": "functional",
+    "summary": "symlinked root component refuses the launch",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1b.08/repair-cli",
+    "kind": "functional",
+    "summary": "`hermes profile repair` unpublishes a bricked binding",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1b.12/receipt-unit",
+    "kind": "edge",
+    "summary": "receipt re-read + identity recheck (unit evidence)",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1b.15/unpublish-unit",
+    "kind": "edge",
+    "summary": "failed state copy unpublishes the binding (unit evidence)",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1b.11/portability-unit",
+    "kind": "edge",
+    "summary": "no-git fallback + optional cron (unit evidence)",
+    "expected": "per-suite contract"
+  }
+]

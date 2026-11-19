@@ -45,11 +45,33 @@ class ConfinementError(RuntimeError):
     pass
 
 
+# Per-process memo for the launcher-owned receipt PARSE only (1b.12): the
+# receipt file is immutable inside the sandbox, so the parse is reused while
+# the raw content is unchanged, but the content is re-read and the identity
+# stats are re-checked on every call — that is the 1.72 fail-closed contract
+# ("rechecked, not cached").
+_ADMITTED_RECEIPT_CACHE: dict[str, tuple[str | None, dict | None]] = {}
+
+
 def _admitted_profile_home() -> Path | None:
     """Read the launcher-owned receipt; mutable env/registration data is not authority."""
     import re
     try:
-        receipt = json.loads(Path('/etc/hermes-confinement.json').read_text())
+        raw = Path('/etc/hermes-confinement.json').read_text()
+    except OSError:
+        raw = None
+    cached = _ADMITTED_RECEIPT_CACHE.get('receipt')
+    if cached is not None and cached[0] == raw:
+        receipt = cached[1]
+    else:
+        try:
+            receipt = json.loads(raw) if raw is not None else None
+        except ValueError:
+            receipt = None
+        _ADMITTED_RECEIPT_CACHE['receipt'] = (raw, receipt)
+    if receipt is None:
+        return None
+    try:
         root = Path('/work').stat()
         namespace = Path('/proc/self/ns/mnt').stat().st_ino
         host_namespace = receipt['host_mount_namespace']
@@ -156,7 +178,11 @@ def _validate_tree(root: Path, root_fd: int | None = None):
                 stack.pop()
                 os.close(directory_fd)
                 continue
-            st = os.stat(name, dir_fd=directory_fd, follow_symlinks=False)
+            try:
+                st = os.stat(name, dir_fd=directory_fd, follow_symlinks=False)
+            except FileNotFoundError:
+                continue  # M2/1b.08: a concurrent creator/deleter removed the
+                # entry mid-walk; skip it, never fail admission on churn.
             p = label / name  # diagnostic only, never used for I/O
             if stat.S_ISREG(st.st_mode):
                 # Only multi-link files can hide aliases outside the tree;
@@ -236,6 +262,45 @@ def _allocate_subuid(registry: Path) -> int:
     raise ConfinementError('subuid pool exhausted')
 
 
+def _check_root_registry(home: Path, root: Path, name: str):
+    """M3/1b.10: one root per bound profile, no overlap (same root, or one
+    inside another), and an optional configured base directory
+    (HERMES_CONFINEMENT_ROOT_BASE). Entries are keyed by profile NAME (not by
+    the staging home, which is renamed after bind) and liveness is derived
+    from the profile's current home; stale entries are dropped."""
+    registry = home.parent.parent / 'bound-roots.json'
+    entries = []
+    if registry.is_file():
+        try:
+            entries = json.loads(registry.read_text())
+        except (ValueError, OSError):
+            entries = []
+    r = root.resolve()
+    keep = []
+    from hermes_cli.profiles import get_profile_dir
+    for entry in entries:
+        try:
+            other_name = entry['name']
+            other = Path(entry['root']).resolve()
+        except (KeyError, TypeError, OSError):
+            continue
+        try:
+            other_home = get_profile_dir(other_name)
+        except ValueError:
+            continue
+        if not (other_home / MARKER).is_file():
+            continue  # stale: profile gone or unbound
+        if r == other or r.is_relative_to(other) or other.is_relative_to(r):
+            raise ConfinementError('root overlaps another bound profile root: %s (profile %s)'
+                                   % (other, other_name))
+        keep.append(entry)
+    base = os.environ.get('HERMES_CONFINEMENT_ROOT_BASE', '').strip()
+    if base and not r.is_relative_to(Path(base).resolve()):
+        raise ConfinementError('root outside the configured base directory: %s' % base)
+    keep.append({'root': str(r), 'name': name})
+    registry.write_text(json.dumps(keep, indent=2) + '\n')
+
+
 def bind_profile(home: Path, root: Path, name: str, expected_identity=None) -> None:
     root, home = Path(root), Path(home)
     if is_bound(home):
@@ -252,6 +317,7 @@ def bind_profile(home: Path, root: Path, name: str, expected_identity=None) -> N
     finally:
         os.close(fd)
     home.mkdir(parents=True, exist_ok=True)
+    _check_root_registry(home, root, name)
     # Marker is written first: a partial write is fail-closed, never ordinary-profile fallback.
     (home / MARKER).write_text('1\n')
     record = {'version': 1, 'root': str(root), 'device': st.st_dev,
@@ -380,6 +446,15 @@ def open_binding(home: Path):
         root = Path(record['root'])
         if not root.is_absolute():
             raise ConfinementError('binding root must be absolute')
+        # M4/1b.09: the recorded root must still resolve canonically; a
+        # symlinked intermediate component introduced after registration is
+        # refused here, never silently followed.
+        try:
+            canonical = root.resolve(strict=True)
+        except OSError as exc:
+            raise ConfinementError('binding root unavailable: %s' % exc) from exc
+        if canonical != root:
+            raise ConfinementError('binding root must be canonical: symlinked path components are refused')
         _check_root_location(home, root)
         fd = os.open(root, os.O_PATH | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
         st = os.fstat(fd)
@@ -429,7 +504,10 @@ def _seccomp_fd() -> int:
                      'ptrace', 'process_vm_readv', 'process_vm_writev', 'pidfd_getfd',
                      'recvmsg', 'recvmmsg', 'io_uring_setup', 'bpf', 'userfaultfd',
                      'kexec_load', 'kexec_file_load', 'init_module', 'finit_module',
-                     'delete_module', 'reboot', 'swapon', 'swapoff'):
+                     'delete_module', 'reboot', 'swapon', 'swapoff',
+                     # M1/1b.08: special files can never be CREATED inside W
+                     # (existing ones are still refused at admission).
+                     'mknod', 'mknodat'):
             nr = lib.seccomp_syscall_resolve_name(name.encode())
             if nr < 0:
                 raise ConfinementError(f'cannot resolve required syscall {name}')
@@ -458,6 +536,25 @@ def _seccomp_fd() -> int:
 
 
 _SUPERCRONIC_VALIDATED = {}
+
+
+def _recipe_file_inventory(repo):
+    """Fallback recipe listing for hosts without git (wheel/bundle installs):
+    the same exclusions, discovered by walking the tree (M6/1b.11)."""
+    files = []
+    for dirpath, dirs, names in os.walk(repo):
+        rel_root = Path(dirpath).relative_to(repo)
+        for d in list(dirs):
+            rel = (rel_root / d).as_posix() + '/'
+            if rel.startswith(('tests/', 'website/', '.github/', 'docs/',
+                               'vendor/', 'phase1/')) or d == '.git':
+                dirs.remove(d)
+        for n in names:
+            rel = (rel_root / n).as_posix()
+            if not rel.startswith(('tests/', 'website/', '.github/',
+                                   'docs/', 'vendor/', 'phase1/')):
+                files.append(rel)
+    return sorted(set(files))
 
 
 def _venv_dependency_identity(venv_prefix=None):
@@ -518,16 +615,23 @@ def _validate_supercronic_inputs(vendor, helpers):
             raise ValueError('manifest must be a regular file')
         manifest = json.loads((vendor / 'supercronic.json').read_text())
         engine = vendor / expected['asset']
-        engine_identity = (lambda st: (st.st_dev, st.st_ino, st.st_size,
-                                       st.st_mtime_ns, st.st_ctime_ns))(engine.lstat())
+        try:
+            engine_identity = (lambda st: (st.st_dev, st.st_ino, st.st_size,
+                                           st.st_mtime_ns, st.st_ctime_ns))(engine.lstat())
+        except FileNotFoundError:
+            # Engine absent: proceed without cron (M6/1b.11).
+            _SUPERCRONIC_VALIDATED.update(engine_identity=None, available=False)
+            return False
         if _SUPERCRONIC_VALIDATED.get('engine_identity') == engine_identity:
-            return
+            return _SUPERCRONIC_VALIDATED.get('available', False)
         if (not isinstance(manifest, dict) or
                 any(manifest.get(k) != v for k, v in expected.items()) or
                 type(manifest.get('size')) is not int):
             raise ValueError('manifest does not match pinned release')
         if sys.platform != 'linux' or os.uname().machine != manifest['architecture']:
-            raise ValueError('engine requires native linux x86_64')
+            # Wrong architecture (e.g. aarch64): proceed without cron.
+            _SUPERCRONIC_VALIDATED.update(engine_identity=engine_identity, available=False)
+            return False
         info = engine.lstat()
         if (not stat.S_ISREG(info.st_mode) or not info.st_mode & 0o111 or
                 info.st_size != expected['size'] or
@@ -543,7 +647,8 @@ def _validate_supercronic_inputs(vendor, helpers):
             mode = helper.lstat().st_mode
             if not stat.S_ISREG(mode) or (filename == 'rootless_crond' and not mode & 0o111):
                 raise ValueError('rootless wrapper/helper missing or non-executable')
-        _SUPERCRONIC_VALIDATED.update(engine_identity=engine_identity)
+        _SUPERCRONIC_VALIDATED.update(engine_identity=engine_identity, available=True)
+        return True
     except (OSError, ValueError, TypeError, KeyError) as exc:
         raise ConfinementError(f'Supercronic runtime input rejected: {exc}') from exc
 
@@ -552,8 +657,12 @@ def _runtime_sources():
     """The public application recipe, excluding development-only evidence/tests."""
     repo = Path(__file__).resolve().parents[1]
     _validate_supercronic_inputs(repo / 'hermes_cli/_vendor', repo / 'hermes_cli')
-    tracked = subprocess.check_output(['/usr/bin/git', '-C', str(repo), 'ls-files', '-z'],
-        env={'PATH': '/usr/bin:/bin', 'HOME': '/nonexistent', 'GIT_CONFIG_NOSYSTEM': '1', 'GIT_CONFIG_GLOBAL': '/dev/null'}).decode().split('\0')
+    try:
+        tracked = subprocess.check_output(['/usr/bin/git', '-C', str(repo), 'ls-files', '-z'],
+            env=_GIT_ENV).decode().split('\0')
+    except (OSError, subprocess.CalledProcessError):
+        # No git on this host (wheel/bundle install): walk the tree (M6/1b.11).
+        tracked = _recipe_file_inventory(repo)
     tracked += ['hermes_cli/confinement.py', 'hermes_cli/_profile_selection.py',
                 'hermes_cli/rootless_crond.py', 'hermes_cli/rootless_crond',
                 'hermes_cli/_vendor/supercronic-linux-amd64',
@@ -575,9 +684,12 @@ def _recipe_pathspecs(repo):
     """Every recipe-relative path, computed once per process."""
     global _RECIPE_PATHSPECS
     if _RECIPE_PATHSPECS is None:
-        tracked = subprocess.check_output(['/usr/bin/git', '-C', str(repo),
-                                           'ls-files', '-z'],
-                                          env=_GIT_ENV).decode().split('\0')
+        try:
+            tracked = subprocess.check_output(['/usr/bin/git', '-C', str(repo),
+                                               'ls-files', '-z'],
+                                              env=_GIT_ENV).decode().split('\0')
+        except (OSError, subprocess.CalledProcessError):
+            tracked = _recipe_file_inventory(repo)
         tracked += ['hermes_cli/confinement.py', 'hermes_cli/_profile_selection.py',
                     'hermes_cli/rootless_crond.py', 'hermes_cli/rootless_crond',
                     'hermes_cli/_vendor/supercronic-linux-amd64',
@@ -600,49 +712,68 @@ def _runtime_key():
     import hashlib
     repo = Path(__file__).resolve().parents[1]
     specs = _recipe_pathspecs(repo)
-    head = subprocess.check_output(['/usr/bin/git', '-C', str(repo),
-                                    'rev-parse', 'HEAD'], env=_GIT_ENV)
-    # git diff does not accept --pathspec-from-file: enumerate dirty paths via
-    # status (one spawn), filter to the recipe, then diff only those (reads
-    # dirty recipe files only).
-    status = subprocess.check_output(['/usr/bin/git', '-C', str(repo), 'status',
-                                      '--porcelain=v1', '-z', '--untracked-files=no'],
-                                     env=_GIT_ENV)
-    records = [p for p in status.split(b'\0') if p]
-    dirty = []
-    i = 0
-    while i < len(records):
-        st = records[i][:2]
-        dirty.append(records[i][3:].decode('utf-8', 'surrogateescape'))
-        if st[:1] in (b'R', b'C') and i + 1 < len(records):
-            i += 1  # next NUL record is the pre-rename path (no status prefix)
-            dirty.append(records[i].decode('utf-8', 'surrogateescape'))
-        i += 1
-    spec_set = set(specs)
-    dirty_recipe = [n for n in dirty if n in spec_set]
-    diff = subprocess.check_output(['/usr/bin/git', '-C', str(repo), 'diff', 'HEAD',
-                                    '--binary', '--'] + dirty_recipe,
-                                   env=_GIT_ENV) if dirty_recipe else b''
-    untracked_all = subprocess.check_output(['/usr/bin/git', '-C', str(repo),
-                                             'ls-files', '--others',
-                                             '--exclude-standard', '-z'],
-                                            env=_GIT_ENV)
-    # Same exclusion predicate as the recipe: an untracked file counts only
-    # where a tracked file would belong to the recipe too.
-    untracked_recipe = b'\0'.join(
-        p for p in untracked_all.split(b'\0')
-        if p and not p.decode('utf-8', 'surrogateescape').startswith(
-            ('tests/', 'website/', '.github/', 'docs/', 'vendor/', 'phase1/')))
+    try:
+        head = subprocess.check_output(['/usr/bin/git', '-C', str(repo),
+                                        'rev-parse', 'HEAD'], env=_GIT_ENV)
+        # git diff does not accept --pathspec-from-file: enumerate dirty paths via
+        # status (one spawn), filter to the recipe, then diff only those (reads
+        # dirty recipe files only).
+        status = subprocess.check_output(['/usr/bin/git', '-C', str(repo), 'status',
+                                          '--porcelain=v1', '-z', '--untracked-files=no'],
+                                         env=_GIT_ENV)
+        records = [p for p in status.split(b'\0') if p]
+        dirty = []
+        i = 0
+        while i < len(records):
+            st = records[i][:2]
+            dirty.append(records[i][3:].decode('utf-8', 'surrogateescape'))
+            if st[:1] in (b'R', b'C') and i + 1 < len(records):
+                i += 1  # next NUL record is the pre-rename path (no status prefix)
+                dirty.append(records[i].decode('utf-8', 'surrogateescape'))
+            i += 1
+        spec_set = set(specs)
+        dirty_recipe = [n for n in dirty if n in spec_set]
+        diff = subprocess.check_output(['/usr/bin/git', '-C', str(repo), 'diff', 'HEAD',
+                                        '--binary', '--'] + dirty_recipe,
+                                       env=_GIT_ENV) if dirty_recipe else b''
+        untracked_all = subprocess.check_output(['/usr/bin/git', '-C', str(repo),
+                                                 'ls-files', '--others',
+                                                 '--exclude-standard', '-z'],
+                                                env=_GIT_ENV)
+        # Same exclusion predicate as the recipe: an untracked file counts only
+        # where a tracked file would belong to the recipe too.
+        untracked_recipe = b'\0'.join(
+            p for p in untracked_all.split(b'\0')
+            if p and not p.decode('utf-8', 'surrogateescape').startswith(
+                ('tests/', 'website/', '.github/', 'docs/', 'vendor/', 'phase1/')))
+    except (OSError, subprocess.CalledProcessError):
+        # No git on this host: fall back to a stat identity of the whole recipe
+        # (M6/1b.11).
+        head = b''
+        parts = []
+        for rel in specs:
+            p = repo / rel
+            try:
+                st = p.stat()
+                parts.append((rel, st.st_size, st.st_mtime_ns))
+            except OSError:
+                parts.append((rel, None, None))
+        diff = repr(parts).encode()
+        untracked_recipe = b''
     engine = repo / 'hermes_cli/_vendor/supercronic-linux-amd64'
-    est = engine.lstat()
+    try:
+        est = engine.lstat()
+        engine_identity = (est.st_dev, est.st_ino, est.st_size,
+                           est.st_mtime_ns, est.st_ctime_ns)
+    except FileNotFoundError:
+        engine_identity = ('absent',)
     digest = hashlib.sha256(b'hermes-public-runtime-source-v4\0')
     digest.update(head)
     digest.update(diff)
     digest.update(untracked_recipe)
     digest.update(repr(_venv_dependency_identity()).encode())
     digest.update(repr(_stdlib_listing()).encode())
-    digest.update(repr((est.st_dev, est.st_ino, est.st_size,
-                        est.st_mtime_ns, est.st_ctime_ns)).encode())
+    digest.update(repr(engine_identity).encode())
     # Dependency content is covered by the dist-info RECORD hashes and the
     # stdlib listing above; root-dir stats are NOT keyed (a stray file at the
     # venv root must not force a rebuild, H4/1b.06). System-package changes
@@ -665,15 +796,21 @@ def _runtime_files():
     # New named rootless utilities; stock BusyBox and package inventory unchanged.
     sources = tuple(_runtime_sources())  # Validate pinned inputs before any admission.
     repo = Path(__file__).resolve().parents[1]
-    yield repo / 'hermes_cli/rootless_crond', '/usr/bin/crond'
-    yield repo / 'hermes_cli/_vendor/supercronic-linux-amd64', '/usr/bin/supercronic'
+    cron = _validate_supercronic_inputs(repo / 'hermes_cli/_vendor', repo / 'hermes_cli')
+    if cron:
+        yield repo / 'hermes_cli/rootless_crond', '/usr/bin/crond'
+        yield repo / 'hermes_cli/_vendor/supercronic-linux-amd64', '/usr/bin/supercronic'
     prefixes = ('/usr/',)
     seen = set()
     public_regular = set()
     candidates = []
     canonical_parents = {}
     for listing in sorted(Path('/var/lib/dpkg/info').glob('*.list')):
-        for raw in listing.read_text().splitlines():
+        try:
+            lines = listing.read_text().splitlines()
+        except OSError:
+            continue  # unreadable package listing: skip that package (M6/1b.11)
+        for raw in lines:
             if raw.startswith(prefixes) and not raw.startswith(('/usr/lib/firmware/', '/usr/lib/modules/', '/usr/src/', '/usr/share/doc/')):
                 if raw in seen:
                     continue
@@ -683,6 +820,8 @@ def _runtime_files():
                     mode = p.lstat().st_mode
                 except FileNotFoundError:
                     continue
+                except OSError:
+                    continue  # unreadable /usr entry: skip (M6/1b.11)
                 if stat.S_ISREG(mode):
                     if p.parent not in canonical_parents:
                         canonical_parents[p.parent] = p.parent.resolve()
@@ -731,9 +870,15 @@ _VIEW_LOCK_NAME = '.inuse.lock'
 @contextmanager
 def _hold_view(view: Path):
     """Hold a shared lock on the view for the duration of one launch; GC uses
-    an exclusive try-lock to find views with no live users (M5/1b.07)."""
+    an exclusive try-lock to find views with no live users (M5/1b.07). A view
+    path that does not exist yet (pre-build failure paths) has nothing to
+    hold."""
     import fcntl
-    with (view / _VIEW_LOCK_NAME).open('a') as lock:
+    lockfile = view / _VIEW_LOCK_NAME
+    if not lockfile.parent.is_dir():
+        yield
+        return
+    with lockfile.open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_SH)
         yield
 
@@ -1086,6 +1231,25 @@ def run_bound(home: Path, command: list[str], *, timeout: float | None = None,
         return result
 
 
+def repair_profile(home: Path) -> str:
+    """M1/1b.08 `hermes profile repair`: unpublish a bricked binding so the
+    profile can be recreated. Removes the marker and record from the registry
+    home (the W state is untouched); returns a human summary."""
+    home = Path(home)
+    removed = []
+    for entry in (MARKER, RECORD):
+        try:
+            (home / entry).unlink()
+            removed.append(entry)
+        except FileNotFoundError:
+            pass
+    _KNOWN_BOUND_HOMES.discard(os.path.abspath(home))
+    _KNOWN_BOUND_HOMES.discard(str(Path(home).resolve()))
+    if not removed:
+        return 'profile was not bound; nothing to repair'
+    return 'binding unpublished (removed: %s); re-create the profile to bind it again' % ', '.join(removed)
+
+
 def create_bound_profile(name: str, root: str) -> Path:
     """Native fresh profile creation, then bind its state into W. No cloning."""
     if sys.platform != 'linux':
@@ -1096,9 +1260,32 @@ def create_bound_profile(name: str, root: str) -> Path:
     validate_profile_name(name)
     canonical = Path(root)
     home = create_profile(name, no_alias=True, no_skills=True, confined_root=str(canonical))
-    with open_binding(home) as binding:
-        _copy_profile_state(home,binding.root_fd,name)
+    try:
+        with open_binding(home) as binding:
+            _copy_profile_state(home,binding.root_fd,name)
+    except BaseException:
+        # L5/1b.15: a failed state copy must never leave a half-bound profile.
+        # Unpublish the binding so the leftover directory is an ordinary
+        # (empty) profile, never an admitted partial one.
+        for entry in (MARKER, RECORD):
+            try:
+                (home / entry).unlink()
+            except OSError:
+                pass
+        raise
     return home
+
+
+def _native_profile_dir(name: str):
+    """get_profile_dir with the native invalid-name error surface (1b.13):
+    a bad --profile value prints the ordinary `Error: …` and exits like the
+    unconfined CLI, never a traceback."""
+    from hermes_cli.profiles import get_profile_dir
+    try:
+        return get_profile_dir(name)
+    except ValueError as exc:
+        print(f'Error: {exc}', file=sys.stderr)
+        raise SystemExit(1) from exc
 
 
 def early_dispatch(argv: list[str]) -> None:
@@ -1116,14 +1303,13 @@ def early_dispatch(argv: list[str]) -> None:
             get_process_hermes_home()
         return
     if len(argv) >= 4 and argv[1:3] == ['profile', 'run']:
-        from hermes_cli.profiles import get_profile_dir
         name = argv[3]
         command = argv[4:]
         if command[:1] == ['--']:
             command = command[1:]
         if not command:
             raise ConfinementError('profile run requires an executable after --')
-        result = run_bound(get_profile_dir(name), command, stdio='inherit', egress='derive')
+        result = run_bound(_native_profile_dir(name), command, stdio='inherit', egress='derive')
         raise SystemExit(result.returncode)
     # Resolve explicit, env-selected, and sticky native profile entry paths before
     # any config/provider/plugin import. Failed bound admission is never caught
@@ -1142,7 +1328,7 @@ def early_dispatch(argv: list[str]) -> None:
     env_home = os.environ.get('HERMES_HOME', '').strip()
     home = Path(os.path.expandvars(os.path.expanduser(env_home))) if env_home else _get_platform_default_hermes_home()
     if name is not None:
-        home = get_profile_dir(name)
+        home = _native_profile_dir(name)
     elif (not is_bound(home) and home.parent.name != 'profiles'
           and not _under_gateway_supervisor(argv[1:])
           and not _startup_fast.is_desktop_ssh_backend_argv(argv[1:])
@@ -1153,7 +1339,7 @@ def early_dispatch(argv: list[str]) -> None:
         except (OSError, UnicodeDecodeError):
             active = ''  # Match ordinary native startup for corrupt/missing sticky metadata.
         if active and active != 'default':
-            home = get_profile_dir(active)
+            home = _native_profile_dir(active)
     if is_bound(home):
         result = run_bound(home, ['/runtime/venv/bin/python', '-m', 'hermes_cli.main'] + stripped,
                            stdio='inherit', egress='derive')

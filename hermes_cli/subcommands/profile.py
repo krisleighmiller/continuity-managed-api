@@ -92,6 +92,15 @@ def build_profile_parser(subparsers, *, cmd_profile: Callable) -> None:
         "new_name",
         help="New profile name (for 'default': a display name — the canonical id stays 'default')")
 
+    profile_repair = profile_subparsers.add_parser(
+        "repair",
+        help="Unpublish a bricked confinement binding so the profile can be recreated",
+        description="Removes the confinement marker and binding record from a bound "
+            "profile's registry home (the workspace W is untouched). The profile "
+            "becomes an ordinary profile; re-create it with "
+            "`hermes profile create --confined-root` to bind it again.")
+    profile_repair.add_argument("profile_name", help="Bound profile to repair")
+
     profile_purge = profile_subparsers.add_parser(
         "purge-identity",
         help="Retry a deleted profile's session/routing identity purge",

@@ -1390,7 +1390,12 @@ class ShellFileOperations(LintMixin, SearchMixin, FileOperations):
                 "try:\n"
                 "    os.rename(source, destination)\n"
                 "except OSError as exc:\n"
-                "    print(str(exc), file=sys.stderr); sys.exit(1)\n"
+                "    if exc.errno == 18:\n"
+                "        print('Move denied: cross-device link. Confined moves cannot cross '\n"
+                "              'the boundary between the bound workspace (/work) and /tmp or /var.', file=sys.stderr)\n"
+                "    else:\n"
+                "        print(str(exc), file=sys.stderr)\n"
+                "    sys.exit(1)\n"
             )
             result = self._exec_python_snippet(snippet)
         else:

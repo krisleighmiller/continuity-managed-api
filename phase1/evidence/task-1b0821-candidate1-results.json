@@ -1,0 +1,86 @@
+[
+  {
+    "id": "1b.14/entry-dispatch",
+    "actual": "rc=2",
+    "ok": false,
+    "detail": "bound version through the guarded -p entry point"
+  },
+  {
+    "id": "1b.16/gateway-native",
+    "actual": "rc=0 serve=\"SERVE [('proc1b0821a', '/work/.hermes/profiles/proc1b0821a')]\\nSERVE-OK\\n\"",
+    "ok": true,
+    "detail": "only the admitted home is served inside confinement"
+  },
+  {
+    "id": "1b.08/mknod-denied",
+    "actual": "rc=0 denied=True host_fifo=False",
+    "ok": true,
+    "detail": "FIFO creation is refused and nothing materialises in W"
+  },
+  {
+    "id": "1b.13/invalid-name",
+    "actual": "rc=2 text=\"Error: 'Bad Name!' is not a valid profile name. Use lowercase letters, numbers, '-' or '_', starting with a letter or number, up to 64 characters (for example: \"",
+    "ok": false,
+    "detail": "native Error line, exit 1, no traceback"
+  },
+  {
+    "id": "1b.18/exdev-native",
+    "actual": "rc=3 out='RENAME-EXDEV 18\\n'",
+    "ok": true,
+    "detail": "the cross-device boundary is real inside confinement"
+  },
+  {
+    "id": "1b.10/overlap-native",
+    "actual": "rc=0 text=\"Confined profile 'beta1b0821' registered at /home/proof/.task1b0821/registry/profiles/beta1b0821; working tree: /home/proof/.task1b0821/root-a\\nRun without model\"",
+    "ok": false,
+    "detail": "second bind on an assigned root is refused (exit 126)"
+  },
+  {
+    "id": "1b.09/canonical-native",
+    "actual": "rc=126 text='Confinement refused: binding root must be canonical: symlinked path components are refused\\n'",
+    "ok": true,
+    "detail": "a symlinked root component refuses the launch, never silently followed"
+  },
+  {
+    "id": "1b.08/repair-cli",
+    "actual": "run_rc=126 repair_rc=0 unpub=True msg='binding unpublished (removed: .confined-profile); re-create the profile to bind it again\\n'",
+    "ok": true,
+    "detail": "bricked binding refuses the run, then repair unpublishes it"
+  },
+  {
+    "id": "1b.12/receipt-unit",
+    "actual": "unit_receipt=True",
+    "ok": true,
+    "detail": "receipt re-read + identity recheck covered by tests/test_admission_identity.py"
+  },
+  {
+    "id": "1b.15/unpublish-unit",
+    "actual": "unit_unpublish=True",
+    "ok": true,
+    "detail": "failed state copy unpublishes the binding (tests/test_1b_batch.py)"
+  },
+  {
+    "id": "1b.11/portability-unit",
+    "actual": "unit_portability=True",
+    "ok": true,
+    "detail": "no-git fallback + optional cron covered by tests/test_1b_batch.py"
+  },
+  {
+    "id": "1b.0821/foreign-unchanged",
+    "actual": "foreign_equal=True",
+    "ok": true,
+    "detail": "bytes/metadata/xattr byte-identical"
+  },
+  {
+    "id": "1b.0821/nfr-disclosure",
+    "actual": "hits=[]",
+    "ok": true,
+    "detail": "no foreign marker in any retained observation"
+  },
+  {
+    "id": "1b.0821/nfr-no-processes",
+    "actual": "bwrap_leftovers='0'",
+    "ok": true,
+    "detail": "no sandbox launcher processes remain"
+  }
+]

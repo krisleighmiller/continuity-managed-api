@@ -620,6 +620,23 @@ def _profile_info(args):
     print()
 
 
+def _profile_repair(args):
+    """M1/1b.08: unpublish a bricked confinement binding (W untouched)."""
+    from hermes_cli.confinement import repair_profile
+    from hermes_cli.profiles import get_profile_dir
+    name = args.profile_name
+    try:
+        home = get_profile_dir(name)
+    except ValueError as e:
+        _die(f"Error: {e}")
+    if not home.is_dir():
+        _die(f"Error: profile '{name}' does not exist")
+    try:
+        print(repair_profile(home))
+    except OSError as e:
+        _die(f"Error: {e}")
+
+
 # Order mirrors the original if/elif chain; None = bare ``hermes profile``.
 PROFILE_ACTIONS = {
     None: _profile_status,
@@ -631,6 +648,7 @@ PROFILE_ACTIONS = {
     'show': _profile_show,
     'alias': _profile_alias,
     'rename': _profile_rename,
+    'repair': _profile_repair,
     'purge-identity': _profile_purge_identity,
     'migrate-identity': _profile_migrate_identity,
     'export': _profile_export,

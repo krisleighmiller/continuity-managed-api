@@ -1103,8 +1103,12 @@ def profiles_to_serve(multiplex: bool, *, include_standalone: bool = False,
     if not multiplex:
         from hermes_cli.confinement import guard_home
         return [(active, guard_home(get_profile_dir(active)))]
-    from hermes_cli.confinement import is_bound, inside_confinement
+    from hermes_cli.confinement import is_bound, inside_confinement, guard_home
     admitted_view = inside_confinement()
+    if admitted_view:
+        # L6/1b.16: a confined gateway serves ONLY its admitted home, never
+        # fabricated sibling directories under the profile root.
+        return [(active, guard_home(get_profile_dir(active)))]
     serve: list[tuple[str, Path]] = [("default", default)]
     serve.extend((entry.name, entry) for entry in _iter_named_profile_dirs()
                  if (admitted_view or not is_bound(entry))
@@ -2177,6 +2181,14 @@ def export_profile(name: str, output_path: str, extra_files: Optional[dict[str, 
     force-redacted first. Returns the output file path."""
     import tempfile
     canon, profile_dir = _existing_profile_dir(name)
+    # M4/1b.09: exporting a confined-bound profile is refused explicitly. Its
+    # real state lives in W and the binding metadata in the registry; the
+    # archive would carry neither, silently producing a non-portable copy.
+    from hermes_cli.confinement import is_bound
+    if is_bound(profile_dir):
+        raise ValueError(
+            "Profile %r is confinement-bound; export is refused. Export the working "
+            "tree instead, or unbind the profile first." % canon)
     # Archive base name without extension (.tar.gz appended by the writer).
     base = str(Path(output_path)).removesuffix(".tar.gz").removesuffix(".tgz")
 
@@ -2251,6 +2263,16 @@ def import_profile(archive_path: str, name: Optional[str] = None) -> Path:
                     shutil.rmtree(child)
                 else:
                     child.unlink()
+        # M4/1b.09: an archive carrying a confinement marker/record must never
+        # silently create a binding (validate_registration is the only trusted
+        # path); refuse before publishing anything.
+        from hermes_cli.confinement import MARKER, RECORD
+        for marker_name in (MARKER, RECORD):
+            if (final_source / marker_name).exists():
+                raise ValueError(
+                    "Archive carries a confinement binding (%r); importing a bound "
+                    "profile is refused. Create the profile with "
+                    "`hermes profile create --confined-root` instead." % marker_name)
         shutil.move(str(final_source), str(profile_dir))
     return profile_dir
 
@@ -2289,6 +2311,13 @@ def rename_profile(old_name: str, new_name: str) -> Path:
         raise _unknown_profile_error(old_canon)
     if new_dir.exists():
         raise _profile_exists_error(new_canon)
+    # M4/1b.09: renaming a confined-bound profile would leave the binding
+    # record's name/root pointing at a renamed home; refuse explicitly.
+    from hermes_cli.confinement import is_bound
+    if is_bound(old_dir):
+        raise ValueError(
+            "Profile %r is confinement-bound; rename is refused. Unbind the profile "
+            "first (the binding metadata is pinned to this home)." % old_canon)
 
     # 1. Remove the old name's service even when its gateway is stopped: the unit is named after
     # the old profile and runs ``--profile <old>``, so the service manager would crash-loop it on

@@ -1,0 +1,27 @@
+{
+  "task": "Phase 1b rows 1b.08-1b.21 (small reversible repairs)",
+  "status": "accepted",
+  "accepted_on": "2026-11-19",
+  "review": "review1 PASS (delegate deleg_45132e69), parent-verified over SSH",
+  "freeze_diff_hash": "401360678b38df3e6a29581f5e2b9d5c7535fd96bdd5f5c5eea5c8ecd045e510",
+  "implementer_evidence": [
+    "phase1/evidence/task-1b0821-candidate2-qualified.json",
+    "phase1/evidence/task-1b0821-candidate2-results.json"
+  ],
+  "review_evidence": [
+    "phase1/evidence/task-1b0821-review1-qualified.json",
+    "phase1/evidence/task-1b0821-review1-review.json",
+    "phase1/evidence/task-1b0821-review1-review.md"
+  ],
+  "changes": {
+    "hermes_cli/confinement.py": "mknod/mknodat seccomp denials; ENOENT mid-walk skip; repair_profile; open_binding canonical check; name-keyed root-overlap registry + base dir; no-git fallback + optional cron + unreadable /usr tolerance; receipt parse memo with per-call identity rechecks; _hold_view tolerates missing view; native invalid-name error in early_dispatch",
+    "hermes_cli/profiles.py": "bound export/rename/import refusals; profiles_to_serve admitted-home filter",
+    "hermes_cli/profile_cmd.py": "profile repair handler",
+    "hermes_cli/subcommands/profile.py": "repair subparser",
+    "tools/file_operations.py": "confined move EXDEV boundary explanation",
+    "tests/test_1b_batch.py": "11 fast tests for the batch seams",
+    "phase1/task1b0821_*": "native suite, checker, freeze, human-suite contract",
+    "decision rows": "Phase 1b — Small-Repairs Decisions (1b.14-1b.21) 2026-11-19.md (vault)"
+  },
+  "remaining": ["1b.22 whole-phase independent re-verification", "automatic dispatch and Phase 2+ stay held"]
+}
