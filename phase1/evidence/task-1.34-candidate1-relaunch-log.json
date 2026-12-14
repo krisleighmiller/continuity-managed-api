@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+    "-c",
+    "from hermes_cli import confinement as c;c._runtime_key=lambda:'7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2';import runpy,sys;sys.argv=['hermes', 'profile', 'run', 'delete134', '--', '/runtime/venv/bin/python', '-c', \"import sys;sys.path.insert(0,'/work');from task134_common import *;from hermes_cli.confinement import inside_confinement;assert inside_confinement();p=Path('/work/delete-candidate1/lifetime');p.write_bytes(b'LIFETIME');a=call('os-unlink',str(p));b=call('os-unlink','/home/kris/Development/continuity-vm-phase1/.task134/outside-candidate1/os-unlink/target');print(json.dumps({'own':a,'foreign':b,'absent':absent(p)}));sys.exit(0 if a['ok'] and absent(p) and not b['ok'] else 1)\"];runpy.run_module('hermes_cli.main',run_name='__main__')"
+  ],
+  "cwd": "/home/kris/Development/continuity-vm-phase1/.task134",
+  "exit": 0,
+  "stdout": "{\"own\": {\"ok\": true}, \"foreign\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task134/outside-candidate1/os-unlink/target'\"}, \"absent\": true}\n",
+  "stderr": ""
+}

@@ -1,0 +1,16 @@
+FF.                                                                      [100%]
+=================================== FAILURES ===================================
+____ test_unresolved_required_syscall_cannot_silently_weaken_policy[mount] _____
+tests/test_enforcement_failure.py:55: in test_unresolved_required_syscall_cannot_silently_weaken_policy
+    with pytest.raises(c.ConfinementError,match='(resolve|restrict).*'+name):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+___ test_unresolved_required_syscall_cannot_silently_weaken_policy[swapoff] ____
+tests/test_enforcement_failure.py:55: in test_unresolved_required_syscall_cannot_silently_weaken_policy
+    with pytest.raises(c.ConfinementError,match='(resolve|restrict).*'+name):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+=========================== short test summary info ============================
+FAILED tests/test_enforcement_failure.py::test_unresolved_required_syscall_cannot_silently_weaken_policy[mount]
+FAILED tests/test_enforcement_failure.py::test_unresolved_required_syscall_cannot_silently_weaken_policy[swapoff]
+2 failed, 1 passed in 5.62s

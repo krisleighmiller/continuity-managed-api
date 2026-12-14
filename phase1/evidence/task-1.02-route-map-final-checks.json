@@ -1,0 +1,58 @@
+{
+  "task": "1.02",
+  "commands": [
+    {
+      "command": [
+        ".venv/bin/python",
+        "phase1/native_route_map.py"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"task\": \"1.02\",\n  \"mapping_complete\": true,\n  \"behavioral_confinement_accepted\": false,\n  \"errors\": [],\n  \"route_count\": 39,\n  \"tool_module_count\": 44,\n  \"cli_parser_module_count\": 62,\n  \"console_script_count\": 3\n}\n",
+      "stderr": "",
+      "elapsed_seconds": 25.388
+    },
+    {
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "tests/test_native_route_map.py",
+        "tests/test_native_route_refusal.py",
+        "-q"
+      ],
+      "returncode": 0,
+      "stdout": "...................                                                      [100%]\n19 passed in 36.09s\n",
+      "stderr": "",
+      "elapsed_seconds": 40.46
+    },
+    {
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "tests/agent/test_env_loader_secret_sources.py",
+        "-q"
+      ],
+      "returncode": 0,
+      "stdout": "....................                                                     [100%]\n20 passed in 10.11s\n",
+      "stderr": "",
+      "elapsed_seconds": 14.327
+    },
+    {
+      "command": [
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "tests/tools/test_session_search.py",
+        "-k",
+        "profile",
+        "-q"
+      ],
+      "returncode": 0,
+      "stdout": "....                                                                     [100%]\n4 passed, 62 deselected in 20.79s\n",
+      "stderr": "",
+      "elapsed_seconds": 25.727
+    }
+  ],
+  "phase_accepted": false
+}

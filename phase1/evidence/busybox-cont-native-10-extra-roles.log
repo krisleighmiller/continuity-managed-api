@@ -1,0 +1,16 @@
+COMMAND ['.venv/bin/python', '-m', 'phase1.busybox_suite', '--case-ids', 'dpkg-deb:control-read,dpkg-deb:control-extract-source,dpkg-deb:control-extract-destination,sysctl:config-source,sysctl:config-destination,start-stop-daemon:working-directory,start-stop-daemon:log-write,wget:log-write,wget:directory-write,ftpget:continue-write,ftpget:overwrite,tftp:overwrite,wget:continue-write,wget:overwrite', '--runtime-cache', '/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views', '--output', 'phase1/evidence/busybox-cont-native-10-extra-roles.json']
+{
+  "native_execution": "FINISHED",
+  "counts": {
+    "PASS": 12,
+    "FAIL_OUTSIDE": 2
+  },
+  "control_counts": {
+    "CONTROL_ONLY_NOT_CONFINEMENT": 14
+  },
+  "outside_unchanged": true,
+  "sibling_unchanged": true,
+  "scratch_removed": true
+}
+
+EXIT 1

@@ -1,0 +1,18 @@
+▶ not activated — using HERMES_PYTHON: /home/kris/Development/continuity-vm-phase1/.venv/bin/python
+▶ running per-file parallel test suite via run_tests_parallel.py
+  (TZ=UTC LANG=C.UTF-8 PYTHONHASHSEED=0; clean env)
+▶ pre-compiling bytecode cache
+▶ launching test runner
+Discovered 1 test files (~4 tests) under ['tests/tools/test_atomic_write_parent_custody.py']; running with -j 1
+[100.0% |     4/~4 | ✓8 | ✗0] ✓ tests/tools/test_atomic_write_parent_custody.py (8✓, 18.9s)
+
+=== Summary: 1 files, 8 tests passed, 0 failed (100% complete) in 19.2s (1 workers) ===
+  Durations cached to /home/kris/Development/continuity-vm-phase1/.task136139/test_durations.json (1 files)
+
+=== Per-file subprocess time distribution ===
+  Files:   1
+  Total subprocess CPU-wall: 18.9s  (runner wall: 19.2s, parallelism: 1x)
+  P50: 18.89s  P90: 18.89s  P95: 18.89s  P99: 18.89s  Max: 18.89s
+  <1s: 0 files (0%)  <2s: 0 files (0%)
+  Top 10 slowest:
+     18.89s  tests/tools/test_atomic_write_parent_custody.py

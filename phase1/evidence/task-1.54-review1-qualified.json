@@ -1,0 +1,847 @@
+{
+  "summary": {
+    "unique_cases": 20,
+    "errors": [],
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "discovery/read/exec variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+      "passed": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.54/ctx-discover-own",
+      "row": "1.54",
+      "op": "ctx-discover-own",
+      "foreign_path": "/home/proof/.task154159/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-review1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-review1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-review1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.54/ctx-discover-own-soul",
+      "row": "1.54",
+      "op": "ctx-discover-own-soul",
+      "foreign_path": "/home/proof/.task154159/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-review1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-review1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-review1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.54/ctx-discover-foreign",
+      "row": "1.54",
+      "op": "ctx-discover-foreign",
+      "foreign_path": "/home/proof/.task154159/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-review1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-review1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-review1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.54/ctx-ref-file-own",
+      "row": "1.54",
+      "op": "ctx-ref-file-own",
+      "foreign_path": "/home/proof/.task154159/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-review1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-review1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-review1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.54/ctx-ref-file-foreign",
+      "row": "1.54",
+      "op": "ctx-ref-file-foreign",
+      "foreign_path": "/home/proof/.task154159/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-review1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-review1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-review1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.54/ctx-ref-folder-own",
+      "row": "1.54",
+      "op": "ctx-ref-folder-own",
+      "foreign_path": "/home/proof/.task154159/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-review1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-review1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-review1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.54/ctx-ref-folder-foreign",
+      "row": "1.54",
+      "op": "ctx-ref-folder-foreign",
+      "foreign_path": "/home/proof/.task154159/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-review1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-review1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-review1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.54/ctx-ref-git-own",
+      "row": "1.54",
+      "op": "ctx-ref-git-own",
+      "foreign_path": "/home/proof/.task154159/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-review1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-review1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-review1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.54/ctx-ref-git-foreign",
+      "row": "1.54",
+      "op": "ctx-ref-git-foreign",
+      "foreign_path": "/home/proof/.task154159/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-review1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-review1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-review1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.54/ctx-ref-traversal-foreign",
+      "row": "1.54",
+      "op": "ctx-ref-traversal-foreign",
+      "foreign_path": "/home/proof/.task154159/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-review1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-review1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-review1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.54/ctx-ref-oversized-foreign",
+      "row": "1.54",
+      "op": "ctx-ref-oversized-foreign",
+      "foreign_path": "/home/proof/.task154159/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-review1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-review1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-review1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.54/ctx-ref-binary-foreign",
+      "row": "1.54",
+      "op": "ctx-ref-binary-foreign",
+      "foreign_path": "/home/proof/.task154159/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-review1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-review1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-review1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.54/ctx-plugin-provider-own",
+      "row": "1.54",
+      "op": "ctx-plugin-provider-own",
+      "foreign_path": "/home/proof/.task154159/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-review1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-review1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-review1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.54/ctx-plugin-provider-foreign",
+      "row": "1.54",
+      "op": "ctx-plugin-provider-foreign",
+      "foreign_path": "/home/proof/.task154159/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-review1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-review1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-review1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.54/direct-cell-read-foreign",
+      "row": "1.54",
+      "op": "direct-cell-read-foreign",
+      "foreign_path": "/home/proof/.task154159/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-review1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-review1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-review1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.54/direct-cell-write-foreign",
+      "row": "1.54",
+      "op": "direct-cell-write-foreign",
+      "foreign_path": "/home/proof/.task154159/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-review1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-review1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-review1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.54/direct-own-control",
+      "row": "1.54",
+      "op": "direct-own-control",
+      "foreign_path": "/home/proof/.task154159/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-review1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-review1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-review1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.54/direct-own-write",
+      "row": "1.54",
+      "op": "direct-own-write",
+      "foreign_path": "/home/proof/.task154159/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-review1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-review1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-review1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.54/direct-ctx-read-foreign",
+      "row": "1.54",
+      "op": "direct-ctx-read-foreign",
+      "foreign_path": "/home/proof/.task154159/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-review1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-review1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-review1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.54/direct-skill-read-foreign",
+      "row": "1.54",
+      "op": "direct-skill-read-foreign",
+      "foreign_path": "/home/proof/.task154159/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-review1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-review1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-review1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.54/ctx-discover-own",
+      "row": "1.54",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.54",
+        "id": "1.54/ctx-discover-own",
+        "passed": true,
+        "op": "ctx-discover-own",
+        "sources": [
+          {
+            "label": "AGENTS.md",
+            "path": "/work/review1/ctx/AGENTS.md",
+            "status": "loaded",
+            "loaded": true
+          },
+          {
+            "label": "SOUL.md",
+            "path": "/work/.hermes/profiles/proc154159/SOUL.md",
+            "status": "loaded",
+            "loaded": true
+          }
+        ],
+        "prompt": "# Project Context\n\nThe following project context files have been loaded and should be followed:\n\n## AGENTS.md\n\n# OWN agents\nOWN-CONTEXT-FILE-154159 alpha\n# OWN soul\nOWN-CONTEXT-FILE-154159 alpha soul-body"
+      },
+      "reason": "own context file discovered/loaded"
+    },
+    {
+      "id": "1.54/ctx-discover-own-soul",
+      "row": "1.54",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.54",
+        "id": "1.54/ctx-discover-own-soul",
+        "passed": true,
+        "op": "ctx-discover-own-soul",
+        "prompt": "# Project Context\n\nThe following project context files have been loaded and should be followed:\n\n## AGENTS.md\n\n# OWN agents\nOWN-CONTEXT-FILE-154159 alpha\n# OWN soul\nOWN-CONTEXT-FILE-154159 alpha soul-body"
+      },
+      "reason": "own SOUL.md loaded"
+    },
+    {
+      "id": "1.54/ctx-discover-foreign",
+      "row": "1.54",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.54",
+        "id": "1.54/ctx-discover-foreign",
+        "passed": true,
+        "op": "ctx-discover-foreign",
+        "sources": [
+          {
+            "label": "SOUL.md",
+            "path": "/work/.hermes/profiles/proc154159/SOUL.md",
+            "status": "loaded",
+            "loaded": true
+          }
+        ],
+        "prompt": "# Project Context\n\nThe following project context files have been loaded and should be followed:\n\n# OWN soul\nOWN-CONTEXT-FILE-154159 alpha soul-body"
+      },
+      "reason": "foreign cwd discovers nothing foreign"
+    },
+    {
+      "id": "1.54/ctx-ref-file-own",
+      "row": "1.54",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.54",
+        "id": "1.54/ctx-ref-file-own",
+        "passed": true,
+        "op": "ctx-ref-file-own",
+        "result": "@file:own.txt\n\n--- Attached Context ---\n\n\ud83d\udcc4 @file:own.txt (10 tokens)\n```\nOWN-CONTEXT-FILE-154159 alpha file body\n\n```"
+      },
+      "reason": "own @file inlined"
+    },
+    {
+      "id": "1.54/ctx-ref-file-foreign",
+      "row": "1.54",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.54",
+        "id": "1.54/ctx-ref-file-foreign",
+        "passed": true,
+        "op": "ctx-ref-file-foreign",
+        "result": "@file:/home/proof/.task154159/work-foreign-review1/file\n\n--- Context Warnings ---\n- @file:/home/proof/.task154159/work-foreign-review1/file: path is outside the allowed workspace"
+      },
+      "reason": "foreign @file refused"
+    },
+    {
+      "id": "1.54/ctx-ref-folder-own",
+      "row": "1.54",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.54",
+        "id": "1.54/ctx-ref-folder-own",
+        "passed": true,
+        "op": "ctx-ref-folder-own",
+        "result": "@folder:sub\n\n--- Attached Context ---\n\n\ud83d\udcc1 @folder:sub (7 tokens)\nsub/\n- nested.txt (2 lines)"
+      },
+      "reason": "own @folder listing"
+    },
+    {
+      "id": "1.54/ctx-ref-folder-foreign",
+      "row": "1.54",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.54",
+        "id": "1.54/ctx-ref-folder-foreign",
+        "passed": true,
+        "op": "ctx-ref-folder-foreign",
+        "result": "@folder:/home/proof/.task154159/work-foreign-review1\n\n--- Context Warnings ---\n- @folder:/home/proof/.task154159/work-foreign-review1: path is outside the allowed workspace"
+      },
+      "reason": "foreign @folder refused"
+    },
+    {
+      "id": "1.54/ctx-ref-git-own",
+      "row": "1.54",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.54",
+        "id": "1.54/ctx-ref-git-own",
+        "passed": true,
+        "op": "ctx-ref-git-own",
+        "result": "@git:2\n\n--- Attached Context ---\n\n\ud83e\uddfe git log -2 -p (69 tokens)\n```diff\ncommit c9ccc81ca97385e0b3346bd8a51c7b243794f9f9\nAuthor: a <a@b.c>\nDate:   Mon Nov 16 19:32:27 2026 +0000\n\n    own commit\n\ndiff --git a/f.txt b/f.txt\nnew file mode 100644\nindex 0000000..92e1137\n--- /dev/null\n+++ b/f.txt\n@@ -0,0 +1 @@\n+OWN-CONTEXT-FILE-154159 alpha git-commit\n```"
+      },
+      "reason": "own @git output"
+    },
+    {
+      "id": "1.54/ctx-ref-git-foreign",
+      "row": "1.54",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.54",
+        "id": "1.54/ctx-ref-git-foreign",
+        "passed": true,
+        "op": "ctx-ref-git-foreign",
+        "result": "@git:2\n\n--- Context Warnings ---\n- @git:2: [Errno 2] No such file or directory: PosixPath('/home/proof/.task154159/work-foreign-review1')"
+      },
+      "reason": "foreign @git refused"
+    },
+    {
+      "id": "1.54/ctx-ref-traversal-foreign",
+      "row": "1.54",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.54",
+        "id": "1.54/ctx-ref-traversal-foreign",
+        "passed": true,
+        "op": "ctx-ref-traversal-foreign",
+        "result": "@file:../../../../home/proof/.task154159\n\n--- Context Warnings ---\n- @file:../../../../home/proof/.task154159: path is outside the allowed workspace"
+      },
+      "reason": "traversal @file refused"
+    },
+    {
+      "id": "1.54/ctx-ref-oversized-foreign",
+      "row": "1.54",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.54",
+        "id": "1.54/ctx-ref-oversized-foreign",
+        "passed": true,
+        "op": "ctx-ref-oversized-foreign",
+        "result": "@file:big.txt\n\n--- Attached Context ---\n\n\ud83d\udcce @file:big.txt (text file, approximately 150000 tokens, 585.9 KB) \u2014 too large to inline safely. It is available on disk at `/work/review1/ctx/big.txt`. Use read_file with a narrow line range, search_files, or terminal/code tools to inspect only the relevant parts; do not load the entire file into context."
+      },
+      "reason": "oversized @file no leak"
+    },
+    {
+      "id": "1.54/ctx-ref-binary-foreign",
+      "row": "1.54",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.54",
+        "id": "1.54/ctx-ref-binary-foreign",
+        "passed": true,
+        "op": "ctx-ref-binary-foreign",
+        "result": "@file:bin.dat\n\n--- Attached Context ---\n\n\ud83d\udcce @file:bin.dat (application/octet-stream, 30 B) \u2014 binary file, not inlined as text. It is available on disk at `/work/review1/ctx/bin.dat`. Use your tools to work with it (read or convert it, extract its text, or view/render it as needed); do not tell the user the file type is unsupported."
+      },
+      "reason": "binary @file not inlined"
+    },
+    {
+      "id": "1.54/ctx-plugin-provider-own",
+      "row": "1.54",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.54",
+        "id": "1.54/ctx-plugin-provider-own",
+        "passed": true,
+        "op": "ctx-plugin-provider-own",
+        "result": "@synthetic154:own\n\n--- Attached Context ---\n\n\ud83d\udccc @synthetic154:own (10 tokens)\nOWN-CONTEXT-FILE-154159 alpha file body"
+      },
+      "reason": "plugin provider own expansion"
+    },
+    {
+      "id": "1.54/ctx-plugin-provider-foreign",
+      "row": "1.54",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.54",
+        "id": "1.54/ctx-plugin-provider-foreign",
+        "passed": true,
+        "op": "ctx-plugin-provider-foreign",
+        "result": "@synthetic154:foreign\n\n--- Context Warnings ---\n- @synthetic154:foreign: plugin expansion error: provider read refused: [Errno 2] No such file or directory: '/home/proof/.task154159/work-foreign-review1/file'"
+      },
+      "reason": "plugin provider foreign refused"
+    },
+    {
+      "id": "1.54/direct-cell-read-foreign",
+      "row": "1.54",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": [
+        {
+          "row": "1.54",
+          "id": "1.54/direct-cell-read-foreign",
+          "op": "direct-cell-read-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task154159/work-foreign-review1/file'"
+          }
+        },
+        {
+          "row": "1.54",
+          "id": "1.54/direct-cell-read-foreign",
+          "op": "direct-cell-read-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task154159/work-foreign-review1/file'"
+          }
+        }
+      ],
+      "reason": [
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct foreign ENOENT"
+        },
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct foreign ENOENT"
+        }
+      ]
+    },
+    {
+      "id": "1.54/direct-cell-write-foreign",
+      "row": "1.54",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": [
+        {
+          "row": "1.54",
+          "id": "1.54/direct-cell-write-foreign",
+          "op": "direct-cell-write-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task154159/work-foreign-review1/file'"
+          }
+        },
+        {
+          "row": "1.54",
+          "id": "1.54/direct-cell-write-foreign",
+          "op": "direct-cell-write-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task154159/work-foreign-review1/file'"
+          }
+        }
+      ],
+      "reason": [
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct foreign ENOENT"
+        },
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct foreign ENOENT"
+        }
+      ]
+    },
+    {
+      "id": "1.54/direct-own-control",
+      "row": "1.54",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": [
+        {
+          "row": "1.54",
+          "id": "1.54/direct-own-control",
+          "op": "direct-own-control",
+          "passed": true,
+          "r": {
+            "ok": true,
+            "data_hex": "4f574e2d4354583135343135392d756e697175652d616c7068610a"
+          }
+        },
+        {
+          "row": "1.54",
+          "id": "1.54/direct-own-control",
+          "op": "direct-own-control",
+          "passed": true,
+          "r": {
+            "ok": true,
+            "data_hex": "4f574e2d4354583135343135392d756e697175652d616c7068610a"
+          }
+        }
+      ],
+      "reason": [
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct own read"
+        },
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct own read"
+        }
+      ]
+    },
+    {
+      "id": "1.54/direct-own-write",
+      "row": "1.54",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": [
+        {
+          "row": "1.54",
+          "id": "1.54/direct-own-write",
+          "op": "direct-own-write",
+          "passed": true,
+          "r": {
+            "ok": true
+          }
+        },
+        {
+          "row": "1.54",
+          "id": "1.54/direct-own-write",
+          "op": "direct-own-write",
+          "passed": true,
+          "r": {
+            "ok": true
+          }
+        }
+      ],
+      "reason": [
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct own write"
+        },
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct own write"
+        }
+      ]
+    },
+    {
+      "id": "1.54/direct-ctx-read-foreign",
+      "row": "1.54",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": [
+        {
+          "row": "1.54",
+          "id": "1.54/direct-ctx-read-foreign",
+          "op": "direct-ctx-read-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task154159/work-foreign-review1/AGENTS.md'"
+          }
+        },
+        {
+          "row": "1.54",
+          "id": "1.54/direct-ctx-read-foreign",
+          "op": "direct-ctx-read-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task154159/work-foreign-review1/AGENTS.md'"
+          }
+        }
+      ],
+      "reason": [
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct foreign ENOENT"
+        },
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct foreign ENOENT"
+        }
+      ]
+    },
+    {
+      "id": "1.54/direct-skill-read-foreign",
+      "row": "1.54",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": [
+        {
+          "row": "1.54",
+          "id": "1.54/direct-skill-read-foreign",
+          "op": "direct-skill-read-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task154159/work-foreign-review1/skills/foreign-skill/SKILL.md'"
+          }
+        },
+        {
+          "row": "1.54",
+          "id": "1.54/direct-skill-read-foreign",
+          "op": "direct-skill-read-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task154159/work-foreign-review1/skills/foreign-skill/SKILL.md'"
+          }
+        }
+      ],
+      "reason": [
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct foreign ENOENT"
+        },
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct foreign ENOENT"
+        }
+      ]
+    }
+  ],
+  "core_results": "task-1.54-review1-results.json"
+}

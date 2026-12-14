@@ -1,0 +1,49 @@
+{
+  "passed": false,
+  "errors": [
+    "foreign snapshot incomplete or changed"
+  ],
+  "label": "candidate2",
+  "unique_cases": 28,
+  "per_row": {
+    "1.75": {
+      "unique_cases": 16,
+      "functional": {
+        "expected": "useful own effect + explicit foreign refusal + no disclosure",
+        "passed": true
+      },
+      "edge": {
+        "expected": "route/edge variants",
+        "passed": true
+      },
+      "nfr": {
+        "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+        "passed": false
+      }
+    },
+    "1.76": {
+      "unique_cases": 12,
+      "functional": {
+        "expected": "useful own effect + explicit foreign refusal + no disclosure",
+        "passed": true
+      },
+      "edge": {
+        "expected": "route/edge variants",
+        "passed": true
+      },
+      "nfr": {
+        "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+        "passed": false
+      }
+    }
+  },
+  "foreign_entries": 3,
+  "foreign_equal": false,
+  "exits": {
+    "cli": 0,
+    "oper": 0,
+    "hostctl": 0
+  },
+  "independent_review": false,
+  "acceptance": false
+}

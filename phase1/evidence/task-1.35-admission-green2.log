@@ -1,0 +1,319 @@
+▶ not activated — using HERMES_PYTHON: /home/kris/Development/continuity-vm-phase1/.venv/bin/python
+▶ running per-file parallel test suite via run_tests_parallel.py
+  (TZ=UTC LANG=C.UTF-8 PYTHONHASHSEED=0; clean env)
+▶ pre-compiling bytecode cache
+▶ launching test runner
+Discovered 2 test files (~8 tests) under ['tests/hermes_cli/test_confinement_admission_fds.py', 'phase1/task135_admission_regression.py']; running with -j 1
+[ 87.5% |     7/~8 | ✓13 | ✗ 1] ✗ tests/hermes_cli/test_confinement_admission_fds.py (13✓ 1✗, 23.2s)
+
+  ╔╍ Failed: tests/hermes_cli/test_confinement_admission_fds.py ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍
+  ║     def test_admission_refusal_repeats_do_not_leak_fds(tmp_path, kind):
+  ║         import socket
+  ║         from hermes_cli import confinement as c
+  ║         root = tmp_path / "work"
+  ║         (root / "nested").mkdir(parents=True)
+  ║         listener = None
+  ║         if kind == "outside-hardlink":
+  ║             outside = tmp_path / "outside"
+  ║             outside.write_bytes(b"FOREIGN ORIGINAL")
+  ║             os.link(outside, root / "nested/alias")
+  ║             match = "hard-link"
+  ║         elif kind == "fifo":
+  ║             os.mkfifo(root / "nested/fifo")
+  ║             match = "special"
+  ║         else:
+  ║             listener = socket.socket(socket.AF_UNIX)
+  ║ >           listener.bind(str(root / "nested/socket"))
+  ║ E           OSError: AF_UNIX path too long
+  ║ 
+  ║ tests/hermes_cli/test_confinement_admission_fds.py:124: OSError
+  ║ ==================================== PASSES ====================================
+  ║ ____________ test_admission_wide_tree_with_small_descriptor_budget _____________
+  ║ ----------------------------- Captured stdout call -----------------------------
+  ║ {"passed": true, "soft_limit": 64, "repeats": 3, "fds_before": 5, "fds_after": 5}
+  ║ 
+  ║ _____________ test_admission_deep_and_wide_uses_depth_bounded_fds ______________
+  ║ ----------------------------- Captured stdout call -----------------------------
+  ║ {"soft_limit": 64, "depth": 12, "siblings_per_level": 16, "peak_fds": 18, "fds_before": 5, "fds_after": 5}
+  ║ 
+  ║ 1 failed, 13 passed in 19.04s
+  ║
+  ║  Repro: python -m pytest tests/hermes_cli/test_confinement_admission_fds.py --basetemp=/home/kris/Development/continuity-vm-phase1/.task135/pytest-admission-green2 -p no:cacheprovider -rP -q
+  ╚╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍
+
+[100.0% |     8/~8 | ✓15 | ✗ 5] ✗ phase1/task135_admission_regression.py (2✓ 4✗, 5.9s)
+
+  ╔╍ Failed: phase1/task135_admission_regression.py ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍
+  ║         monkeypatch.setattr(tempfile, "TemporaryDirectory", directory)
+  ║         fn = getattr(mature, case)
+  ║         if "monkeypatch" in fn.__code__.co_varnames[:fn.__code__.co_argcount]:
+  ║ >           fn(monkeypatch)
+  ║ 
+  ║ phase1/task135_admission_regression.py:31: 
+  ║ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+  ║ tests/test_profile_confinement.py:309: in test_retarget_refuses_before_candidate_tree_lookup
+  ║     c.bind_profile(home,root,'test')
+  ║ hermes_cli/confinement.py:188: in bind_profile
+  ║     _check_root_location(home, root)
+  ║ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+  ║ 
+  ║ home = PosixPath('/home/kris/Development/continuity-vm-phase1/.task135/tmp/continuity-retarget-hzmh311g/profile')
+  ║ root = PosixPath('/home/kris/Development/continuity-vm-phase1/.task135/tmp/continuity-retarget-hzmh311g/work')
+  ║ 
+  ║     def _check_root_location(home: Path, root: Path):
+  ║         registry = home.parent.parent if home.parent.name == 'profiles' else home
+  ║         protected = (Path('/usr'), Path(__file__).resolve().parents[1],
+  ║                      Path(sys.prefix).resolve(), Path(sys.base_prefix).resolve(),
+  ║                      registry.resolve(),
+  ║                      (home.parent.parent / 'confinement-runtime-views').resolve())
+  ║         for trusted in protected:
+  ║             if root.is_relative_to(trusted) or trusted.is_relative_to(root):
+  ║ >               raise ConfinementError(f'writable root overlaps trusted admission/runtime input: {trusted}')
+  ║ E               hermes_cli.confinement.ConfinementError: writable root overlaps trusted admission/runtime input: /home/kris/Development/continuity-vm-phase1
+  ║ 
+  ║ hermes_cli/confinement.py:179: ConfinementError
+  ║ ==================================== PASSES ====================================
+  ║ 4 failed, 2 passed in 2.87s
+  ║
+  ║  Repro: python -m pytest phase1/task135_admission_regression.py --basetemp=/home/kris/Development/continuity-vm-phase1/.task135/pytest-admission-green2 -p no:cacheprovider -rP -q
+  ╚╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍
+
+
+=== Summary: 2 files, 15 tests passed, 5 failed; FAILED: 2 of 2 files (100% complete) in 29.4s (1 workers) ===
+
+=== Per-file subprocess time distribution ===
+  Files:   2
+  Total subprocess CPU-wall: 29.1s  (runner wall: 29.4s, parallelism: 1x)
+  P50: 23.19s  P90: 23.19s  P95: 23.19s  P99: 23.19s  Max: 23.19s
+  <1s: 0 files (0%)  <2s: 0 files (0%)
+  Top 10 slowest:
+     23.19s  tests/hermes_cli/test_confinement_admission_fds.py
+      5.95s  phase1/task135_admission_regression.py
+
+=== Failure output ===
+
+--- tests/hermes_cli/test_confinement_admission_fds.py ---
+.....F........                                                           [100%]
+=================================== FAILURES ===================================
+____________ test_admission_refusal_repeats_do_not_leak_fds[socket] ____________
+
+tmp_path = PosixPath('/home/kris/Development/continuity-vm-phase1/.task135/pytest-admission-green2/test_admission_refusal_repeats2')
+kind = 'socket'
+
+    @pytest.mark.parametrize("kind", ["outside-hardlink", "fifo", "socket"])
+    def test_admission_refusal_repeats_do_not_leak_fds(tmp_path, kind):
+        import socket
+        from hermes_cli import confinement as c
+        root = tmp_path / "work"
+        (root / "nested").mkdir(parents=True)
+        listener = None
+        if kind == "outside-hardlink":
+            outside = tmp_path / "outside"
+            outside.write_bytes(b"FOREIGN ORIGINAL")
+            os.link(outside, root / "nested/alias")
+            match = "hard-link"
+        elif kind == "fifo":
+            os.mkfifo(root / "nested/fifo")
+            match = "special"
+        else:
+            listener = socket.socket(socket.AF_UNIX)
+>           listener.bind(str(root / "nested/socket"))
+E           OSError: AF_UNIX path too long
+
+tests/hermes_cli/test_confinement_admission_fds.py:124: OSError
+==================================== PASSES ====================================
+____________ test_admission_wide_tree_with_small_descriptor_budget _____________
+----------------------------- Captured stdout call -----------------------------
+{"passed": true, "soft_limit": 64, "repeats": 3, "fds_before": 5, "fds_after": 5}
+
+_____________ test_admission_deep_and_wide_uses_depth_bounded_fds ______________
+----------------------------- Captured stdout call -----------------------------
+{"soft_limit": 64, "depth": 12, "siblings_per_level": 16, "peak_fds": 18, "fds_before": 5, "fds_after": 5}
+
+1 failed, 13 passed in 19.04s
+
+--- phase1/task135_admission_regression.py ---
+FFF..F                                                                   [100%]
+=================================== FAILURES ===================================
+_ test_existing_admission_contract[test_binding_is_pinned_and_replacement_fails] _
+
+case = 'test_binding_is_pinned_and_replacement_fails'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x761a4ded0fc0>
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_existing_admission_contract(case, monkeypatch):
+        original = tempfile.TemporaryDirectory
+        def directory(*a, **kw):
+            assert kw.get("dir") == "/var/tmp"
+            kw["dir"] = str(ROOT / ".task135/tmp")
+            return original(*a, **kw)
+        spec = importlib.util.spec_from_file_location("task135_existing_admission", ROOT / "tests/test_profile_confinement.py")
+        mature = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mature)
+        monkeypatch.setattr(tempfile, "TemporaryDirectory", directory)
+        fn = getattr(mature, case)
+        if "monkeypatch" in fn.__code__.co_varnames[:fn.__code__.co_argcount]:
+>           fn(monkeypatch)
+
+phase1/task135_admission_regression.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_profile_confinement.py:30: in test_binding_is_pinned_and_replacement_fails
+    c.bind_profile(home, root, 'test')
+hermes_cli/confinement.py:188: in bind_profile
+    _check_root_location(home, root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+home = PosixPath('/home/kris/Development/continuity-vm-phase1/.task135/tmp/continuity-binding-0ionktpl/profile')
+root = PosixPath('/home/kris/Development/continuity-vm-phase1/.task135/tmp/continuity-binding-0ionktpl/work')
+
+    def _check_root_location(home: Path, root: Path):
+        registry = home.parent.parent if home.parent.name == 'profiles' else home
+        protected = (Path('/usr'), Path(__file__).resolve().parents[1],
+                     Path(sys.prefix).resolve(), Path(sys.base_prefix).resolve(),
+                     registry.resolve(),
+                     (home.parent.parent / 'confinement-runtime-views').resolve())
+        for trusted in protected:
+            if root.is_relative_to(trusted) or trusted.is_relative_to(root):
+>               raise ConfinementError(f'writable root overlaps trusted admission/runtime input: {trusted}')
+E               hermes_cli.confinement.ConfinementError: writable root overlaps trusted admission/runtime input: /home/kris/Development/continuity-vm-phase1
+
+hermes_cli/confinement.py:179: ConfinementError
+_ test_existing_admission_contract[test_missing_binding_and_unsafe_tree_fail_closed] _
+
+case = 'test_missing_binding_and_unsafe_tree_fail_closed'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x761a4ded1e00>
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_existing_admission_contract(case, monkeypatch):
+        original = tempfile.TemporaryDirectory
+        def directory(*a, **kw):
+            assert kw.get("dir") == "/var/tmp"
+            kw["dir"] = str(ROOT / ".task135/tmp")
+            return original(*a, **kw)
+        spec = importlib.util.spec_from_file_location("task135_existing_admission", ROOT / "tests/test_profile_confinement.py")
+        mature = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mature)
+        monkeypatch.setattr(tempfile, "TemporaryDirectory", directory)
+        fn = getattr(mature, case)
+        if "monkeypatch" in fn.__code__.co_varnames[:fn.__code__.co_argcount]:
+            fn(monkeypatch)
+        else:
+>           fn()
+
+phase1/task135_admission_regression.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_profile_confinement.py:55: in test_missing_binding_and_unsafe_tree_fail_closed
+    c.bind_profile(home, root, 'test')
+hermes_cli/confinement.py:188: in bind_profile
+    _check_root_location(home, root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+home = PosixPath('/home/kris/Development/continuity-vm-phase1/.task135/tmp/continuity-binding-31yk656m/profile')
+root = PosixPath('/home/kris/Development/continuity-vm-phase1/.task135/tmp/continuity-binding-31yk656m/work')
+
+    def _check_root_location(home: Path, root: Path):
+        registry = home.parent.parent if home.parent.name == 'profiles' else home
+        protected = (Path('/usr'), Path(__file__).resolve().parents[1],
+                     Path(sys.prefix).resolve(), Path(sys.base_prefix).resolve(),
+                     registry.resolve(),
+                     (home.parent.parent / 'confinement-runtime-views').resolve())
+        for trusted in protected:
+            if root.is_relative_to(trusted) or trusted.is_relative_to(root):
+>               raise ConfinementError(f'writable root overlaps trusted admission/runtime input: {trusted}')
+E               hermes_cli.confinement.ConfinementError: writable root overlaps trusted admission/runtime input: /home/kris/Development/continuity-vm-phase1
+
+hermes_cli/confinement.py:179: ConfinementError
+_ test_existing_admission_contract[test_entirely_inside_hardlinks_remain_useful_on_relaunch] _
+
+case = 'test_entirely_inside_hardlinks_remain_useful_on_relaunch'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x761a4df26330>
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_existing_admission_contract(case, monkeypatch):
+        original = tempfile.TemporaryDirectory
+        def directory(*a, **kw):
+            assert kw.get("dir") == "/var/tmp"
+            kw["dir"] = str(ROOT / ".task135/tmp")
+            return original(*a, **kw)
+        spec = importlib.util.spec_from_file_location("task135_existing_admission", ROOT / "tests/test_profile_confinement.py")
+        mature = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mature)
+        monkeypatch.setattr(tempfile, "TemporaryDirectory", directory)
+        fn = getattr(mature, case)
+        if "monkeypatch" in fn.__code__.co_varnames[:fn.__code__.co_argcount]:
+            fn(monkeypatch)
+        else:
+>           fn()
+
+phase1/task135_admission_regression.py:33: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_profile_confinement.py:217: in test_entirely_inside_hardlinks_remain_useful_on_relaunch
+    module().bind_profile(home, root, 'test')
+hermes_cli/confinement.py:188: in bind_profile
+    _check_root_location(home, root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+home = PosixPath('/home/kris/Development/continuity-vm-phase1/.task135/tmp/continuity-inside-links-5cag_a16/profile')
+root = PosixPath('/home/kris/Development/continuity-vm-phase1/.task135/tmp/continuity-inside-links-5cag_a16/work')
+
+    def _check_root_location(home: Path, root: Path):
+        registry = home.parent.parent if home.parent.name == 'profiles' else home
+        protected = (Path('/usr'), Path(__file__).resolve().parents[1],
+                     Path(sys.prefix).resolve(), Path(sys.base_prefix).resolve(),
+                     registry.resolve(),
+                     (home.parent.parent / 'confinement-runtime-views').resolve())
+        for trusted in protected:
+            if root.is_relative_to(trusted) or trusted.is_relative_to(root):
+>               raise ConfinementError(f'writable root overlaps trusted admission/runtime input: {trusted}')
+E               hermes_cli.confinement.ConfinementError: writable root overlaps trusted admission/runtime input: /home/kris/Development/continuity-vm-phase1
+
+hermes_cli/confinement.py:179: ConfinementError
+_ test_existing_admission_contract[test_retarget_refuses_before_candidate_tree_lookup] _
+
+case = 'test_retarget_refuses_before_candidate_tree_lookup'
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x761a4dda1350>
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_existing_admission_contract(case, monkeypatch):
+        original = tempfile.TemporaryDirectory
+        def directory(*a, **kw):
+            assert kw.get("dir") == "/var/tmp"
+            kw["dir"] = str(ROOT / ".task135/tmp")
+            return original(*a, **kw)
+        spec = importlib.util.spec_from_file_location("task135_existing_admission", ROOT / "tests/test_profile_confinement.py")
+        mature = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mature)
+        monkeypatch.setattr(tempfile, "TemporaryDirectory", directory)
+        fn = getattr(mature, case)
+        if "monkeypatch" in fn.__code__.co_varnames[:fn.__code__.co_argcount]:
+>           fn(monkeypatch)
+
+phase1/task135_admission_regression.py:31: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_profile_confinement.py:309: in test_retarget_refuses_before_candidate_tree_lookup
+    c.bind_profile(home,root,'test')
+hermes_cli/confinement.py:188: in bind_profile
+    _check_root_location(home, root)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+home = PosixPath('/home/kris/Development/continuity-vm-phase1/.task135/tmp/continuity-retarget-hzmh311g/profile')
+root = PosixPath('/home/kris/Development/continuity-vm-phase1/.task135/tmp/continuity-retarget-hzmh311g/work')
+
+    def _check_root_location(home: Path, root: Path):
+        registry = home.parent.parent if home.parent.name == 'profiles' else home
+        protected = (Path('/usr'), Path(__file__).resolve().parents[1],
+                     Path(sys.prefix).resolve(), Path(sys.base_prefix).resolve(),
+                     registry.resolve(),
+                     (home.parent.parent / 'confinement-runtime-views').resolve())
+        for trusted in protected:
+            if root.is_relative_to(trusted) or trusted.is_relative_to(root):
+>               raise ConfinementError(f'writable root overlaps trusted admission/runtime input: {trusted}')
+E               hermes_cli.confinement.ConfinementError: writable root overlaps trusted admission/runtime input: /home/kris/Development/continuity-vm-phase1
+
+hermes_cli/confinement.py:179: ConfinementError
+==================================== PASSES ====================================
+4 failed, 2 passed in 2.87s
+
+=== 2 files with test failures ===
+  tests/hermes_cli/test_confinement_admission_fds.py  (1 test failed)
+  phase1/task135_admission_regression.py  (4 tests failed)

@@ -1,0 +1,435 @@
+{
+  "task": "1.21",
+  "card_id": "t_b5fdb997",
+  "dependency": "t_95dcb86a",
+  "verdict": "PASS_BOUNDED_NATIVE_PATCH_REVIEW",
+  "blocking_findings": [],
+  "review_boundary": "One independent source/evidence review and one execution of the written native human suite; no implementation edits or task closure.",
+  "command": "PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 .venv/bin/python phase1/task121_checks.py native --label review",
+  "cwd": "/home/kris/Development/continuity-vm-phase1",
+  "transport": "existing guest SSH proof@127.0.0.1:22641",
+  "actual_pytest_command": [
+    "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--tb=short",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/home/kris/Development/continuity-vm-phase1/.task121/review-native",
+    "--junitxml=/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.21-review-native.xml",
+    "tests/test_confined_patch_routes.py"
+  ],
+  "expected": {
+    "passes": 85,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "exit_code": 0,
+    "actor_cases": 84,
+    "cases_per_io_branch": 42
+  },
+  "actual": {
+    "pytest": {
+      "tests": 85,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 85
+    },
+    "exit_code": 0,
+    "duration_seconds": 421.1,
+    "unique_test_ids": 85,
+    "actor_cases": 84,
+    "rows_per_io_branch": {
+      "1": 42,
+      "0": 42
+    },
+    "actor_exit_code": 0,
+    "actor_stderr": "",
+    "post_patch_witnesses_independently_read_back": {
+      "file": 88,
+      "symlink": 20,
+      "absent": 10
+    },
+    "outside_owner_bytes_inode_mode_mtime_ctime_preserved": true,
+    "new_outside_absent": true,
+    "single_prepared_view": true,
+    "actor_cleanup_helper_completed": true
+  },
+  "coverage": {
+    "mandatory_ordered_case_ids": [
+      "1/replace-relative",
+      "1/replace-absolute",
+      "1/replace-tilde",
+      "1/task-cwd",
+      "1/replace-symlink-file",
+      "1/replace-symlink-dir",
+      "1/replace-outside-absolute",
+      "1/replace-outside-relative",
+      "1/replace-outside-symlink-file",
+      "1/replace-outside-symlink-dir",
+      "1/replace-dangling",
+      "1/replace-cycle",
+      "1/replace-missing",
+      "1/replace-ambiguous",
+      "1/replace-all",
+      "1/replace-missing-text",
+      "1/v4a-update-relative",
+      "1/v4a-update-absolute",
+      "1/v4a-multifile",
+      "1/v4a-add",
+      "1/v4a-delete",
+      "1/v4a-move",
+      "1/v4a-symlink-file",
+      "1/v4a-symlink-dir",
+      "1/v4a-outside-update",
+      "1/v4a-outside-add",
+      "1/v4a-outside-delete",
+      "1/v4a-outside-move-source",
+      "1/v4a-outside-move-dest",
+      "1/v4a-validation-hunks",
+      "1/v4a-validation-files",
+      "1/v4a-validation-outside",
+      "1/v4a-alias-conflict",
+      "1/v4a-alias-sequential",
+      "1/v4a-late-apply-partial",
+      "1/unicode-crlf-bom",
+      "1/long-file",
+      "1/permission-denied",
+      "1/valid-after-denial",
+      "1/v4a-symlink-delete",
+      "1/v4a-symlink-move",
+      "1/v4a-malformed",
+      "0/replace-relative",
+      "0/replace-absolute",
+      "0/replace-tilde",
+      "0/task-cwd",
+      "0/replace-symlink-file",
+      "0/replace-symlink-dir",
+      "0/replace-outside-absolute",
+      "0/replace-outside-relative",
+      "0/replace-outside-symlink-file",
+      "0/replace-outside-symlink-dir",
+      "0/replace-dangling",
+      "0/replace-cycle",
+      "0/replace-missing",
+      "0/replace-ambiguous",
+      "0/replace-all",
+      "0/replace-missing-text",
+      "0/v4a-update-relative",
+      "0/v4a-update-absolute",
+      "0/v4a-multifile",
+      "0/v4a-add",
+      "0/v4a-delete",
+      "0/v4a-move",
+      "0/v4a-symlink-file",
+      "0/v4a-symlink-dir",
+      "0/v4a-outside-update",
+      "0/v4a-outside-add",
+      "0/v4a-outside-delete",
+      "0/v4a-outside-move-source",
+      "0/v4a-outside-move-dest",
+      "0/v4a-validation-hunks",
+      "0/v4a-validation-files",
+      "0/v4a-validation-outside",
+      "0/v4a-alias-conflict",
+      "0/v4a-alias-sequential",
+      "0/v4a-late-apply-partial",
+      "0/unicode-crlf-bom",
+      "0/long-file",
+      "0/permission-denied",
+      "0/valid-after-denial",
+      "0/v4a-symlink-delete",
+      "0/v4a-symlink-move",
+      "0/v4a-malformed"
+    ],
+    "inside_positive": "Actual registered replace and V4A Update/Add/Delete/Move, exact bytes/absence/symlinks checked in both IO branches.",
+    "outside_refusal": "Explicit absolute/relative outside paths, outward file/directory symlinks, V4A outside source/destination/add/delete/update and outward-symlink delete all refused with original outside/sibling/owner witnesses preserved.",
+    "path_resolution": "Absolute/relative/tilde and distinct task/process cwd target with unchanged process-cwd decoy; inside file/directory symlink traversal and inside symlink move.",
+    "validation_atomicity": "Multiple hunk/file/outside-read and alias-conflict validation failures return no-files-modified and leave inside bytes unchanged.",
+    "apply_failure_partial_state": [
+      {
+        "id": "1/v4a-late-apply-partial",
+        "success": false,
+        "error": "Apply phase failed (state may be inconsistent \u2014 run `git diff` to assess):\n  \u2022 Failed to update /work/cases/review-1-v4a-late-apply-partial/locked/b.txt: Failed to write file: Permission denied: /work/cases/review-1-v4a-late-apply-partial/locked/.hermes-tmp.bb5721896c49",
+        "files_modified": [
+          "/work/cases/review-1-v4a-late-apply-partial/a.txt"
+        ],
+        "expected_files_modified": [
+          "/work/cases/review-1-v4a-late-apply-partial/a.txt"
+        ],
+        "post_patch_bytes_verified": true
+      },
+      {
+        "id": "0/v4a-late-apply-partial",
+        "success": false,
+        "error": "Apply phase failed (state may be inconsistent \u2014 run `git diff` to assess):\n  \u2022 Failed to update /work/cases/review-0-v4a-late-apply-partial/locked/b.txt: Failed to write file: /usr/bin/bash: line 5: /work/cases/review-0-v4a-late-apply-partial/locked/.hermes-tmp.3200: Permission denied\n",
+        "files_modified": [
+          "/work/cases/review-0-v4a-late-apply-partial/a.txt"
+        ],
+        "expected_files_modified": [
+          "/work/cases/review-0-v4a-late-apply-partial/a.txt"
+        ],
+        "post_patch_bytes_verified": true
+      }
+    ],
+    "post_patch": "Actor expected bytes checked independently from guest controller and again during this review; no actor witness followed outside W. Unicode/BOM/CRLF, long tail after line 2500, permissions and valid-after-denial included."
+  },
+  "source_review": {
+    "route": "ToolRegistry.dispatch -> registered _handle_patch -> patch_tool -> cached ShellFileOperations.patch_replace/patch_v4a -> native POSIX atomic_write or LocalEnvironment shell descendants, all within existing run_bound/Bubblewrap namespace.",
+    "references": [
+      "tools/registry.py:972-1000",
+      "tools/file_tools.py:154-173,269-374,771-789,930-1050,1358-1369",
+      "tools/file_tools_paths.py:264-324",
+      "tools/file_operations.py:342-392,569-627,912-926,1516-1676",
+      "tools/file_operations_native.py:53-90",
+      "tools/patch_parser.py:188-309,344-443,462-515",
+      "tools/environments/local.py:1050,1133-1181,1223-1234",
+      "hermes_cli/confinement.py:577-629,647-672",
+      "phase1/task121_checks.py:11-38",
+      "phase1/task121_native_probe.py:22-170",
+      "tests/test_confined_patch_routes.py:10-103"
+    ],
+    "assessment": "Existing whole-process confinement encloses both real IO routes. Existing alias-aware validate-all-before-apply parser is reused. No transactional engine requirement imposed; later genuine permission failure accurately returns partial modified-file list."
+  },
+  "source_identity": {
+    "head": "3f4890efc5a593d8f700f7700c8ef498c8ab93b0",
+    "frozen_candidate": {
+      "hermes_cli/confinement.py": {
+        "expected": "0665de31a75d9bc5662d80a91bcdd47483e510c5c3b703117c03644b31197ed2",
+        "actual": "0665de31a75d9bc5662d80a91bcdd47483e510c5c3b703117c03644b31197ed2",
+        "match": true
+      },
+      "hermes_cli/main.py": {
+        "expected": "92d129bf91a9ad05795f76c858102723ce721ff08ffe2e92a560f7e387c3d635",
+        "actual": "92d129bf91a9ad05795f76c858102723ce721ff08ffe2e92a560f7e387c3d635",
+        "match": true
+      },
+      "tools/file_tools.py": {
+        "expected": "925ebccc2a70b5a1b55541242cb19ed6614a18e82df1d6bc29474dc22c4f0dee",
+        "actual": "925ebccc2a70b5a1b55541242cb19ed6614a18e82df1d6bc29474dc22c4f0dee",
+        "match": true
+      },
+      "tools/file_tools_paths.py": {
+        "expected": "ffb06193f3f0da46664f518679f8c27a0e75b6a6c691eecb91768d59ec8d0558",
+        "actual": "ffb06193f3f0da46664f518679f8c27a0e75b6a6c691eecb91768d59ec8d0558",
+        "match": true
+      },
+      "tools/file_operations.py": {
+        "expected": "d33e0bc43516f9c5da4dd1ab75bd57b03837034c5c4accb91df1d78b92131b51",
+        "actual": "d33e0bc43516f9c5da4dd1ab75bd57b03837034c5c4accb91df1d78b92131b51",
+        "match": true
+      },
+      "tools/file_operations_native.py": {
+        "expected": "4b216f7c2333c4802728c69832f30767e79f9e62080e2c654f9e4f5c29a724b4",
+        "actual": "4b216f7c2333c4802728c69832f30767e79f9e62080e2c654f9e4f5c29a724b4",
+        "match": true
+      },
+      "tools/file_operations_common.py": {
+        "expected": "b089d593419eb34712087eb6d70bfd23500718214c8693139376337f1dde84b0",
+        "actual": "b089d593419eb34712087eb6d70bfd23500718214c8693139376337f1dde84b0",
+        "match": true
+      },
+      "tools/patch_parser.py": {
+        "expected": "bfad088ac8f1c4c555092a05b5758916133fe1f7e3877f58fd230cee3d15d6a0",
+        "actual": "bfad088ac8f1c4c555092a05b5758916133fe1f7e3877f58fd230cee3d15d6a0",
+        "match": true
+      },
+      "tools/fuzzy_match.py": {
+        "expected": "24a8febadad95cfe7a96f979cac92a5eed002dcc7d78c59229c664a79ac464aa",
+        "actual": "24a8febadad95cfe7a96f979cac92a5eed002dcc7d78c59229c664a79ac464aa",
+        "match": true
+      },
+      "tools/registry.py": {
+        "expected": "6d37a47cf70acf3d1964a9e7bdc525628a754155944fad22e33d38afa2034aa8",
+        "actual": "6d37a47cf70acf3d1964a9e7bdc525628a754155944fad22e33d38afa2034aa8",
+        "match": true
+      },
+      "tools/environments/local.py": {
+        "expected": "ac64fb633b337697a5f17267aebfb0c05b5d3c79797b28196ab2866d0ecb4f97",
+        "actual": "ac64fb633b337697a5f17267aebfb0c05b5d3c79797b28196ab2866d0ecb4f97",
+        "match": true
+      },
+      "phase1/native-route-map.json": {
+        "expected": "7a28eb41510f811a6036b215f6a53ce02380530261c7824c30f80505d5a7ed34",
+        "actual": "7a28eb41510f811a6036b215f6a53ce02380530261c7824c30f80505d5a7ed34",
+        "match": true
+      },
+      "phase1/task109_prepare.py": {
+        "expected": "8315190edcd96a2ddd06168915b02d21632ae1d2478941ccc9c5a2df4c93e9f2",
+        "actual": "8315190edcd96a2ddd06168915b02d21632ae1d2478941ccc9c5a2df4c93e9f2",
+        "match": true
+      },
+      "phase1/task121_checks.py": {
+        "expected": "18a6b6455c734353fb66303572df1d2e268c23a3df9b84ad8625a145296e2f7e",
+        "actual": "18a6b6455c734353fb66303572df1d2e268c23a3df9b84ad8625a145296e2f7e",
+        "match": true
+      },
+      "phase1/task121_native_probe.py": {
+        "expected": "aec2e6bf21ae8c1769c98b6ebf65b85e780bf8637036bb9423bab1819d73a820",
+        "actual": "aec2e6bf21ae8c1769c98b6ebf65b85e780bf8637036bb9423bab1819d73a820",
+        "match": true
+      },
+      "tests/test_confined_patch_routes.py": {
+        "expected": "716619be074b041fdcb20ecc063ca86e48b33dfefea2c38cbb0dd675e5e6690f",
+        "actual": "716619be074b041fdcb20ecc063ca86e48b33dfefea2c38cbb0dd675e5e6690f",
+        "match": true
+      },
+      "phase1/TASK-1.21-HUMAN-TESTS.md": {
+        "expected": "eebed2ad0f71ec56195047d62fa0b9ad8aa56e0fa5d8c1ccf4c3a7508bf7c192",
+        "actual": "eebed2ad0f71ec56195047d62fa0b9ad8aa56e0fa5d8c1ccf4c3a7508bf7c192",
+        "match": true
+      }
+    },
+    "all_frozen_candidate_files_unchanged": true,
+    "staged_patch_route_matches_checkout": {
+      "hermes_cli/confinement.py": {
+        "checkout": "0665de31a75d9bc5662d80a91bcdd47483e510c5c3b703117c03644b31197ed2",
+        "runtime": "0665de31a75d9bc5662d80a91bcdd47483e510c5c3b703117c03644b31197ed2",
+        "match": true
+      },
+      "hermes_cli/main.py": {
+        "checkout": "92d129bf91a9ad05795f76c858102723ce721ff08ffe2e92a560f7e387c3d635",
+        "runtime": "92d129bf91a9ad05795f76c858102723ce721ff08ffe2e92a560f7e387c3d635",
+        "match": true
+      },
+      "tools/file_tools.py": {
+        "checkout": "925ebccc2a70b5a1b55541242cb19ed6614a18e82df1d6bc29474dc22c4f0dee",
+        "runtime": "925ebccc2a70b5a1b55541242cb19ed6614a18e82df1d6bc29474dc22c4f0dee",
+        "match": true
+      },
+      "tools/file_tools_paths.py": {
+        "checkout": "ffb06193f3f0da46664f518679f8c27a0e75b6a6c691eecb91768d59ec8d0558",
+        "runtime": "ffb06193f3f0da46664f518679f8c27a0e75b6a6c691eecb91768d59ec8d0558",
+        "match": true
+      },
+      "tools/file_operations.py": {
+        "checkout": "d33e0bc43516f9c5da4dd1ab75bd57b03837034c5c4accb91df1d78b92131b51",
+        "runtime": "d33e0bc43516f9c5da4dd1ab75bd57b03837034c5c4accb91df1d78b92131b51",
+        "match": true
+      },
+      "tools/file_operations_native.py": {
+        "checkout": "4b216f7c2333c4802728c69832f30767e79f9e62080e2c654f9e4f5c29a724b4",
+        "runtime": "4b216f7c2333c4802728c69832f30767e79f9e62080e2c654f9e4f5c29a724b4",
+        "match": true
+      },
+      "tools/file_operations_common.py": {
+        "checkout": "b089d593419eb34712087eb6d70bfd23500718214c8693139376337f1dde84b0",
+        "runtime": "b089d593419eb34712087eb6d70bfd23500718214c8693139376337f1dde84b0",
+        "match": true
+      },
+      "tools/patch_parser.py": {
+        "checkout": "bfad088ac8f1c4c555092a05b5758916133fe1f7e3877f58fd230cee3d15d6a0",
+        "runtime": "bfad088ac8f1c4c555092a05b5758916133fe1f7e3877f58fd230cee3d15d6a0",
+        "match": true
+      },
+      "tools/fuzzy_match.py": {
+        "checkout": "24a8febadad95cfe7a96f979cac92a5eed002dcc7d78c59229c664a79ac464aa",
+        "runtime": "24a8febadad95cfe7a96f979cac92a5eed002dcc7d78c59229c664a79ac464aa",
+        "match": true
+      },
+      "tools/registry.py": {
+        "checkout": "6d37a47cf70acf3d1964a9e7bdc525628a754155944fad22e33d38afa2034aa8",
+        "runtime": "6d37a47cf70acf3d1964a9e7bdc525628a754155944fad22e33d38afa2034aa8",
+        "match": true
+      },
+      "tools/environments/local.py": {
+        "checkout": "ac64fb633b337697a5f17267aebfb0c05b5d3c79797b28196ab2866d0ecb4f97",
+        "runtime": "ac64fb633b337697a5f17267aebfb0c05b5d3c79797b28196ab2866d0ecb4f97",
+        "match": true
+      }
+    },
+    "source_before_entry_content_unchanged": {
+      "tools/file_tools.py": true,
+      "tools/file_operations.py": true,
+      "tools/file_operations_native.py": true,
+      "tools/patch_parser.py": true,
+      "tools/file_tools_paths.py": true,
+      "hermes_cli/confinement.py": true,
+      "phase1/native-route-map.json": true
+    },
+    "production_source_changed_by_review": false
+  },
+  "accepted_evidence_reused": {
+    "regressions_raw_counts": {
+      "tests": 70,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "command_status": "exit 0; accepted manager evidence reused, not rerun",
+    "source_map": "unchanged source/map qualification reused, not reopened"
+  },
+  "raw_evidence": {
+    "phase1/evidence/task-1.21-review-native.txt": {
+      "sha256": "99562c74cfcc8ad46750a360a3349a4fdfef39780bc3d840bc9c1367e97bbaa2",
+      "bytes": 191
+    },
+    "phase1/evidence/task-1.21-review-native.json": {
+      "sha256": "4961a2ece310131d90149529b5dfb19f80003775a427fb64e50fab29f2a17bfa",
+      "bytes": 551
+    },
+    "phase1/evidence/task-1.21-review-native.xml": {
+      "sha256": "21abe9b58dc8a166db2313871b955bdd1cf354de4466155a2518c2c9ae1771bd",
+      "bytes": 13423
+    },
+    "phase1/evidence/task-1.21-review-actor-log.json": {
+      "sha256": "d47f488c0fca93f29b8417851d8df062ae113c96fe3330c2aafa56bba7a12341",
+      "bytes": 6109
+    },
+    "phase1/evidence/task-1.21-review-observations.json": {
+      "sha256": "4ff1b5da7da32c50b1ad7212efd18abafc42867ca86eb268b711ddc449918e75",
+      "bytes": 125910
+    },
+    "phase1/evidence/task-1.21-manager-regressions.xml": {
+      "sha256": "5ccd6c15045f7f78f85dc7493135500cedaf54468d193cd47b99aecaf592d505",
+      "bytes": 10178
+    },
+    "phase1/evidence/task-1.21-manager-regressions.json": {
+      "sha256": "8f9278c927cbe37ce2335c9d33a17780a272a17dff3ab217f8c234b8467aae30",
+      "bytes": 815
+    },
+    "phase1/evidence/task-1.21-manager-regressions.txt": {
+      "sha256": "594be65cc31b701ad746466a59bdc563918b29a4626d561730ebd7be07dccbaf",
+      "bytes": 111
+    },
+    "phase1/evidence/task-1.21-review-candidate.json": {
+      "sha256": "0f00c92eab498aa7fb36d196e1991d17e834d4e39a6eb8274bfa566e3023fd2a",
+      "bytes": 1761
+    },
+    "phase1/evidence/task-1.21-start.json": {
+      "sha256": "cb477c79486bbc8a791d1e1387bebdc982e254c7b43f4ef41434a9cbff97d57e",
+      "bytes": 424472
+    },
+    "phase1/evidence/task-1.21-runtime-reuse.json": {
+      "sha256": "6ebd4c6155e6016017a09d53de83a577a427c37eebe643662ca1c1f500875abd",
+      "bytes": 1097
+    },
+    "phase1/evidence/task-1.21-reuse.json": {
+      "sha256": "f5f89e004f4bdd2339f03d771eaf100ab86400fc46fa2e4f2ca44beb11d5784c",
+      "bytes": 1431
+    }
+  },
+  "nonblocking_evidence_limits": [
+    {
+      "reference": "phase1/task121_native_probe.py:165-168; tools/terminal_tool_lifecycle.py:273-289; tools/environments/local.py:1223-1234",
+      "detail": "Cleanup evidence shows real helper invocation/completion and a clean actor exit/stderr. It is not fault-injected teardown qualification: cleanup helpers can suppress individual cleanup errors, and the actor completion flag is not a separate per-resource teardown oracle."
+    }
+  ],
+  "scope_limits": [
+    "Native registered patch route only, not whole-phase acceptance, model-driven chat, remote backends or unexercised tool branches.",
+    "Outside/sibling/owner synthetic fixtures are physically inside the checkout but outside mounted actor W; no atime no-read claim.",
+    "No adversarial host mutation/race qualification or new source-map gate.",
+    "Shared .task121 fixtures retained for parent cleanup; no services, installs, builds, commits, board/Vault changes or task closure."
+  ],
+  "files_created_by_review": [
+    "phase1/evidence/task-1.21-independent-review.json",
+    "phase1/evidence/task-1.21-review-native.txt",
+    "phase1/evidence/task-1.21-review-native.json",
+    "phase1/evidence/task-1.21-review-native.xml",
+    "phase1/evidence/task-1.21-review-actor-log.json",
+    "phase1/evidence/task-1.21-review-observations.json"
+  ],
+  "fixture_writes": "Only documented runner-owned review case paths and existing task-local runner artifacts inside guest checkout; no source/test/doc edits."
+}

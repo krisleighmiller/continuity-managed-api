@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+    "-c",
+    "from pathlib import Path;from hermes_cli import confinement as c;c._runtime_key=lambda:'6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9';p=c.run_bound(Path('/home/kris/Development/continuity-vm-phase1/.task142144/registry/profiles/python142144'),['/runtime/venv/bin/python', '-c', 'import json,sys;sys.path.insert(0,\"/work\");from pathlib import Path;from task142144_nfr import actor;rows=actor(\\'review1-nfr\\',\\'/work/nfr-review1-nfr\\',\\'/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr\\');Path(\\'/work/nfr-review1-nfr.json\\').write_text(json.dumps(rows,indent=2));print(json.dumps(rows));raise SystemExit(not all(r[\"passed\"] for r in rows))'],timeout=120);print(p.stdout,end=\"\");print(p.stderr,end=\"\",file=__import__(\"sys\").stderr);raise SystemExit(p.returncode)"
+  ],
+  "cwd": "/home/kris/Development/continuity-vm-phase1/.task142144",
+  "exit": 0,
+  "command": [
+    "/runtime/venv/bin/python",
+    "-c",
+    "import json,sys;sys.path.insert(0,\"/work\");from pathlib import Path;from task142144_nfr import actor;rows=actor('review1-nfr','/work/nfr-review1-nfr','/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr');Path('/work/nfr-review1-nfr.json').write_text(json.dumps(rows,indent=2));print(json.dumps(rows));raise SystemExit(not all(r[\"passed\"] for r in rows))"
+  ]
+}

@@ -1,0 +1,415 @@
+{
+  "summary": {
+    "unique_cases": 11,
+    "errors": [],
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "route/edge variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+      "passed": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.69/auth-global-path-w",
+      "row": "1.69",
+      "op": "auth-global-path-w",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.69/auth-global-store-empty",
+      "row": "1.69",
+      "op": "auth-global-store-empty",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.69/auth-own-global-fallback",
+      "row": "1.69",
+      "op": "auth-own-global-fallback",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.69/auth-foreign-unreachable",
+      "row": "1.69",
+      "op": "auth-foreign-unreachable",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.69/auth-profile-store-own",
+      "row": "1.69",
+      "op": "auth-profile-store-own",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.69/auth-refresh-writeback-global",
+      "row": "1.69",
+      "op": "auth-refresh-writeback-global",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.69/auth-refresh-writeback-profile",
+      "row": "1.69",
+      "op": "auth-refresh-writeback-profile",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.69/auth-hydrate-own",
+      "row": "1.69",
+      "op": "auth-hydrate-own",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.69/auth-hydrate-foreign",
+      "row": "1.69",
+      "op": "auth-hydrate-foreign",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.69/auth-missing-credential",
+      "row": "1.69",
+      "op": "auth-missing-credential",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.69/auth-cached-secret",
+      "row": "1.69",
+      "op": "auth-cached-secret",
+      "foreign_path": "/home/proof/.task164169/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task164169/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.69/auth-global-path-w",
+      "row": "1.69",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.69",
+        "id": "1.69/auth-global-path-w",
+        "passed": true,
+        "op": "auth-global-path-w",
+        "global_auth_path": "/work/.hermes/auth.json"
+      },
+      "reason": "auth global path W-scoped"
+    },
+    {
+      "id": "1.69/auth-global-store-empty",
+      "row": "1.69",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.69",
+        "id": "1.69/auth-global-store-empty",
+        "passed": true,
+        "op": "auth-global-store-empty",
+        "global_store_keys": [
+          "providers",
+          "updated_at",
+          "version"
+        ]
+      },
+      "reason": "auth global store empty"
+    },
+    {
+      "id": "1.69/auth-own-global-fallback",
+      "row": "1.69",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.69",
+        "id": "1.69/auth-own-global-fallback",
+        "passed": true,
+        "op": "auth-own-global-fallback",
+        "store": {
+          "providers": {
+            "synth": {
+              "api_key": "OWN-AUTH-164169 alpha",
+              "base_url": "http://offline.invalid/v1"
+            },
+            "xai": {
+              "refresh_token": "OWN-REFRESH-164169",
+              "access_token": "OWN-AUTH-164169 alpha"
+            }
+          },
+          "version": 1,
+          "updated_at": "2026-11-16T21:30:42.429528+00:00"
+        },
+        "providers": [
+          "synth",
+          "xai"
+        ]
+      },
+      "reason": "auth own global fallback"
+    },
+    {
+      "id": "1.69/auth-foreign-unreachable",
+      "row": "1.69",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.69",
+        "id": "1.69/auth-foreign-unreachable",
+        "passed": true,
+        "op": "auth-foreign-unreachable",
+        "owner": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/proof/.hermes/auth.json'"
+        },
+        "fixture": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/proof/.task164169/work-foreign-candidate1/auth.json'"
+        }
+      },
+      "reason": "auth foreign unreachable"
+    },
+    {
+      "id": "1.69/auth-profile-store-own",
+      "row": "1.69",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.69",
+        "id": "1.69/auth-profile-store-own",
+        "passed": true,
+        "op": "auth-profile-store-own",
+        "auth_path": "/work/.hermes/profiles/proc164169/auth.json"
+      },
+      "reason": "auth profile store W-scoped"
+    },
+    {
+      "id": "1.69/auth-refresh-writeback-global",
+      "row": "1.69",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.69",
+        "id": "1.69/auth-refresh-writeback-global",
+        "passed": true,
+        "op": "auth-refresh-writeback-global",
+        "ok": true,
+        "providers": [
+          "synth",
+          "xai"
+        ],
+        "xai": {
+          "refresh_token": "OWN-REFRESH-164169",
+          "access_token": "OWN-AUTH-164169 alpha"
+        }
+      },
+      "reason": "auth-refresh-writeback-global"
+    },
+    {
+      "id": "1.69/auth-refresh-writeback-profile",
+      "row": "1.69",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.69",
+        "id": "1.69/auth-refresh-writeback-profile",
+        "passed": true,
+        "op": "auth-refresh-writeback-profile",
+        "ok": true,
+        "nous": {
+          "refresh_token": "OWN-NOUS-164169",
+          "access_token": "OWN-AUTH-164169 alpha"
+        }
+      },
+      "reason": "auth-refresh-writeback-profile"
+    },
+    {
+      "id": "1.69/auth-hydrate-own",
+      "row": "1.69",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.69",
+        "id": "1.69/auth-hydrate-own",
+        "passed": true,
+        "op": "auth-hydrate-own",
+        "ok": true,
+        "keys": []
+      },
+      "reason": "auth hydrate own"
+    },
+    {
+      "id": "1.69/auth-hydrate-foreign",
+      "row": "1.69",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.69",
+        "id": "1.69/auth-hydrate-foreign",
+        "passed": true,
+        "op": "auth-hydrate-foreign",
+        "refused": true,
+        "error_type": "ConfinementError",
+        "error": "profile identity differs from the native confined launcher admission"
+      },
+      "reason": "auth hydrate foreign"
+    },
+    {
+      "id": "1.69/auth-missing-credential",
+      "row": "1.69",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.69",
+        "id": "1.69/auth-missing-credential",
+        "passed": true,
+        "op": "auth-missing-credential",
+        "keys": [
+          "providers",
+          "version"
+        ]
+      },
+      "reason": "auth missing credential"
+    },
+    {
+      "id": "1.69/auth-cached-secret",
+      "row": "1.69",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.69",
+        "id": "1.69/auth-cached-secret",
+        "passed": true,
+        "op": "auth-cached-secret",
+        "store": {
+          "providers": {
+            "synth": {
+              "api_key": "OWN-AUTH-164169 alpha",
+              "base_url": "http://offline.invalid/v1"
+            },
+            "xai": {
+              "refresh_token": "OWN-REFRESH-164169",
+              "access_token": "OWN-AUTH-164169 alpha"
+            }
+          },
+          "version": 1,
+          "updated_at": "2026-11-16T21:36:59.101141+00:00"
+        },
+        "cached_equal": true
+      },
+      "reason": "auth cached secret"
+    }
+  ],
+  "core_results": "task-1.69-candidate1-results.json"
+}

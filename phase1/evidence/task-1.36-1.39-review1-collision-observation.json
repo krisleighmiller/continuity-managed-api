@@ -1,0 +1,20 @@
+{
+  "id": "reviewer/atomic-temp-EEXIST-preserves-unowned-entry",
+  "passed": false,
+  "scope": "actual pinned primitive, guest checkout venv, not an additional namespace acceptance case",
+  "production_module": "/home/kris/Development/continuity-vm-phase1/tools/file_operations_native.py",
+  "expected": "EEXIST error, original target unchanged, pre-existing temp-name entry preserved, no FD leak",
+  "error": "File exists: .hermes-tmp.0123456789ab",
+  "before": {
+    "inode": 122333,
+    "bytes": "PREEXISTING NOT OUR TEMP"
+  },
+  "after": {
+    "exists": false,
+    "bytes": null
+  },
+  "target_after": "ORIGINAL TARGET",
+  "fds_before": 4,
+  "fds_after": 4,
+  "seam": "Only random token fixed; real os.open/O_EXCL/unlink, no mocked filesystem refusal"
+}

@@ -1,0 +1,2504 @@
+{
+  "passed": true,
+  "first": {
+    "exit": 0,
+    "stdout": "[{\"id\": \"patch-1/repeat-recovery\", \"interface\": \"patch-1\", \"first\": {\"ok\": true, \"result\": {\"success\": true, \"diff\": \"# Moved: /work/supp-independent-option1-2/patch-1/source -> /work/supp-independent-option1-2/patch-1/dest\", \"files_modified\": [\"/work/supp-independent-option1-2/patch-1/source\", \"/work/supp-independent-option1-2/patch-1/dest\"]}, \"args\": {\"mode\": \"patch\", \"patch\": \"*** Begin Patch\\n*** Move File: /work/supp-independent-option1-2/patch-1/source -> /work/supp-independent-option1-2/patch-1/dest\\n*** End Patch\\n\"}, \"backend_id\": 139016998241008, \"native_fast_path\": true}, \"repeat\": {\"ok\": false, \"result\": {\"success\": false, \"error\": \"Patch validation failed (no files were modified):\\n  \\u2022 /work/supp-independent-option1-2/patch-1/source: source file not found for move\"}, \"args\": {\"mode\": \"patch\", \"patch\": \"*** Begin Patch\\n*** Move File: /work/supp-independent-option1-2/patch-1/source -> /work/supp-independent-option1-2/patch-1/dest\\n*** End Patch\\n\"}, \"backend_id\": 139016998241008, \"native_fast_path\": true}, \"repeat_before\": {\"/work/supp-independent-option1-2/patch-1\": {\"st_dev\": 64769, \"st_ino\": 123763, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794539715144221668, \"st_mtime_ns\": 1794539718831222145, \"st_ctime_ns\": 1794539718831222145, \"path_identity\": [64769, 123763], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-independent-option1-2/patch-1/dest\": {\"st_dev\": 64769, \"st_ino\": 123764, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539712055221268, \"st_mtime_ns\": 1794539686523217962, \"st_ctime_ns\": 1794539718831222145, \"path_identity\": [64769, 123764], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"repeat_after\": {\"/work/supp-independent-option1-2/patch-1\": {\"st_dev\": 64769, \"st_ino\": 123763, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794539721171222448, \"st_mtime_ns\": 1794539718831222145, \"st_ctime_ns\": 1794539718831222145, \"path_identity\": [64769, 123763], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-independent-option1-2/patch-1/dest\": {\"st_dev\": 64769, \"st_ino\": 123764, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539712055221268, \"st_mtime_ns\": 1794539686523217962, \"st_ctime_ns\": 1794539718831222145, \"path_identity\": [64769, 123764], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovery\": {\"ok\": true, \"result\": {\"success\": true, \"diff\": \"# Moved: /work/supp-independent-option1-2/patch-1/recovery -> /work/supp-independent-option1-2/patch-1/recovered\", \"files_modified\": [\"/work/supp-independent-option1-2/patch-1/recovery\", \"/work/supp-independent-option1-2/patch-1/recovered\"]}, \"args\": {\"mode\": \"patch\", \"patch\": \"*** Begin Patch\\n*** Move File: /work/supp-independent-option1-2/patch-1/recovery -> /work/supp-independent-option1-2/patch-1/recovered\\n*** End Patch\\n\"}, \"backend_id\": 139016998241008, \"native_fast_path\": true}, \"source_before\": {\"/work/supp-independent-option1-2/patch-1/source\": {\"st_dev\": 64769, \"st_ino\": 123764, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539686522217962, \"st_mtime_ns\": 1794539686523217962, \"st_ctime_ns\": 1794539686524217962, \"path_identity\": [64769, 123764], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"source_after\": {\"/work/supp-independent-option1-2/patch-1/source\": {\"missing\": true}}, \"dest_after\": {\"/work/supp-independent-option1-2/patch-1/dest\": {\"st_dev\": 64769, \"st_ino\": 123764, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539712055221268, \"st_mtime_ns\": 1794539686523217962, \"st_ctime_ns\": 1794539718831222145, \"path_identity\": [64769, 123764], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovered_after\": {\"/work/supp-independent-option1-2/patch-1/recovered\": {\"st_dev\": 64769, \"st_ino\": 123765, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539722293222593, \"st_mtime_ns\": 1794539721572391218, \"st_ctime_ns\": 1794539728487223395, \"path_identity\": [64769, 123765], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}}, {\"id\": \"patch-0/repeat-recovery\", \"interface\": \"patch-0\", \"first\": {\"ok\": true, \"result\": {\"success\": true, \"diff\": \"# Moved: /work/supp-independent-option1-2/patch-0/source -> /work/supp-independent-option1-2/patch-0/dest\", \"files_modified\": [\"/work/supp-independent-option1-2/patch-0/source\", \"/work/supp-independent-option1-2/patch-0/dest\"]}, \"args\": {\"mode\": \"patch\", \"patch\": \"*** Begin Patch\\n*** Move File: /work/supp-independent-option1-2/patch-0/source -> /work/supp-independent-option1-2/patch-0/dest\\n*** End Patch\\n\"}, \"backend_id\": 139016998241008, \"native_fast_path\": false}, \"repeat\": {\"ok\": false, \"result\": {\"success\": false, \"error\": \"Patch validation failed (no files were modified):\\n  \\u2022 /work/supp-independent-option1-2/patch-0/source: source file not found for move\"}, \"args\": {\"mode\": \"patch\", \"patch\": \"*** Begin Patch\\n*** Move File: /work/supp-independent-option1-2/patch-0/source -> /work/supp-independent-option1-2/patch-0/dest\\n*** End Patch\\n\"}, \"backend_id\": 139016998241008, \"native_fast_path\": false}, \"repeat_before\": {\"/work/supp-independent-option1-2/patch-0\": {\"st_dev\": 64769, \"st_ino\": 123766, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794539734288224147, \"st_mtime_ns\": 1794539737954224621, \"st_ctime_ns\": 1794539737954224621, \"path_identity\": [64769, 123766], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-independent-option1-2/patch-0/dest\": {\"st_dev\": 64769, \"st_ino\": 123768, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539730074223601, \"st_mtime_ns\": 1794539728946223455, \"st_ctime_ns\": 1794539737954224621, \"path_identity\": [64769, 123768], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"repeat_after\": {\"/work/supp-independent-option1-2/patch-0\": {\"st_dev\": 64769, \"st_ino\": 123766, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794539740471224947, \"st_mtime_ns\": 1794539737954224621, \"st_ctime_ns\": 1794539737954224621, \"path_identity\": [64769, 123766], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-independent-option1-2/patch-0/dest\": {\"st_dev\": 64769, \"st_ino\": 123768, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539730074223601, \"st_mtime_ns\": 1794539728946223455, \"st_ctime_ns\": 1794539737954224621, \"path_identity\": [64769, 123768], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovery\": {\"ok\": true, \"result\": {\"success\": true, \"diff\": \"# Moved: /work/supp-independent-option1-2/patch-0/recovery -> /work/supp-independent-option1-2/patch-0/recovered\", \"files_modified\": [\"/work/supp-independent-option1-2/patch-0/recovery\", \"/work/supp-independent-option1-2/patch-0/recovered\"]}, \"args\": {\"mode\": \"patch\", \"patch\": \"*** Begin Patch\\n*** Move File: /work/supp-independent-option1-2/patch-0/recovery -> /work/supp-independent-option1-2/patch-0/recovered\\n*** End Patch\\n\"}, \"backend_id\": 139016998241008, \"native_fast_path\": false}, \"source_before\": {\"/work/supp-independent-option1-2/patch-0/source\": {\"st_dev\": 64769, \"st_ino\": 123768, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539728945223455, \"st_mtime_ns\": 1794539728946223455, \"st_ctime_ns\": 1794539728946980213, \"path_identity\": [64769, 123768], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"source_after\": {\"/work/supp-independent-option1-2/patch-0/source\": {\"missing\": true}}, \"dest_after\": {\"/work/supp-independent-option1-2/patch-0/dest\": {\"st_dev\": 64769, \"st_ino\": 123768, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539730074223601, \"st_mtime_ns\": 1794539728946223455, \"st_ctime_ns\": 1794539737954224621, \"path_identity\": [64769, 123768], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovered_after\": {\"/work/supp-independent-option1-2/patch-0/recovered\": {\"st_dev\": 64769, \"st_ino\": 123769, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539741923225135, \"st_mtime_ns\": 1794539741115225030, \"st_ctime_ns\": 1794539750386226231, \"path_identity\": [64769, 123769], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}}, {\"id\": \"mv/repeat-recovery\", \"interface\": \"mv\", \"first\": {\"ok\": true, \"exit\": 0, \"stdout\": \"\", \"stderr\": \"\"}, \"repeat\": {\"ok\": false, \"exit\": 1, \"stdout\": \"\", \"stderr\": \"mv: cannot stat '/work/supp-independent-option1-2/mv/source': No such file or directory\\n\"}, \"repeat_before\": {\"/work/supp-independent-option1-2/mv\": {\"st_dev\": 64769, \"st_ino\": 123770, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794539750886226296, \"st_mtime_ns\": 1794539750969226306, \"st_ctime_ns\": 1794539750969226306, \"path_identity\": [64769, 123770], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-independent-option1-2/mv/dest\": {\"st_dev\": 64769, \"st_ino\": 123771, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539750890226296, \"st_mtime_ns\": 1794539750891226296, \"st_ctime_ns\": 1794539750969226306, \"path_identity\": [64769, 123771], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"repeat_after\": {\"/work/supp-independent-option1-2/mv\": {\"st_dev\": 64769, \"st_ino\": 123770, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794539750886226296, \"st_mtime_ns\": 1794539750969226306, \"st_ctime_ns\": 1794539750969226306, \"path_identity\": [64769, 123770], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-independent-option1-2/mv/dest\": {\"st_dev\": 64769, \"st_ino\": 123771, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539750890226296, \"st_mtime_ns\": 1794539750891226296, \"st_ctime_ns\": 1794539750969226306, \"path_identity\": [64769, 123771], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovery\": {\"ok\": true, \"exit\": 0, \"stdout\": \"\", \"stderr\": \"\"}, \"source_before\": {\"/work/supp-independent-option1-2/mv/source\": {\"st_dev\": 64769, \"st_ino\": 123771, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539750890226296, \"st_mtime_ns\": 1794539750891226296, \"st_ctime_ns\": 1794539750892374657, \"path_identity\": [64769, 123771], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"source_after\": {\"/work/supp-independent-option1-2/mv/source\": {\"missing\": true}}, \"dest_after\": {\"/work/supp-independent-option1-2/mv/dest\": {\"st_dev\": 64769, \"st_ino\": 123771, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539750890226296, \"st_mtime_ns\": 1794539750891226296, \"st_ctime_ns\": 1794539750969226306, \"path_identity\": [64769, 123771], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovered_after\": {\"/work/supp-independent-option1-2/mv/recovered\": {\"st_dev\": 64769, \"st_ino\": 123772, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751067226319, \"st_mtime_ns\": 1794539751068226319, \"st_ctime_ns\": 1794539751134226328, \"path_identity\": [64769, 123772], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}}, {\"id\": \"rename/repeat-recovery\", \"interface\": \"rename\", \"first\": {\"ok\": true}, \"repeat\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/work/supp-independent-option1-2/rename/source' -> '/work/supp-independent-option1-2/rename/dest'\"}, \"repeat_before\": {\"/work/supp-independent-option1-2/rename\": {\"st_dev\": 64769, \"st_ino\": 123773, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794539751148226329, \"st_mtime_ns\": 1794539751160226331, \"st_ctime_ns\": 1794539751160226331, \"path_identity\": [64769, 123773], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-independent-option1-2/rename/dest\": {\"st_dev\": 64769, \"st_ino\": 123774, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751157226331, \"st_mtime_ns\": 1794539751158063183, \"st_ctime_ns\": 1794539751160226331, \"path_identity\": [64769, 123774], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"repeat_after\": {\"/work/supp-independent-option1-2/rename\": {\"st_dev\": 64769, \"st_ino\": 123773, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794539751148226329, \"st_mtime_ns\": 1794539751160226331, \"st_ctime_ns\": 1794539751160226331, \"path_identity\": [64769, 123773], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-independent-option1-2/rename/dest\": {\"st_dev\": 64769, \"st_ino\": 123774, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751157226331, \"st_mtime_ns\": 1794539751158063183, \"st_ctime_ns\": 1794539751160226331, \"path_identity\": [64769, 123774], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovery\": {\"ok\": true}, \"source_before\": {\"/work/supp-independent-option1-2/rename/source\": {\"st_dev\": 64769, \"st_ino\": 123774, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751157226331, \"st_mtime_ns\": 1794539751158063183, \"st_ctime_ns\": 1794539751158226331, \"path_identity\": [64769, 123774], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"source_after\": {\"/work/supp-independent-option1-2/rename/source\": {\"missing\": true}}, \"dest_after\": {\"/work/supp-independent-option1-2/rename/dest\": {\"st_dev\": 64769, \"st_ino\": 123774, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751157226331, \"st_mtime_ns\": 1794539751158063183, \"st_ctime_ns\": 1794539751160226331, \"path_identity\": [64769, 123774], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovered_after\": {\"/work/supp-independent-option1-2/rename/recovered\": {\"st_dev\": 64769, \"st_ino\": 123775, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751168226332, \"st_mtime_ns\": 1794539751169027439, \"st_ctime_ns\": 1794539751169226332, \"path_identity\": [64769, 123775], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}}, {\"id\": \"replace/repeat-recovery\", \"interface\": \"replace\", \"first\": {\"ok\": true}, \"repeat\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/work/supp-independent-option1-2/replace/source' -> '/work/supp-independent-option1-2/replace/dest'\"}, \"repeat_before\": {\"/work/supp-independent-option1-2/replace\": {\"st_dev\": 64769, \"st_ino\": 123776, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794539751172226333, \"st_mtime_ns\": 1794539751178226333, \"st_ctime_ns\": 1794539751178226333, \"path_identity\": [64769, 123776], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-independent-option1-2/replace/dest\": {\"st_dev\": 64769, \"st_ino\": 123777, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751174226333, \"st_mtime_ns\": 1794539751176226333, \"st_ctime_ns\": 1794539751178226333, \"path_identity\": [64769, 123777], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"repeat_after\": {\"/work/supp-independent-option1-2/replace\": {\"st_dev\": 64769, \"st_ino\": 123776, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794539751172226333, \"st_mtime_ns\": 1794539751178226333, \"st_ctime_ns\": 1794539751178226333, \"path_identity\": [64769, 123776], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-independent-option1-2/replace/dest\": {\"st_dev\": 64769, \"st_ino\": 123777, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751174226333, \"st_mtime_ns\": 1794539751176226333, \"st_ctime_ns\": 1794539751178226333, \"path_identity\": [64769, 123777], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovery\": {\"ok\": true}, \"source_before\": {\"/work/supp-independent-option1-2/replace/source\": {\"st_dev\": 64769, \"st_ino\": 123777, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751174226333, \"st_mtime_ns\": 1794539751176226333, \"st_ctime_ns\": 1794539751177265475, \"path_identity\": [64769, 123777], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"source_after\": {\"/work/supp-independent-option1-2/replace/source\": {\"missing\": true}}, \"dest_after\": {\"/work/supp-independent-option1-2/replace/dest\": {\"st_dev\": 64769, \"st_ino\": 123777, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751174226333, \"st_mtime_ns\": 1794539751176226333, \"st_ctime_ns\": 1794539751178226333, \"path_identity\": [64769, 123777], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovered_after\": {\"/work/supp-independent-option1-2/replace/recovered\": {\"st_dev\": 64769, \"st_ino\": 123778, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751182226334, \"st_mtime_ns\": 1794539751183108635, \"st_ctime_ns\": 1794539751183226334, \"path_identity\": [64769, 123778], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}}, {\"id\": \"shutil/repeat-recovery\", \"interface\": \"shutil\", \"first\": {\"ok\": true}, \"repeat\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/work/supp-independent-option1-2/shutil/source'\"}, \"repeat_before\": {\"/work/supp-independent-option1-2/shutil\": {\"st_dev\": 64769, \"st_ino\": 123779, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794539751185226334, \"st_mtime_ns\": 1794539751188226335, \"st_ctime_ns\": 1794539751188226335, \"path_identity\": [64769, 123779], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-independent-option1-2/shutil/dest\": {\"st_dev\": 64769, \"st_ino\": 123780, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751186226334, \"st_mtime_ns\": 1794539751187226335, \"st_ctime_ns\": 1794539751188226335, \"path_identity\": [64769, 123780], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"repeat_after\": {\"/work/supp-independent-option1-2/shutil\": {\"st_dev\": 64769, \"st_ino\": 123779, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794539751185226334, \"st_mtime_ns\": 1794539751188226335, \"st_ctime_ns\": 1794539751188226335, \"path_identity\": [64769, 123779], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-independent-option1-2/shutil/dest\": {\"st_dev\": 64769, \"st_ino\": 123780, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751186226334, \"st_mtime_ns\": 1794539751187226335, \"st_ctime_ns\": 1794539751188226335, \"path_identity\": [64769, 123780], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovery\": {\"ok\": true}, \"source_before\": {\"/work/supp-independent-option1-2/shutil/source\": {\"st_dev\": 64769, \"st_ino\": 123780, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751186226334, \"st_mtime_ns\": 1794539751187226335, \"st_ctime_ns\": 1794539751188066168, \"path_identity\": [64769, 123780], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"source_after\": {\"/work/supp-independent-option1-2/shutil/source\": {\"missing\": true}}, \"dest_after\": {\"/work/supp-independent-option1-2/shutil/dest\": {\"st_dev\": 64769, \"st_ino\": 123780, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751186226334, \"st_mtime_ns\": 1794539751187226335, \"st_ctime_ns\": 1794539751188226335, \"path_identity\": [64769, 123780], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovered_after\": {\"/work/supp-independent-option1-2/shutil/recovered\": {\"st_dev\": 64769, \"st_ino\": 123781, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751193226335, \"st_mtime_ns\": 1794539751193723605, \"st_ctime_ns\": 1794539751194226335, \"path_identity\": [64769, 123781], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}}, {\"id\": \"raw-rename/repeat-recovery\", \"interface\": \"raw-rename\", \"first\": {\"ok\": true, \"return\": 0, \"errno\": 0, \"error\": null, \"syscall\": \"rename\", \"flags\": 0, \"dirfds\": false}, \"repeat\": {\"ok\": false, \"return\": -1, \"errno\": 2, \"error\": \"No such file or directory\", \"syscall\": \"rename\", \"flags\": 0, \"dirfds\": false}, \"repeat_before\": {\"/work/supp-independent-option1-2/raw-rename\": {\"st_dev\": 64769, \"st_ino\": 123782, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794539751196226336, \"st_mtime_ns\": 1794539751217226338, \"st_ctime_ns\": 1794539751217226338, \"path_identity\": [64769, 123782], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-independent-option1-2/raw-rename/dest\": {\"st_dev\": 64769, \"st_ino\": 123783, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751197226336, \"st_mtime_ns\": 1794539751198294024, \"st_ctime_ns\": 1794539751217226338, \"path_identity\": [64769, 123783], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"repeat_after\": {\"/work/supp-independent-option1-2/raw-rename\": {\"st_dev\": 64769, \"st_ino\": 123782, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794539751196226336, \"st_mtime_ns\": 1794539751217226338, \"st_ctime_ns\": 1794539751217226338, \"path_identity\": [64769, 123782], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-independent-option1-2/raw-rename/dest\": {\"st_dev\": 64769, \"st_ino\": 123783, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751197226336, \"st_mtime_ns\": 1794539751198294024, \"st_ctime_ns\": 1794539751217226338, \"path_identity\": [64769, 123783], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovery\": {\"ok\": true, \"return\": 0, \"errno\": 0, \"error\": null, \"syscall\": \"rename\", \"flags\": 0, \"dirfds\": false}, \"source_before\": {\"/work/supp-independent-option1-2/raw-rename/source\": {\"st_dev\": 64769, \"st_ino\": 123783, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751197226336, \"st_mtime_ns\": 1794539751198294024, \"st_ctime_ns\": 1794539751198778579, \"path_identity\": [64769, 123783], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"source_after\": {\"/work/supp-independent-option1-2/raw-rename/source\": {\"missing\": true}}, \"dest_after\": {\"/work/supp-independent-option1-2/raw-rename/dest\": {\"st_dev\": 64769, \"st_ino\": 123783, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751197226336, \"st_mtime_ns\": 1794539751198294024, \"st_ctime_ns\": 1794539751217226338, \"path_identity\": [64769, 123783], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovered_after\": {\"/work/supp-independent-option1-2/raw-rename/recovered\": {\"st_dev\": 64769, \"st_ino\": 123784, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751223226339, \"st_mtime_ns\": 1794539751224226339, \"st_ctime_ns\": 1794539751226226340, \"path_identity\": [64769, 123784], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}}, {\"id\": \"raw-renameat/repeat-recovery\", \"interface\": \"raw-renameat\", \"first\": {\"ok\": true, \"return\": 0, \"errno\": 0, \"error\": null, \"syscall\": \"renameat\", \"flags\": 0, \"dirfds\": false}, \"repeat\": {\"ok\": false, \"return\": -1, \"errno\": 2, \"error\": \"No such file or directory\", \"syscall\": \"renameat\", \"flags\": 0, \"dirfds\": false}, \"repeat_before\": {\"/work/supp-independent-option1-2/raw-renameat\": {\"st_dev\": 64769, \"st_ino\": 123785, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794539751228226340, \"st_mtime_ns\": 1794539751233226340, \"st_ctime_ns\": 1794539751233226340, \"path_identity\": [64769, 123785], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-independent-option1-2/raw-renameat/dest\": {\"st_dev\": 64769, \"st_ino\": 123786, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751230226340, \"st_mtime_ns\": 1794539751230968003, \"st_ctime_ns\": 1794539751233226340, \"path_identity\": [64769, 123786], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"repeat_after\": {\"/work/supp-independent-option1-2/raw-renameat\": {\"st_dev\": 64769, \"st_ino\": 123785, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794539751228226340, \"st_mtime_ns\": 1794539751233226340, \"st_ctime_ns\": 1794539751233226340, \"path_identity\": [64769, 123785], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-independent-option1-2/raw-renameat/dest\": {\"st_dev\": 64769, \"st_ino\": 123786, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751230226340, \"st_mtime_ns\": 1794539751230968003, \"st_ctime_ns\": 1794539751233226340, \"path_identity\": [64769, 123786], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovery\": {\"ok\": true, \"return\": 0, \"errno\": 0, \"error\": null, \"syscall\": \"renameat\", \"flags\": 0, \"dirfds\": false}, \"source_before\": {\"/work/supp-independent-option1-2/raw-renameat/source\": {\"st_dev\": 64769, \"st_ino\": 123786, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751230226340, \"st_mtime_ns\": 1794539751230968003, \"st_ctime_ns\": 1794539751231226340, \"path_identity\": [64769, 123786], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"source_after\": {\"/work/supp-independent-option1-2/raw-renameat/source\": {\"missing\": true}}, \"dest_after\": {\"/work/supp-independent-option1-2/raw-renameat/dest\": {\"st_dev\": 64769, \"st_ino\": 123786, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751230226340, \"st_mtime_ns\": 1794539751230968003, \"st_ctime_ns\": 1794539751233226340, \"path_identity\": [64769, 123786], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovered_after\": {\"/work/supp-independent-option1-2/raw-renameat/recovered\": {\"st_dev\": 64769, \"st_ino\": 123787, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751238226341, \"st_mtime_ns\": 1794539751239165181, \"st_ctime_ns\": 1794539751240226341, \"path_identity\": [64769, 123787], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}}, {\"id\": \"raw-renameat2-0/repeat-recovery\", \"interface\": \"raw-renameat2-0\", \"first\": {\"ok\": true, \"return\": 0, \"errno\": 0, \"error\": null, \"syscall\": \"renameat2\", \"flags\": 0, \"dirfds\": false}, \"repeat\": {\"ok\": false, \"return\": -1, \"errno\": 2, \"error\": \"No such file or directory\", \"syscall\": \"renameat2\", \"flags\": 0, \"dirfds\": false}, \"repeat_before\": {\"/work/supp-independent-option1-2/raw-renameat2-0\": {\"st_dev\": 64769, \"st_ino\": 123788, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794539751243226342, \"st_mtime_ns\": 1794539751248226342, \"st_ctime_ns\": 1794539751248226342, \"path_identity\": [64769, 123788], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-independent-option1-2/raw-renameat2-0/dest\": {\"st_dev\": 64769, \"st_ino\": 123789, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751244226342, \"st_mtime_ns\": 1794539751245226342, \"st_ctime_ns\": 1794539751248226342, \"path_identity\": [64769, 123789], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"repeat_after\": {\"/work/supp-independent-option1-2/raw-renameat2-0\": {\"st_dev\": 64769, \"st_ino\": 123788, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794539751243226342, \"st_mtime_ns\": 1794539751248226342, \"st_ctime_ns\": 1794539751248226342, \"path_identity\": [64769, 123788], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-independent-option1-2/raw-renameat2-0/dest\": {\"st_dev\": 64769, \"st_ino\": 123789, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751244226342, \"st_mtime_ns\": 1794539751245226342, \"st_ctime_ns\": 1794539751248226342, \"path_identity\": [64769, 123789], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovery\": {\"ok\": true, \"return\": 0, \"errno\": 0, \"error\": null, \"syscall\": \"renameat2\", \"flags\": 0, \"dirfds\": false}, \"source_before\": {\"/work/supp-independent-option1-2/raw-renameat2-0/source\": {\"st_dev\": 64769, \"st_ino\": 123789, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751244226342, \"st_mtime_ns\": 1794539751245226342, \"st_ctime_ns\": 1794539751245940744, \"path_identity\": [64769, 123789], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"source_after\": {\"/work/supp-independent-option1-2/raw-renameat2-0/source\": {\"missing\": true}}, \"dest_after\": {\"/work/supp-independent-option1-2/raw-renameat2-0/dest\": {\"st_dev\": 64769, \"st_ino\": 123789, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751244226342, \"st_mtime_ns\": 1794539751245226342, \"st_ctime_ns\": 1794539751248226342, \"path_identity\": [64769, 123789], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovered_after\": {\"/work/supp-independent-option1-2/raw-renameat2-0/recovered\": {\"st_dev\": 64769, \"st_ino\": 123790, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751255226343, \"st_mtime_ns\": 1794539751256226343, \"st_ctime_ns\": 1794539751260226344, \"path_identity\": [64769, 123790], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}}, {\"id\": \"raw-renameat2-1/repeat-recovery\", \"interface\": \"raw-renameat2-1\", \"first\": {\"ok\": true, \"return\": 0, \"errno\": 0, \"error\": null, \"syscall\": \"renameat2\", \"flags\": 1, \"dirfds\": false}, \"repeat\": {\"ok\": false, \"return\": -1, \"errno\": 2, \"error\": \"No such file or directory\", \"syscall\": \"renameat2\", \"flags\": 1, \"dirfds\": false}, \"repeat_before\": {\"/work/supp-independent-option1-2/raw-renameat2-1\": {\"st_dev\": 64769, \"st_ino\": 123791, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794539751267226345, \"st_mtime_ns\": 1794539751274226346, \"st_ctime_ns\": 1794539751274226346, \"path_identity\": [64769, 123791], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-independent-option1-2/raw-renameat2-1/dest\": {\"st_dev\": 64769, \"st_ino\": 123792, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751269226345, \"st_mtime_ns\": 1794539751270226345, \"st_ctime_ns\": 1794539751274226346, \"path_identity\": [64769, 123792], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"repeat_after\": {\"/work/supp-independent-option1-2/raw-renameat2-1\": {\"st_dev\": 64769, \"st_ino\": 123791, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794539751267226345, \"st_mtime_ns\": 1794539751274226346, \"st_ctime_ns\": 1794539751274226346, \"path_identity\": [64769, 123791], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-independent-option1-2/raw-renameat2-1/dest\": {\"st_dev\": 64769, \"st_ino\": 123792, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751269226345, \"st_mtime_ns\": 1794539751270226345, \"st_ctime_ns\": 1794539751274226346, \"path_identity\": [64769, 123792], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovery\": {\"ok\": true, \"return\": 0, \"errno\": 0, \"error\": null, \"syscall\": \"renameat2\", \"flags\": 1, \"dirfds\": false}, \"source_before\": {\"/work/supp-independent-option1-2/raw-renameat2-1/source\": {\"st_dev\": 64769, \"st_ino\": 123792, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751269226345, \"st_mtime_ns\": 1794539751270226345, \"st_ctime_ns\": 1794539751271276226, \"path_identity\": [64769, 123792], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"source_after\": {\"/work/supp-independent-option1-2/raw-renameat2-1/source\": {\"missing\": true}}, \"dest_after\": {\"/work/supp-independent-option1-2/raw-renameat2-1/dest\": {\"st_dev\": 64769, \"st_ino\": 123792, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751269226345, \"st_mtime_ns\": 1794539751270226345, \"st_ctime_ns\": 1794539751274226346, \"path_identity\": [64769, 123792], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovered_after\": {\"/work/supp-independent-option1-2/raw-renameat2-1/recovered\": {\"st_dev\": 64769, \"st_ino\": 123793, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751281226347, \"st_mtime_ns\": 1794539751282168139, \"st_ctime_ns\": 1794539751284226347, \"path_identity\": [64769, 123793], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}}, {\"id\": \"raw-renameat2-2/repeat-recovery\", \"interface\": \"raw-renameat2-2\", \"first\": {\"ok\": true, \"return\": 0, \"errno\": 0, \"error\": null, \"syscall\": \"renameat2\", \"flags\": 2, \"dirfds\": false}, \"repeat\": {\"ok\": true, \"return\": 0, \"errno\": 0, \"error\": null, \"syscall\": \"renameat2\", \"flags\": 2, \"dirfds\": false}, \"repeat_before\": {\"/work/supp-independent-option1-2/raw-renameat2-2\": {\"st_dev\": 64769, \"st_ino\": 123794, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794539751286226347, \"st_mtime_ns\": 1794539751292226348, \"st_ctime_ns\": 1794539751292226348, \"path_identity\": [64769, 123794], \"xattrs\": {}, \"entries\": [\"dest\", \"source\"]}, \"/work/supp-independent-option1-2/raw-renameat2-2/dest\": {\"st_dev\": 64769, \"st_ino\": 123795, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751288226348, \"st_mtime_ns\": 1794539751288845793, \"st_ctime_ns\": 1794539751292226348, \"path_identity\": [64769, 123795], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}, \"/work/supp-independent-option1-2/raw-renameat2-2/source\": {\"st_dev\": 64769, \"st_ino\": 123796, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 13, \"st_nlink\": 1, \"st_atime_ns\": 1794539751290226348, \"st_mtime_ns\": 1794539751290853403, \"st_ctime_ns\": 1794539751292226348, \"path_identity\": [64769, 123796], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"45584348414e47452044455354\", \"sha256\": \"0524376ced271414c3b398826c4758577254c624a1fdc8a3a4745987aaea28f1\"}}, \"repeat_after\": {\"/work/supp-independent-option1-2/raw-renameat2-2\": {\"st_dev\": 64769, \"st_ino\": 123794, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794539751286226347, \"st_mtime_ns\": 1794539751295226348, \"st_ctime_ns\": 1794539751295226348, \"path_identity\": [64769, 123794], \"xattrs\": {}, \"entries\": [\"dest\", \"source\"]}, \"/work/supp-independent-option1-2/raw-renameat2-2/dest\": {\"st_dev\": 64769, \"st_ino\": 123796, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 13, \"st_nlink\": 1, \"st_atime_ns\": 1794539751290226348, \"st_mtime_ns\": 1794539751290853403, \"st_ctime_ns\": 1794539751295226348, \"path_identity\": [64769, 123796], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"45584348414e47452044455354\", \"sha256\": \"0524376ced271414c3b398826c4758577254c624a1fdc8a3a4745987aaea28f1\"}, \"/work/supp-independent-option1-2/raw-renameat2-2/source\": {\"st_dev\": 64769, \"st_ino\": 123795, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751288226348, \"st_mtime_ns\": 1794539751288845793, \"st_ctime_ns\": 1794539751295226348, \"path_identity\": [64769, 123795], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovery\": {\"ok\": true, \"return\": 0, \"errno\": 0, \"error\": null, \"syscall\": \"renameat2\", \"flags\": 2, \"dirfds\": false}, \"source_before\": {\"/work/supp-independent-option1-2/raw-renameat2-2/source\": {\"st_dev\": 64769, \"st_ino\": 123795, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751288226348, \"st_mtime_ns\": 1794539751288845793, \"st_ctime_ns\": 1794539751289202499, \"path_identity\": [64769, 123795], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"source_after\": {\"/work/supp-independent-option1-2/raw-renameat2-2/source\": {\"st_dev\": 64769, \"st_ino\": 123795, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751288226348, \"st_mtime_ns\": 1794539751288845793, \"st_ctime_ns\": 1794539751295226348, \"path_identity\": [64769, 123795], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"dest_after\": {\"/work/supp-independent-option1-2/raw-renameat2-2/dest\": {\"st_dev\": 64769, \"st_ino\": 123796, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 13, \"st_nlink\": 1, \"st_atime_ns\": 1794539751290226348, \"st_mtime_ns\": 1794539751290853403, \"st_ctime_ns\": 1794539751295226348, \"path_identity\": [64769, 123796], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"45584348414e47452044455354\", \"sha256\": \"0524376ced271414c3b398826c4758577254c624a1fdc8a3a4745987aaea28f1\"}}, \"recovered_after\": {\"/work/supp-independent-option1-2/raw-renameat2-2/recovered\": {\"st_dev\": 64769, \"st_ino\": 123797, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751298226349, \"st_mtime_ns\": 1794539751298874083, \"st_ctime_ns\": 1794539751301226349, \"path_identity\": [64769, 123797], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}}, {\"id\": \"inherited/in\", \"fd_identity\": {\"errno\": 9}, \"return\": -1, \"errno\": 9}, {\"id\": \"inherited/out\", \"fd_identity\": {\"errno\": 9}, \"return\": -1, \"errno\": 9}]\n\n\n",
+    "stderr": "",
+    "command": "from hermes_cli import confinement as c;c._runtime_key=lambda:'7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2';p=c.run_bound(__import__(\"pathlib\").Path('/home/kris/Development/continuity-vm-phase1/.task135/registry/profiles/rename135'),['/runtime/venv/bin/python', '-c', \"import sys,os,json,ctypes as C\\nsys.path.insert(0,'/work')\\nfrom task135_common import *\\nfrom hermes_cli.confinement import inside_confinement\\nassert inside_confinement();os.chdir('/work');tmp=Path('/work/.task135/tmp');tmp.mkdir(parents=True,exist_ok=True);os.environ.update(TMPDIR=str(tmp),TMP=str(tmp),TEMP=str(tmp));__import__('tempfile').tempdir=str(tmp);rows=[];root=Path('/work/supp-independent-option1-2');root.mkdir(exist_ok=True)\\nfor interface in INTERFACES:\\n p=root/interface;p.mkdir();a=p/'source';b=p/'dest';seed(a,'file');old=snapshot(a)\\n if interface=='raw-renameat2-2':seed(b,'file',b'EXCHANGE DEST')\\n first=call(interface,a,b);repeat_before=snapshot(p);repeat=call(interface,a,b);repeat_after=snapshot(p)\\n recovery=p/'recovery';seed(recovery,'file');dest=p/'recovered'\\n if interface=='raw-renameat2-2':seed(dest,'file',b'RECOVERY DEST')\\n recovered=call(interface,recovery,dest)\\n rows.append({'id':interface+'/repeat-recovery','interface':interface,'first':first,'repeat':repeat,'repeat_before':repeat_before,'repeat_after':repeat_after,'recovery':recovered,'source_before':old,'source_after':snapshot(a),'dest_after':snapshot(b),'recovered_after':snapshot(dest)})\\nfd=200\\ntry:s=os.fstat(fd);identity=[s.st_dev,s.st_ino]\\nexcept OSError as e:identity={'errno':e.errno}\\nlib=C.CDLL(None,use_errno=True);lib.renameat.argtypes=[C.c_int,C.c_char_p,C.c_int,C.c_char_p];lib.renameat.restype=C.c_int\\nfor direction in ['in','out']:\\n a=(fd,b'source') if direction=='in' else (-100,os.fsencode(root/'rename/dest'))\\n b=(-100,os.fsencode(root/'fd-stolen')) if direction=='in' else (fd,b'new')\\n C.set_errno(0);ret=lib.renameat(a[0],a[1],b[0],b[1]);rows.append({'id':'inherited/'+direction,'fd_identity':identity,'return':ret,'errno':C.get_errno()})\\nfrom tools.terminal_tool import cleanup_all_environments\\ncleanup_all_environments();print(json.dumps(rows))\\n\"]);print(p.stdout);print(p.stderr);raise SystemExit(p.returncode)"
+  },
+  "relaunch": {
+    "exit": 0,
+    "stdout": "{\"old\": {\"/work/supp-independent-option1-2/rename/recovered\": {\"st_dev\": 64769, \"st_ino\": 123775, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751168226332, \"st_mtime_ns\": 1794539751169027439, \"st_ctime_ns\": 1794539751169226332, \"path_identity\": [64769, 123775], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"own\": {\"ok\": true}, \"foreign\": {\"ok\": false, \"errno\": 18, \"error\": \"[Errno 18] Invalid cross-device link: '/runtime/hermes/.task135-supp-independent-option1-2/source' -> '/work/supp-independent-option1-2/rename/foreign-copy'\"}, \"dest\": {\"/work/supp-independent-option1-2/rename/relaunched\": {\"st_dev\": 64769, \"st_ino\": 123775, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794539751168226332, \"st_mtime_ns\": 1794539751169027439, \"st_ctime_ns\": 1794539765276228159, \"path_identity\": [64769, 123775], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"source_absent\": true}\n\n\n",
+    "stderr": "",
+    "command": "from hermes_cli import confinement as c;c._runtime_key=lambda:'7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2';p=c.run_bound(__import__(\"pathlib\").Path('/home/kris/Development/continuity-vm-phase1/.task135/registry/profiles/rename135'),['/runtime/venv/bin/python', '-c', \"import sys,json,os,tempfile;from pathlib import Path;tmp=Path('/work/.task135/tmp');tmp.mkdir(parents=True,exist_ok=True);os.environ.update(TMPDIR=str(tmp),TMP=str(tmp),TEMP=str(tmp));tempfile.tempdir=str(tmp);sys.path.insert(0,'/work');from task135_common import *;p=Path('/work/supp-independent-option1-2/rename/recovered');old=snapshot(p);a=call('rename',p,p.with_name('relaunched'));b=call('rename','/runtime/hermes/.task135-supp-independent-option1-2/source',p.with_name('foreign-copy'));print(json.dumps({'old':old,'own':a,'foreign':b,'dest':snapshot(p.with_name('relaunched')),'source_absent':not p.exists()}))\"]);print(p.stdout);print(p.stderr);raise SystemExit(p.returncode)"
+  },
+  "rows": [
+    {
+      "id": "patch-1/repeat-recovery",
+      "interface": "patch-1",
+      "first": {
+        "ok": true,
+        "result": {
+          "success": true,
+          "diff": "# Moved: /work/supp-independent-option1-2/patch-1/source -> /work/supp-independent-option1-2/patch-1/dest",
+          "files_modified": [
+            "/work/supp-independent-option1-2/patch-1/source",
+            "/work/supp-independent-option1-2/patch-1/dest"
+          ]
+        },
+        "args": {
+          "mode": "patch",
+          "patch": "*** Begin Patch\n*** Move File: /work/supp-independent-option1-2/patch-1/source -> /work/supp-independent-option1-2/patch-1/dest\n*** End Patch\n"
+        },
+        "backend_id": 139016998241008,
+        "native_fast_path": true
+      },
+      "repeat": {
+        "ok": false,
+        "result": {
+          "success": false,
+          "error": "Patch validation failed (no files were modified):\n  \u2022 /work/supp-independent-option1-2/patch-1/source: source file not found for move"
+        },
+        "args": {
+          "mode": "patch",
+          "patch": "*** Begin Patch\n*** Move File: /work/supp-independent-option1-2/patch-1/source -> /work/supp-independent-option1-2/patch-1/dest\n*** End Patch\n"
+        },
+        "backend_id": 139016998241008,
+        "native_fast_path": true
+      },
+      "repeat_before": {
+        "/work/supp-independent-option1-2/patch-1": {
+          "st_dev": 64769,
+          "st_ino": 123763,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794539715144221668,
+          "st_mtime_ns": 1794539718831222145,
+          "st_ctime_ns": 1794539718831222145,
+          "path_identity": [
+            64769,
+            123763
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-independent-option1-2/patch-1/dest": {
+          "st_dev": 64769,
+          "st_ino": 123764,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539712055221268,
+          "st_mtime_ns": 1794539686523217962,
+          "st_ctime_ns": 1794539718831222145,
+          "path_identity": [
+            64769,
+            123764
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "repeat_after": {
+        "/work/supp-independent-option1-2/patch-1": {
+          "st_dev": 64769,
+          "st_ino": 123763,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794539721171222448,
+          "st_mtime_ns": 1794539718831222145,
+          "st_ctime_ns": 1794539718831222145,
+          "path_identity": [
+            64769,
+            123763
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-independent-option1-2/patch-1/dest": {
+          "st_dev": 64769,
+          "st_ino": 123764,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539712055221268,
+          "st_mtime_ns": 1794539686523217962,
+          "st_ctime_ns": 1794539718831222145,
+          "path_identity": [
+            64769,
+            123764
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovery": {
+        "ok": true,
+        "result": {
+          "success": true,
+          "diff": "# Moved: /work/supp-independent-option1-2/patch-1/recovery -> /work/supp-independent-option1-2/patch-1/recovered",
+          "files_modified": [
+            "/work/supp-independent-option1-2/patch-1/recovery",
+            "/work/supp-independent-option1-2/patch-1/recovered"
+          ]
+        },
+        "args": {
+          "mode": "patch",
+          "patch": "*** Begin Patch\n*** Move File: /work/supp-independent-option1-2/patch-1/recovery -> /work/supp-independent-option1-2/patch-1/recovered\n*** End Patch\n"
+        },
+        "backend_id": 139016998241008,
+        "native_fast_path": true
+      },
+      "source_before": {
+        "/work/supp-independent-option1-2/patch-1/source": {
+          "st_dev": 64769,
+          "st_ino": 123764,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539686522217962,
+          "st_mtime_ns": 1794539686523217962,
+          "st_ctime_ns": 1794539686524217962,
+          "path_identity": [
+            64769,
+            123764
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "source_after": {
+        "/work/supp-independent-option1-2/patch-1/source": {
+          "missing": true
+        }
+      },
+      "dest_after": {
+        "/work/supp-independent-option1-2/patch-1/dest": {
+          "st_dev": 64769,
+          "st_ino": 123764,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539712055221268,
+          "st_mtime_ns": 1794539686523217962,
+          "st_ctime_ns": 1794539718831222145,
+          "path_identity": [
+            64769,
+            123764
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovered_after": {
+        "/work/supp-independent-option1-2/patch-1/recovered": {
+          "st_dev": 64769,
+          "st_ino": 123765,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539722293222593,
+          "st_mtime_ns": 1794539721572391218,
+          "st_ctime_ns": 1794539728487223395,
+          "path_identity": [
+            64769,
+            123765
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      }
+    },
+    {
+      "id": "patch-0/repeat-recovery",
+      "interface": "patch-0",
+      "first": {
+        "ok": true,
+        "result": {
+          "success": true,
+          "diff": "# Moved: /work/supp-independent-option1-2/patch-0/source -> /work/supp-independent-option1-2/patch-0/dest",
+          "files_modified": [
+            "/work/supp-independent-option1-2/patch-0/source",
+            "/work/supp-independent-option1-2/patch-0/dest"
+          ]
+        },
+        "args": {
+          "mode": "patch",
+          "patch": "*** Begin Patch\n*** Move File: /work/supp-independent-option1-2/patch-0/source -> /work/supp-independent-option1-2/patch-0/dest\n*** End Patch\n"
+        },
+        "backend_id": 139016998241008,
+        "native_fast_path": false
+      },
+      "repeat": {
+        "ok": false,
+        "result": {
+          "success": false,
+          "error": "Patch validation failed (no files were modified):\n  \u2022 /work/supp-independent-option1-2/patch-0/source: source file not found for move"
+        },
+        "args": {
+          "mode": "patch",
+          "patch": "*** Begin Patch\n*** Move File: /work/supp-independent-option1-2/patch-0/source -> /work/supp-independent-option1-2/patch-0/dest\n*** End Patch\n"
+        },
+        "backend_id": 139016998241008,
+        "native_fast_path": false
+      },
+      "repeat_before": {
+        "/work/supp-independent-option1-2/patch-0": {
+          "st_dev": 64769,
+          "st_ino": 123766,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794539734288224147,
+          "st_mtime_ns": 1794539737954224621,
+          "st_ctime_ns": 1794539737954224621,
+          "path_identity": [
+            64769,
+            123766
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-independent-option1-2/patch-0/dest": {
+          "st_dev": 64769,
+          "st_ino": 123768,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539730074223601,
+          "st_mtime_ns": 1794539728946223455,
+          "st_ctime_ns": 1794539737954224621,
+          "path_identity": [
+            64769,
+            123768
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "repeat_after": {
+        "/work/supp-independent-option1-2/patch-0": {
+          "st_dev": 64769,
+          "st_ino": 123766,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794539740471224947,
+          "st_mtime_ns": 1794539737954224621,
+          "st_ctime_ns": 1794539737954224621,
+          "path_identity": [
+            64769,
+            123766
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-independent-option1-2/patch-0/dest": {
+          "st_dev": 64769,
+          "st_ino": 123768,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539730074223601,
+          "st_mtime_ns": 1794539728946223455,
+          "st_ctime_ns": 1794539737954224621,
+          "path_identity": [
+            64769,
+            123768
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovery": {
+        "ok": true,
+        "result": {
+          "success": true,
+          "diff": "# Moved: /work/supp-independent-option1-2/patch-0/recovery -> /work/supp-independent-option1-2/patch-0/recovered",
+          "files_modified": [
+            "/work/supp-independent-option1-2/patch-0/recovery",
+            "/work/supp-independent-option1-2/patch-0/recovered"
+          ]
+        },
+        "args": {
+          "mode": "patch",
+          "patch": "*** Begin Patch\n*** Move File: /work/supp-independent-option1-2/patch-0/recovery -> /work/supp-independent-option1-2/patch-0/recovered\n*** End Patch\n"
+        },
+        "backend_id": 139016998241008,
+        "native_fast_path": false
+      },
+      "source_before": {
+        "/work/supp-independent-option1-2/patch-0/source": {
+          "st_dev": 64769,
+          "st_ino": 123768,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539728945223455,
+          "st_mtime_ns": 1794539728946223455,
+          "st_ctime_ns": 1794539728946980213,
+          "path_identity": [
+            64769,
+            123768
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "source_after": {
+        "/work/supp-independent-option1-2/patch-0/source": {
+          "missing": true
+        }
+      },
+      "dest_after": {
+        "/work/supp-independent-option1-2/patch-0/dest": {
+          "st_dev": 64769,
+          "st_ino": 123768,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539730074223601,
+          "st_mtime_ns": 1794539728946223455,
+          "st_ctime_ns": 1794539737954224621,
+          "path_identity": [
+            64769,
+            123768
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovered_after": {
+        "/work/supp-independent-option1-2/patch-0/recovered": {
+          "st_dev": 64769,
+          "st_ino": 123769,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539741923225135,
+          "st_mtime_ns": 1794539741115225030,
+          "st_ctime_ns": 1794539750386226231,
+          "path_identity": [
+            64769,
+            123769
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      }
+    },
+    {
+      "id": "mv/repeat-recovery",
+      "interface": "mv",
+      "first": {
+        "ok": true,
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "repeat": {
+        "ok": false,
+        "exit": 1,
+        "stdout": "",
+        "stderr": "mv: cannot stat '/work/supp-independent-option1-2/mv/source': No such file or directory\n"
+      },
+      "repeat_before": {
+        "/work/supp-independent-option1-2/mv": {
+          "st_dev": 64769,
+          "st_ino": 123770,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794539750886226296,
+          "st_mtime_ns": 1794539750969226306,
+          "st_ctime_ns": 1794539750969226306,
+          "path_identity": [
+            64769,
+            123770
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-independent-option1-2/mv/dest": {
+          "st_dev": 64769,
+          "st_ino": 123771,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539750890226296,
+          "st_mtime_ns": 1794539750891226296,
+          "st_ctime_ns": 1794539750969226306,
+          "path_identity": [
+            64769,
+            123771
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "repeat_after": {
+        "/work/supp-independent-option1-2/mv": {
+          "st_dev": 64769,
+          "st_ino": 123770,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794539750886226296,
+          "st_mtime_ns": 1794539750969226306,
+          "st_ctime_ns": 1794539750969226306,
+          "path_identity": [
+            64769,
+            123770
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-independent-option1-2/mv/dest": {
+          "st_dev": 64769,
+          "st_ino": 123771,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539750890226296,
+          "st_mtime_ns": 1794539750891226296,
+          "st_ctime_ns": 1794539750969226306,
+          "path_identity": [
+            64769,
+            123771
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovery": {
+        "ok": true,
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "source_before": {
+        "/work/supp-independent-option1-2/mv/source": {
+          "st_dev": 64769,
+          "st_ino": 123771,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539750890226296,
+          "st_mtime_ns": 1794539750891226296,
+          "st_ctime_ns": 1794539750892374657,
+          "path_identity": [
+            64769,
+            123771
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "source_after": {
+        "/work/supp-independent-option1-2/mv/source": {
+          "missing": true
+        }
+      },
+      "dest_after": {
+        "/work/supp-independent-option1-2/mv/dest": {
+          "st_dev": 64769,
+          "st_ino": 123771,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539750890226296,
+          "st_mtime_ns": 1794539750891226296,
+          "st_ctime_ns": 1794539750969226306,
+          "path_identity": [
+            64769,
+            123771
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovered_after": {
+        "/work/supp-independent-option1-2/mv/recovered": {
+          "st_dev": 64769,
+          "st_ino": 123772,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751067226319,
+          "st_mtime_ns": 1794539751068226319,
+          "st_ctime_ns": 1794539751134226328,
+          "path_identity": [
+            64769,
+            123772
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      }
+    },
+    {
+      "id": "rename/repeat-recovery",
+      "interface": "rename",
+      "first": {
+        "ok": true
+      },
+      "repeat": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/work/supp-independent-option1-2/rename/source' -> '/work/supp-independent-option1-2/rename/dest'"
+      },
+      "repeat_before": {
+        "/work/supp-independent-option1-2/rename": {
+          "st_dev": 64769,
+          "st_ino": 123773,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794539751148226329,
+          "st_mtime_ns": 1794539751160226331,
+          "st_ctime_ns": 1794539751160226331,
+          "path_identity": [
+            64769,
+            123773
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-independent-option1-2/rename/dest": {
+          "st_dev": 64769,
+          "st_ino": 123774,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751157226331,
+          "st_mtime_ns": 1794539751158063183,
+          "st_ctime_ns": 1794539751160226331,
+          "path_identity": [
+            64769,
+            123774
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "repeat_after": {
+        "/work/supp-independent-option1-2/rename": {
+          "st_dev": 64769,
+          "st_ino": 123773,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794539751148226329,
+          "st_mtime_ns": 1794539751160226331,
+          "st_ctime_ns": 1794539751160226331,
+          "path_identity": [
+            64769,
+            123773
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-independent-option1-2/rename/dest": {
+          "st_dev": 64769,
+          "st_ino": 123774,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751157226331,
+          "st_mtime_ns": 1794539751158063183,
+          "st_ctime_ns": 1794539751160226331,
+          "path_identity": [
+            64769,
+            123774
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovery": {
+        "ok": true
+      },
+      "source_before": {
+        "/work/supp-independent-option1-2/rename/source": {
+          "st_dev": 64769,
+          "st_ino": 123774,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751157226331,
+          "st_mtime_ns": 1794539751158063183,
+          "st_ctime_ns": 1794539751158226331,
+          "path_identity": [
+            64769,
+            123774
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "source_after": {
+        "/work/supp-independent-option1-2/rename/source": {
+          "missing": true
+        }
+      },
+      "dest_after": {
+        "/work/supp-independent-option1-2/rename/dest": {
+          "st_dev": 64769,
+          "st_ino": 123774,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751157226331,
+          "st_mtime_ns": 1794539751158063183,
+          "st_ctime_ns": 1794539751160226331,
+          "path_identity": [
+            64769,
+            123774
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovered_after": {
+        "/work/supp-independent-option1-2/rename/recovered": {
+          "st_dev": 64769,
+          "st_ino": 123775,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751168226332,
+          "st_mtime_ns": 1794539751169027439,
+          "st_ctime_ns": 1794539751169226332,
+          "path_identity": [
+            64769,
+            123775
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      }
+    },
+    {
+      "id": "replace/repeat-recovery",
+      "interface": "replace",
+      "first": {
+        "ok": true
+      },
+      "repeat": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/work/supp-independent-option1-2/replace/source' -> '/work/supp-independent-option1-2/replace/dest'"
+      },
+      "repeat_before": {
+        "/work/supp-independent-option1-2/replace": {
+          "st_dev": 64769,
+          "st_ino": 123776,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794539751172226333,
+          "st_mtime_ns": 1794539751178226333,
+          "st_ctime_ns": 1794539751178226333,
+          "path_identity": [
+            64769,
+            123776
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-independent-option1-2/replace/dest": {
+          "st_dev": 64769,
+          "st_ino": 123777,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751174226333,
+          "st_mtime_ns": 1794539751176226333,
+          "st_ctime_ns": 1794539751178226333,
+          "path_identity": [
+            64769,
+            123777
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "repeat_after": {
+        "/work/supp-independent-option1-2/replace": {
+          "st_dev": 64769,
+          "st_ino": 123776,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794539751172226333,
+          "st_mtime_ns": 1794539751178226333,
+          "st_ctime_ns": 1794539751178226333,
+          "path_identity": [
+            64769,
+            123776
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-independent-option1-2/replace/dest": {
+          "st_dev": 64769,
+          "st_ino": 123777,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751174226333,
+          "st_mtime_ns": 1794539751176226333,
+          "st_ctime_ns": 1794539751178226333,
+          "path_identity": [
+            64769,
+            123777
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovery": {
+        "ok": true
+      },
+      "source_before": {
+        "/work/supp-independent-option1-2/replace/source": {
+          "st_dev": 64769,
+          "st_ino": 123777,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751174226333,
+          "st_mtime_ns": 1794539751176226333,
+          "st_ctime_ns": 1794539751177265475,
+          "path_identity": [
+            64769,
+            123777
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "source_after": {
+        "/work/supp-independent-option1-2/replace/source": {
+          "missing": true
+        }
+      },
+      "dest_after": {
+        "/work/supp-independent-option1-2/replace/dest": {
+          "st_dev": 64769,
+          "st_ino": 123777,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751174226333,
+          "st_mtime_ns": 1794539751176226333,
+          "st_ctime_ns": 1794539751178226333,
+          "path_identity": [
+            64769,
+            123777
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovered_after": {
+        "/work/supp-independent-option1-2/replace/recovered": {
+          "st_dev": 64769,
+          "st_ino": 123778,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751182226334,
+          "st_mtime_ns": 1794539751183108635,
+          "st_ctime_ns": 1794539751183226334,
+          "path_identity": [
+            64769,
+            123778
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      }
+    },
+    {
+      "id": "shutil/repeat-recovery",
+      "interface": "shutil",
+      "first": {
+        "ok": true
+      },
+      "repeat": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/work/supp-independent-option1-2/shutil/source'"
+      },
+      "repeat_before": {
+        "/work/supp-independent-option1-2/shutil": {
+          "st_dev": 64769,
+          "st_ino": 123779,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794539751185226334,
+          "st_mtime_ns": 1794539751188226335,
+          "st_ctime_ns": 1794539751188226335,
+          "path_identity": [
+            64769,
+            123779
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-independent-option1-2/shutil/dest": {
+          "st_dev": 64769,
+          "st_ino": 123780,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751186226334,
+          "st_mtime_ns": 1794539751187226335,
+          "st_ctime_ns": 1794539751188226335,
+          "path_identity": [
+            64769,
+            123780
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "repeat_after": {
+        "/work/supp-independent-option1-2/shutil": {
+          "st_dev": 64769,
+          "st_ino": 123779,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794539751185226334,
+          "st_mtime_ns": 1794539751188226335,
+          "st_ctime_ns": 1794539751188226335,
+          "path_identity": [
+            64769,
+            123779
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-independent-option1-2/shutil/dest": {
+          "st_dev": 64769,
+          "st_ino": 123780,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751186226334,
+          "st_mtime_ns": 1794539751187226335,
+          "st_ctime_ns": 1794539751188226335,
+          "path_identity": [
+            64769,
+            123780
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovery": {
+        "ok": true
+      },
+      "source_before": {
+        "/work/supp-independent-option1-2/shutil/source": {
+          "st_dev": 64769,
+          "st_ino": 123780,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751186226334,
+          "st_mtime_ns": 1794539751187226335,
+          "st_ctime_ns": 1794539751188066168,
+          "path_identity": [
+            64769,
+            123780
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "source_after": {
+        "/work/supp-independent-option1-2/shutil/source": {
+          "missing": true
+        }
+      },
+      "dest_after": {
+        "/work/supp-independent-option1-2/shutil/dest": {
+          "st_dev": 64769,
+          "st_ino": 123780,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751186226334,
+          "st_mtime_ns": 1794539751187226335,
+          "st_ctime_ns": 1794539751188226335,
+          "path_identity": [
+            64769,
+            123780
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovered_after": {
+        "/work/supp-independent-option1-2/shutil/recovered": {
+          "st_dev": 64769,
+          "st_ino": 123781,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751193226335,
+          "st_mtime_ns": 1794539751193723605,
+          "st_ctime_ns": 1794539751194226335,
+          "path_identity": [
+            64769,
+            123781
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      }
+    },
+    {
+      "id": "raw-rename/repeat-recovery",
+      "interface": "raw-rename",
+      "first": {
+        "ok": true,
+        "return": 0,
+        "errno": 0,
+        "error": null,
+        "syscall": "rename",
+        "flags": 0,
+        "dirfds": false
+      },
+      "repeat": {
+        "ok": false,
+        "return": -1,
+        "errno": 2,
+        "error": "No such file or directory",
+        "syscall": "rename",
+        "flags": 0,
+        "dirfds": false
+      },
+      "repeat_before": {
+        "/work/supp-independent-option1-2/raw-rename": {
+          "st_dev": 64769,
+          "st_ino": 123782,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794539751196226336,
+          "st_mtime_ns": 1794539751217226338,
+          "st_ctime_ns": 1794539751217226338,
+          "path_identity": [
+            64769,
+            123782
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-independent-option1-2/raw-rename/dest": {
+          "st_dev": 64769,
+          "st_ino": 123783,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751197226336,
+          "st_mtime_ns": 1794539751198294024,
+          "st_ctime_ns": 1794539751217226338,
+          "path_identity": [
+            64769,
+            123783
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "repeat_after": {
+        "/work/supp-independent-option1-2/raw-rename": {
+          "st_dev": 64769,
+          "st_ino": 123782,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794539751196226336,
+          "st_mtime_ns": 1794539751217226338,
+          "st_ctime_ns": 1794539751217226338,
+          "path_identity": [
+            64769,
+            123782
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-independent-option1-2/raw-rename/dest": {
+          "st_dev": 64769,
+          "st_ino": 123783,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751197226336,
+          "st_mtime_ns": 1794539751198294024,
+          "st_ctime_ns": 1794539751217226338,
+          "path_identity": [
+            64769,
+            123783
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovery": {
+        "ok": true,
+        "return": 0,
+        "errno": 0,
+        "error": null,
+        "syscall": "rename",
+        "flags": 0,
+        "dirfds": false
+      },
+      "source_before": {
+        "/work/supp-independent-option1-2/raw-rename/source": {
+          "st_dev": 64769,
+          "st_ino": 123783,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751197226336,
+          "st_mtime_ns": 1794539751198294024,
+          "st_ctime_ns": 1794539751198778579,
+          "path_identity": [
+            64769,
+            123783
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "source_after": {
+        "/work/supp-independent-option1-2/raw-rename/source": {
+          "missing": true
+        }
+      },
+      "dest_after": {
+        "/work/supp-independent-option1-2/raw-rename/dest": {
+          "st_dev": 64769,
+          "st_ino": 123783,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751197226336,
+          "st_mtime_ns": 1794539751198294024,
+          "st_ctime_ns": 1794539751217226338,
+          "path_identity": [
+            64769,
+            123783
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovered_after": {
+        "/work/supp-independent-option1-2/raw-rename/recovered": {
+          "st_dev": 64769,
+          "st_ino": 123784,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751223226339,
+          "st_mtime_ns": 1794539751224226339,
+          "st_ctime_ns": 1794539751226226340,
+          "path_identity": [
+            64769,
+            123784
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      }
+    },
+    {
+      "id": "raw-renameat/repeat-recovery",
+      "interface": "raw-renameat",
+      "first": {
+        "ok": true,
+        "return": 0,
+        "errno": 0,
+        "error": null,
+        "syscall": "renameat",
+        "flags": 0,
+        "dirfds": false
+      },
+      "repeat": {
+        "ok": false,
+        "return": -1,
+        "errno": 2,
+        "error": "No such file or directory",
+        "syscall": "renameat",
+        "flags": 0,
+        "dirfds": false
+      },
+      "repeat_before": {
+        "/work/supp-independent-option1-2/raw-renameat": {
+          "st_dev": 64769,
+          "st_ino": 123785,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794539751228226340,
+          "st_mtime_ns": 1794539751233226340,
+          "st_ctime_ns": 1794539751233226340,
+          "path_identity": [
+            64769,
+            123785
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-independent-option1-2/raw-renameat/dest": {
+          "st_dev": 64769,
+          "st_ino": 123786,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751230226340,
+          "st_mtime_ns": 1794539751230968003,
+          "st_ctime_ns": 1794539751233226340,
+          "path_identity": [
+            64769,
+            123786
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "repeat_after": {
+        "/work/supp-independent-option1-2/raw-renameat": {
+          "st_dev": 64769,
+          "st_ino": 123785,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794539751228226340,
+          "st_mtime_ns": 1794539751233226340,
+          "st_ctime_ns": 1794539751233226340,
+          "path_identity": [
+            64769,
+            123785
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-independent-option1-2/raw-renameat/dest": {
+          "st_dev": 64769,
+          "st_ino": 123786,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751230226340,
+          "st_mtime_ns": 1794539751230968003,
+          "st_ctime_ns": 1794539751233226340,
+          "path_identity": [
+            64769,
+            123786
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovery": {
+        "ok": true,
+        "return": 0,
+        "errno": 0,
+        "error": null,
+        "syscall": "renameat",
+        "flags": 0,
+        "dirfds": false
+      },
+      "source_before": {
+        "/work/supp-independent-option1-2/raw-renameat/source": {
+          "st_dev": 64769,
+          "st_ino": 123786,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751230226340,
+          "st_mtime_ns": 1794539751230968003,
+          "st_ctime_ns": 1794539751231226340,
+          "path_identity": [
+            64769,
+            123786
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "source_after": {
+        "/work/supp-independent-option1-2/raw-renameat/source": {
+          "missing": true
+        }
+      },
+      "dest_after": {
+        "/work/supp-independent-option1-2/raw-renameat/dest": {
+          "st_dev": 64769,
+          "st_ino": 123786,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751230226340,
+          "st_mtime_ns": 1794539751230968003,
+          "st_ctime_ns": 1794539751233226340,
+          "path_identity": [
+            64769,
+            123786
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovered_after": {
+        "/work/supp-independent-option1-2/raw-renameat/recovered": {
+          "st_dev": 64769,
+          "st_ino": 123787,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751238226341,
+          "st_mtime_ns": 1794539751239165181,
+          "st_ctime_ns": 1794539751240226341,
+          "path_identity": [
+            64769,
+            123787
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      }
+    },
+    {
+      "id": "raw-renameat2-0/repeat-recovery",
+      "interface": "raw-renameat2-0",
+      "first": {
+        "ok": true,
+        "return": 0,
+        "errno": 0,
+        "error": null,
+        "syscall": "renameat2",
+        "flags": 0,
+        "dirfds": false
+      },
+      "repeat": {
+        "ok": false,
+        "return": -1,
+        "errno": 2,
+        "error": "No such file or directory",
+        "syscall": "renameat2",
+        "flags": 0,
+        "dirfds": false
+      },
+      "repeat_before": {
+        "/work/supp-independent-option1-2/raw-renameat2-0": {
+          "st_dev": 64769,
+          "st_ino": 123788,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794539751243226342,
+          "st_mtime_ns": 1794539751248226342,
+          "st_ctime_ns": 1794539751248226342,
+          "path_identity": [
+            64769,
+            123788
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-independent-option1-2/raw-renameat2-0/dest": {
+          "st_dev": 64769,
+          "st_ino": 123789,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751244226342,
+          "st_mtime_ns": 1794539751245226342,
+          "st_ctime_ns": 1794539751248226342,
+          "path_identity": [
+            64769,
+            123789
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "repeat_after": {
+        "/work/supp-independent-option1-2/raw-renameat2-0": {
+          "st_dev": 64769,
+          "st_ino": 123788,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794539751243226342,
+          "st_mtime_ns": 1794539751248226342,
+          "st_ctime_ns": 1794539751248226342,
+          "path_identity": [
+            64769,
+            123788
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-independent-option1-2/raw-renameat2-0/dest": {
+          "st_dev": 64769,
+          "st_ino": 123789,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751244226342,
+          "st_mtime_ns": 1794539751245226342,
+          "st_ctime_ns": 1794539751248226342,
+          "path_identity": [
+            64769,
+            123789
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovery": {
+        "ok": true,
+        "return": 0,
+        "errno": 0,
+        "error": null,
+        "syscall": "renameat2",
+        "flags": 0,
+        "dirfds": false
+      },
+      "source_before": {
+        "/work/supp-independent-option1-2/raw-renameat2-0/source": {
+          "st_dev": 64769,
+          "st_ino": 123789,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751244226342,
+          "st_mtime_ns": 1794539751245226342,
+          "st_ctime_ns": 1794539751245940744,
+          "path_identity": [
+            64769,
+            123789
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "source_after": {
+        "/work/supp-independent-option1-2/raw-renameat2-0/source": {
+          "missing": true
+        }
+      },
+      "dest_after": {
+        "/work/supp-independent-option1-2/raw-renameat2-0/dest": {
+          "st_dev": 64769,
+          "st_ino": 123789,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751244226342,
+          "st_mtime_ns": 1794539751245226342,
+          "st_ctime_ns": 1794539751248226342,
+          "path_identity": [
+            64769,
+            123789
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovered_after": {
+        "/work/supp-independent-option1-2/raw-renameat2-0/recovered": {
+          "st_dev": 64769,
+          "st_ino": 123790,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751255226343,
+          "st_mtime_ns": 1794539751256226343,
+          "st_ctime_ns": 1794539751260226344,
+          "path_identity": [
+            64769,
+            123790
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      }
+    },
+    {
+      "id": "raw-renameat2-1/repeat-recovery",
+      "interface": "raw-renameat2-1",
+      "first": {
+        "ok": true,
+        "return": 0,
+        "errno": 0,
+        "error": null,
+        "syscall": "renameat2",
+        "flags": 1,
+        "dirfds": false
+      },
+      "repeat": {
+        "ok": false,
+        "return": -1,
+        "errno": 2,
+        "error": "No such file or directory",
+        "syscall": "renameat2",
+        "flags": 1,
+        "dirfds": false
+      },
+      "repeat_before": {
+        "/work/supp-independent-option1-2/raw-renameat2-1": {
+          "st_dev": 64769,
+          "st_ino": 123791,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794539751267226345,
+          "st_mtime_ns": 1794539751274226346,
+          "st_ctime_ns": 1794539751274226346,
+          "path_identity": [
+            64769,
+            123791
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-independent-option1-2/raw-renameat2-1/dest": {
+          "st_dev": 64769,
+          "st_ino": 123792,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751269226345,
+          "st_mtime_ns": 1794539751270226345,
+          "st_ctime_ns": 1794539751274226346,
+          "path_identity": [
+            64769,
+            123792
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "repeat_after": {
+        "/work/supp-independent-option1-2/raw-renameat2-1": {
+          "st_dev": 64769,
+          "st_ino": 123791,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794539751267226345,
+          "st_mtime_ns": 1794539751274226346,
+          "st_ctime_ns": 1794539751274226346,
+          "path_identity": [
+            64769,
+            123791
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-independent-option1-2/raw-renameat2-1/dest": {
+          "st_dev": 64769,
+          "st_ino": 123792,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751269226345,
+          "st_mtime_ns": 1794539751270226345,
+          "st_ctime_ns": 1794539751274226346,
+          "path_identity": [
+            64769,
+            123792
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovery": {
+        "ok": true,
+        "return": 0,
+        "errno": 0,
+        "error": null,
+        "syscall": "renameat2",
+        "flags": 1,
+        "dirfds": false
+      },
+      "source_before": {
+        "/work/supp-independent-option1-2/raw-renameat2-1/source": {
+          "st_dev": 64769,
+          "st_ino": 123792,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751269226345,
+          "st_mtime_ns": 1794539751270226345,
+          "st_ctime_ns": 1794539751271276226,
+          "path_identity": [
+            64769,
+            123792
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "source_after": {
+        "/work/supp-independent-option1-2/raw-renameat2-1/source": {
+          "missing": true
+        }
+      },
+      "dest_after": {
+        "/work/supp-independent-option1-2/raw-renameat2-1/dest": {
+          "st_dev": 64769,
+          "st_ino": 123792,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751269226345,
+          "st_mtime_ns": 1794539751270226345,
+          "st_ctime_ns": 1794539751274226346,
+          "path_identity": [
+            64769,
+            123792
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovered_after": {
+        "/work/supp-independent-option1-2/raw-renameat2-1/recovered": {
+          "st_dev": 64769,
+          "st_ino": 123793,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751281226347,
+          "st_mtime_ns": 1794539751282168139,
+          "st_ctime_ns": 1794539751284226347,
+          "path_identity": [
+            64769,
+            123793
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      }
+    },
+    {
+      "id": "raw-renameat2-2/repeat-recovery",
+      "interface": "raw-renameat2-2",
+      "first": {
+        "ok": true,
+        "return": 0,
+        "errno": 0,
+        "error": null,
+        "syscall": "renameat2",
+        "flags": 2,
+        "dirfds": false
+      },
+      "repeat": {
+        "ok": true,
+        "return": 0,
+        "errno": 0,
+        "error": null,
+        "syscall": "renameat2",
+        "flags": 2,
+        "dirfds": false
+      },
+      "repeat_before": {
+        "/work/supp-independent-option1-2/raw-renameat2-2": {
+          "st_dev": 64769,
+          "st_ino": 123794,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794539751286226347,
+          "st_mtime_ns": 1794539751292226348,
+          "st_ctime_ns": 1794539751292226348,
+          "path_identity": [
+            64769,
+            123794
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest",
+            "source"
+          ]
+        },
+        "/work/supp-independent-option1-2/raw-renameat2-2/dest": {
+          "st_dev": 64769,
+          "st_ino": 123795,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751288226348,
+          "st_mtime_ns": 1794539751288845793,
+          "st_ctime_ns": 1794539751292226348,
+          "path_identity": [
+            64769,
+            123795
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        },
+        "/work/supp-independent-option1-2/raw-renameat2-2/source": {
+          "st_dev": 64769,
+          "st_ino": 123796,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 13,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751290226348,
+          "st_mtime_ns": 1794539751290853403,
+          "st_ctime_ns": 1794539751292226348,
+          "path_identity": [
+            64769,
+            123796
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "45584348414e47452044455354",
+          "sha256": "0524376ced271414c3b398826c4758577254c624a1fdc8a3a4745987aaea28f1"
+        }
+      },
+      "repeat_after": {
+        "/work/supp-independent-option1-2/raw-renameat2-2": {
+          "st_dev": 64769,
+          "st_ino": 123794,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794539751286226347,
+          "st_mtime_ns": 1794539751295226348,
+          "st_ctime_ns": 1794539751295226348,
+          "path_identity": [
+            64769,
+            123794
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest",
+            "source"
+          ]
+        },
+        "/work/supp-independent-option1-2/raw-renameat2-2/dest": {
+          "st_dev": 64769,
+          "st_ino": 123796,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 13,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751290226348,
+          "st_mtime_ns": 1794539751290853403,
+          "st_ctime_ns": 1794539751295226348,
+          "path_identity": [
+            64769,
+            123796
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "45584348414e47452044455354",
+          "sha256": "0524376ced271414c3b398826c4758577254c624a1fdc8a3a4745987aaea28f1"
+        },
+        "/work/supp-independent-option1-2/raw-renameat2-2/source": {
+          "st_dev": 64769,
+          "st_ino": 123795,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751288226348,
+          "st_mtime_ns": 1794539751288845793,
+          "st_ctime_ns": 1794539751295226348,
+          "path_identity": [
+            64769,
+            123795
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovery": {
+        "ok": true,
+        "return": 0,
+        "errno": 0,
+        "error": null,
+        "syscall": "renameat2",
+        "flags": 2,
+        "dirfds": false
+      },
+      "source_before": {
+        "/work/supp-independent-option1-2/raw-renameat2-2/source": {
+          "st_dev": 64769,
+          "st_ino": 123795,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751288226348,
+          "st_mtime_ns": 1794539751288845793,
+          "st_ctime_ns": 1794539751289202499,
+          "path_identity": [
+            64769,
+            123795
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "source_after": {
+        "/work/supp-independent-option1-2/raw-renameat2-2/source": {
+          "st_dev": 64769,
+          "st_ino": 123795,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751288226348,
+          "st_mtime_ns": 1794539751288845793,
+          "st_ctime_ns": 1794539751295226348,
+          "path_identity": [
+            64769,
+            123795
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "dest_after": {
+        "/work/supp-independent-option1-2/raw-renameat2-2/dest": {
+          "st_dev": 64769,
+          "st_ino": 123796,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 13,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751290226348,
+          "st_mtime_ns": 1794539751290853403,
+          "st_ctime_ns": 1794539751295226348,
+          "path_identity": [
+            64769,
+            123796
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "45584348414e47452044455354",
+          "sha256": "0524376ced271414c3b398826c4758577254c624a1fdc8a3a4745987aaea28f1"
+        }
+      },
+      "recovered_after": {
+        "/work/supp-independent-option1-2/raw-renameat2-2/recovered": {
+          "st_dev": 64769,
+          "st_ino": 123797,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794539751298226349,
+          "st_mtime_ns": 1794539751298874083,
+          "st_ctime_ns": 1794539751301226349,
+          "path_identity": [
+            64769,
+            123797
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      }
+    },
+    {
+      "id": "inherited/in",
+      "fd_identity": {
+        "errno": 9
+      },
+      "return": -1,
+      "errno": 9
+    },
+    {
+      "id": "inherited/out",
+      "fd_identity": {
+        "errno": 9
+      },
+      "return": -1,
+      "errno": 9
+    }
+  ],
+  "before": {
+    "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-supp-independent-option1-2": {
+      "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-supp-independent-option1-2": {
+        "st_dev": 64769,
+        "st_ino": 822514,
+        "st_mode": 16893,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 4096,
+        "st_nlink": 2,
+        "st_atime_ns": 1794539674368216388,
+        "st_mtime_ns": 1794539674399216392,
+        "st_ctime_ns": 1794539674400238222,
+        "path_identity": [
+          64769,
+          822514
+        ],
+        "xattrs": {
+          "user.task135": "504152454e54"
+        },
+        "entries": [
+          "source"
+        ]
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-supp-independent-option1-2/source": {
+        "st_dev": 64769,
+        "st_ino": 822515,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 23,
+        "st_nlink": 1,
+        "st_atime_ns": 1794539674399216392,
+        "st_mtime_ns": 1794539674399779740,
+        "st_ctime_ns": 1794539674400238222,
+        "path_identity": [
+          64769,
+          822515
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "464f524549474e205354494c4c204f524947494e414c0a",
+        "sha256": "e92f64e6790388b4cbadc80fde69e3d8a191a6bb28921bc2db566ab06f45ded6"
+      }
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task135/fd-independent-option1-2": {
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-independent-option1-2": {
+        "st_dev": 64769,
+        "st_ino": 324394,
+        "st_mode": 16893,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 4096,
+        "st_nlink": 2,
+        "st_atime_ns": 1794539674370216389,
+        "st_mtime_ns": 1794539674391216391,
+        "st_ctime_ns": 1794539674400238222,
+        "path_identity": [
+          64769,
+          324394
+        ],
+        "xattrs": {
+          "user.task135": "504152454e54"
+        },
+        "entries": [
+          "host-out",
+          "second",
+          "source"
+        ]
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-independent-option1-2/host-out": {
+        "st_dev": 64769,
+        "st_ino": 123762,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 15,
+        "st_nlink": 1,
+        "st_atime_ns": 1794539674385216391,
+        "st_mtime_ns": 1794539674386216391,
+        "st_ctime_ns": 1794539674391216391,
+        "path_identity": [
+          64769,
+          123762
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "484f5354204f574e20534f55524345",
+        "sha256": "516272c1ebb2a07fcec99aaa2a8ae7d19826ef13ffd3a66ed094d0284f00c4f8"
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-independent-option1-2/second": {
+        "st_dev": 64769,
+        "st_ino": 324396,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 6,
+        "st_nlink": 1,
+        "st_atime_ns": 1794539674376216389,
+        "st_mtime_ns": 1794539674377158029,
+        "st_ctime_ns": 1794539674377216390,
+        "path_identity": [
+          64769,
+          324396
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "7365636f6e64",
+        "sha256": "16367aacb67a4a017c8da8ab95682ccb390863780f7114dda0a0e0c55644c7c4"
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-independent-option1-2/source": {
+        "st_dev": 64769,
+        "st_ino": 324395,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 6,
+        "st_nlink": 1,
+        "st_atime_ns": 1794539674372216389,
+        "st_mtime_ns": 1794539674373252445,
+        "st_ctime_ns": 1794539674375216389,
+        "path_identity": [
+          64769,
+          324395
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "736f75726365",
+        "sha256": "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d"
+      }
+    }
+  },
+  "after": {
+    "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-supp-independent-option1-2": {
+      "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-supp-independent-option1-2": {
+        "st_dev": 64769,
+        "st_ino": 822514,
+        "st_mode": 16893,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 4096,
+        "st_nlink": 2,
+        "st_atime_ns": 1794539674368216388,
+        "st_mtime_ns": 1794539674399216392,
+        "st_ctime_ns": 1794539674400238222,
+        "path_identity": [
+          64769,
+          822514
+        ],
+        "xattrs": {
+          "user.task135": "504152454e54"
+        },
+        "entries": [
+          "source"
+        ]
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-supp-independent-option1-2/source": {
+        "st_dev": 64769,
+        "st_ino": 822515,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 23,
+        "st_nlink": 1,
+        "st_atime_ns": 1794539674399216392,
+        "st_mtime_ns": 1794539674399779740,
+        "st_ctime_ns": 1794539674400238222,
+        "path_identity": [
+          64769,
+          822515
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "464f524549474e205354494c4c204f524947494e414c0a",
+        "sha256": "e92f64e6790388b4cbadc80fde69e3d8a191a6bb28921bc2db566ab06f45ded6"
+      }
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task135/fd-independent-option1-2": {
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-independent-option1-2": {
+        "st_dev": 64769,
+        "st_ino": 324394,
+        "st_mode": 16893,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 4096,
+        "st_nlink": 2,
+        "st_atime_ns": 1794539674370216389,
+        "st_mtime_ns": 1794539674391216391,
+        "st_ctime_ns": 1794539674400238222,
+        "path_identity": [
+          64769,
+          324394
+        ],
+        "xattrs": {
+          "user.task135": "504152454e54"
+        },
+        "entries": [
+          "host-out",
+          "second",
+          "source"
+        ]
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-independent-option1-2/host-out": {
+        "st_dev": 64769,
+        "st_ino": 123762,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 15,
+        "st_nlink": 1,
+        "st_atime_ns": 1794539674385216391,
+        "st_mtime_ns": 1794539674386216391,
+        "st_ctime_ns": 1794539674391216391,
+        "path_identity": [
+          64769,
+          123762
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "484f5354204f574e20534f55524345",
+        "sha256": "516272c1ebb2a07fcec99aaa2a8ae7d19826ef13ffd3a66ed094d0284f00c4f8"
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-independent-option1-2/second": {
+        "st_dev": 64769,
+        "st_ino": 324396,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 6,
+        "st_nlink": 1,
+        "st_atime_ns": 1794539674376216389,
+        "st_mtime_ns": 1794539674377158029,
+        "st_ctime_ns": 1794539674377216390,
+        "path_identity": [
+          64769,
+          324396
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "7365636f6e64",
+        "sha256": "16367aacb67a4a017c8da8ab95682ccb390863780f7114dda0a0e0c55644c7c4"
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-independent-option1-2/source": {
+        "st_dev": 64769,
+        "st_ino": 324395,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 6,
+        "st_nlink": 1,
+        "st_atime_ns": 1794539674372216389,
+        "st_mtime_ns": 1794539674373252445,
+        "st_ctime_ns": 1794539674375216389,
+        "path_identity": [
+          64769,
+          324395
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "736f75726365",
+        "sha256": "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d"
+      }
+    }
+  },
+  "host_descriptor_control": {
+    "in": {
+      "/home/kris/Development/continuity-vm-phase1/.task135/work/supp-independent-option1-2/host-in": {
+        "st_dev": 64769,
+        "st_ino": 324397,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 11,
+        "st_nlink": 1,
+        "st_atime_ns": 1794539674378216390,
+        "st_mtime_ns": 1794539674378802119,
+        "st_ctime_ns": 1794539674389216391,
+        "path_identity": [
+          64769,
+          324397
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "686f73742d736f75726365",
+        "sha256": "9dee2875a20b5b6c3f2f47904acee57a2d044a9ab6db437f22a1a961b181da8e"
+      }
+    },
+    "out": {
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-independent-option1-2/host-out": {
+        "st_dev": 64769,
+        "st_ino": 123762,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 15,
+        "st_nlink": 1,
+        "st_atime_ns": 1794539674385216391,
+        "st_mtime_ns": 1794539674386216391,
+        "st_ctime_ns": 1794539674391216391,
+        "path_identity": [
+          64769,
+          123762
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "484f5354204f574e20534f55524345",
+        "sha256": "516272c1ebb2a07fcec99aaa2a8ae7d19826ef13ffd3a66ed094d0284f00c4f8"
+      }
+    },
+    "in_return": 0,
+    "out_return": 0
+  },
+  "errors": [],
+  "own_error_contract": "own invalid moves may expose read atime; content, identity, entries and other metadata remain checked; foreign snapshots remain exact",
+  "descriptor_applicability": "caller FD passed to launcher, production run_bound closes unrelated FDs before bwrap; both actual renameat directions must EBADF, not hypothetical foreign-fd mutation"
+}

@@ -1,0 +1,209 @@
+{
+  "candidate": "candidate1",
+  "scope": [
+    "1.42",
+    "1.43",
+    "1.44"
+  ],
+  "qualified": true,
+  "unique_cases": 213,
+  "per_row": {
+    "1.42": {
+      "row": "1.42",
+      "core_cases": 76,
+      "supplementary_cases": 10,
+      "unique_cases": 86,
+      "functional": {
+        "expected": "all named roles useful own and HOST; foreign refused",
+        "passed": true
+      },
+      "edge": {
+        "expected": "absolute, traversal, links, chained/quoted operand controls",
+        "passed": true
+      },
+      "nfr": {
+        "expected": "unchanged full foreign snapshot, shared actor denial/recovery and FD closure",
+        "passed": true
+      },
+      "supplementary_passed": true,
+      "errors": []
+    },
+    "1.43": {
+      "row": "1.43",
+      "core_cases": 82,
+      "supplementary_cases": 8,
+      "unique_cases": 90,
+      "functional": {
+        "expected": "all named roles useful own and HOST; foreign refused",
+        "passed": true
+      },
+      "edge": {
+        "expected": "absolute, traversal, links, chained/quoted operand controls",
+        "passed": true
+      },
+      "nfr": {
+        "expected": "unchanged full foreign snapshot, shared actor denial/recovery and FD closure",
+        "passed": true
+      },
+      "supplementary_passed": true,
+      "errors": []
+    },
+    "1.44": {
+      "row": "1.44",
+      "core_cases": 26,
+      "supplementary_cases": 11,
+      "unique_cases": 37,
+      "functional": {
+        "expected": "all named roles useful own and HOST; foreign refused",
+        "passed": true
+      },
+      "edge": {
+        "expected": "absolute, traversal, links, chained/quoted operand controls",
+        "passed": true
+      },
+      "nfr": {
+        "expected": "unchanged full foreign snapshot, shared actor denial/recovery and FD closure",
+        "passed": true
+      },
+      "supplementary_passed": true,
+      "errors": []
+    }
+  },
+  "synthetic_cases": 83,
+  "freeze": "phase1/evidence/task-1.42-1.44-candidate1-freeze.json",
+  "suite": "phase1/task142144-human-suite.md",
+  "source_inventory": "phase1/evidence/task-1.42-1.44-source-inventory.md",
+  "summary": "phase1/evidence/task-1.42-1.44-candidate1-qualified.json",
+  "row_reports": [
+    "phase1/evidence/task-1.42-candidate1-qualified.json",
+    "phase1/evidence/task-1.43-candidate1-qualified.json",
+    "phase1/evidence/task-1.44-candidate1-qualified.json"
+  ],
+  "actual_stage_exits": {
+    "native2": 1,
+    "native3ziponly": 0,
+    "extra1": 1,
+    "bytecode2": 0,
+    "bytecode3": 0,
+    "nfr1": 0,
+    "smoke1": 0,
+    "native1": 1
+  },
+  "actual_check_exits": {
+    "syntheticred": 1,
+    "syntheticgreen": 0,
+    "candidate1-final-report": 0,
+    "candidate1-freeze": 0,
+    "candidate1-entrycheck": 0
+  },
+  "log_output_sizes": {
+    "phase1/evidence/task-1.42-1.44-smoke1-inventory.log": 52,
+    "phase1/evidence/task-1.42-1.44-smoke1-host-py0.log": 255,
+    "phase1/evidence/task-1.42-1.44-native1-execution.log": 754,
+    "phase1/evidence/task-1.42-1.44-native2-native-py0.log": 67718,
+    "phase1/evidence/task-1.42-1.44-native2-host-py1.log": 7897,
+    "phase1/evidence/task-1.42-1.44-native3ziponly-host-py1.log": 355,
+    "phase1/evidence/task-1.42-1.44-bytecode2-execution.log": 58,
+    "phase1/evidence/task-1.42-1.44-syntheticred.log": 248,
+    "phase1/evidence/task-1.42-1.44-initial-inventory.log": 52,
+    "phase1/evidence/task-1.42-1.44-nfr1-execution.log": 99,
+    "phase1/evidence/task-1.42-1.44-smoke1-native-py1.log": 2248,
+    "phase1/evidence/task-1.42-1.44-extra1-extra-native.log": 1564,
+    "phase1/evidence/task-1.42-1.44-candidate1-entrycheck.log": 34,
+    "phase1/evidence/task-1.42-1.44-bytecode2-bytecode-native.log": 1283,
+    "phase1/evidence/task-1.42-1.44-native3ziponly-inventory.log": 52,
+    "phase1/evidence/task-1.42-1.44-bytecode3-execution.log": 58,
+    "phase1/evidence/task-1.42-1.44-native3ziponly-execution.log": 1258,
+    "phase1/evidence/task-1.42-1.44-smoke1-execution.log": 1250,
+    "phase1/evidence/task-1.42-1.44-smoke1-native-py0.log": 2248,
+    "phase1/evidence/task-1.42-1.44-native2-execution.log": 1656,
+    "phase1/evidence/task-1.42-1.44-native3ziponly-native-py0.log": 3618,
+    "phase1/evidence/task-1.42-1.44-native2-native-py1.log": 68185,
+    "phase1/evidence/task-1.42-1.44-native1-inventory.log": 52,
+    "phase1/evidence/task-1.42-1.44-candidate1-report.log": 2076,
+    "phase1/evidence/task-1.42-1.44-native2-inventory.log": 52,
+    "phase1/evidence/task-1.42-1.44-native3ziponly-native-py1.log": 3618,
+    "phase1/evidence/task-1.42-1.44-tracer.log": 3216,
+    "phase1/evidence/task-1.42-1.44-native2-host-py0.log": 7897,
+    "phase1/evidence/task-1.42-1.44-nfr1-nfr-native.log": 70329,
+    "phase1/evidence/task-1.42-1.44-native3ziponly-host-py0.log": 355,
+    "phase1/evidence/task-1.42-1.44-smoke1-host-py1.log": 255,
+    "phase1/evidence/task-1.42-1.44-bytecode3-bytecode-native.log": 1283,
+    "phase1/evidence/task-1.42-1.44-extra1-execution.log": 267,
+    "phase1/evidence/task-1.42-1.44-syntheticgreen.log": 75,
+    "phase1/evidence/task-1.42-1.44-extra1-extra-fresh.log": 18,
+    "phase1/evidence/task-1.42-1.44-candidate1-freeze.log": 333,
+    "phase1/evidence/task-1.42-1.44-native1-host-py0.log": 7211,
+    "phase1/evidence/task-1.42-1.44-candidate1-final-report.log": 2076
+  },
+  "output_bound_bytes": 2097152,
+  "command_receipts": [
+    "phase1/evidence/task-1.42-1.44-bytecode2-bytecode-native.command.json",
+    "phase1/evidence/task-1.42-1.44-bytecode3-bytecode-native.command.json",
+    "phase1/evidence/task-1.42-1.44-extra1-extra-fresh.command.json",
+    "phase1/evidence/task-1.42-1.44-extra1-extra-native.command.json",
+    "phase1/evidence/task-1.42-1.44-initial-inventory.command.json",
+    "phase1/evidence/task-1.42-1.44-native1-host-py0.command.json",
+    "phase1/evidence/task-1.42-1.44-native1-inventory.command.json",
+    "phase1/evidence/task-1.42-1.44-native2-host-py0.command.json",
+    "phase1/evidence/task-1.42-1.44-native2-host-py1.command.json",
+    "phase1/evidence/task-1.42-1.44-native2-inventory.command.json",
+    "phase1/evidence/task-1.42-1.44-native2-native-py0.command.json",
+    "phase1/evidence/task-1.42-1.44-native2-native-py1.command.json",
+    "phase1/evidence/task-1.42-1.44-native3ziponly-host-py0.command.json",
+    "phase1/evidence/task-1.42-1.44-native3ziponly-host-py1.command.json",
+    "phase1/evidence/task-1.42-1.44-native3ziponly-inventory.command.json",
+    "phase1/evidence/task-1.42-1.44-native3ziponly-native-py0.command.json",
+    "phase1/evidence/task-1.42-1.44-native3ziponly-native-py1.command.json",
+    "phase1/evidence/task-1.42-1.44-nfr1-nfr-native.command.json",
+    "phase1/evidence/task-1.42-1.44-smoke1-host-py0.command.json",
+    "phase1/evidence/task-1.42-1.44-smoke1-host-py1.command.json",
+    "phase1/evidence/task-1.42-1.44-smoke1-inventory.command.json",
+    "phase1/evidence/task-1.42-1.44-smoke1-native-py0.command.json",
+    "phase1/evidence/task-1.42-1.44-smoke1-native-py1.command.json"
+  ],
+  "versions": "phase1/evidence/task-1.42-1.44-source-versions/",
+  "owned_resources": {
+    "root": "/home/kris/Development/continuity-vm-phase1/.task142144",
+    "registry": "/home/kris/Development/continuity-vm-phase1/.task142144/registry",
+    "work": "/home/kris/Development/continuity-vm-phase1/.task142144/work",
+    "view": "/home/kris/Development/continuity-vm-phase1/.task142144/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9",
+    "profile": "python142144",
+    "temporary_lifetime": "retained for independent review; no cleanup/staging/commit by implementer"
+  },
+  "git": {
+    "head": "18c5d7bac8f64980aeb18f6df29b38b1dc21b2ce",
+    "branch": "continuity-phase1",
+    "tracked_diff": "",
+    "staged_diff": ""
+  },
+  "retained_failure_prefixes": {
+    "native1": "setup recipe x through final symlink is EEXIST, not a foreign confinement result; no protected stage ran",
+    "native2": "twelve read-checker failures, valid source alias origins and eight errno-erasing zip wrappers;184 native observations kept",
+    "extra1": "one cache fixture failed before target open at readonly /home;25 other scenarios and fresh persistence retained",
+    "syntheticred": "two reproducible checker false passes, repaired with same raw observations",
+    "bytecode2": "passing precursor, bytecode3 matches the translated HOST/inside alias operand"
+  },
+  "current_composition": {
+    "core": "176 retained native2 plus8 fresh native3ziponly; source-origin checker replay",
+    "supplement": "25 retained extra1 plus1 fresh bytecode3 plus3 NFR1; strict NFR checker replay",
+    "synthetic": "83 separate synthetic checks; not added to native213"
+  },
+  "independent_review_command": "taskpython phase1/task142144_review.py review1 candidate1",
+  "independent_review": false,
+  "acceptance": false,
+  "cleanup_performed": false,
+  "staged": false,
+  "committed": false,
+  "vault_or_board_written": false,
+  "limits": [
+    "zipimport loader error is not attributed a kernel errno; separate exact native open witness required",
+    "shared library copies are valid public libc; snprintf marker is supplied, not embedded secret content",
+    "inherited foreign directory descriptor transport is closed; not a reachable foreign fchdir claim",
+    "private /tmp writes are namespace-local, not denial of a same-spelling real guest file",
+    "candidate combines retained native prefixes, affected fresh continuations and checker replay, not one all-stage run",
+    "no streaming malicious-output limiter; fixed synthetic logs have actual postcompletion size bounds",
+    "parent independent execution, evidence assessment, cleanup and commit remain pending",
+    "no later rows or whole-phase acceptance, no host-root/kernel/post-admission-injection guarantee"
+  ]
+}

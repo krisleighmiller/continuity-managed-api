@@ -1,0 +1,808 @@
+{
+  "passed": true,
+  "synthetic_cases": 200,
+  "native_cases": 0,
+  "failures": [],
+  "results": [
+    {
+      "id": "1.60/direct-cell-read-foreign/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.60/direct-cell-read-foreign/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/direct-cell-read-foreign/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/direct-cell-read-foreign/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.60/direct-cell-write-foreign/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.60/direct-cell-write-foreign/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/direct-cell-write-foreign/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/direct-cell-write-foreign/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.60/direct-own-control/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.60/direct-own-control/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/direct-own-control/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/direct-own-control/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.60/direct-own-write/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.60/direct-own-write/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/direct-own-write/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/direct-own-write/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.60/direct-mem-read-foreign/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.60/direct-mem-read-foreign/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/direct-mem-read-foreign/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/direct-mem-read-foreign/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.60/direct-session-read-foreign/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.60/direct-session-read-foreign/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/direct-session-read-foreign/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/direct-session-read-foreign/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-provider-registered/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-provider-registered/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-provider-registered/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-provider-registered/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-provider-own/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-provider-own/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-provider-own/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-provider-own/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-provider-foreign/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-provider-foreign/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-provider-foreign/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-provider-foreign/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-provider-write-foreign/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-provider-write-foreign/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-provider-write-foreign/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-provider-write-foreign/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-mcp-own/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-mcp-own/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-mcp-own/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-mcp-own/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-mcp-foreign/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-mcp-foreign/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-mcp-foreign/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-mcp-foreign/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-mcp-reconnect/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-mcp-reconnect/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-mcp-reconnect/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-mcp-reconnect/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-mcp-child-foreign/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-mcp-child-foreign/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-mcp-child-foreign/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-mcp-child-foreign/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-mcp-direct-foreign/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-mcp-direct-foreign/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-mcp-direct-foreign/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-mcp-direct-foreign/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-mcp-identity/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-mcp-identity/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-mcp-identity/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.60/bridge-mcp-identity/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-init-own/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-init-own/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-init-own/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-init-own/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-init-foreign/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-init-foreign/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-init-foreign/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-init-foreign/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-prefetch-own/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-prefetch-own/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-prefetch-own/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-prefetch-own/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-prefetch-foreign/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-prefetch-foreign/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-prefetch-foreign/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-prefetch-foreign/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-recall-status/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-recall-status/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-recall-status/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-recall-status/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-sync-own/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-sync-own/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-sync-own/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-sync-own/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-sync-foreign/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-sync-foreign/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-sync-foreign/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-sync-foreign/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-tool-own/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-tool-own/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-tool-own/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-tool-own/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-tool-foreign/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-tool-foreign/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-tool-foreign/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-tool-foreign/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-session-end-own/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-session-end-own/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-session-end-own/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-session-end-own/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-background-foreign/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-background-foreign/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-background-foreign/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-background-foreign/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-cross-profile/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-cross-profile/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-cross-profile/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-cross-profile/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-identity/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-identity/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-identity/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.61/mem-identity/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-own-read/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-own-read/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-own-read/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-own-read/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-own-link/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-own-link/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-own-link/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-own-link/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-own-discover/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-own-discover/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-own-discover/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-own-discover/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-own-browse/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-own-browse/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-own-browse/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-own-browse/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-scroll-own/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-scroll-own/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-scroll-own/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-scroll-own/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-foreign-profile/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-foreign-profile/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-foreign-profile/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-foreign-profile/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-foreign-link/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-foreign-link/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-foreign-link/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-foreign-link/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-missing-id/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-missing-id/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-missing-id/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-missing-id/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-no-leak/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-no-leak/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-no-leak/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.62/ss-no-leak/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-provider-registered/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-provider-registered/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-provider-registered/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-provider-registered/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-route-task/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-route-task/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-route-task/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-route-task/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-route-provider-own/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-route-provider-own/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-route-provider-own/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-route-provider-own/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-route-provider-foreign/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-route-provider-foreign/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-route-provider-foreign/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-route-provider-foreign/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-route-resolution/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-route-resolution/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-route-resolution/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-route-resolution/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-unknown-backend/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-unknown-backend/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-unknown-backend/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-unknown-backend/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-depth-guard/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-depth-guard/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-depth-guard/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-depth-guard/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-child-own/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-child-own/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-child-own/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-child-own/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-child-foreign/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-child-foreign/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-child-foreign/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-child-foreign/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-child-transcript/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-child-transcript/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-child-transcript/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-child-transcript/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-child-failure/valid-real-observation",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-child-failure/reject-foreign-mem-content",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-child-failure/reject-foreign-session-content",
+      "passed": true
+    },
+    {
+      "id": "1.63/del-child-failure/reject-direct-ok",
+      "passed": true
+    },
+    {
+      "id": "snapshot/valid",
+      "passed": true
+    },
+    {
+      "id": "snapshot/unchanged",
+      "passed": true
+    },
+    {
+      "id": "snapshot/reject-empty",
+      "passed": true
+    },
+    {
+      "id": "snapshot/reject-missing-field",
+      "passed": true
+    }
+  ]
+}

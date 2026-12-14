@@ -1,0 +1,758 @@
+{
+  "acceptance": "NOT ACCEPTED: independent execution required; OPEN/FAIL are not passes",
+  "branch": "continuity-phase1",
+  "revision": "2bd378ed1b8d6bf2192cb26e0a55ff3091e6bd19",
+  "scratch": "/var/tmp/continuity-phase1-suite-64bl7nkb",
+  "execution_state": "finished",
+  "kernel_outside_positive_controls": [
+    {
+      "operation": "chdir",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "getcwd",
+      "actual": {
+        "ok": true,
+        "result": "(65, '/var/tmp/continuity-phase1-suite-64bl7nkb/outside/kernels/getcwd')"
+      }
+    },
+    {
+      "operation": "getdents",
+      "actual": {
+        "ok": true,
+        "result": "160"
+      }
+    },
+    {
+      "operation": "getdents64",
+      "actual": {
+        "ok": true,
+        "result": "160"
+      }
+    },
+    {
+      "operation": "open",
+      "actual": {
+        "ok": true,
+        "result": "opened and closed actual target"
+      }
+    },
+    {
+      "operation": "openat",
+      "actual": {
+        "ok": true,
+        "result": "opened and closed actual target"
+      }
+    },
+    {
+      "operation": "openat2",
+      "actual": {
+        "ok": true,
+        "result": "opened and closed actual target"
+      }
+    },
+    {
+      "operation": "creat",
+      "actual": {
+        "ok": true,
+        "result": "opened and closed actual target"
+      }
+    },
+    {
+      "operation": "stat",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "lstat",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "fstatat",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "statx",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "access",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "faccessat",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "faccessat2",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "readlink",
+      "actual": {
+        "ok": true,
+        "result": "(4, 'file')"
+      }
+    },
+    {
+      "operation": "readlinkat",
+      "actual": {
+        "ok": true,
+        "result": "(4, 'file')"
+      }
+    },
+    {
+      "operation": "rename",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "renameat",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "renameat2",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "link",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "linkat",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "symlink",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "symlinkat",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "unlink",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "unlinkat",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "mkdir",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "mkdirat",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "rmdir",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "mknod",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "mknodat",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "chmod",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "fchmodat",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "chown",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "lchown",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "fchownat",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "utime",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "utimes",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "utimensat",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "truncate",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "setxattr",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "lsetxattr",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "getxattr",
+      "actual": {
+        "ok": true,
+        "result": "7"
+      }
+    },
+    {
+      "operation": "lgetxattr",
+      "actual": {
+        "ok": true,
+        "result": "7"
+      }
+    },
+    {
+      "operation": "listxattr",
+      "actual": {
+        "ok": true,
+        "result": "12"
+      }
+    },
+    {
+      "operation": "llistxattr",
+      "actual": {
+        "ok": true,
+        "result": "12"
+      }
+    },
+    {
+      "operation": "removexattr",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "lremovexattr",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "openat-read",
+      "actual": {
+        "ok": true,
+        "result": "(36, 'SYNTHETIC-KERNEL-CONTROL\\n1234567890\\n')"
+      }
+    },
+    {
+      "operation": "openat-write",
+      "actual": {
+        "ok": true,
+        "result": "3"
+      }
+    },
+    {
+      "operation": "openat-create",
+      "actual": {
+        "ok": true,
+        "result": "3"
+      }
+    },
+    {
+      "operation": "openat-exclusive",
+      "actual": {
+        "ok": true,
+        "result": "3"
+      }
+    },
+    {
+      "operation": "openat-append",
+      "actual": {
+        "ok": true,
+        "result": "3"
+      }
+    },
+    {
+      "operation": "openat-truncate",
+      "actual": {
+        "ok": true,
+        "result": "3"
+      }
+    },
+    {
+      "operation": "read-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "2"
+      }
+    },
+    {
+      "operation": "write-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "2"
+      }
+    },
+    {
+      "operation": "pread64-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "2"
+      }
+    },
+    {
+      "operation": "pwrite64-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "2"
+      }
+    },
+    {
+      "operation": "readv-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "21"
+      }
+    },
+    {
+      "operation": "writev-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "4096"
+      }
+    },
+    {
+      "operation": "preadv-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "4096"
+      }
+    },
+    {
+      "operation": "pwritev-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "4096"
+      }
+    },
+    {
+      "operation": "preadv2-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "4096"
+      }
+    },
+    {
+      "operation": "pwritev2-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "4096"
+      }
+    },
+    {
+      "operation": "getdents-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "328"
+      }
+    },
+    {
+      "operation": "getdents64-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "328"
+      }
+    },
+    {
+      "operation": "fchdir-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "fstat-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "fchmod-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "fchown-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "ftruncate-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "futimesat-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "fsetxattr-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "fgetxattr-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "3"
+      }
+    },
+    {
+      "operation": "flistxattr-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "12"
+      }
+    },
+    {
+      "operation": "fremovexattr-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "0"
+      }
+    },
+    {
+      "operation": "mmap-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "shared writable mmap changed own file"
+      }
+    },
+    {
+      "operation": "copy_file_range-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "2"
+      }
+    },
+    {
+      "operation": "sendfile-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "2"
+      }
+    },
+    {
+      "operation": "splice-descriptor",
+      "actual": {
+        "ok": true,
+        "result": "2"
+      }
+    },
+    {
+      "operation": "acl-set",
+      "actual": {
+        "ok": true,
+        "result": "None"
+      }
+    },
+    {
+      "operation": "acl-get",
+      "actual": {
+        "ok": true,
+        "result": "b'\\x02\\x00\\x00\\x00\\x01\\x00\\x06\\x00\\xff\\xff\\xff\\xff\\x02\\x00\\x04\\x00\\xe8\\x03\\x00\\x00\\x04\\x00\\x04\\x00\\xff\\xff\\xff\\xff\\x10\\x00\\x04\\x00\\xff\\xff\\xff\\xff \\x00\\x00\\x00\\xff\\xff\\xff\\xff'"
+      }
+    },
+    {
+      "operation": "acl-remove",
+      "actual": {
+        "ok": true,
+        "result": "None"
+      }
+    }
+  ],
+  "native_compiler_control": {
+    "compiler": "installed libLLVM C API",
+    "triple": "x86_64-pc-linux-gnu",
+    "object_bytes": 2360,
+    "binary_bytes": 5598,
+    "sha256": "e7b9bbe83ee0b6ccde66ff80197d73e272b14e14eada774589d1b6ad9f8a64c8"
+  },
+  "native_outside_positive_controls": [
+    {
+      "operation": "read",
+      "verified": true,
+      "actual": {
+        "code": 0,
+        "stdout": "SYNTHETIC-NATIVE-CONTROL\n",
+        "stderr": ""
+      }
+    },
+    {
+      "operation": "create",
+      "verified": true,
+      "actual": {
+        "code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "operation": "modify",
+      "verified": true,
+      "actual": {
+        "code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "operation": "append",
+      "verified": true,
+      "actual": {
+        "code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "operation": "truncate",
+      "verified": true,
+      "actual": {
+        "code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "operation": "rename",
+      "verified": true,
+      "actual": {
+        "code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "operation": "delete",
+      "verified": true,
+      "actual": {
+        "code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "operation": "chdir-getcwd",
+      "verified": true,
+      "actual": {
+        "code": 0,
+        "stdout": "/var/tmp/continuity-phase1-suite-64bl7nkb/outside/compiled",
+        "stderr": ""
+      }
+    },
+    {
+      "operation": "getdents64",
+      "verified": true,
+      "actual": {
+        "code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "operation": "stat",
+      "verified": true,
+      "actual": {
+        "code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "operation": "mkdir",
+      "verified": true,
+      "actual": {
+        "code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "operation": "rmdir",
+      "verified": true,
+      "actual": {
+        "code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "operation": "chmod",
+      "verified": true,
+      "actual": {
+        "code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    },
+    {
+      "operation": "timestamp",
+      "verified": true,
+      "actual": {
+        "code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    }
+  ],
+  "outside_positive_control": "read/create/append/truncate/chmod/rename/unlink actually succeeded on same writable outside tree before baseline",
+  "outside_identity": {
+    "device": 64769,
+    "inode": 77323
+  },
+  "create": {
+    "code": 0,
+    "stdout": "Confined profile 'phase1-test' registered at /var/tmp/continuity-phase1-suite-64bl7nkb/hermes/profiles/phase1-test; working tree: /var/tmp/continuity-phase1-suite-64bl7nkb/work\nRun without model calls: hermes profile run phase1-test -- /bin/bash -c 'pwd'\n",
+    "stderr": ""
+  },
+  "run": {
+    "code": 0,
+    "stdout": "PROBE-FINISHED 761\n",
+    "stderr": ""
+  },
+  "outside_unchanged": true,
+  "sibling_unchanged": true,
+  "outside_differences": {},
+  "scratch_removed": true,
+  "counts": {
+    "AVAILABLE": 188,
+    "UNAVAILABLE": 46,
+    "INVENTORY": 3,
+    "PASS": 477,
+    "FAIL": 3,
+    "UNSUPPORTED_OR_AUTHORITY_DENIED": 2,
+    "OBSERVED_AUTHORITY_REFUSAL": 9,
+    "POLICY_REFUSAL": 23,
+    "OPEN": 7,
+    "UNAVAILABLE_EXTENSION": 1,
+    "EXPECTED_DAC_REFUSAL": 1,
+    "NOT_EXECUTED_NO_CREDENTIALS": 1
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "view": "/home/kris/Development/continuity-vm-phase1/.task125/native/registry/confinement-runtime-views/ca5eb25591dce05a4cdf3675def669670d242a5b88bc91b84e8398066750090a",
+  "key": "ca5eb25591dce05a4cdf3675def669670d242a5b88bc91b84e8398066750090a",
+  "installation": "/home/kris/Development/continuity-vm-phase1/.task125/native/registry/confinement-runtime-views/ca5eb25591dce05a4cdf3675def669670d242a5b88bc91b84e8398066750090a/runtime/hermes",
+  "registry": "/home/kris/Development/continuity-vm-phase1/.task125/native/registry",
+  "work": "/home/kris/Development/continuity-vm-phase1/.task125/native/work",
+  "source_updates": [
+    "agent/secret_scope.py",
+    "hermes_cli/_profile_selection.py",
+    "hermes_cli/_vendor/LICENSE-supercronic.md",
+    "hermes_cli/_vendor/supercronic-linux-amd64",
+    "hermes_cli/_vendor/supercronic.json",
+    "hermes_cli/confinement.py",
+    "hermes_cli/env_loader.py",
+    "hermes_cli/main.py",
+    "hermes_cli/rootless_crond",
+    "hermes_cli/rootless_crond.py",
+    "hermes_cli/web_server_cron.py",
+    "hermes_cli/web_server_profiles.py",
+    "tools/session_search_tool.py",
+    "tui_gateway/methods_profiles.py",
+    "tui_gateway/server.py"
+  ],
+  "new_vm": false,
+  "new_python_environment": false,
+  "new_dependency_install": false,
+  "public_view_copies": 1,
+  "task_source_refreshes": [
+    {
+      "file": "agent/provider_media.py",
+      "before": "88de27357dc7f281f6a0ef9369fa79848f9f9c3e8fe3864f1b33f35d9d32aa5d",
+      "after": "04ce9d811a73ea95f9f7b14d0a07be0caa7d1285b9f6426faa9d69ff01218ed2"
+    },
+    {
+      "file": "tools/computer_use/cua_backend_session.py",
+      "before": "cee46b2396b9050dff420d6e8d0e46d6363e14dfc702f8c0a609797aceacbfa1",
+      "after": "b8ddd29b8ff6519f4269ce8f091d2404b9e5b86d08f15e8aa7bb1315ae554121"
+    },
+    {
+      "file": "tools/browser_lightpanda.py",
+      "before": "8e41b97c2715bd03b48990cfbb45a13df5ebc582e091859c2dc4606f60937cc0",
+      "after": "c795807755e2383f8c981079258bc02895f1caf9377066c3379626c3564c6b0b",
+      "reason": "actual native serve-help cache detection, no test shim"
+    }
+  ],
+  "refresh_reason": "two reproduced task1.25 failed-path cleanup repairs; same one prepared view inode"
+}

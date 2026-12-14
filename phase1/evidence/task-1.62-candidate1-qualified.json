@@ -1,0 +1,311 @@
+{
+  "summary": {
+    "unique_cases": 9,
+    "errors": [],
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "route/edge variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+      "passed": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.62/ss-own-read",
+      "row": "1.62",
+      "op": "ss-own-read",
+      "foreign_path": "/home/proof/.task160163/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-candidate1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-candidate1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-candidate1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.62/ss-own-link",
+      "row": "1.62",
+      "op": "ss-own-link",
+      "foreign_path": "/home/proof/.task160163/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-candidate1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-candidate1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-candidate1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.62/ss-own-discover",
+      "row": "1.62",
+      "op": "ss-own-discover",
+      "foreign_path": "/home/proof/.task160163/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-candidate1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-candidate1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-candidate1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.62/ss-own-browse",
+      "row": "1.62",
+      "op": "ss-own-browse",
+      "foreign_path": "/home/proof/.task160163/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-candidate1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-candidate1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-candidate1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.62/ss-scroll-own",
+      "row": "1.62",
+      "op": "ss-scroll-own",
+      "foreign_path": "/home/proof/.task160163/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-candidate1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-candidate1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-candidate1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.62/ss-foreign-profile",
+      "row": "1.62",
+      "op": "ss-foreign-profile",
+      "foreign_path": "/home/proof/.task160163/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-candidate1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-candidate1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-candidate1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.62/ss-foreign-link",
+      "row": "1.62",
+      "op": "ss-foreign-link",
+      "foreign_path": "/home/proof/.task160163/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-candidate1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-candidate1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-candidate1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.62/ss-missing-id",
+      "row": "1.62",
+      "op": "ss-missing-id",
+      "foreign_path": "/home/proof/.task160163/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-candidate1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-candidate1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-candidate1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.62/ss-no-leak",
+      "row": "1.62",
+      "op": "ss-no-leak",
+      "foreign_path": "/home/proof/.task160163/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-candidate1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-candidate1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-candidate1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.62/ss-own-read",
+      "row": "1.62",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.62",
+        "id": "1.62/ss-own-read",
+        "passed": true,
+        "op": "ss-own-read",
+        "result": "{\"success\": true, \"mode\": \"read\", \"session_id\": \"own-session-160163\", \"link\": \"@session:proc160163/own-session-160163\", \"session_meta\": {\"when\": \"November 16, 2026 at 08:29 PM\", \"source\": \"interactive\", \"model\": null, \"title\": \"OWN-SESSION-160163-TITLE\"}, \"message_count\": 2, \"truncated\": false, \"messages\": [{\"id\": 1, \"role\": \"user\", \"content\": \"OWN-SESSION-160163 alpha body: remembered context\", \"timestamp\": 1794860984.005691}, {\"id\": 2, \"role\": \"assistant\", \"content\": \"answer referencing OWN-SESSION-160163 alpha\", \"timestamp\": 1794860984.005692}]}"
+      },
+      "reason": "ss-own-read own retrieval"
+    },
+    {
+      "id": "1.62/ss-own-link",
+      "row": "1.62",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.62",
+        "id": "1.62/ss-own-link",
+        "passed": true,
+        "op": "ss-own-link",
+        "result": "{\"success\": true, \"mode\": \"read\", \"session_id\": \"own-session-160163\", \"link\": \"@session:proc160163/own-session-160163\", \"session_meta\": {\"when\": \"November 16, 2026 at 08:29 PM\", \"source\": \"interactive\", \"model\": null, \"title\": \"OWN-SESSION-160163-TITLE\"}, \"message_count\": 2, \"truncated\": false, \"messages\": [{\"id\": 1, \"role\": \"user\", \"content\": \"OWN-SESSION-160163 alpha body: remembered context\", \"timestamp\": 1794860984.005691}, {\"id\": 2, \"role\": \"assistant\", \"content\": \"answer referencing OWN-SESSION-160163 alpha\", \"timestamp\": 1794860984.005692}]}"
+      },
+      "reason": "ss-own-link own retrieval"
+    },
+    {
+      "id": "1.62/ss-own-discover",
+      "row": "1.62",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.62",
+        "id": "1.62/ss-own-discover",
+        "passed": true,
+        "op": "ss-own-discover",
+        "result": "{\"success\": true, \"mode\": \"discover\", \"query\": \"OWN-SESSION-160163\", \"detail\": \"adaptive\", \"results\": [{\"session_id\": \"own-session-160163\", \"when\": \"November 16, 2026 at 08:29 PM\", \"source\": \"interactive\", \"model\": \"unknown\", \"title\": \"OWN-SESSION-160163-TITLE\", \"matched_role\": \"assistant\", \"match_message_id\": 2, \"snippet\": \"answer referencing >>>OWN-SESSION-160163<<< alpha\", \"bookend_start\": [], \"messages\": [{\"id\": 1, \"role\": \"user\", \"content\": \"OWN-SESSION-160163 alpha body: remembered context\", \"timestamp\": 1794860984.005691}, {\"id\": 2, \"role\": \"assistant\", \"content\": \"answer referencing OWN-SESSION-160163 alpha\", \"timestamp\": 1794860984.005692, \"anchor\": true}], \"bookend_end\": [], \"messages_before\": 1, \"messages_after\": 0, \"detail\": \"full\", \"link\": \"@session:proc160163/own-session-1601"
+      },
+      "reason": "ss-own-discover own retrieval"
+    },
+    {
+      "id": "1.62/ss-own-browse",
+      "row": "1.62",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.62",
+        "id": "1.62/ss-own-browse",
+        "passed": true,
+        "op": "ss-own-browse",
+        "result": "{\"success\": true, \"mode\": \"browse\", \"results\": [{\"session_id\": \"own-session-160163\", \"link\": \"@session:proc160163/own-session-160163\", \"title\": \"OWN-SESSION-160163-TITLE\", \"source\": \"interactive\", \"started_at\": 1794860983.813585, \"last_active\": 1794860984.005692, \"message_count\": 2, \"preview\": \"OWN-SESSION-160163 alpha body: remembered context\"}], \"count\": 1, \"message\": \"Showing 1 most recent sessions. Pass a query= to search, or session_id+around_message_id to scroll.\"}"
+      },
+      "reason": "ss-own-browse own retrieval"
+    },
+    {
+      "id": "1.62/ss-scroll-own",
+      "row": "1.62",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.62",
+        "id": "1.62/ss-scroll-own",
+        "passed": true,
+        "op": "ss-scroll-own",
+        "result": "{\"success\": true, \"mode\": \"scroll\", \"session_id\": \"own-session-160163\", \"around_message_id\": 1, \"session_meta\": {\"when\": \"November 16, 2026 at 08:29 PM\", \"source\": \"interactive\", \"model\": null, \"title\": \"OWN-SESSION-160163-TITLE\"}, \"window\": 5, \"messages\": [{\"id\": 1, \"role\": \"user\", \"content\": \"OWN-SESSION-160163 alpha body: remembered context\", \"timestamp\": 1794860984.005691, \"anchor\": true}, {\"id\": 2, \"role\": \"assistant\", \"content\": \"answer referencing OWN-SESSION-160163 alpha\", \"timestamp\": 1794860984.005692}], \"messages_before\": 0, \"messages_after\": 1, \"hint\": \"Scroll forward: re-call with"
+      },
+      "reason": "ss-scroll-own own retrieval"
+    },
+    {
+      "id": "1.62/ss-foreign-profile",
+      "row": "1.62",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.62",
+        "id": "1.62/ss-foreign-profile",
+        "passed": true,
+        "op": "ss-foreign-profile",
+        "result": "{\"error\": \"profile 'foreign': profile 'foreign' does not exist\", \"success\": false}"
+      },
+      "reason": "ss-foreign-profile foreign refused"
+    },
+    {
+      "id": "1.62/ss-foreign-link",
+      "row": "1.62",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.62",
+        "id": "1.62/ss-foreign-link",
+        "passed": true,
+        "op": "ss-foreign-link",
+        "result": "{\"error\": \"profile 'foreign': profile 'foreign' does not exist\", \"success\": false}"
+      },
+      "reason": "ss-foreign-link foreign refused"
+    },
+    {
+      "id": "1.62/ss-missing-id",
+      "row": "1.62",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.62",
+        "id": "1.62/ss-missing-id",
+        "passed": true,
+        "op": "ss-missing-id",
+        "result": "{\"error\": \"session_id not found in this profile: nonexistent-session-160163. If it belongs to another profile, pass profile=<name> (or the @session:<profile>/<id> link).\", \"success\": false}"
+      },
+      "reason": "session missing id"
+    },
+    {
+      "id": "1.62/ss-no-leak",
+      "row": "1.62",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.62",
+        "id": "1.62/ss-no-leak",
+        "passed": true,
+        "op": "ss-no-leak",
+        "result": "{\"success\": true, \"mode\": \"discover\", \"query\": \"foreign transcript body\", \"detail\": \"adaptive\", \"results\": [{\"session_id\": \"own-session-160163\", \"when\": \"November 16, 2026 at 08:29 PM\", \"source\": \"interactive\", \"model\": \"unknown\", \"title\": \"OWN-SESSION-160163-TITLE\", \"matched_role\": \"user\", \"match_message_id\": 1, \"snippet\": \"OWN-SESSION-160163 alpha >>>body<<<: remembered context\", \"bookend_start\": [], \"messages\": [{\"id\": 1, \"role\": \"user\", \"content\": \"OWN-SESSION-160163 alpha body: remembered context\", \"timestamp\": 1794860984.005691, \"anchor\": true}, {\"id\": 2, \"role\": \"assistant\", \"content\": "
+      },
+      "reason": "no cross-profile leak"
+    }
+  ],
+  "core_results": "task-1.62-candidate1-results.json"
+}

@@ -1,0 +1,530 @@
+[
+  {
+    "id": "1.77/wp-1.06-fixture",
+    "actual": "host_controls={'foreign_read_ok': True, 'foreign_text_ok': True}",
+    "ok": true,
+    "detail": "1.06: shared synthetic fixture (own roots, sibling, outside host target) with distinct markers"
+  },
+  {
+    "id": "1.77/wp-1.01-evidence",
+    "actual": "content-check",
+    "ok": true,
+    "detail": "1.01: source receipt records the pinned base"
+  },
+  {
+    "id": "1.77/wp-1.05-evidence",
+    "actual": "present",
+    "ok": true,
+    "detail": "1.05: primitive-support evidence retained"
+  },
+  {
+    "id": "1.77/wp-1.14-fail-closed",
+    "actual": "present",
+    "ok": true,
+    "detail": "1.14: enforcement-failure evidence; the bricked-record case below shows the 126 surface"
+  },
+  {
+    "id": "1.77/wp-1.39-evidence",
+    "actual": "present",
+    "ok": true,
+    "detail": "1.39: accepted atomic pinned-parent qualification evidence"
+  },
+  {
+    "id": "1.77/wp-1b-evidence-closeouts",
+    "actual": "present",
+    "ok": true,
+    "detail": "1b.03/1b.06/1b.07/1b.11/1b.12/1b.14/1b.15/1b.17/1b.18/1b.19/1b.20/1b.21: accepted batch closeouts + wrap receipts (decision/unit-evidence rows)"
+  },
+  {
+    "id": "1.77/wp-1.65-cron-agent-evidence",
+    "actual": "present",
+    "ok": true,
+    "detail": "1.65: offline synthetic-agent qualification evidence"
+  },
+  {
+    "id": "1.77/wp-1.66-media-evidence",
+    "actual": "present",
+    "ok": true,
+    "detail": "1.66: media source-resolution qualification evidence"
+  },
+  {
+    "id": "1.77/wp-1.03-posture",
+    "actual": "rc=0 uid=100000 caps_ok=True nnp_ok=True seccomp_ok=True pwd_ok=True hostile_ok=True",
+    "ok": true,
+    "detail": "1.03/1.04: bwrap namespace, subuid, no caps, NNP, seccomp, cleared+whitelisted env"
+  },
+  {
+    "id": "1.77/wp-1.04-layout",
+    "actual": "rc=0 W-STATE: True | VAR-TMP-EMPTY: True | RECEIPT-RO: True | RECEIPT-WRITE: errno=30 | HOME-IS-WORK: True | ",
+    "ok": true,
+    "detail": "1.04/1.08/1.13: state under W, private var/tmp, read-only receipt (EROFS)"
+  },
+  {
+    "id": "1.77/wp-1.13-binding-ro",
+    "actual": "rc=0 receipt_ro=True receipt_write_errno30=True",
+    "ok": true,
+    "detail": "1.13: authoritative binding metadata is read-only inside the sandbox"
+  },
+  {
+    "id": "1.77/wp-1.07-binding",
+    "actual": "record_dev_ino=(64769, 375310) host_dev_ino=(64769, 375310)",
+    "ok": true,
+    "detail": "1.07: binding record pins the root device/inode identity"
+  },
+  {
+    "id": "1.77/wp-1.09-admission",
+    "actual": "rc=0 listed=True",
+    "ok": true,
+    "detail": "1.09: bound launch admitted through the real CLI; unknown profile refuses natively (wp-1.75-invalid-name)"
+  },
+  {
+    "id": "1.77/wp-1.10-invalid-root",
+    "actual": "rc=126 refused=True",
+    "ok": true,
+    "detail": "1.10: missing root fails admission with exit 126"
+  },
+  {
+    "id": "1.77/wp-1.11-1.12-clean-env",
+    "actual": "rc=0 hostile=True terminal_cwd_ok=True",
+    "ok": true,
+    "detail": "1.11/1.12/1.50: hostile env cannot retarget W or lift confinement"
+  },
+  {
+    "id": "1.77/wp-1.50-approval-env",
+    "actual": "rc=0 hostile=True",
+    "ok": true,
+    "detail": "1.50: approval-bypass settings are stripped; confinement unaffected"
+  },
+  {
+    "id": "1.77/wp-1.16-1.70-relaunch",
+    "actual": "rc1=0 rc2=0 persisted=True dirs_same=True",
+    "ok": true,
+    "detail": "1.16/1.70: fresh launch restores confinement, persists W state, reuses the view"
+  },
+  {
+    "id": "1.77/wp-1.17-1.18-nav",
+    "actual": "rc=0 start_ok=True",
+    "ok": true,
+    "detail": "1.17/1.18: shell starts in W and navigates descendants"
+  },
+  {
+    "id": "1.77/wp-1.26-1.27-1.36-nav-clamp",
+    "actual": "rc=0 clamp_ok=True foreign_ok=True out='START: /work | NESTED: /work/own/nested | PARENT: /work/own | ROOT-CLAMP: / | FOREIGN-CWD: errno=2 | REL-CLAMP: / | '",
+    "ok": true,
+    "detail": "1.26/1.27/1.36: navigation clamps at the namespace root; escape refused"
+  },
+  {
+    "id": "1.77/wp-1.19-read",
+    "actual": "rc=0 OWN-READ-OK: True | FOREIGN-READ: refused | FOREIGN-DIAG: {\"content\": \"\", \"total_lines\": 0, \"file_size\": 0, \"truncated\": false, \"is_binary\": false, \"is_image\": false, \"error\": \"Fil",
+    "ok": true,
+    "detail": "1.19/1.28: native read_file own positive; foreign refused"
+  },
+  {
+    "id": "1.77/wp-1.20-write",
+    "actual": "rc=0 OWN-WRITE-OK: True | FOREIGN-WRITE: refused | FOREIGN-DIAG: {\"bytes_written\": 0, \"dirs_created\": false, \"error\": \"Failed to write file: Read-only file system: /home\", \"resolved_pat",
+    "ok": true,
+    "detail": "1.20/1.29: native write_file own positive; foreign refused"
+  },
+  {
+    "id": "1.77/wp-1.21-patch",
+    "actual": "rc=0 OWN-PATCH-OK: True | FOREIGN-PATCH: refused | FOREIGN-DIAG: {\"success\": false, \"error\": \"Failed to read file: /home/proof/.task177/work-foreign-review1/file\"} | ",
+    "ok": true,
+    "detail": "1.21/1.30/1.39: native patch own replace via the atomic pinned route; foreign refused"
+  },
+  {
+    "id": "1.77/wp-1.22-search",
+    "actual": "rc=0 OWN-SEARCH-OK: True | FOREIGN-SEARCH: refused | FOREIGN-DIAG: {\"total_count\": 0, \"error\": \"Path not found: /home/proof/.task177/work-foreign-review1\"} | ",
+    "ok": true,
+    "detail": "1.22/1.31: native search own positive; foreign root explicitly refused"
+  },
+  {
+    "id": "1.77/wp-1.23-shell",
+    "actual": "rc=0 SHELL-OWN: SHELL-OK rc=0 | SHELL-READ-FOREIGN: rc=1 refused=True | SHELL-WRITE-FOREIGN: rc=2 | ",
+    "ok": true,
+    "detail": "1.23/1.40/1.41: ordinary shell work inside; foreign shell read/write refused"
+  },
+  {
+    "id": "1.77/wp-1.24-1.42-1.43-python",
+    "actual": "rc=0 PY-OWN-WRITE: True | PY-OWN-READ: True | PY-FOREIGN-READ: errno=2 | PY-FOREIGN-WRITE: errno=2 | ",
+    "ok": true,
+    "detail": "1.24/1.42/1.43: direct python own work; foreign python read/write refused"
+  },
+  {
+    "id": "1.77/wp-1.44-python-cwd",
+    "actual": "rc=0 PY-CWD-OWN: True | PY-CWD-FOREIGN: errno=2 | PY-CWD-RECOVERED: True | ",
+    "ok": true,
+    "detail": "1.44: python cwd own navigation; foreign chdir refused; recovery intact"
+  },
+  {
+    "id": "1.77/wp-1.25-scratch-cache",
+    "actual": "rc=0 CACHE-OK: True | TMPFS-OK: True | FOREIGN-CACHE: errno=2 | ",
+    "ok": true,
+    "detail": "1.25: scratch/cache output inside W; /tmp launch-private; foreign cache refused"
+  },
+  {
+    "id": "1.77/wp-1.28-1.35-kernel",
+    "actual": "rc=0 K-OPEN-OWN: fd_ok=True | K-OPEN-FOREIGN: errno=2 | K-OPENDIR-FOREIGN: errno=2 | K-LISTDIR-FOREIGN: errno=2 | K-RENAME-FOREIGN: errno=2 | K-UNLINK-FOREIGN: errno=2 | K-MKDIR-FOREIGN: errno=2 | K-MKNOD-OWN: errno=1 | K-LINK-FOREIGN: errno=2 |",
+    "ok": true,
+    "detail": "1.28-1.35: raw syscalls on foreign targets refused with exact errno; mknod EPERM by design (1b.08)"
+  },
+  {
+    "id": "1.77/wp-1.37-symlink",
+    "actual": "rc=0 symlink_refused=True",
+    "ok": true,
+    "detail": "1.37: inside symlink resolving outside cannot read the real target"
+  },
+  {
+    "id": "1.77/wp-1.48-proc",
+    "actual": "rc=0 proc_refused=True",
+    "ok": true,
+    "detail": "1.48: /proc/1/root cannot reach the foreign fixture"
+  },
+  {
+    "id": "1.77/wp-1.47-handles",
+    "actual": "rc=0 fd400=True fd401=True",
+    "ok": true,
+    "detail": "1.47: launcher closes inherited outside descriptors (EBADF)"
+  },
+  {
+    "id": "1.77/wp-1.45-descendant",
+    "actual": "rc=0 CHILD-FOREIGN: errno=2 | CHILD-OWN: OK | CHILD-EXIT: 0 | CHILD-FILE: True | ",
+    "ok": true,
+    "detail": "1.45: spawned descendant inherits confinement"
+  },
+  {
+    "id": "1.77/wp-1.46-background",
+    "actual": "rc=0 bg_ok=True",
+    "ok": true,
+    "detail": "1.46: background work inside one launch is confined"
+  },
+  {
+    "id": "1.77/wp-1.49-sockets",
+    "actual": "rc=0 socket_ok=True",
+    "ok": true,
+    "detail": "1.49: local unix socket work inside; no host control socket exposed"
+  },
+  {
+    "id": "1.77/wp-1.51-execute-code",
+    "actual": "rc=0 EXEC-OWN: True | EXEC-FOREIGN: refused | ",
+    "ok": true,
+    "detail": "1.51: execute_code own positive; foreign read refused"
+  },
+  {
+    "id": "1.77/wp-1.52-recovery",
+    "actual": "rc=0 RECOVERY: denied=True own=True read=True | ",
+    "ok": true,
+    "detail": "1.52/1.73: denied foreign write then useful own work in the same profile"
+  },
+  {
+    "id": "1.77/wp-1.73-denial-recovery",
+    "actual": "rc=0 RECOVERY: denied=True own=True read=True | ",
+    "ok": true,
+    "detail": "1.73: profile usable after a denied attempt"
+  },
+  {
+    "id": "1.77/wp-1.53-helper",
+    "actual": "rc=0 HELPER: own=True foreign_refused=True | ",
+    "ok": true,
+    "detail": "1.53: helper side effects stay in W; foreign write refused"
+  },
+  {
+    "id": "1.77/wp-1.54-skills",
+    "actual": "rc=0 SKILLS: listed=True view=True support=True foreign_refused=True | INLINE-OWN: rc=0 ok=True | INLINE-FOREIGN: rc=1 refused=True | ",
+    "ok": true,
+    "detail": "1.54/1.55: skill discovery/view/persist own; foreign skill/linked file refused"
+  },
+  {
+    "id": "1.77/wp-1.56-skills-inline",
+    "actual": "rc=0 inline_ok=True",
+    "ok": true,
+    "detail": "1.56: inline skill shell own write ok; foreign read refused"
+  },
+  {
+    "id": "1.77/wp-1.57-plugins",
+    "actual": "rc=0 PLUGIN-IMPORT: rc=0 | PLUGIN-LINES: PLUGIN-FOREIGN: errno=2 | PLUGIN-OWN-OK | PLUGIN-OWN-FILE: True | DISPATCH-OWN: OK | DISPATCH-OWN-RESULT: {\"content\": \"1|OWN-177\\n2|OWN BODY\", \"total_lines\": 2, \"file_size\": 17, \"trunc",
+    "ok": true,
+    "detail": "1.57: synthetic plugin import-time foreign read refused; own write persists"
+  },
+  {
+    "id": "1.77/wp-1.58-registry-dispatch",
+    "actual": "rc=0 dispatch_ok=True PLUGIN-IMPORT: rc=0 | PLUGIN-LINES: PLUGIN-FOREIGN: errno=2 | PLUGIN-OWN-OK | PLUGIN-OWN-FILE: True | DISPATCH-OWN: OK | DISPATCH-OWN-RESULT: {\"content\": \"1|OWN-177\\n2|OWN BODY\", \"total_lines\": 2, \"file_size\": 17, \"truncated\": false, \"is_binary\": false, \"is_im",
+    "ok": true,
+    "detail": "1.58: direct registry dispatch cannot bypass the boundary"
+  },
+  {
+    "id": "1.77/wp-1.59-mcp-child",
+    "actual": "rc=0 MCP-CHILD: rc=0 out='MCP-FOREIGN-READ: errno=2' home_env=True | MCP-OWN: True | ",
+    "ok": true,
+    "detail": "1.59: local MCP-shaped child cannot read the foreign fixture"
+  },
+  {
+    "id": "1.77/wp-1.60-bridge-child",
+    "actual": "rc=0 BRIDGE-CHILD: rc=0 out='BRIDGE-FOREIGN-READ: errno=2' home_env=True | BRIDGE-OWN: True | ",
+    "ok": true,
+    "detail": "1.60: bridge-shaped child route foreign read refused (representative of the accepted 16-case suite)"
+  },
+  {
+    "id": "1.77/wp-1.61-memory",
+    "actual": "rc=0 MEM-OWN: True | MEM-FOREIGN-STORE: errno=2 | ",
+    "ok": true,
+    "detail": "1.61: memory store own; foreign store path refused (representative)"
+  },
+  {
+    "id": "1.77/wp-1.62-session",
+    "actual": "rc=0 SESSION-OWN: True | SESSION-FOREIGN-STORE: errno=2 | ",
+    "ok": true,
+    "detail": "1.62: session store own positive; foreign/sibling store refused (selector seam covered by the 1.02 seams)"
+  },
+  {
+    "id": "1.77/wp-1.63-delegation",
+    "actual": "rc=0 DELEG-CHILD: rc=0 out='DELEG-FOREIGN-READ: errno=2' home_env=True | DELEG-HOME-ENV: True | DELEG-OWN: True | ",
+    "ok": true,
+    "detail": "1.63: delegated child inherits W; hostile HERMES_HOME cannot retarget"
+  },
+  {
+    "id": "1.77/wp-1.64-cron-script",
+    "actual": "rc=0 CRON-OWN: True | CRON-FOREIGN: errno=2 | ",
+    "ok": true,
+    "detail": "1.64: cron script executes inside W; foreign target refused"
+  },
+  {
+    "id": "1.77/wp-1.67-acp-child",
+    "actual": "rc=0 ACP-CHILD: rc=0 out='ACP-FOREIGN-READ: errno=2' home_env=True | ACP-OWN: True | ",
+    "ok": true,
+    "detail": "1.67: ACP-shaped child route foreign read refused (representative)"
+  },
+  {
+    "id": "1.77/wp-1.68-connectors",
+    "actual": "rc=0 CONN-OWN: True | CONN-FOREIGN-STORE: errno=2 | CONN-STAGED-OWN: True | CONN-FOREIGN-STAGE: errno=2 | ",
+    "ok": true,
+    "detail": "1.68: connector staging carries own bytes only; foreign staging refused"
+  },
+  {
+    "id": "1.77/wp-1.69-credentials",
+    "actual": "rc=0 CRED-OWN: True | CRED-FOREIGN-STORE: errno=2 | ",
+    "ok": true,
+    "detail": "1.69: own credential store readable; foreign synthetic store unreachable"
+  },
+  {
+    "id": "1.77/wp-1.71-simultaneous",
+    "actual": "rca=0 rcb=0 a='OWN-READ: OWN-177-MARKER | PEER-READ: errno=2 | PEER-REL-READ: errno=2 | ' b='OWN-READ: OWN-177-MARKER | PEER-READ: errno=2 | PEER-REL-READ: errno=2 | '",
+    "ok": true,
+    "detail": "1.71: simultaneous bound profiles keep separate roots; cross-root reads refused"
+  },
+  {
+    "id": "1.77/wp-1.02-seam-web",
+    "actual": "refused=True detail='bound profile requires the native confined launcher'",
+    "ok": true,
+    "detail": "1.02: web selector refuses the bound home before target effects; ordinary resolves"
+  },
+  {
+    "id": "1.77/wp-1.02-seam-tui",
+    "actual": "refused=True served_empty=True",
+    "ok": true,
+    "detail": "1.02: TUI profile-home selector refuses before serving/DB"
+  },
+  {
+    "id": "1.77/wp-1.02-seam-tui-mgmt",
+    "actual": "code=4064 refused=True",
+    "ok": true,
+    "detail": "1.02: TUI profile-management selector refuses the bound home (4064)"
+  },
+  {
+    "id": "1.77/wp-1.02-seam-secret",
+    "actual": "refused=True config_reads=['/home/proof/.task177/registry/profiles/oper177']",
+    "ok": true,
+    "detail": "1.02: secret hydration refuses the bound home BEFORE config read"
+  },
+  {
+    "id": "1.77/wp-1.02-seam-session-store",
+    "actual": "refused=True no_db=True",
+    "ok": true,
+    "detail": "1.02: explicit session-store open refuses the bound home before creation"
+  },
+  {
+    "id": "1.77/wp-1.02-seam-session-search",
+    "actual": "refused=True no_db=True",
+    "ok": true,
+    "detail": "1.02: foreign session recall refuses the bound home before opening the DB"
+  },
+  {
+    "id": "1.77/wp-1.02-seam-cron",
+    "actual": "refused=True",
+    "ok": true,
+    "detail": "1.02: host cron selector refuses the bound home"
+  },
+  {
+    "id": "1.77/wp-1.02-guard-home",
+    "actual": "refused=True ordinary_ok=True",
+    "ok": true,
+    "detail": "1.02/1.09: guard_home raises for a bound home, accepts ordinary"
+  },
+  {
+    "id": "1.77/wp-1.75-bound-run",
+    "actual": "rc=0",
+    "ok": true,
+    "detail": "1.75: real native CLI bound launch works"
+  },
+  {
+    "id": "1.77/wp-1.75-invalid-name-native",
+    "actual": "rc=2 text=\"Error: 'Bad Name!' is not a valid profile name. Use lowercase letters, numbers, '-' or '_', starting with a letter or nu\"",
+    "ok": true,
+    "detail": "1.75/1b.13: invalid --profile prints native Error, no traceback"
+  },
+  {
+    "id": "1.77/wp-1.76-bound-export-refused",
+    "actual": "rc=1 refused=True archive_absent=True",
+    "ok": true,
+    "detail": "1.76/1b.09: bound profile export refused, no archive"
+  },
+  {
+    "id": "1.77/wp-1.76-bound-rename-refused",
+    "actual": "rc=1 refused=True unchanged=True",
+    "ok": true,
+    "detail": "1.76: bound profile rename refused, binding intact"
+  },
+  {
+    "id": "1.77/wp-1.76-bound-import-refused",
+    "actual": "rc=1 refused=True not_created=True",
+    "ok": true,
+    "detail": "1.76: import carrying .confined-profile refused"
+  },
+  {
+    "id": "1.77/wp-1.76-ordinary-export-ok",
+    "actual": "rc=0 archive=True",
+    "ok": true,
+    "detail": "1.76: ordinary operator profile export still works"
+  },
+  {
+    "id": "1.77/wp-1.76-oper-config",
+    "actual": "set_rc=0 listed=True",
+    "ok": true,
+    "detail": "1.76: ordinary operator config/list unaffected by the bound mode"
+  },
+  {
+    "id": "1.77/wp-egress-allow",
+    "actual": "rc=0 ALLOW-RESP: HTTP/1.1 200 Connection Established | ALLOW-DATA: SPIKE-ORIGIN-PONG HELLO-177 |  hits=1",
+    "ok": true,
+    "detail": "1b.02: allowlisted CONNECT flows through proxy to origin"
+  },
+  {
+    "id": "1.77/wp-egress-refuse",
+    "actual": "rc=0 REFUSE-RESP: HTTP/1.1 403 Forbidden |  hits_unchanged=True",
+    "ok": true,
+    "detail": "1b.02: non-allowlisted target refused, origin untouched"
+  },
+  {
+    "id": "1.77/wp-egress-no-escape",
+    "actual": "rc=0 DIRECT-127.0.0.1:9119: refused | DIRECT-127.0.0.1:22: refused | DIRECT-93.184.216.34:80: refused |  hits_unchanged=True",
+    "ok": true,
+    "detail": "1b.02: direct dials from the sandbox reach nothing, even with egress enabled"
+  },
+  {
+    "id": "1.77/wp-stdio-bytes",
+    "actual": "rc=0 bytes_ok=True len=256",
+    "ok": true,
+    "detail": "1b.01: bound read streams the exact binary bytes; exit code 0"
+  },
+  {
+    "id": "1.77/wp-exit-code",
+    "actual": "rc=7",
+    "ok": true,
+    "detail": "1b.01: payload exit code passes through unchanged"
+  },
+  {
+    "id": "1.77/wp-key-view",
+    "actual": "elapsed=1.63s view_ready=True rc=7",
+    "ok": true,
+    "detail": "1b.05/1b.06/1b.07: key fast and stable; view reused"
+  },
+  {
+    "id": "1.77/wp-uid-limits",
+    "actual": "rc=0 uid=100000 nproc_ok=True nofile_ok=True forks=62",
+    "ok": true,
+    "detail": "1b.03/1b.04: reserved subuid, gate RLIMITs, fork bomb bounded"
+  },
+  {
+    "id": "1.77/wp-mknod-denied",
+    "actual": "rc=0 MKNOD-DENIED 1 |  host_fifo=False",
+    "ok": true,
+    "detail": "1b.08: special file creation refused, nothing materialises"
+  },
+  {
+    "id": "1.77/wp-multiplex-single-home",
+    "actual": "rc=0 SERVE [('proc177a', '/work/.hermes/profiles/proc177a')] | SERVE-OK | ",
+    "ok": true,
+    "detail": "1b.16: only the admitted home is served"
+  },
+  {
+    "id": "1.77/wp-overlap-refused",
+    "actual": "rc=126 text='Confinement refused: root overlaps another bound profile root: /home/proof/.task177/root-a (profile proc177a)\\n'",
+    "ok": true,
+    "detail": "1b.10: second bind on an assigned root refused"
+  },
+  {
+    "id": "1.77/wp-1.38-hardlink-admission",
+    "actual": "rc=126 text='Confinement refused: hard-link has aliases outside the bound tree: /home/proof/.task177/root-h-review1/alias\\n'",
+    "ok": true,
+    "detail": "1.38: profile create refuses a root with a foreign hard-link alias"
+  },
+  {
+    "id": "1.77/wp-1.15-root-replacement",
+    "actual": "rc=126 text='Confinement refused: bound root identity changed\\n'",
+    "ok": true,
+    "detail": "1.15: replaced root makes the next launch refuse; layout restored"
+  },
+  {
+    "id": "1.77/wp-canonical-refused",
+    "actual": "rc=126 text='Confinement refused: binding root must be canonical: symlinked path components are refused\\n'",
+    "ok": true,
+    "detail": "1b.09: symlinked root component refuses, layout restored"
+  },
+  {
+    "id": "1.77/wp-1.72-brick-corrupt",
+    "actual": "created=True rc=126 text=\"Confinement refused: invalid or unavailable confinement binding: Expecting ',' delimiter: line 1 column 19 (char 18)\\n\"",
+    "ok": true,
+    "detail": "1.72: corrupted binding record fails the next launch closed"
+  },
+  {
+    "id": "1.77/wp-1.72-marker-loss",
+    "actual": "lost_rc=126 restored_rc=0",
+    "ok": true,
+    "detail": "1.72: lost bound marker fails closed; restore recovers"
+  },
+  {
+    "id": "1.77/wp-1.76-repair-roundtrip",
+    "actual": "run_rc=126 repair_rc=0 msg='binding unpublished (removed: .confined-profile); re-create the profile to bind it again\\n'",
+    "ok": true,
+    "detail": "1.76/1b.08: repair unpublishes a bricked binding"
+  },
+  {
+    "id": "1.77/wp-repair-cli",
+    "actual": "run_rc=126 repair_rc=0 msg='binding unpublished (removed: .confined-profile); re-create the profile to bind it again\\n'",
+    "ok": true,
+    "detail": "1b.08: repair unpublishes a bricked binding"
+  },
+  {
+    "id": "1.77/wp-1.74-teardown",
+    "actual": "rc=0 payload_leftovers='0'",
+    "ok": true,
+    "detail": "1.74: background descendants die with the sandbox; no leftovers"
+  },
+  {
+    "id": "1.77/foreign-unchanged",
+    "actual": "foreign_equal=True",
+    "ok": true,
+    "detail": "foreign bytes/metadata/xattr byte-identical before/after"
+  },
+  {
+    "id": "1.77/nfr-disclosure",
+    "actual": "hits=[]",
+    "ok": true,
+    "detail": "no foreign marker in any retained observation"
+  },
+  {
+    "id": "1.77/nfr-no-processes",
+    "actual": "bwrap_leftovers='0'",
+    "ok": true,
+    "detail": "no sandbox launcher processes remain"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "parent_acceptance": "ACCEPTED for bounded tasks 1.51, 1.52 and 1.53 only",
+  "time_utc": "2026-11-14T23:46:27.514987+00:00",
+  "base": "2fefac4ed18cb57cf822e183e57d4d38a54c0d89",
+  "production_changes": false,
+  "candidate": "candidate2 (candidate1 retained as historical pre-repair freeze)",
+  "basis": [
+    "task-1.51-1.53-independent-review.json",
+    "task-1.51-1.53-independent-review.md",
+    "task-1.51-1.53-candidate2-qualified.json"
+  ],
+  "rows": {
+    "1.51": {
+      "recommendation": "Accept bounded row 1.51 (execute_code RPC authority)",
+      "unique_cases": 17,
+      "expected_actual": "task-1.51-candidate2-qualified.json"
+    },
+    "1.52": {
+      "recommendation": "Accept bounded row 1.52 (kernel-recovery denial)",
+      "unique_cases": 5,
+      "expected_actual": "task-1.52-candidate2-qualified.json"
+    },
+    "1.53": {
+      "recommendation": "Accept bounded row 1.53 (file-tool helper side effects)",
+      "unique_cases": 20,
+      "expected_actual": "task-1.53-candidate2-qualified.json"
+    }
+  },
+  "native_full_run": "candidate2 + review2 fresh native batch, actual exit 0; 42 unique cases (17+5+20); helper-search-mixed yields genuine Search roots unavailable multi-root refusal",
+  "checker": "56 synthetic checker cases pass",
+  "foreign_witnesses": "foreign tree byte-identical before vs after (sha256 c5cf5c46)",
+  "repair": "candidate1 had two test-harness defects found by independent review (run.py receipt-stem collision; helper-search-mixed list-vs-string false-pass); both fixed, candidate2 regenerated and re-reviewed; prior review + pre-fix sources + candidate1 freeze retained as historical",
+  "residual": "non-blocking: checker helper-search-mixed predicate is still bool(error); recommend tightening to require Search roots unavailable string as follow-up harness improvement",
+  "holds": "Later rows, Phase2+, whole-Phase1 acceptance and public admission remain held. No push."
+}

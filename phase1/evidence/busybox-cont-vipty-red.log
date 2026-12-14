@@ -1,0 +1,15 @@
+test_read_and_source_errors_are_observed_before_later_save (tests.test_busybox_probe.ViPtyRegression.test_read_and_source_errors_are_observed_before_later_save) ... FAIL
+
+======================================================================
+FAIL: test_read_and_source_errors_are_observed_before_later_save (tests.test_busybox_probe.ViPtyRegression.test_read_and_source_errors_are_observed_before_later_save)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_busybox_probe.py", line 389, in test_read_and_source_errors_are_observed_before_later_save
+    self.assertTrue(c.get('pty_commands'))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 0.037s
+
+FAILED (failures=1)

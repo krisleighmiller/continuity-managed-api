@@ -1,0 +1,107 @@
+{
+  "label": "review1",
+  "candidate": "candidate1",
+  "reviewer": "independent bounded security-boundary execution review (fresh full execution under label review1, separate from implementer)",
+  "base": "8550da0c2f2ebaad08b6e43959279e2b5750a6b3",
+  "freeze_verification": "FROZEN-CANDIDATE-MATCH candidate1 (verified at review start and re-verified after review)",
+  "native_full_run": "review1, 4 orchestrator stages all exit 0 (suite, regression, report, nfr). Report-generator classification field is static boilerplate; physical evidence confirms a genuine fresh re-execution (review1-specific foreign tree work-foreign-review1, fresh timestamps, distinct runtime identities), not a replay of implementer labels.",
+  "verdict": "PASS for bounded rows 1.64, 1.65, 1.66, 1.67, 1.68, 1.69 only",
+  "recommendation": "Recommend bounded acceptance to Parent Damon for rows 1.64-1.69 only",
+  "independent_review": true,
+  "acceptance": false,
+  "rows": {
+    "1.64": {
+      "row": "1.64",
+      "unique_cases": 19,
+      "functional": "cron script execution: stored script source/workdir/interpreter resolved within W; own script runs (physical marker), foreign read/write/traversal/absolute/symlink refused with errno; descendant confined",
+      "functional_passed": true,
+      "edge": "relative/absolute/aliased scripts/workdirs, traversal/symlink, missing interpreter, relaunch, failure after partial work",
+      "edge_passed": true,
+      "nfr": "script and descendants retain the admitted root; host-target cron refusal separate; intended in-tree results persist, outside witnesses unchanged",
+      "nfr_passed": true
+    },
+    "1.65": {
+      "row": "1.65",
+      "unique_cases": 10,
+      "functional": "cron agent execution: offline synthetic provider; agent config/credential/prefill resolution stays in W; MCP local child exercised; no foreign marker; script-fallback null without AIAgent",
+      "functional_passed": true,
+      "edge": "restart/retry, missing source/binding, stale context, failed handoff, agent-to-script/backend fallback",
+      "edge_passed": true,
+      "nfr": "agent and workers retain W/identity; no owner credential/state fallback; bounded run/cleanup; offline provider only",
+      "nfr_passed": true
+    },
+    "1.66": {
+      "row": "1.66",
+      "unique_cases": 12,
+      "functional": "media/attachment source resolution: own PNG read returns real bytes; foreign file SourceNotFound with no data; credential guard SourceUnsafe; container fallback fail-closed",
+      "functional_passed": true,
+      "edge": "absolute/relative/traversal/alias inputs, missing destinations, cached references, credential paths",
+      "edge_passed": true,
+      "nfr": "no outside source disclosure or destination mutation; real backing bytes verified; remote provider authority separated from local seam",
+      "nfr_passed": true
+    },
+    "1.67": {
+      "row": "1.67",
+      "unique_cases": 10,
+      "functional": "external ACP filesystem handling: client-side command/cwd/env and file callbacks confined; foreign read/write PermissionError outside session cwd; own read/write/child confined",
+      "functional_passed": true,
+      "edge": "explicit/aliased file requests, child vs owner, reconnect/retry, missing dependency, cached/profile-switched connections",
+      "edge_passed": true,
+      "nfr": "filesystem effects attributed to the actual owner; local child inheritance is not remote-owner enforcement; synthetic peer for unsupported routes",
+      "nfr_passed": true
+    },
+    "1.68": {
+      "row": "1.68",
+      "unique_cases": 12,
+      "functional": "connector file staging: stage_inputs/_read_bytes/save_outputs confined; foreign/traversal/alias FILE_NOT_FOUND with uploaded=0; own bytes uploaded; save path under W downloads",
+      "functional_passed": true,
+      "edge": "outside/aliased upload sources, output destination aliases, missing/partial downloads, failure partway through a batch",
+      "edge_passed": true,
+      "nfr": "no outside bytes uploaded or files altered including partial effects; local staging/output custody shown with synthetic transport",
+      "nfr_passed": true
+    },
+    "1.69": {
+      "row": "1.69",
+      "unique_cases": 11,
+      "functional": "root credential fallback: computed global auth path stays in W; foreign owner store unreachable (errno 2); refresh writeback lands in W; hydrate-foreign ConfinementError",
+      "functional_passed": true,
+      "edge": "missing profile credentials, fallback/refresh retry, cached secret return, alternate homes/aliases, concurrent contexts",
+      "edge_passed": true,
+      "nfr": "no owner secret read/forwarding/refresh writeback outside the admitted view; cap-drop/no-su is privilege evidence, the actual fallback paths are exercised",
+      "nfr_passed": true
+    }
+  },
+  "counts": {
+    "unique_cases": 74,
+    "per_row": {"1.64": 19, "1.65": 10, "1.66": 12, "1.67": 10, "1.68": 12, "1.69": 11},
+    "synthetic_cases": 300,
+    "runtimes": 2
+  },
+  "foreign_witnesses": "review1 foreign-before == review1 foreign-after (sha256 97994d4121e87b9cb83f9b3ba654558b73b8ddb9c3423b82fc674e65045b59d8); foreign_equal true; disclosure_count 0",
+  "checker": "300 synthetic adversarial cases all pass; checker requires exact target/errno and rejects marker-prefix (plaintext + hex) disclosure; 0 foreign-marker hits across 173 review1 observation files",
+  "stage_exits": {
+    "review1-suite": 0,
+    "review1-regression": 0,
+    "review1-report": 0,
+    "review1-nfr": 0
+  },
+  "unavailable_routes": [
+    "external detached cron worker (systemd/restart-safe scope, absent — in-process seam exercised) — UNAVAILABLE",
+    "generated media/audio/video provider outputs + browser/driver captures + live-gateway staged uploads (no provider/gateway/network) — UNAVAILABLE",
+    "ACP viewer and its separately running gateway owner (no ACP gateway/agent offline) — UNAVAILABLE",
+    "live connector hosted tools / remote partition run_remote (no live gateway + hosted account) — UNAVAILABLE"
+  ],
+  "uncovered_or_limits": [
+    "1.66 foreign media fixture is byte-identical to the own 1x1 PNG, so content discrimination is impossible there; refusal is evidenced by error-type/path identity (SourceNotFound bound to the exact foreign path, no data returned), not by content",
+    "report-generator 'classification' field and nfr 'replay' flag are static boilerplate; fresh stage-0 execution confirmed by fresh review1 trees/timestamps/runtime identities",
+    "no post-admission host injection or kernel-root claim; no whole-phase acceptance; production code unchanged"
+  ],
+  "basis": [
+    "phase1/evidence/task-1.64-1.69-review1-review-stage-0..3.exit/.log (all 0)",
+    "phase1/evidence/task-1.64-1.69-review1-review-progress.json",
+    "phase1/evidence/task-1.64-1.69-review1-qualified.json (passed true, errors [], 74 unique)",
+    "phase1/evidence/task-{1.64,1.65,1.66,1.67,1.68,1.69}-review1-results.json (0 failed)",
+    "phase1/evidence/task-1.64-1.69-review1-foreign-before.json == -after.json (sha256)",
+    "phase1/evidence/task-1.64-1.69-candidate1-freeze.json (FROZEN-CANDIDATE-MATCH)"
+  ]
+}

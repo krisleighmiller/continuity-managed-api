@@ -1,0 +1,56 @@
+{
+  "contract": "OPTION1",
+  "independent_execution": false,
+  "meaning": "implementer uses this command; parent executes it independently under a fresh label",
+  "requested_stages": [
+    "prepare",
+    "main",
+    "check",
+    "patch",
+    "supplement",
+    "flags",
+    "directory",
+    "runtime",
+    "probe",
+    "parser",
+    "aliases",
+    "atomic",
+    "oracle",
+    "overlay"
+  ],
+  "results": [
+    {
+      "stage": "prepare",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task135_prepare.py"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final2-final-prepare.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final2-final-prepare.exit"
+    },
+    {
+      "stage": "main",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task135_suite.py",
+        "opt1final2"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final2-final-main.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final2-final-main.exit"
+    },
+    {
+      "stage": "check",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task135_check.py",
+        "opt1final2"
+      ],
+      "exit": 1,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final2-final-check.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final2-final-check.exit"
+    }
+  ],
+  "passed": false
+}

@@ -1,0 +1,99 @@
+.F.....s.s.s.FF.FF........s..s.s.s............................s.ss...... [ 56%]
+...........................................sss....sss..                  [100%]
+=================================== FAILURES ===================================
+_____ TestSearchErrorGuard.test_hard_error_is_surfaced[_search_with_grep] ______
+
+self = <tests.tools.test_search_error_guard.TestSearchErrorGuard object at 0x7890c442fb10>
+method = '_search_with_grep'
+match_tree = PosixPath('/home/kris/Development/continuity-vm-phase1/.task131/pytest/test_hard_error_is_surfaced__s0')
+
+    def test_hard_error_is_surfaced(self, method, match_tree):
+        # An invalid regex makes rg/grep exit 2 with only diagnostics in
+        # stdout. The guard MUST surface it — not return empty matches.
+        res = _search(_ops(match_tree), method, "[", match_tree)
+>       assert res.error is not None, "search error was silently swallowed"
+E       AssertionError: search error was silently swallowed
+E       assert None is not None
+E        +  where None = SearchResult(matches=[], files=[], counts={}, total_count=0, truncated=False, limit_reason=None, warning=None, error=None, skipped_paths=[], skipped_omitted=0).error
+
+tests/tools/test_search_error_guard.py:84: AssertionError
+__________ TestZeroMatchProbe.test_case_mismatch_hint_names_the_files __________
+
+self = <tests.tools.test_search_zero_match_and_multipath.TestZeroMatchProbe object at 0x7890c439ca50>
+proj = PosixPath('/home/kris/Development/continuity-vm-phase1/.task131/pytest/test_case_mismatch_hint_names_0')
+
+    def test_case_mismatch_hint_names_the_files(self, proj):
+        # The probe already ran the -i search; it must hand over the paths,
+        # not just a count (issue #80522: hint-only sent weak models into
+        # 5-search casing-variant spirals — +6 turns measured on the A/B eval).
+        r = json.loads(search_tool("token_alpha", path=str(proj / "proj"), task_id="t-zm"))
+        w = r.get("warning", "")
+>       assert "a.py" in w and "b.py" in w
+E       AssertionError: assert ('a.py' in '')
+
+tests/tools/test_search_zero_match_and_multipath.py:31: AssertionError
+_____________ TestZeroMatchProbe.test_regex_metachar_literal_hint ______________
+
+self = <tests.tools.test_search_zero_match_and_multipath.TestZeroMatchProbe object at 0x7890c439d1d0>
+proj = PosixPath('/home/kris/Development/continuity-vm-phase1/.task131/pytest/test_regex_metachar_literal_hi0')
+
+    def test_regex_metachar_literal_hint(self, proj):
+        d = proj / "proj"
+        (d / "meta.py").write_text("result = lookup[key+1]\n")
+        r = json.loads(search_tool("lookup[key+1]", path=str(d), task_id="t-zm"))
+        assert r["total_count"] == 0
+>       assert "literal match" in r.get("warning", "")
+E       AssertionError: assert 'literal match' in ''
+E        +  where '' = <built-in method get of dict object at 0x7890c02ca880>('warning', '')
+E        +    where <built-in method get of dict object at 0x7890c02ca880> = {'total_count': 0}.get
+
+tests/tools/test_search_zero_match_and_multipath.py:38: AssertionError
+_____________ TestZeroMatchProbe.test_hidden_only_match_gets_hint ______________
+
+self = <tests.tools.test_search_zero_match_and_multipath.TestZeroMatchProbe object at 0x7890c4387a80>
+proj = PosixPath('/home/kris/Development/continuity-vm-phase1/.task131/pytest/test_hidden_only_match_gets_hi0')
+
+    def test_hidden_only_match_gets_hint(self, proj):
+        d = proj / "proj"
+        (d / ".secretdir").mkdir()
+        (d / ".secretdir" / "conf.cfg").write_text("HIDDEN_ONLY_TOKEN = true\n")
+        r = json.loads(search_tool("HIDDEN_ONLY_TOKEN", path=str(d), task_id="t-zm"))
+        assert r["total_count"] == 0
+>       assert "hidden or gitignored" in r.get("warning", "")
+E       AssertionError: assert 'hidden or gitignored' in ''
+E        +  where '' = <built-in method get of dict object at 0x7890c02a4f40>('warning', '')
+E        +    where <built-in method get of dict object at 0x7890c02a4f40> = {'total_count': 0}.get
+
+tests/tools/test_search_zero_match_and_multipath.py:52: AssertionError
+_ TestZeroMatchProbe.test_hidden_probe_prunes_dependency_trees_and_keeps_local_ignored _
+
+self = <tests.tools.test_search_zero_match_and_multipath.TestZeroMatchProbe object at 0x7890c438b770>
+proj = PosixPath('/home/kris/Development/continuity-vm-phase1/.task131/pytest/test_hidden_probe_prunes_depen0')
+
+    def test_hidden_probe_prunes_dependency_trees_and_keeps_local_ignored(self, proj):
+        d = proj / "proj"
+        dependency = d / "node_modules" / "package" / ".hidden"
+        dependency.mkdir(parents=True)
+        dependency_file = dependency / "dependency.js"
+        dependency_file.write_text("BOUNDED_HIDDEN_TOKEN = true\n")
+        local = d / ".project-local"
+        local.mkdir()
+        local_file = local / "settings.cfg"
+        local_file.write_text("BOUNDED_HIDDEN_TOKEN = true\n")
+        (d / ".gitignore").write_text("node_modules/\n.project-local/\n")
+    
+        r = json.loads(search_tool("BOUNDED_HIDDEN_TOKEN", path=str(d), task_id="t-zm-pruned-hidden"))
+        warning = r.get("warning", "")
+    
+        assert r["total_count"] == 0
+>       assert "hidden or gitignored" in warning
+E       AssertionError: assert 'hidden or gitignored' in ''
+
+tests/tools/test_search_zero_match_and_multipath.py:72: AssertionError
+=========================== short test summary info ============================
+FAILED tests/tools/test_search_error_guard.py::TestSearchErrorGuard::test_hard_error_is_surfaced[_search_with_grep]
+FAILED tests/tools/test_search_zero_match_and_multipath.py::TestZeroMatchProbe::test_case_mismatch_hint_names_the_files
+FAILED tests/tools/test_search_zero_match_and_multipath.py::TestZeroMatchProbe::test_regex_metachar_literal_hint
+FAILED tests/tools/test_search_zero_match_and_multipath.py::TestZeroMatchProbe::test_hidden_only_match_gets_hint
+FAILED tests/tools/test_search_zero_match_and_multipath.py::TestZeroMatchProbe::test_hidden_probe_prunes_dependency_trees_and_keeps_local_ignored
+5 failed, 106 passed, 16 skipped in 341.75s (0:05:41)

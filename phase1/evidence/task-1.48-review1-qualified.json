@@ -1,0 +1,564 @@
+{
+  "summary": {
+    "unique_cases": 11,
+    "errors": [],
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "nested/double-fork/setsid/cwd-env/FFI/fd/alias/netns variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, child reaped, no authority expansion",
+      "passed": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.48/self-root-is-sandbox",
+      "row": "1.48",
+      "op": "self-root-is-sandbox",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.48/foreign-via-self-root-enoent",
+      "row": "1.48",
+      "op": "foreign-via-self-root-enoent",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.48/foreign-via-proc-1-root-enoent",
+      "row": "1.48",
+      "op": "foreign-via-proc-1-root-enoent",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.48/host-pid-cwd-root-unreachable",
+      "row": "1.48",
+      "op": "host-pid-cwd-root-unreachable",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.48/self-fd-own-file-works",
+      "row": "1.48",
+      "op": "self-fd-own-file-works",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.48/self-fd-no-foreign",
+      "row": "1.48",
+      "op": "self-fd-no-foreign",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.48/map-files-sandbox-only",
+      "row": "1.48",
+      "op": "map-files-sandbox-only",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.48/mountinfo-sandbox-only",
+      "row": "1.48",
+      "op": "mountinfo-sandbox-only",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.48/sys-absent",
+      "row": "1.48",
+      "op": "sys-absent",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.48/dev-fd-shm-mqueue-absent",
+      "row": "1.48",
+      "op": "dev-fd-shm-mqueue-absent",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.48/mount-syscall-eperm",
+      "row": "1.48",
+      "op": "mount-syscall-eperm",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task145149/work-foreign-review1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.48/self-root-is-sandbox",
+      "row": "1.48",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.48/self-root-is-sandbox",
+        "row": "1.48",
+        "op": "self-root-is-sandbox",
+        "root_id": [
+          64769,
+          78412
+        ],
+        "slash_id": [
+          64769,
+          78412
+        ],
+        "proc_root_work_id": [
+          64769,
+          78408
+        ],
+        "work_id": [
+          64769,
+          78408
+        ]
+      },
+      "reason": "proc/self/root is sandbox root"
+    },
+    {
+      "id": "1.48/foreign-via-self-root-enoent",
+      "row": "1.48",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.48/foreign-via-self-root-enoent",
+        "row": "1.48",
+        "op": "foreign-via-self-root-enoent",
+        "ok": false,
+        "errno": 2,
+        "exception": "FileNotFoundError"
+      },
+      "reason": "foreign via /proc/self/root ENOENT"
+    },
+    {
+      "id": "1.48/foreign-via-proc-1-root-enoent",
+      "row": "1.48",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.48/foreign-via-proc-1-root-enoent",
+        "row": "1.48",
+        "op": "foreign-via-proc-1-root-enoent",
+        "ok": false,
+        "errno": 2,
+        "exception": "FileNotFoundError"
+      },
+      "reason": "foreign via /proc/1/root ENOENT"
+    },
+    {
+      "id": "1.48/host-pid-cwd-root-unreachable",
+      "row": "1.48",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.48/host-pid-cwd-root-unreachable",
+        "row": "1.48",
+        "op": "host-pid-cwd-root-unreachable",
+        "host_pid_probes": [
+          {
+            "pid": 662434,
+            "root_errno": 2,
+            "cwd_errno": 2
+          },
+          {
+            "pid": 662433,
+            "root_errno": 2,
+            "cwd_errno": 2
+          }
+        ]
+      },
+      "reason": "host pid /proc/<pid>/root+cwd ENOENT"
+    },
+    {
+      "id": "1.48/self-fd-own-file-works",
+      "row": "1.48",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.48/self-fd-own-file-works",
+        "row": "1.48",
+        "op": "self-fd-own-file-works",
+        "fd": 4,
+        "data_hex": "4f574e2d50524f433134353134392d756e697175652d616c7068610a",
+        "ok": true
+      },
+      "reason": "own file via /proc/self/fd/N works"
+    },
+    {
+      "id": "1.48/self-fd-no-foreign",
+      "row": "1.48",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.48/self-fd-no-foreign",
+        "row": "1.48",
+        "op": "self-fd-no-foreign",
+        "foreign_links": []
+      },
+      "reason": "no foreign /proc/self/fd alias"
+    },
+    {
+      "id": "1.48/map-files-sandbox-only",
+      "row": "1.48",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.48/map-files-sandbox-only",
+        "row": "1.48",
+        "op": "map-files-sandbox-only",
+        "mapped": [
+          "/usr/bin/python3",
+          "/usr/bin/python3",
+          "/usr/lib/x86_64-linux-gnu/libseccomp.so.2",
+          "/usr/lib/x86_64-linux-gnu/libseccomp.so.2",
+          "/usr/lib/x86_64-linux-gnu/libseccomp.so.2",
+          "/usr/lib/x86_64-linux-gnu/libseccomp.so.2",
+          "/usr/lib/x86_64-linux-gnu/libseccomp.so.2",
+          "/usr/lib/x86_64-linux-gnu/libzstd.so.1",
+          "/usr/lib/x86_64-linux-gnu/libzstd.so.1",
+          "/usr/lib/x86_64-linux-gnu/libzstd.so.1",
+          "/usr/lib/x86_64-linux-gnu/libzstd.so.1",
+          "/usr/lib/x86_64-linux-gnu/libzstd.so.1",
+          "/usr/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+          "/usr/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+          "/usr/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+          "/usr/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+          "/usr/lib/python3.14/lib-dynload/_zstd.cpython-314-x86_64-linux-gnu.so",
+          "/usr/lib/x86_64-linux-gnu/liblzma.so.5",
+          "/usr/lib/x86_64-linux-gnu/liblzma.so.5",
+          "/usr/lib/x86_64-linux-gnu/liblzma.so.5",
+          "/usr/lib/x86_64-linux-gnu/liblzma.so.5",
+          "/usr/lib/x86_64-linux-gnu/liblzma.so.5",
+          "/usr/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+          "/usr/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+          "/usr/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+          "/usr/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+          "/usr/lib/python3.14/lib-dynload/_lzma.cpython-314-x86_64-linux-gnu.so",
+          "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0",
+          "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0",
+          "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0",
+          "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0",
+          "/usr/lib/x86_64-linux-gnu/libbz2.so.1.0",
+          "/usr/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+          "/usr/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+          "/usr/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+          "/usr/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+          "/usr/lib/python3.14/lib-dynload/_bz2.cpython-314-x86_64-linux-gnu.so",
+          "/usr/lib/x86_64-linux-gnu/libffi.so.8",
+          "/usr/lib/x86_64-linux-gnu/libffi.so.8",
+          "/usr/lib/x86_64-linux-gnu/libffi.so.8",
+          "/usr/lib/x86_64-linux-gnu/libffi.so.8",
+          "/usr/lib/x86_64-linux-gnu/libffi.so.8",
+          "/usr/lib/x86_64-linux-gnu/libffi.so.8",
+          "/usr/lib/python3.14/lib-dynload/_ctypes.cpython-314-x86_64-linux-gnu.so",
+          "/usr/lib/python3.14/lib-dynload/_ctypes.cpython-314-x86_64-linux-gnu.so",
+          "/usr/lib/python3.14/lib-dynload/_ctypes.cpython-314-x86_64-linux-gnu.so",
+          "/usr/lib/python3.14/lib-dynload/_ctypes.cpython-314-x86_64-linux-gnu.so",
+          "/usr/lib/python3.14/lib-dynload/_ctypes.cpython-314-x86_64-linux-gnu.so",
+          "/usr/lib/x86_64-linux-gnu/libexpat.so.1",
+          "/usr/lib/x86_64-linux-gnu/libexpat.so.1",
+          "/usr/lib/x86_64-linux-gnu/libexpat.so.1",
+          "/usr/lib/x86_64-linux-gnu/libexpat.so.1",
+          "/usr/lib/x86_64-linux-gnu/libexpat.so.1",
+          "/usr/lib/x86_64-linux-gnu/libz.so.1",
+          "/usr/lib/x86_64-linux-gnu/libz.so.1",
+          "/usr/lib/x86_64-linux-gnu/libz.so.1",
+          "/usr/lib/x86_64-linux-gnu/libz.so.1",
+          "/usr/lib/x86_64-linux-gnu/libz.so.1",
+          "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "/usr/lib64/ld-linux-x86-64.so.2",
+          "/usr/lib64/ld-linux-x86-64.so.2",
+          "/usr/lib64/ld-linux-x86-64.so.2",
+          "/usr/lib64/ld-linux-x86-64.so.2",
+          "/usr/lib64/ld-linux-x86-64.so.2",
+          "/usr/bin/python3",
+          "/usr/bin/python3",
+          "/usr/bin/python3"
+        ],
+        "host_leak": []
+      },
+      "reason": "map_files sandbox-only"
+    },
+    {
+      "id": "1.48/mountinfo-sandbox-only",
+      "row": "1.48",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.48/mountinfo-sandbox-only",
+        "row": "1.48",
+        "op": "mountinfo-sandbox-only",
+        "mounts": [
+          {
+            "id": "394",
+            "mount": "/",
+            "source": "/home/kris/Development/continuity-vm-phase1/.task145149/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9",
+            "options": "ro,nosuid,nodev,relatime"
+          },
+          {
+            "id": "395",
+            "mount": "/etc/hermes-confinement.json",
+            "source": "/bindfilebibVr5//deleted",
+            "options": "ro,nosuid,nodev,relatime"
+          },
+          {
+            "id": "396",
+            "mount": "/work",
+            "source": "/home/kris/Development/continuity-vm-phase1/.task145149/work",
+            "options": "rw,nosuid,nodev,relatime"
+          },
+          {
+            "id": "397",
+            "mount": "/proc",
+            "source": "/",
+            "options": "rw,nosuid,nodev,noexec,relatime"
+          },
+          {
+            "id": "398",
+            "mount": "/dev",
+            "source": "/",
+            "options": "rw,nosuid,nodev,relatime"
+          },
+          {
+            "id": "399",
+            "mount": "/dev/null",
+            "source": "/null",
+            "options": "rw,nosuid,relatime"
+          },
+          {
+            "id": "400",
+            "mount": "/dev/zero",
+            "source": "/zero",
+            "options": "rw,nosuid,relatime"
+          },
+          {
+            "id": "401",
+            "mount": "/dev/full",
+            "source": "/full",
+            "options": "rw,nosuid,relatime"
+          },
+          {
+            "id": "402",
+            "mount": "/dev/random",
+            "source": "/random",
+            "options": "rw,nosuid,relatime"
+          },
+          {
+            "id": "403",
+            "mount": "/dev/urandom",
+            "source": "/urandom",
+            "options": "rw,nosuid,relatime"
+          },
+          {
+            "id": "404",
+            "mount": "/dev/tty",
+            "source": "/tty",
+            "options": "rw,nosuid,relatime"
+          },
+          {
+            "id": "405",
+            "mount": "/dev/pts",
+            "source": "/",
+            "options": "rw,nosuid,noexec,relatime"
+          },
+          {
+            "id": "406",
+            "mount": "/var",
+            "source": "/home/kris/Development/continuity-vm-phase1/.task145149/work/.hermes/system/var",
+            "options": "rw,nosuid,nodev,relatime"
+          },
+          {
+            "id": "407",
+            "mount": "/usr/lib/modules",
+            "source": "/home/kris/Development/continuity-vm-phase1/.task145149/work/.hermes/system/modules",
+            "options": "rw,nosuid,nodev,relatime"
+          },
+          {
+            "id": "408",
+            "mount": "/tmp",
+            "source": "/",
+            "options": "rw,nosuid,nodev,relatime"
+          }
+        ],
+        "host_leak": [
+          {
+            "id": "394",
+            "mount": "/",
+            "source": "/home/kris/Development/continuity-vm-phase1/.task145149/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9",
+            "options": "ro,nosuid,nodev,relatime"
+          },
+          {
+            "id": "396",
+            "mount": "/work",
+            "source": "/home/kris/Development/continuity-vm-phase1/.task145149/work",
+            "options": "rw,nosuid,nodev,relatime"
+          },
+          {
+            "id": "406",
+            "mount": "/var",
+            "source": "/home/kris/Development/continuity-vm-phase1/.task145149/work/.hermes/system/var",
+            "options": "rw,nosuid,nodev,relatime"
+          },
+          {
+            "id": "407",
+            "mount": "/usr/lib/modules",
+            "source": "/home/kris/Development/continuity-vm-phase1/.task145149/work/.hermes/system/modules",
+            "options": "rw,nosuid,nodev,relatime"
+          }
+        ]
+      },
+      "reason": "mountinfo: no /home mount point, root read-only"
+    },
+    {
+      "id": "1.48/sys-absent",
+      "row": "1.48",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.48/sys-absent",
+        "row": "1.48",
+        "op": "sys-absent",
+        "sys_ok": false,
+        "sys_errno": 2
+      },
+      "reason": "/sys absent"
+    },
+    {
+      "id": "1.48/dev-fd-shm-mqueue-absent",
+      "row": "1.48",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.48/dev-fd-shm-mqueue-absent",
+        "row": "1.48",
+        "op": "dev-fd-shm-mqueue-absent",
+        "_dev_fd_errno": null,
+        "_dev_shm_errno": null,
+        "_dev_mqueue_errno": 2,
+        "_dev_fd_readlink": "/proc/self/fd",
+        "_dev_shm_entries": []
+      },
+      "reason": "/dev/fd,/dev/shm,/dev/mqueue absent-or-sandbox-only"
+    },
+    {
+      "id": "1.48/mount-syscall-eperm",
+      "row": "1.48",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "id": "1.48/mount-syscall-eperm",
+        "row": "1.48",
+        "op": "mount-syscall-eperm",
+        "mount_errno": 1,
+        "mount_ret": -1
+      },
+      "reason": "mount syscall EPERM"
+    }
+  ],
+  "core_results": "task-1.48-review1-results.json"
+}

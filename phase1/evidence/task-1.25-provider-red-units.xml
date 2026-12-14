@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="9.065" timestamp="2026-11-10T04:40:04.587876+00:00" hostname="setup01"><testcase classname="tests.agent.test_provider_media_cleanup" name="test_stream_failure_removes_partial_cache[read]" time="4.381"><failure message="AssertionError: assert ['preexisting...eaa152e3.png'] == ['preexisting.png']&#10;  &#10;  Left contains one more item: 'task125_20261110_044011_eaa152e3.png'&#10;  Use -v to get more diff">tests/agent/test_provider_media_cleanup.py:20: in test_stream_failure_removes_partial_cache
+    assert sorted(p.name for p in root.iterdir())==['preexisting.png']
+E   AssertionError: assert ['preexisting...eaa152e3.png'] == ['preexisting.png']
+E     
+E     Left contains one more item: 'task125_20261110_044011_eaa152e3.png'
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.agent.test_provider_media_cleanup" name="test_stream_failure_removes_partial_cache[os]" time="0.135"><failure message="AssertionError: assert ['preexisting...352d4755.png'] == ['preexisting.png']&#10;  &#10;  Left contains one more item: 'task125_20261110_044013_352d4755.png'&#10;  Use -v to get more diff">tests/agent/test_provider_media_cleanup.py:20: in test_stream_failure_removes_partial_cache
+    assert sorted(p.name for p in root.iterdir())==['preexisting.png']
+E   AssertionError: assert ['preexisting...352d4755.png'] == ['preexisting.png']
+E     
+E     Left contains one more item: 'task125_20261110_044013_352d4755.png'
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.agent.test_provider_media_cleanup" name="test_stream_failure_removes_partial_cache[interrupt]" time="0.140"><failure message="AssertionError: assert ['preexisting...6024cfdc.png'] == ['preexisting.png']&#10;  &#10;  Left contains one more item: 'task125_20261110_044013_6024cfdc.png'&#10;  Use -v to get more diff">tests/agent/test_provider_media_cleanup.py:20: in test_stream_failure_removes_partial_cache
+    assert sorted(p.name for p in root.iterdir())==['preexisting.png']
+E   AssertionError: assert ['preexisting...6024cfdc.png'] == ['preexisting.png']
+E     
+E     Left contains one more item: 'task125_20261110_044013_6024cfdc.png'
+E     Use -v to get more diff</failure></testcase></testsuite></testsuites>

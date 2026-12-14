@@ -1,0 +1,23 @@
+{
+  "task": "1.35",
+  "decision": "Kris explicitly chose OPTION1 after discussing tradeoffs",
+  "contract": {
+    "arbitrary_shell_python": "The actual forbidden rename syscall/API leaves original source and destination unchanged. Earlier successful copy/write operations in compound mv/shutil programs are separate operations, not a rollback requirement.",
+    "registered_native_patch_move": "Stronger no partial change and no EXDEV copy fallback. Preserve supported own and nonconfined moves, including directory destinations.",
+    "readable_public_runtime": "Characterize permitted copies into W followed by refused removal. Never call this an atomic denial, and never infer access to otherwise forbidden outside data.",
+    "true_foreign_targets": "Exercise actual inaccessible guest foreign fixtures and physical original-object survival.",
+    "oracles": "Require explicit rename refusals AND original physical source/destination survival; no error-only or actor-boolean-only success. Preserve correct own invalid-operation metadata semantics."
+  },
+  "historical_evidence": "Prior blocker, main654/18 and expanded witness verdicts remain unchanged and historical. This semantic decision supersedes the blocker, not the observations.",
+  "authority": "Implementation/testing/repair within task1.35 guest checkout only. Parent owns independent execution, exact final cleanup, staging/commit.",
+  "holds": [
+    "no Vault/board",
+    "no other profiles/system/services/installations/worktrees/branch changes",
+    "no transaction broker, stdlib monkeypatch or command wrappers",
+    "no delegation/model routes",
+    "no final runtime cleanup or staging/commit/push"
+  ],
+  "state": "CANDIDATE_PREPARATION_COMPLETE_PENDING_PARENT_INDEPENDENT_EXECUTION",
+  "current_summary": "task-1.35-option1-result-summary.json",
+  "historical_blocker_superseded_not_deleted": true
+}

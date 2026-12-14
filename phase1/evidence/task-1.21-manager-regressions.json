@@ -1,0 +1,22 @@
+{
+  "command": [
+    "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--tb=short",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/home/kris/Development/continuity-vm-phase1/.task121/manager-regressions",
+    "--junitxml=/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.21-manager-regressions.xml",
+    "tests/tools/test_patch_parser.py",
+    "tests/tools/test_patch_parser_path_aliases.py",
+    "tests/tools/test_patch_already_applied.py",
+    "tests/tools/test_patch_multimatch_locations.py",
+    "tests/tools/test_patch_ws_diagnosis.py",
+    "tests/tools/test_patch_v4a_gate.py"
+  ],
+  "exit_code": 0,
+  "mode": "regressions",
+  "output": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.21-manager-regressions.txt"
+}

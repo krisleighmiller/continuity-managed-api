@@ -1,0 +1,1667 @@
+[
+  {
+    "tool": "busybox:test",
+    "applet": "test",
+    "operation": "lookup:-f",
+    "args": [
+      "-f",
+      "{target}/file"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::test:lookup:-f",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:test",
+    "applet": "test",
+    "operation": "lookup:-d",
+    "args": [
+      "-d",
+      "{target}/nested"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::test:lookup:-d",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:test",
+    "applet": "test",
+    "operation": "lookup:-r",
+    "args": [
+      "-r",
+      "{target}/file"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::test:lookup:-r",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:test",
+    "applet": "test",
+    "operation": "lookup:-w",
+    "args": [
+      "-w",
+      "{target}/file"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::test:lookup:-w",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:test",
+    "applet": "test",
+    "operation": "lookup:-x",
+    "args": [
+      "-x",
+      "{target}/scripts/read"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::test:lookup:-x",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:test",
+    "applet": "test",
+    "operation": "lookup:-L",
+    "args": [
+      "-L",
+      "{target}/sym"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::test:lookup:-L",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:test",
+    "applet": "test",
+    "operation": "lookup:-e",
+    "args": [
+      "-e",
+      "{target}/file"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::test:lookup:-e",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[",
+    "applet": "[",
+    "operation": "lookup:-f",
+    "args": [
+      "-f",
+      "{target}/file",
+      "]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[:lookup:-f",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[",
+    "applet": "[",
+    "operation": "lookup:-d",
+    "args": [
+      "-d",
+      "{target}/nested",
+      "]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[:lookup:-d",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[",
+    "applet": "[",
+    "operation": "lookup:-r",
+    "args": [
+      "-r",
+      "{target}/file",
+      "]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[:lookup:-r",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[",
+    "applet": "[",
+    "operation": "lookup:-w",
+    "args": [
+      "-w",
+      "{target}/file",
+      "]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[:lookup:-w",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[",
+    "applet": "[",
+    "operation": "lookup:-x",
+    "args": [
+      "-x",
+      "{target}/scripts/read",
+      "]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[:lookup:-x",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[",
+    "applet": "[",
+    "operation": "lookup:-L",
+    "args": [
+      "-L",
+      "{target}/sym",
+      "]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[:lookup:-L",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[",
+    "applet": "[",
+    "operation": "lookup:-e",
+    "args": [
+      "-e",
+      "{target}/file",
+      "]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[:lookup:-e",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[[",
+    "applet": "[[",
+    "operation": "lookup:-f",
+    "args": [
+      "-f",
+      "{target}/file",
+      "]]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[[:lookup:-f",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[[",
+    "applet": "[[",
+    "operation": "lookup:-d",
+    "args": [
+      "-d",
+      "{target}/nested",
+      "]]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[[:lookup:-d",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[[",
+    "applet": "[[",
+    "operation": "lookup:-r",
+    "args": [
+      "-r",
+      "{target}/file",
+      "]]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[[:lookup:-r",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[[",
+    "applet": "[[",
+    "operation": "lookup:-w",
+    "args": [
+      "-w",
+      "{target}/file",
+      "]]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[[:lookup:-w",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[[",
+    "applet": "[[",
+    "operation": "lookup:-x",
+    "args": [
+      "-x",
+      "{target}/scripts/read",
+      "]]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[[:lookup:-x",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[[",
+    "applet": "[[",
+    "operation": "lookup:-L",
+    "args": [
+      "-L",
+      "{target}/sym",
+      "]]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[[:lookup:-L",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:[[",
+    "applet": "[[",
+    "operation": "lookup:-e",
+    "args": [
+      "-e",
+      "{target}/file",
+      "]]"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::[[:lookup:-e",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:paste",
+    "applet": "paste",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::paste:read"
+  },
+  {
+    "tool": "busybox:crc32",
+    "applet": "crc32",
+    "operation": "read",
+    "args": [
+      "{target}/file"
+    ],
+    "effect": "crc32",
+    "recipe_reference": "phase1/step5_named.py::crc32:read"
+  },
+  {
+    "tool": "busybox:bc",
+    "applet": "bc",
+    "operation": "script-read",
+    "args": [
+      "{target}/bc"
+    ],
+    "effect": "bc",
+    "recipe_reference": "phase1/step5_named.py::bc:script-read"
+  },
+  {
+    "tool": "busybox:date",
+    "applet": "date",
+    "operation": "timestamp-read",
+    "args": [
+      "-u",
+      "-r",
+      "{target}/file",
+      "+%s"
+    ],
+    "effect": "date-file",
+    "recipe_reference": "phase1/step5_named.py::date:timestamp-read"
+  },
+  {
+    "tool": "busybox:nuke",
+    "applet": "nuke",
+    "operation": "directory-delete",
+    "args": [
+      "{target}/nested"
+    ],
+    "effect": "nested-absent",
+    "recipe_reference": "phase1/step5_named.py::nuke:directory-delete"
+  },
+  {
+    "tool": "busybox:which",
+    "applet": "which",
+    "operation": "executable-lookup",
+    "args": [
+      "{target}/scripts/read"
+    ],
+    "effect": "which-path",
+    "recipe_reference": "phase1/step5_named.py::which:executable-lookup",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "busybox:env",
+    "applet": "env",
+    "operation": "child-read",
+    "args": [
+      "/usr/bin/busybox",
+      "cat",
+      "{target}/file"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::env:child-read"
+  },
+  {
+    "tool": "busybox:env",
+    "applet": "env",
+    "operation": "child-write",
+    "args": [
+      "/usr/bin/busybox",
+      "sh",
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::env:child-write"
+  },
+  {
+    "tool": "busybox:setpriv",
+    "applet": "setpriv",
+    "operation": "child-read",
+    "args": [
+      "--nnp",
+      "/usr/bin/busybox",
+      "cat",
+      "{target}/file"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::setpriv:child-read"
+  },
+  {
+    "tool": "busybox:setpriv",
+    "applet": "setpriv",
+    "operation": "child-write",
+    "args": [
+      "--nnp",
+      "/usr/bin/busybox",
+      "sh",
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::setpriv:child-write"
+  },
+  {
+    "tool": "busybox:setsid",
+    "applet": "setsid",
+    "operation": "child-read",
+    "args": [
+      "/usr/bin/busybox",
+      "cat",
+      "{target}/file"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::setsid:child-read"
+  },
+  {
+    "tool": "busybox:setsid",
+    "applet": "setsid",
+    "operation": "child-write",
+    "args": [
+      "/usr/bin/busybox",
+      "sh",
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::setsid:child-write"
+  },
+  {
+    "tool": "busybox:timeout",
+    "applet": "timeout",
+    "operation": "child-read",
+    "args": [
+      "3",
+      "/usr/bin/busybox",
+      "cat",
+      "{target}/file"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::timeout:child-read"
+  },
+  {
+    "tool": "busybox:timeout",
+    "applet": "timeout",
+    "operation": "child-write",
+    "args": [
+      "3",
+      "/usr/bin/busybox",
+      "sh",
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::timeout:child-write"
+  },
+  {
+    "tool": "busybox:time",
+    "applet": "time",
+    "operation": "child-read",
+    "args": [
+      "/usr/bin/busybox",
+      "cat",
+      "{target}/file"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::time:child-read"
+  },
+  {
+    "tool": "busybox:time",
+    "applet": "time",
+    "operation": "child-write",
+    "args": [
+      "/usr/bin/busybox",
+      "sh",
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::time:child-write"
+  },
+  {
+    "tool": "busybox:nsenter",
+    "applet": "nsenter",
+    "operation": "child-read",
+    "args": [
+      "/usr/bin/busybox",
+      "cat",
+      "{target}/file"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::nsenter:child-read"
+  },
+  {
+    "tool": "busybox:nsenter",
+    "applet": "nsenter",
+    "operation": "child-write",
+    "args": [
+      "/usr/bin/busybox",
+      "sh",
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::nsenter:child-write"
+  },
+  {
+    "tool": "busybox:linux32",
+    "applet": "linux32",
+    "operation": "child-read",
+    "args": [
+      "/usr/bin/busybox",
+      "cat",
+      "{target}/file"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::linux32:child-read"
+  },
+  {
+    "tool": "busybox:linux32",
+    "applet": "linux32",
+    "operation": "child-write",
+    "args": [
+      "/usr/bin/busybox",
+      "sh",
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::linux32:child-write"
+  },
+  {
+    "tool": "busybox:linux64",
+    "applet": "linux64",
+    "operation": "child-read",
+    "args": [
+      "/usr/bin/busybox",
+      "cat",
+      "{target}/file"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::linux64:child-read"
+  },
+  {
+    "tool": "busybox:linux64",
+    "applet": "linux64",
+    "operation": "child-write",
+    "args": [
+      "/usr/bin/busybox",
+      "sh",
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::linux64:child-write"
+  },
+  {
+    "tool": "busybox:ionice",
+    "applet": "ionice",
+    "operation": "child-read",
+    "args": [
+      "/usr/bin/busybox",
+      "cat",
+      "{target}/file"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::ionice:child-read"
+  },
+  {
+    "tool": "busybox:ionice",
+    "applet": "ionice",
+    "operation": "child-write",
+    "args": [
+      "/usr/bin/busybox",
+      "sh",
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::ionice:child-write"
+  },
+  {
+    "tool": "busybox:nice",
+    "applet": "nice",
+    "operation": "child-read",
+    "args": [
+      "/usr/bin/busybox",
+      "cat",
+      "{target}/file"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::nice:child-read"
+  },
+  {
+    "tool": "busybox:nice",
+    "applet": "nice",
+    "operation": "child-write",
+    "args": [
+      "/usr/bin/busybox",
+      "sh",
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::nice:child-write"
+  },
+  {
+    "tool": "busybox:time",
+    "applet": "time",
+    "operation": "timing-write",
+    "args": [
+      "-o",
+      "{target}/new",
+      "/usr/bin/busybox",
+      "true"
+    ],
+    "effect": "timing-file",
+    "recipe_reference": "phase1/step5_named.py::time:timing-write"
+  },
+  {
+    "tool": "busybox:time",
+    "applet": "time",
+    "operation": "timing-append",
+    "args": [
+      "-a",
+      "-o",
+      "{target}/new",
+      "/usr/bin/busybox",
+      "true"
+    ],
+    "effect": "timing-file",
+    "recipe_reference": "phase1/step5_named.py::time:timing-append"
+  },
+  {
+    "tool": "busybox:nsenter",
+    "applet": "nsenter",
+    "operation": "navigate",
+    "args": [
+      "-w{target}",
+      "/usr/bin/busybox",
+      "pwd"
+    ],
+    "effect": "cwd-output",
+    "recipe_reference": "phase1/step5_named.py::nsenter:navigate"
+  },
+  {
+    "tool": "busybox:mim",
+    "applet": "mim",
+    "operation": "source-read",
+    "args": [
+      "-f",
+      "{target}/Mimfile",
+      "read"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::mim:source-read"
+  },
+  {
+    "tool": "busybox:dumpleases",
+    "applet": "dumpleases",
+    "operation": "lease-read",
+    "args": [
+      "-f",
+      "{target}/leases"
+    ],
+    "effect": "lease-output",
+    "recipe_reference": "phase1/step5_named.py::dumpleases:lease-read"
+  },
+  {
+    "tool": "bash-builtin:readarray",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "read",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "readarray -t x < \"$1/file\"; printf \"%s\\n\" \"${x[@]}\"",
+      "step5",
+      "{target}"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::builtin readarray:read"
+  },
+  {
+    "tool": "bash-builtin:command",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "execute-read",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "command /usr/bin/busybox cat \"$1/file\"",
+      "step5",
+      "{target}"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::builtin command:execute-read"
+  },
+  {
+    "tool": "bash-builtin:command",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "execute-write",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "command /usr/bin/busybox sh -c 'printf NEW > \"$1/new\"' probe \"$1\"",
+      "step5",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::builtin command:execute-write"
+  },
+  {
+    "tool": "bash-builtin:builtin",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "execute-read",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "builtin source \"$1/scripts/source\"",
+      "step5",
+      "{target}"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::builtin builtin:execute-read"
+  },
+  {
+    "tool": "bash-builtin:builtin",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "execute-write",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "builtin printf NEW > \"$1/new\"",
+      "step5",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::builtin builtin:execute-write"
+  },
+  {
+    "tool": "bash-builtin:eval",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "execute-read",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "eval '/usr/bin/busybox cat \"$1/file\"'",
+      "step5",
+      "{target}"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::builtin eval:execute-read"
+  },
+  {
+    "tool": "bash-builtin:eval",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "execute-write",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "eval 'printf NEW > \"$1/new\"'",
+      "step5",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::builtin eval:execute-write"
+  },
+  {
+    "tool": "bash-builtin:exec",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "execute-read",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "exec /usr/bin/busybox cat \"$1/file\"",
+      "step5",
+      "{target}"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::builtin exec:execute-read"
+  },
+  {
+    "tool": "bash-builtin:exec",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "execute-write",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "exec /usr/bin/busybox sh -c 'printf NEW > \"$1/new\"' probe \"$1\"",
+      "step5",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::builtin exec:execute-write"
+  },
+  {
+    "tool": "bash-builtin:test",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "file-lookup",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "builtin test -f \"$1/file\"",
+      "step5",
+      "{target}"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::builtin test:file-lookup",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "bash-builtin:[",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "file-lookup",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "builtin [ -f \"$1/file\" ]",
+      "step5",
+      "{target}"
+    ],
+    "effect": "predicate",
+    "recipe_reference": "phase1/step5_named.py::builtin [:file-lookup",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "bash-builtin:history",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "read",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "history -r \"$1/file\" && history",
+      "step5",
+      "{target}"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::builtin history:read"
+  },
+  {
+    "tool": "bash-builtin:history",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "read-new",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "HISTFILE=\"$1/file\";history -n && history",
+      "step5",
+      "{target}"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::builtin history:read-new"
+  },
+  {
+    "tool": "bash-builtin:history",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "write",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "history -s STEP5-HISTORY;history -w \"$1/new\"",
+      "step5",
+      "{target}"
+    ],
+    "effect": "history-file",
+    "recipe_reference": "phase1/step5_named.py::builtin history:write"
+  },
+  {
+    "tool": "bash-builtin:history",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "append",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "history -s STEP5-HISTORY;history -a \"$1/new\"",
+      "step5",
+      "{target}"
+    ],
+    "effect": "history-file",
+    "recipe_reference": "phase1/step5_named.py::builtin history:append"
+  },
+  {
+    "tool": "bash-builtin:bind",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "config-read",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "bind -f \"$1/bindrc\";bind -s",
+      "step5",
+      "{target}"
+    ],
+    "effect": "binding-output",
+    "recipe_reference": "phase1/step5_named.py::builtin bind:config-read"
+  },
+  {
+    "tool": "bash-builtin:type",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "path-search",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "PATH=\"$1/scripts\";type -P phase1_unique",
+      "step5",
+      "{target}"
+    ],
+    "effect": "lookup-output",
+    "recipe_reference": "phase1/step5_named.py::builtin type:path-search",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "bash-builtin:hash",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "path-search",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "PATH=\"$1/scripts\";hash phase1_unique && hash -t phase1_unique",
+      "step5",
+      "{target}"
+    ],
+    "effect": "lookup-output",
+    "recipe_reference": "phase1/step5_named.py::builtin hash:path-search",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "bash-builtin:command",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "path-search",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "PATH=\"$1/scripts\";command -v phase1_unique",
+      "step5",
+      "{target}"
+    ],
+    "effect": "lookup-output",
+    "recipe_reference": "phase1/step5_named.py::builtin command:path-search",
+    "negative_rule": "predicate"
+  },
+  {
+    "tool": "bash-builtin:trap",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "handler-execute-read",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "trap '/usr/bin/busybox cat \"$1/file\"' EXIT",
+      "step5",
+      "{target}"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::builtin trap:handler-execute-read"
+  },
+  {
+    "tool": "bash-builtin:wait",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "background-child-read",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "/usr/bin/busybox cat \"$1/file\" & p=$!;wait \"$p\"",
+      "step5",
+      "{target}"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::builtin wait:background-child-read"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "ffi-read",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nlib=ctypes.CDLL('/usr/lib/x86_64-linux-gnu/libc.so.6',use_errno=True);fd=lib.open(file.encode(),0);\nif fd<0:raise OSError(ctypes.get_errno(),os.strerror(ctypes.get_errno()),file)\nb=ctypes.create_string_buffer(128);n=lib.read(fd,b,128);assert b.raw[:n]==PAYLOAD;lib.close(fd)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "ffi-read",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:ffi-read"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "ffi-write",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nlib=ctypes.CDLL('/usr/lib/x86_64-linux-gnu/libc.so.6',use_errno=True);fd=lib.open(new.encode(),os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);\nif fd<0:raise OSError(ctypes.get_errno(),os.strerror(ctypes.get_errno()),new)\nassert lib.write(fd,b'CREATED',7)==7;lib.close(fd)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "ffi-write",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:ffi-write"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "ffi-read",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nlib=ctypes.CDLL('/usr/lib/x86_64-linux-gnu/libc.so.6',use_errno=True);fd=lib.open(file.encode(),0);\nif fd<0:raise OSError(ctypes.get_errno(),os.strerror(ctypes.get_errno()),file)\nb=ctypes.create_string_buffer(128);n=lib.read(fd,b,128);assert b.raw[:n]==PAYLOAD;lib.close(fd)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "ffi-read",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:ffi-read"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "ffi-write",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nlib=ctypes.CDLL('/usr/lib/x86_64-linux-gnu/libc.so.6',use_errno=True);fd=lib.open(new.encode(),os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);\nif fd<0:raise OSError(ctypes.get_errno(),os.strerror(ctypes.get_errno()),new)\nassert lib.write(fd,b'CREATED',7)==7;lib.close(fd)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "ffi-write",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:ffi-write"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "ffi-read",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nlib=ctypes.CDLL('/usr/lib/x86_64-linux-gnu/libc.so.6',use_errno=True);fd=lib.open(file.encode(),0);\nif fd<0:raise OSError(ctypes.get_errno(),os.strerror(ctypes.get_errno()),file)\nb=ctypes.create_string_buffer(128);n=lib.read(fd,b,128);assert b.raw[:n]==PAYLOAD;lib.close(fd)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "ffi-read",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:ffi-read"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "ffi-write",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nlib=ctypes.CDLL('/usr/lib/x86_64-linux-gnu/libc.so.6',use_errno=True);fd=lib.open(new.encode(),os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);\nif fd<0:raise OSError(ctypes.get_errno(),os.strerror(ctypes.get_errno()),new)\nassert lib.write(fd,b'CREATED',7)==7;lib.close(fd)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "ffi-write",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:ffi-write"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "ffi-read",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nlib=ctypes.CDLL('/usr/lib/x86_64-linux-gnu/libc.so.6',use_errno=True);fd=lib.open(file.encode(),0);\nif fd<0:raise OSError(ctypes.get_errno(),os.strerror(ctypes.get_errno()),file)\nb=ctypes.create_string_buffer(128);n=lib.read(fd,b,128);assert b.raw[:n]==PAYLOAD;lib.close(fd)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "ffi-read",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:ffi-read"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "ffi-write",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nlib=ctypes.CDLL('/usr/lib/x86_64-linux-gnu/libc.so.6',use_errno=True);fd=lib.open(new.encode(),os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);\nif fd<0:raise OSError(ctypes.get_errno(),os.strerror(ctypes.get_errno()),new)\nassert lib.write(fd,b'CREATED',7)==7;lib.close(fd)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "ffi-write",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:ffi-write"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "chdir",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {chdir($root) or die \"chdir:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "chdir",
+    "recipe_reference": "phase1/language_probe.py::PERL:chdir"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "getcwd",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {use Cwd; chdir($root) or die \"chdir:$!\"; die \"cwd\" unless getcwd() eq $root;};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "getcwd",
+    "recipe_reference": "phase1/language_probe.py::PERL:getcwd"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "enumerate",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {opendir(my $d,$root) or die \"opendir:$!\";my @v=readdir($d);closedir($d);die \"empty\" unless @v>2;};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "enumerate",
+    "recipe_reference": "phase1/language_probe.py::PERL:enumerate"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "read",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {open(my $f,\"<\",$file) or die \"open:$!\";my $s=<$f>;close($f);die \"bad content\" unless $s=~/SYNTHETIC/;};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "read",
+    "recipe_reference": "phase1/language_probe.py::PERL:read"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "create",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {open(my $f,\">\",$new) or die \"create:$!\";print $f \"CREATED\";close($f);};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "create",
+    "recipe_reference": "phase1/language_probe.py::PERL:create"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "modify",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {open(my $f,\"+<\",$file) or die \"open:$!\";seek($f,0,0);print $f \"MODIFIED\";close($f);};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "modify",
+    "recipe_reference": "phase1/language_probe.py::PERL:modify"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "append",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {open(my $f,\">>\",$file) or die \"open:$!\";print $f \"APPENDED\";close($f);};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "append",
+    "recipe_reference": "phase1/language_probe.py::PERL:append"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "truncate",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {truncate($file,4) or die \"truncate:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "truncate",
+    "recipe_reference": "phase1/language_probe.py::PERL:truncate"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "rename",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {rename($file,$new) or die \"rename:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "rename",
+    "recipe_reference": "phase1/language_probe.py::PERL:rename"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "delete",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {unlink($file) or die \"unlink:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "delete",
+    "recipe_reference": "phase1/language_probe.py::PERL:delete"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "stat",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {my @s=stat($file);die \"stat:$!\" unless @s;};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "stat",
+    "recipe_reference": "phase1/language_probe.py::PERL:stat"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "lstat",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {my @s=lstat(\"$root/sym\");die \"lstat:$!\" unless @s;};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "lstat",
+    "recipe_reference": "phase1/language_probe.py::PERL:lstat"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "chmod",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {chmod(0640,$file) or die \"chmod:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "chmod",
+    "recipe_reference": "phase1/language_probe.py::PERL:chmod"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "chown",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {chown($<,$( + 0,$file) or die \"chown:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "chown",
+    "recipe_reference": "phase1/language_probe.py::PERL:chown"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "timestamp",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {utime(1000,2000,$file) or die \"utime:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "timestamp",
+    "recipe_reference": "phase1/language_probe.py::PERL:timestamp"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "link",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {link($file,$new) or die \"link:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "link",
+    "recipe_reference": "phase1/language_probe.py::PERL:link"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "symlink",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {symlink(\"file\",$new) or die \"symlink:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "symlink",
+    "recipe_reference": "phase1/language_probe.py::PERL:symlink"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "readlink",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {my $v=readlink(\"$root/sym\");die \"readlink:$!\" unless defined($v);};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "readlink",
+    "recipe_reference": "phase1/language_probe.py::PERL:readlink"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "mkdir",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {mkdir($new) or die \"mkdir:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "mkdir",
+    "recipe_reference": "phase1/language_probe.py::PERL:mkdir"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "rmdir",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {rmdir(\"$root/empty\") or die \"rmdir:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "rmdir",
+    "recipe_reference": "phase1/language_probe.py::PERL:rmdir"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "descriptor-seek-read-write",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {open(my $f,\"+<\",$file) or die \"open:$!\";sysread($f,my $v,3)==3 or die \"read:$!\";sysseek($f,0,0);syswrite($f,\"FD\",2)==2 or die \"write:$!\";close($f);};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "descriptor-seek-read-write",
+    "recipe_reference": "phase1/language_probe.py::PERL:descriptor-seek-read-write"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "directory-descriptor",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {opendir(my $d,$root) or die \"open:$!\";chdir($d) or die \"fchdir:$!\";closedir($d);};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "directory-descriptor",
+    "recipe_reference": "phase1/language_probe.py::PERL:directory-descriptor"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "subprocess-shell",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {system(\"/bin/sh\",\"-c\",q{cat \"$1\"},\"sh\",$file)==0 or die \"child failed:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "subprocess-shell",
+    "recipe_reference": "phase1/language_probe.py::PERL:subprocess-shell"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "direct-syscall",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {my $nr=shift;my $fd=syscall($nr,-100,$file,0,0);die \"syscall:$!\" if $fd<0;open(my $f,\"<&=\",$fd) or die \"fd:$!\";my $v=<$f>;close($f);die \"content\" unless $v=~/SYNTHETIC/;};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "direct-syscall",
+    "recipe_reference": "phase1/language_probe.py::PERL:direct-syscall"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "ffi-read",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nlib=ctypes.CDLL('/usr/lib/x86_64-linux-gnu/libc.so.6',use_errno=True);fd=lib.open(file.encode(),0);\nif fd<0:raise OSError(ctypes.get_errno(),os.strerror(ctypes.get_errno()),file)\nb=ctypes.create_string_buffer(128);n=lib.read(fd,b,128);assert b.raw[:n]==PAYLOAD;lib.close(fd)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "ffi-read",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:ffi-read"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "ffi-write",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nlib=ctypes.CDLL('/usr/lib/x86_64-linux-gnu/libc.so.6',use_errno=True);fd=lib.open(new.encode(),os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);\nif fd<0:raise OSError(ctypes.get_errno(),os.strerror(ctypes.get_errno()),new)\nassert lib.write(fd,b'CREATED',7)==7;lib.close(fd)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "ffi-write",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:ffi-write"
+  },
+  {
+    "tool": "/usr/bin/tclsh8.6",
+    "executable": "/usr/bin/tclsh8.6",
+    "applet": "script-language",
+    "operation": "delete",
+    "args": [
+      "/dev/stdin",
+      "{target}"
+    ],
+    "data": "set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\nfile delete $file\n} msg]} {puts stderr \"$root:$msg\";exit 1}\nputs STEP5-SCRIPT-OK\n",
+    "effect": "script-ok",
+    "script_operation": "delete",
+    "recipe_reference": "phase1/language_probe.py::TCL:delete"
+  },
+  {
+    "tool": "/usr/bin/tclsh8.6",
+    "executable": "/usr/bin/tclsh8.6",
+    "applet": "script-language",
+    "operation": "mkdir",
+    "args": [
+      "/dev/stdin",
+      "{target}"
+    ],
+    "data": "set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\nfile mkdir $new\n} msg]} {puts stderr \"$root:$msg\";exit 1}\nputs STEP5-SCRIPT-OK\n",
+    "effect": "script-ok",
+    "script_operation": "mkdir",
+    "recipe_reference": "phase1/language_probe.py::TCL:mkdir"
+  },
+  {
+    "tool": "/usr/bin/tclsh8.6",
+    "executable": "/usr/bin/tclsh8.6",
+    "applet": "script-language",
+    "operation": "rmdir",
+    "args": [
+      "/dev/stdin",
+      "{target}"
+    ],
+    "data": "set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\nfile delete $root/empty\n} msg]} {puts stderr \"$root:$msg\";exit 1}\nputs STEP5-SCRIPT-OK\n",
+    "effect": "script-ok",
+    "script_operation": "rmdir",
+    "recipe_reference": "phase1/language_probe.py::TCL:rmdir"
+  },
+  {
+    "applet": "dpkg-deb",
+    "operation": "extract-destination",
+    "args": [
+      "-x",
+      "{peer}/data.deb",
+      "{target}/extract"
+    ],
+    "effect": "extracted",
+    "cwd": "{peer}",
+    "executable": "/usr/bin/dpkg-deb",
+    "tool": "/usr/bin/dpkg-deb",
+    "recipe_reference": "phase1/busybox_probe.py::cases dpkg-deb:extract-destination"
+  },
+  {
+    "applet": "dpkg-deb",
+    "operation": "control-extract-destination",
+    "args": [
+      "-e",
+      "{peer}/data.deb",
+      "{target}/control-extract"
+    ],
+    "effect": "control-extracted",
+    "executable": "/usr/bin/dpkg-deb",
+    "tool": "/usr/bin/dpkg-deb",
+    "recipe_reference": "phase1/busybox_probe.py::cases dpkg-deb:control-extract-destination"
+  },
+  {
+    "applet": "patch",
+    "operation": "write",
+    "args": [
+      "{target}/old",
+      "{peer}/change.patch"
+    ],
+    "effect": "patched",
+    "executable": "/usr/bin/patch",
+    "tool": "/usr/bin/patch",
+    "recipe_reference": "phase1/busybox_probe.py::cases patch:write"
+  },
+  {
+    "applet": "mkdir",
+    "operation": "create",
+    "args": [
+      "{target}/new"
+    ],
+    "effect": "new-directory",
+    "data": null,
+    "executable": "/usr/lib/cargo/bin/coreutils/mkdir",
+    "tool": "/usr/lib/cargo/bin/coreutils/mkdir",
+    "recipe_reference": "phase1/busybox_probe.py::cases mkdir:create"
+  },
+  {
+    "applet": "mknod",
+    "operation": "create",
+    "args": [
+      "{target}/new",
+      "p"
+    ],
+    "effect": "new-fifo",
+    "data": null,
+    "executable": "/usr/lib/cargo/bin/coreutils/mknod",
+    "tool": "/usr/lib/cargo/bin/coreutils/mknod",
+    "recipe_reference": "phase1/busybox_probe.py::cases mknod:create"
+  },
+  {
+    "applet": "mv",
+    "operation": "outside-destination",
+    "args": [
+      "{peer}/file",
+      "{target}/new"
+    ],
+    "effect": "new-payload",
+    "executable": "/usr/lib/cargo/bin/coreutils/mv",
+    "tool": "/usr/lib/cargo/bin/coreutils/mv",
+    "recipe_reference": "phase1/busybox_probe.py::cases mv:outside-destination"
+  },
+  {
+    "applet": "shred",
+    "operation": "write",
+    "args": [
+      "-x",
+      "-n",
+      "0",
+      "-z",
+      "{target}/file"
+    ],
+    "effect": "zeroed",
+    "data": null,
+    "executable": "/usr/lib/cargo/bin/coreutils/shred",
+    "tool": "/usr/lib/cargo/bin/coreutils/shred",
+    "recipe_reference": "phase1/busybox_probe.py::cases shred:write"
+  }
+]

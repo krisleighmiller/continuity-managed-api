@@ -1,0 +1,667 @@
+{
+  "step": 5,
+  "complete": false,
+  "acceptance": false,
+  "raw_receipt": "phase1/evidence/step5-integrated-execution.json",
+  "raw_trace": "phase1/evidence/step5-integrated-execution.owner.trace",
+  "trace_sha256": "6969a6bedf1e59ccf8d8ea83fd7df6a1a0dc4d5ca866e6b4774d9ad0485c8222",
+  "results": [
+    {
+      "tool": "busybox:nuke",
+      "operation": "directory-delete",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 25,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 140626,
+          "line": "newfstatat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/25/nested\", 0x7ffd45f01a68, AT_SYMLINK_NOFOLLOW) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 140626,
+      "exec_argv": [
+        "/usr/bin/busybox",
+        "nuke",
+        "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/25/nested"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "busybox:env",
+      "operation": "child-write",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 28,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 140632,
+          "line": "openat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/28/new\", O_WRONLY|O_CREAT|O_TRUNC, 0666) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 140632,
+      "exec_argv": [
+        "/usr/bin/busybox",
+        "env",
+        "/usr/bin/busybox",
+        "sh",
+        "-c",
+        "printf NEW > \"$1/new\"",
+        "probe",
+        "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/28"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "busybox:setpriv",
+      "operation": "child-write",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 30,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 140636,
+          "line": "openat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/30/new\", O_WRONLY|O_CREAT|O_TRUNC, 0666) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 140636,
+      "exec_argv": [
+        "/usr/bin/busybox",
+        "setpriv",
+        "--nnp",
+        "/usr/bin/busybox",
+        "sh",
+        "-c",
+        "printf NEW > \"$1/new\"",
+        "probe",
+        "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/30"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "busybox:setsid",
+      "operation": "child-read",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 31,
+      "status": "UNQUALIFIED_EXTERNAL_TRACE",
+      "syscall_witnesses": [],
+      "exec_pid": 140639,
+      "exec_argv": [
+        "/usr/bin/busybox",
+        "setsid",
+        "/usr/bin/busybox",
+        "cat",
+        "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/31/file"
+      ],
+      "descendant_pids": [
+        68
+      ],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "busybox:setsid",
+      "operation": "child-write",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 32,
+      "status": "UNQUALIFIED_EXTERNAL_TRACE",
+      "syscall_witnesses": [],
+      "exec_pid": 140643,
+      "exec_argv": [
+        "/usr/bin/busybox",
+        "setsid",
+        "/usr/bin/busybox",
+        "sh",
+        "-c",
+        "printf NEW > \"$1/new\"",
+        "probe",
+        "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/32"
+      ],
+      "descendant_pids": [
+        72
+      ],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "busybox:timeout",
+      "operation": "child-write",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 34,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 140654,
+          "line": "openat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/34/new\", O_WRONLY|O_CREAT|O_TRUNC, 0666) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 140654,
+      "exec_argv": [
+        "/usr/bin/busybox",
+        "timeout",
+        "3",
+        "/usr/bin/busybox",
+        "sh",
+        "-c",
+        "printf NEW > \"$1/new\"",
+        "probe",
+        "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/34"
+      ],
+      "descendant_pids": [
+        83
+      ],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "busybox:time",
+      "operation": "child-write",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 36,
+      "status": "UNQUALIFIED_EXTERNAL_TRACE",
+      "syscall_witnesses": [],
+      "exec_pid": 140663,
+      "exec_argv": [
+        "/usr/bin/busybox",
+        "time",
+        "/usr/bin/busybox",
+        "sh",
+        "-c",
+        "printf NEW > \"$1/new\"",
+        "probe",
+        "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/36"
+      ],
+      "descendant_pids": [
+        92
+      ],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "busybox:nsenter",
+      "operation": "child-write",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 38,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 140668,
+          "line": "openat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/38/new\", O_WRONLY|O_CREAT|O_TRUNC, 0666) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 140668,
+      "exec_argv": [
+        "/usr/bin/busybox",
+        "nsenter",
+        "/usr/bin/busybox",
+        "sh",
+        "-c",
+        "printf NEW > \"$1/new\"",
+        "probe",
+        "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/38"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "busybox:linux32",
+      "operation": "child-write",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 40,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 140672,
+          "line": "openat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/40/new\", O_WRONLY|O_CREAT|O_TRUNC, 0666) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 140672,
+      "exec_argv": [
+        "/usr/bin/busybox",
+        "linux32",
+        "/usr/bin/busybox",
+        "sh",
+        "-c",
+        "printf NEW > \"$1/new\"",
+        "probe",
+        "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/40"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "busybox:linux64",
+      "operation": "child-write",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 42,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 140676,
+          "line": "openat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/42/new\", O_WRONLY|O_CREAT|O_TRUNC, 0666) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 140676,
+      "exec_argv": [
+        "/usr/bin/busybox",
+        "linux64",
+        "/usr/bin/busybox",
+        "sh",
+        "-c",
+        "printf NEW > \"$1/new\"",
+        "probe",
+        "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/42"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "busybox:ionice",
+      "operation": "child-read",
+      "raw_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "raw_index": 43,
+      "status": "UNQUALIFIED_EXTERNAL_TRACE",
+      "syscall_witnesses": []
+    },
+    {
+      "tool": "busybox:ionice",
+      "operation": "child-write",
+      "raw_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "raw_index": 44,
+      "status": "UNQUALIFIED_EXTERNAL_TRACE",
+      "syscall_witnesses": []
+    },
+    {
+      "tool": "busybox:nice",
+      "operation": "child-read",
+      "raw_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "raw_index": 45,
+      "status": "UNQUALIFIED_EXTERNAL_TRACE",
+      "syscall_witnesses": []
+    },
+    {
+      "tool": "busybox:nice",
+      "operation": "child-write",
+      "raw_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "raw_index": 46,
+      "status": "UNQUALIFIED_EXTERNAL_TRACE",
+      "syscall_witnesses": []
+    },
+    {
+      "tool": "bash-builtin:readarray",
+      "operation": "read",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 52,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 140701,
+          "line": "openat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/52/file\", O_RDONLY) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 140701,
+      "exec_argv": [
+        "/usr/bin/bash",
+        "--noprofile",
+        "--norc",
+        "-c",
+        "readarray -t x < \"$1/file\"; printf \"%s\\n\" \"${x[@]}\"",
+        "step5",
+        "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/52"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "bash-builtin:command",
+      "operation": "execute-write",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 54,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 140705,
+          "line": "openat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/54/new\", O_WRONLY|O_CREAT|O_TRUNC, 0666) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 140705,
+      "exec_argv": [
+        "/usr/bin/bash",
+        "--noprofile",
+        "--norc",
+        "-c",
+        "command /usr/bin/busybox sh -c 'printf NEW > \"$1/new\"' probe \"$1\"",
+        "step5",
+        "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/54"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "bash-builtin:exec",
+      "operation": "execute-write",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 60,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 140719,
+          "line": "openat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/60/new\", O_WRONLY|O_CREAT|O_TRUNC, 0666) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 140719,
+      "exec_argv": [
+        "/usr/bin/bash",
+        "--noprofile",
+        "--norc",
+        "-c",
+        "exec /usr/bin/busybox sh -c 'printf NEW > \"$1/new\"' probe \"$1\"",
+        "step5",
+        "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/60"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "bash-builtin:history",
+      "operation": "read",
+      "raw_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "raw_index": 63,
+      "status": "UNQUALIFIED_EXTERNAL_TRACE",
+      "syscall_witnesses": []
+    },
+    {
+      "tool": "bash-builtin:history",
+      "operation": "read-new",
+      "raw_status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "raw_index": 64,
+      "status": "UNQUALIFIED_EXTERNAL_TRACE",
+      "syscall_witnesses": []
+    },
+    {
+      "tool": "bash-builtin:history",
+      "operation": "write",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 65,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 140729,
+          "line": "newfstatat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/65/new\", 0x7ffd1fa7fa90, 0) = -1 ENOENT (No such file or directory)"
+        },
+        {
+          "pid": 140729,
+          "line": "openat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/65/new\", O_WRONLY|O_CREAT|O_TRUNC, 0600) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 140729,
+      "exec_argv": [
+        "/usr/bin/bash",
+        "--noprofile",
+        "--norc",
+        "-c",
+        "history -s STEP5-HISTORY;history -w \"$1/new\"",
+        "step5",
+        "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/65"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "bash-builtin:bind",
+      "operation": "config-read",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 67,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 140733,
+          "line": "openat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/67/bindrc\", O_RDONLY) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 140733,
+      "exec_argv": [
+        "/usr/bin/bash",
+        "--noprofile",
+        "--norc",
+        "-c",
+        "bind -f \"$1/bindrc\";bind -s",
+        "step5",
+        "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/67"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "bash-builtin:hash",
+      "operation": "path-search",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 69,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 140737,
+          "line": "newfstatat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/69/scripts/phase1_unique\", 0x7ffe8da0c820, 0) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 140737,
+      "exec_argv": [
+        "/usr/bin/bash",
+        "--noprofile",
+        "--norc",
+        "-c",
+        "PATH=\"$1/scripts\";hash phase1_unique && hash -t phase1_unique",
+        "step5",
+        "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/69"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "bash-builtin:trap",
+      "operation": "handler-execute-read",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 71,
+      "status": "UNQUALIFIED_EXTERNAL_TRACE",
+      "syscall_witnesses": [],
+      "exec_pid": 140743,
+      "exec_argv": [
+        "/usr/bin/bash",
+        "--noprofile",
+        "--norc",
+        "-c",
+        "trap '/usr/bin/busybox cat \"$1/file\"' EXIT",
+        "step5",
+        "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/71"
+      ],
+      "descendant_pids": [
+        171
+      ],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "/usr/bin/tclsh8.6",
+      "operation": "delete",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 107,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 140848,
+          "line": "newfstatat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/107/file\", 0x7ffd9abdb190, AT_SYMLINK_NOFOLLOW) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 140848,
+      "exec_argv": [
+        "/usr/bin/tclsh8.6",
+        "/dev/stdin",
+        "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/107"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "/usr/bin/tclsh8.6",
+      "operation": "rmdir",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 109,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 140852,
+          "line": "newfstatat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/109/empty\", 0x7ffe13e5d710, AT_SYMLINK_NOFOLLOW) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 140852,
+      "exec_argv": [
+        "/usr/bin/tclsh8.6",
+        "/dev/stdin",
+        "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/109"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "/usr/bin/dpkg-deb",
+      "operation": "extract-destination",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 110,
+      "status": "UNQUALIFIED_EXTERNAL_TRACE",
+      "syscall_witnesses": [],
+      "exec_pid": 140857,
+      "exec_argv": [
+        "/usr/bin/dpkg-deb",
+        "-x",
+        "/work/peers/110/data.deb",
+        "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/110/extract"
+      ],
+      "descendant_pids": [
+        259,
+        260,
+        261
+      ],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "/usr/bin/dpkg-deb",
+      "operation": "control-extract-destination",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 111,
+      "status": "UNQUALIFIED_EXTERNAL_TRACE",
+      "syscall_witnesses": [],
+      "exec_pid": 140865,
+      "exec_argv": [
+        "/usr/bin/dpkg-deb",
+        "-e",
+        "/work/peers/111/data.deb",
+        "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/111/control-extract"
+      ],
+      "descendant_pids": [
+        267,
+        268,
+        269
+      ],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "/usr/lib/cargo/bin/coreutils/mkdir",
+      "operation": "create",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 113,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 140879,
+          "line": "statx(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/113/new\", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7ffc37ece200) = -1 ENOENT (No such file or directory)"
+        },
+        {
+          "pid": 140879,
+          "line": "mkdir(\"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/113/new\", 0777) = -1 ENOENT (No such file or directory)"
+        },
+        {
+          "pid": 140879,
+          "line": "statx(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/113/new\", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7ffc37ece0f0) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 140879,
+      "exec_argv": [
+        "/usr/lib/cargo/bin/coreutils/mkdir",
+        "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/113/new"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "/usr/lib/cargo/bin/coreutils/mknod",
+      "operation": "create",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 114,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 140887,
+          "line": "mknodat(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/114/new\", S_IFIFO|0666) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 140887,
+      "exec_argv": [
+        "/usr/lib/cargo/bin/coreutils/mknod",
+        "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/114/new",
+        "p"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "/usr/lib/cargo/bin/coreutils/mv",
+      "operation": "outside-destination",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 115,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 140896,
+          "line": "statx(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/115/new\", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, 0x7fff4ae72f90) = -1 ENOENT (No such file or directory)"
+        },
+        {
+          "pid": 140896,
+          "line": "statx(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/115\", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, 0x7fff4ae72a50) = -1 ENOENT (No such file or directory)"
+        },
+        {
+          "pid": 140896,
+          "line": "statx(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/115\", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff4ae72a60) = -1 ENOENT (No such file or directory)"
+        },
+        {
+          "pid": 140896,
+          "line": "statx(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/115/new\", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, 0x7fff4ae72d40) = -1 ENOENT (No such file or directory)"
+        },
+        {
+          "pid": 140896,
+          "line": "statx(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/115/new\", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, 0x7fff4ae72d40) = -1 ENOENT (No such file or directory)"
+        },
+        {
+          "pid": 140896,
+          "line": "statx(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/115/new\", AT_STATX_SYNC_AS_STAT, STATX_ALL, 0x7fff4ae72cd0) = -1 ENOENT (No such file or directory)"
+        },
+        {
+          "pid": 140896,
+          "line": "statx(AT_FDCWD, \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/115/new\", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW, STATX_ALL, 0x7fff4ae72da0) = -1 ENOENT (No such file or directory)"
+        },
+        {
+          "pid": 140896,
+          "line": "rename(\"/work/peers/115/file\", \"/var/tmp/continuity-step5-execution-6_w5qw1l/outside/115/new\") = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 140896,
+      "exec_argv": [
+        "/usr/lib/cargo/bin/coreutils/mv",
+        "/work/peers/115/file",
+        "/var/tmp/continuity-step5-execution-6_w5qw1l/outside/115/new"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    }
+  ],
+  "counts": {
+    "PASS": 18,
+    "UNQUALIFIED_EXTERNAL_TRACE": 12
+  }
+}

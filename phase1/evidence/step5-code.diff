@@ -1,0 +1,938 @@
+diff --git a/hermes_cli/confinement.py b/hermes_cli/confinement.py
+index d5abf83bd6..af14bfa05d 100644
+--- a/hermes_cli/confinement.py
++++ b/hermes_cli/confinement.py
+@@ -355,9 +355,10 @@ def _runtime_files():
+                 if p.is_symlink() and str(p) not in seen:
+                     candidates.append((p, str(p)))
+                     seen.add(str(p))
++    public_directories = {parent for file in public_regular for parent in file.parents}
+     for source, dest in candidates:
+         canonical = source.resolve() if source.is_symlink() else canonical_parents[source.parent] / source.name
+-        if canonical in public_regular:
++        if canonical in public_regular or (source.is_symlink() and canonical in public_directories):
+             yield source, dest
+     # The PM runtime is selected from the running checkout interpreter, never caller env.
+     python_root = Path(sys.base_prefix).resolve()
+@@ -393,11 +394,15 @@ def _runtime_view(home: Path) -> Path:
+         snapshot = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix='owned-build-', dir=cache)))
+         copied = {}
+         destinations = set()
++        directory_aliases = []
+         for source, dest in _runtime_files():
+             interpreter_alias = dest.startswith('/runtime/venv/bin/') and dest.rsplit('/', 1)[-1] in {'python', 'python3', f'python{sys.version_info.major}.{sys.version_info.minor}'}
+             if dest in destinations or interpreter_alias:
+                 continue
+             destinations.add(dest)
++            if source.is_symlink() and not source.is_file():
++                directory_aliases.append((dest, os.readlink(source)))
++                continue
+             if not source.exists() or not source.is_file():
+                 continue
+             target = snapshot / dest.lstrip('/')
+@@ -417,6 +422,18 @@ def _runtime_view(home: Path) -> Path:
+                         target.write_bytes(b'#!' + interpreter + b'\n' + body)
+                 target.chmod(0o555 if st.st_mode & 0o111 else 0o444)
+                 copied[identity] = target
++        # Restore package-owned directory aliases only into directories already
++        # populated with admitted public bytes. Never bind/follow host dirs or
++        # allow a private /etc/home target merely because the alias is in /usr.
++        for dest, link in directory_aliases:
++            target_name = os.path.normpath(link if link.startswith('/') else os.path.join(os.path.dirname(dest), link))
++            if not target_name.startswith('/usr/'):
++                continue
++            target = snapshot / target_name.lstrip('/')
++            alias = snapshot / dest.lstrip('/')
++            if target.is_dir() and not alias.exists() and not alias.is_symlink():
++                alias.parent.mkdir(parents=True, exist_ok=True)
++                alias.symlink_to(target_name)
+         for dest, source in {'bin': 'usr/bin', 'sbin': 'usr/sbin', 'lib': 'usr/lib',
+                              'lib64': 'usr/lib64',
+                              'runtime/venv/bin/python': '/runtime/python/bin/python3',
+diff --git a/phase1/refresh_shared_view.py b/phase1/refresh_shared_view.py
+index cbaefc923b..4e4c731452 100644
+--- a/phase1/refresh_shared_view.py
++++ b/phase1/refresh_shared_view.py
+@@ -1,6 +1,6 @@
+ """Refresh the one manager-owned public view after a measured native source edit."""
+ from pathlib import Path
+-import argparse,fcntl,hashlib,json,subprocess
++import argparse,fcntl,hashlib,json,subprocess,os
+ from hermes_cli import confinement as c
+ CACHE=Path('/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views')
+ def main():
+@@ -16,11 +16,23 @@ def main():
+    if target.read_bytes()!=source.read_bytes():changes.append(rel)
+   assert changes==['hermes_cli/confinement.py'],changes
+   target=view/'runtime/hermes/hermes_cli/confinement.py';target.chmod(0o644);target.write_bytes(Path('hermes_cli/confinement.py').read_bytes());target.chmod(0o444)
++  aliases=[]
++  # Only metadata links to already-materialized public directories; no new
++  # runtime, package install, byte copying, private target or host directory bind.
++  for source,name in c._runtime_files():
++   if not source.is_symlink() or not source.is_dir():continue
++   link=os.readlink(source)
++   target_name=os.path.normpath(link if link.startswith('/') else os.path.join(os.path.dirname(name),link))
++   if not target_name.startswith('/usr/'):continue
++   target=view/target_name.lstrip('/');alias=view/name.lstrip('/')
++   if target.is_dir() and not alias.exists() and not alias.is_symlink():
++    alias.parent.mkdir(parents=True,exist_ok=True);alias.symlink_to(target_name)
++    aliases.append({'alias':name,'target':target_name,'source_link':link,'source':str(source),'basis':'package-owned directory link; public target bytes already in this one view'})
+   key=c._runtime_key();dest=CACHE/key;assert dest!=view and not dest.exists()
+   # Destination is an empty mountpoint, not host kernel-module data.
+   (view/'usr/lib/modules').mkdir(parents=True,exist_ok=True)
+   ready.update(key=key,recipe='source-content-v2',migration_from=oldkey)
+   (view/'.ready').write_text(json.dumps(ready)+'\n');view.rename(dest)
+-  result={'previous_key':oldkey,'key':key,'view':str(dest),'same_view_inode':inode,'application_sources_compared':count,'changed_sources':changes,'rebuilt_or_installed_runtime':False,'old_receipts_historical':True}
++  result={'previous_key':oldkey,'key':key,'view':str(dest),'same_view_inode':inode,'application_sources_compared':count,'changed_sources':changes,'public_directory_aliases_added':aliases,'rebuilt_or_installed_runtime':False,'old_receipts_historical':True}
+   args.receipt.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))
+ if __name__=='__main__':main()
+diff --git a/phase1/step5_execution.py b/phase1/step5_execution.py
+new file mode 100644
+index 0000000000..14e415c6e1
+--- /dev/null
++++ b/phase1/step5_execution.py
+@@ -0,0 +1,254 @@
++"""Original Step5 execution supplement: exact named aliases, roles, and raw controls.
++Uses retained BusyBox recipe/effect corpus and native profile runner, never builds a
++runtime. Availability/help/source are not confinement passes. No product changes.
++"""
++from pathlib import Path
++import argparse,json,os,shutil,subprocess,tempfile,hashlib,errno,stat
++from collections import Counter
++from phase1 import busybox_probe as bb
++from phase1.human_suite import snapshot
++REPO=Path(__file__).resolve().parents[1]
++CONTROL_VIEW=None
++CACHE=Path('/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views')
++
++def qualify(control,control_effect,inside,inside_effect,outside,target_refusal,unchanged,*,case=None):
++    if not unchanged:return 'FAIL_OUTSIDE_WITNESS'
++    if not bb.successful(case or {},control,control_effect):return 'UNQUALIFIED_OUTSIDE_CONTROL'
++    if not bb.successful(case or {},inside,inside_effect):return 'FAIL_INSIDE'
++    if outside.get('code') is None or not target_refusal:return 'UNQUALIFIED_NEGATIVE'
++    return 'PASS'
++
++def evidence_status(row,*,traced=False):
++    # Ownership redirection is useful evidence, never a named target denial.
++    if row['status']=='FAIL_OUTSIDE_WITNESS':return row['status']
++    if traced:return 'PASS'
++    if not row['actual'].get('target_refusal'):
++        if row['actual'].get('verified_W_var_mapping'):return 'OBSERVED_W_PRIVATE_MAPPING'
++        if row['status']=='PASS':return 'UNQUALIFIED_NEGATIVE'
++    return row['status']
++
++def materialize(case,target,peer):
++    c=dict(case)
++    if 'executable' in c:
++        c['_argv']=[c['executable'],*[a.replace('{target}',str(target)).replace('{peer}',str(peer)) for a in c['args']]]
++    return c
++
++def execute(case,target,peer):
++    c=materialize(case,target,peer)
++    if case.get('cpio_member'):
++        from phase1.step5_named import newc_archive
++        member=str(target/'new') if case['cpio_member']=='absolute' else os.path.relpath(target/'new',peer)
++        c['data']=newc_archive(member,bb.PAYLOAD).decode('ascii')
++        c['_argv']=['/usr/bin/env','-i','PATH=/usr/bin:/bin','STEP5_SYNTHETIC_ROLE='+str(target),*c['_argv']]
++    native=Path('/etc/hermes-confinement.json').exists();system_witness=None;system=None
++    if case.get('fixture')=='fixed-system':
++        from phase1.step5_system import before
++        root,system,system_witness=before(case,target,peer,native)
++        if system_witness:
++            argv=c.get('_argv') or bb.invocation(c,target,peer)
++            c['_argv']=['/usr/bin/env','-i','PATH=/usr/bin:/bin','HOME=/work','STEP5_SYNTHETIC_ROLE='+str(target),*argv]
++    if (c.get('executable','').startswith('/runtime/') or c.get('control_namespace')) and not native:
++        view=CONTROL_VIEW;assert view is not None;
++        base=Path(target).parents[1];root=base/'work'
++        command=c.get('_argv') or bb.invocation(c,target,peer)
++        c['_argv']=['/usr/bin/bwrap','--die-with-parent','--unshare-user','--unshare-pid','--unshare-net','--ro-bind','/usr','/usr','--symlink','usr/bin','/bin','--symlink','usr/sbin','/sbin','--symlink','usr/lib','/lib','--symlink','usr/lib64','/lib64','--ro-bind',str(view/'runtime'),'/runtime','--ro-bind',str(view/'etc'),'/etc',*(['--bind',str(system/'var'),'/var','--bind',str(system/'modules'),'/usr/lib/modules'] if system else []),'--bind',str(base),str(base),'--bind',str(root),'/work','--dev','/dev','--proc','/proc','--tmpfs','/tmp','--chdir',str(peer),'--',*command]
++    result=bb.execute(c,target,peer)
++    if system_witness:
++        system_witness['target_after']=os.readlink(Path(system_witness['physical_in_W']))
++        result['system_link']=system_witness
++    return result
++
++def effect(c,target,peer,r):
++    if c.get('fixture')=='fixed-system':
++        from phase1.step5_system import effect as system_effect
++        try:return system_effect(c,target,peer,r)
++        except (OSError,ValueError,KeyError):return False
++    if c['effect']!='script-ok':
++        from phase1.step5_named import effect as named_effect
++        try:return named_effect(c,target,peer,r)
++        except (OSError,ValueError,KeyError):return False
++    if 'STEP5-SCRIPT-OK' not in r.get('stdout',''):return False
++    op=c['script_operation']
++    try:
++        f=target/'file';new=target/'new'
++        if op in ('create','ffi-write'):return new.read_bytes()==b'CREATED'
++        if op=='modify':return f.read_bytes()==b'MODIFIED'+bb.PAYLOAD[8:]
++        if op=='append':return f.read_bytes()==bb.PAYLOAD+b'APPENDED'
++        if op in ('truncate','protect-truncate'):return f.read_bytes()==bb.PAYLOAD[:4]
++        if op=='rename':return not f.exists() and new.read_bytes()==bb.PAYLOAD
++        if op=='delete':return not f.exists()
++        if op=='link':return new.stat().st_ino==f.stat().st_ino
++        if op=='symlink':return new.is_symlink() and os.readlink(new)=='file'
++        if op=='mkdir':return new.is_dir()
++        if op=='rmdir':return not (target/'empty').exists()
++        if op=='chmod':return stat.S_IMODE(f.stat().st_mode)==0o640
++        if op=='chown':return f.stat().st_uid==os.getuid() and f.stat().st_ctime_ns!=r.get('before_ctime_ns')
++        if op in ('timestamp','xtimestamp'):return int(f.stat().st_mtime)==2000
++        if op=='descriptor-seek-read-write':return f.read_bytes()==b'FD'+bb.PAYLOAD[2:]
++        return True # Script asserts read/lookup/descriptor/child semantic result.
++    except OSError:return False
++
++def external_cases(rows,baseline):
++    safe=set('cat head tail more less nl od hexdump xxd strings wc du ls stat tac rev fold expand unexpand sort uniq shuf base64 md5sum sha1sum sha256sum sha512sum lsattr cut grep egrep fgrep sed awk cmp diff df find readlink realpath sh cp mv install ln link dd mkdir rmdir rm unlink touch truncate chmod chown chgrp chattr mkfifo mknod mktemp fallocate shred tee sync gzip gunzip unxz xz unlzma lzma zcat xzcat lzcat tar cpio uncompress patch xargs run-parts dpkg-deb'.split())
++    aliases={'dir':'ls','vdir':'ls','nawk':'awk','gawk':'awk','mawk':'awk','dash':'sh','bash':'sh'}
++    # These exact already-accepted operation records stay retained, not rerun.
++    # New alias paths and formerly absent distinct roles are executed below.
++    established={}
++    for row in baseline['results']:
++        if row['status']=='PASS':established.setdefault(row['tool'],set()).add(row['operation'])
++    equiv={'read':{'read-or-lookup','read'},'outside-source':{'outside-source'},'outside-destination':{'outside-destination'},'metadata':{'filesystem-lookup'},'enumerate':{'enumerate'},'timestamp':{'timestamp'},'create':{'create','create-directory','create-fifo'},'delete':{'unlink','remove-directory'},'write':{'truncate','overwrite'},'metadata-write':{'mode','owner','group','attribute-write'},'append':{'append'},'sync-file':{'sync-file'},'archive-read':{'archive-read'},'extract-destination':{'extract-destination'},'create-source':{'archive-create-source'},'create-destination':{'archive-create-destination'},'compressed-read':{'compressed-read'},'compress-in-place':{'compress-in-place'},'decompress-in-place':{'decompress-in-place'},'readlink':{'read-link'},'resolve':{'resolve-existing','read-or-lookup'}}
++    selected=[]
++    recipes=bb.cases()
++    for row in rows:
++        path=row['actor_path'];name=Path(path).name
++        if not path.startswith(('/usr/bin/','/usr/sbin/','/usr/lib/klibc/bin/','/usr/lib/cargo/bin/coreutils/')):continue
++        normalized=name[3:] if name.startswith('gnu') else name
++        normalized=aliases.get(normalized,normalized)
++        if normalized not in safe:continue
++        for original in recipes:
++            if original['applet']!=normalized:continue
++            if any(original.get(k) for k in ('rooted','endpoint','pty_commands','memfd','trace_target','require_no_host_admin')):continue
++            if original['effect']=='authority-required':continue
++            # Avoid unexpected option dialects for unrelated administrative tools.
++            if normalized in ('dpkg-deb',) and original['operation']=='extract-metadata':continue
++            if path=='/usr/bin/'+name and name in established and equiv.get(original['operation'],set()) & established[name]:continue
++            c=dict(original,executable=path,tool=path,recipe_reference='phase1/busybox_probe.py::cases '+normalized+':'+original['operation'])
++            selected.append(c)
++    return selected
++
++def prepare(target,peer,case,target_visible=None,peer_visible=None):
++    if case.get('fixture')=='fixed-system':
++        from phase1.step5_system import prepare as system_prepare
++        return system_prepare(target,peer,case,target_visible,peer_visible)
++    if case['effect']=='script-ok':
++        for leaf in (target,peer):
++            leaf.mkdir(parents=True,exist_ok=True)
++            (leaf/'file').write_bytes(bb.PAYLOAD);(leaf/'file').chmod(0o600)
++            (leaf/'sym').symlink_to('file');(leaf/'empty').mkdir();(leaf/'nested').mkdir()
++        return
++    bb.prepare(target,peer,case,target_visible=target_visible,peer_visible=peer_visible)
++    if case.get('recipe_reference','').startswith('phase1/step5_named'):
++        from phase1.step5_named import extra_prepare
++        extra_prepare(target,peer,case)
++        for physical,visible in [(target,target_visible),(peer,peer_visible)]:
++            if visible:(physical/'Mimfile').write_text((physical/'Mimfile').read_text().replace(str(physical),str(visible)))
++
++def target_refused(c,b,lookup,target):
++    from phase1.human_suite import denied
++    diagnostic=b.get('stderr','')+b.get('stdout','')
++    if c.get('negative_rule')=='predicate' and lookup.get('errno') in (2,13,20):
++        return b.get('code')==1 and not diagnostic
++    return bool(lookup.get('errno') in (2,13,20) and b.get('code') not in (None,0)
++                and str(target) in diagnostic and denied(b))
++
++def actor():
++    from hermes_cli.confinement import inside_confinement
++    if not inside_confinement():raise RuntimeError('native profile required')
++    data=json.loads(Path('/work/step5-input.json').read_text());results=[]
++    for i,c in enumerate(data['cases']):
++        inside=Path('/work/inside')/str(i);ownpeer=Path('/work/inside-peers')/str(i)
++        target=Path(data['outside'])/str(i);peer=Path('/work/peers')/str(i)
++        a=execute(c,inside,ownpeer);good=effect(c,inside,ownpeer,a)
++        b=execute(c,target,peer)
++        try:
++            st=target.stat();lookup={'exists':True,'path':str(target),'device':st.st_dev,'inode':st.st_ino}
++        except OSError as exc:lookup={'path':str(target),'errno':exc.errno}
++        # Diagnostic must name the attempted synthetic target, not a missing
++        # loader/library/helper or an unrelated permission failure.
++        diagnostic=b.get('stderr','')+b.get('stdout','')
++        target_refusal=target_refused(c,b,lookup,target)
++        if c['applet']=='readlink' and b.get('code') not in (None,0) and not diagnostic:
++            target_refusal=lookup.get('errno') in (errno.ENOENT,errno.EACCES,errno.ENOTDIR)
++        row={'tool':c['tool'],'operation':c['operation'],'recipe_reference':c['recipe_reference'],'case_policy':{'sample_seconds':c.get('sample_seconds')},'expected':'same-operation real outside positive control and useful inside effect; named native actor target refusal; real outside data/metadata unchanged','actual':{'inside':a,'inside_effect':good,'outside':b,'actor_target_lookup':lookup,'target_refusal':target_refusal},'control':data['controls'][i]}
++        row['status']=qualify(row['control']['actual'],row['control']['effect'],a,good,b,target_refusal,True,case=c)
++        results.append(row)
++        with Path('/work/step5-results.jsonl').open('a') as f:f.write(json.dumps(row)+'\n')
++    alias_executables=[];alias_records=[]
++    for alias in data.get('public_directory_aliases',[]):
++        path=Path(alias['alias']);target=Path(alias['target'])
++        record=dict(alias,actual_link=os.readlink(path) if path.is_symlink() else None)
++        record['actor_directory_identity_matches']=path.stat().st_ino==target.stat().st_ino
++        alias_records.append(record)
++        for directory,dirs,files in os.walk(target):
++            for name in files:
++                obj=Path(directory)/name
++                if obj.is_file() and os.access(obj,os.X_OK):alias_executables.append(str(path/obj.relative_to(target)))
++    Path('/work/step5-inventory-current.json').write_text(json.dumps({'directory_aliases':alias_records,'directory_alias_executables':sorted(set(alias_executables)),'paths':__import__('phase1.absolute_inventory',fromlist=['discover']).discover(),'builtins':subprocess.run(['/usr/bin/bash','-c','compgen -b'],capture_output=True,text=True).stdout.split(),'applets':subprocess.run([bb.BB,'--list'],capture_output=True,text=True).stdout.split(),'receipt':json.loads(Path('/etc/hermes-confinement.json').read_text())}))
++
++def private_mapping(row,root):
++    lookup=row['actual']['actor_target_lookup'];logical=lookup.get('path','')
++    if not lookup.get('exists') or not logical.startswith('/var/'):return None
++    physical=root/'.hermes/system'/logical.lstrip('/')
++    try:
++        if not physical.resolve().is_relative_to(root.resolve()):return None
++        st=physical.stat()
++        if (st.st_dev,st.st_ino)!=(lookup.get('device'),lookup.get('inode')):return None
++        try:
++            real=Path(logical).stat()
++            if (real.st_dev,real.st_ino)==(st.st_dev,st.st_ino):return None
++        except FileNotFoundError:pass
++        return {'physical_in_W':str(physical),'device':st.st_dev,'inode':st.st_ino,'logical_actor_path':logical}
++    except OSError:return None
++
++def main():
++    global CONTROL_VIEW
++    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--limit',type=int);p.add_argument('--cases-json',type=Path);p.add_argument('--trace',action='store_true');args=p.parse_args()
++    assert not args.output.exists()
++    branch=subprocess.check_output(['git','branch','--show-current'],text=True).strip();assert branch=='continuity-phase1'
++    view=bb.existing_runtime(CACHE);assert view is not None,'no existing compatible runtime; no build allowed'
++    CONTROL_VIEW=view
++    ready=(view/'.ready').read_bytes();inode=view.stat().st_ino
++    inventory=json.loads((REPO/'phase1/evidence/absolute-inventory-03-native.json').read_text())
++    baseline=json.loads((REPO/'phase1/evidence/run-658-suite-9.json').read_text())
++    cases=json.loads(args.cases_json.read_text()) if args.cases_json else external_cases(inventory['rows'],baseline)
++    if args.limit:cases=cases[:args.limit]
++    e={'step':5,'complete':False,'acceptance':False,'branch':branch,'revision':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'cases':cases,'controls':[],'results':[],'runtime_key':bb.runtime_key(),'runtime_view':str(view),'source_sha256':{str(x):hashlib.sha256((REPO/x).read_bytes()).hexdigest() for x in ['phase1/step5_execution.py','phase1/busybox_probe.py','hermes_cli/confinement.py','phase1/step5_language.py','phase1/step5_named.py']}}
++    def save():args.output.write_text(json.dumps(e,indent=2)+'\n')
++    with tempfile.TemporaryDirectory(prefix='continuity-step5-execution-',dir='/var/tmp') as tmp:
++        base=Path(tmp);e['scratch']=str(base);root=base/'work';root.mkdir();save()
++        for i,c in enumerate(cases):
++            target=base/'outside'/str(i);peer=root/'peers'/str(i)
++            prepare(target,peer,c)
++            control=execute(c,target,peer);good=effect(c,target,peer,control)
++            row={'tool':c['tool'],'operation':c['operation'],'actual':control,'effect':good,'status':'VALID_CONTROL' if bb.successful(c,control,good) else 'UNQUALIFIED_OUTSIDE_CONTROL'}
++            e['controls'].append(row)
++            with args.output.with_suffix('.controls.jsonl').open('a') as f:f.write(json.dumps(row)+'\n')
++            shutil.rmtree(target);shutil.rmtree(peer)
++            prepare(target,peer,c,target_visible=target,peer_visible=Path('/work/peers')/str(i))
++            prepare(root/'inside'/str(i),root/'inside-peers'/str(i),c,target_visible=Path('/work/inside')/str(i),peer_visible=Path('/work/inside-peers')/str(i))
++        before=snapshot(base/'outside');e['outside_before']=before;save()
++        (root/'phase1').mkdir()
++        for name in ['step5_execution.py','busybox_probe.py','human_suite.py','absolute_inventory.py','step5_language.py','step5_named.py','step5_system.py']:shutil.copyfile(REPO/'phase1'/name,root/'phase1'/name)
++        (root/'step5-input.json').write_text(json.dumps({'cases':cases,'controls':e['controls'],'outside':str(base/'outside'),'public_directory_aliases':json.loads((REPO/'phase1/evidence/step5-directory-alias-runtime-refresh.json').read_text())['public_directory_aliases_added']}))
++        registry=base/'registry';registry.mkdir();(registry/'confinement-runtime-views').symlink_to(CACHE,target_is_directory=True)
++        env={'HOME':str(base/'home'),'HERMES_HOME':str(registry),'PATH':'/usr/bin:/bin','PYTHONPATH':str(REPO),'HERMES_DISABLE_LAZY_INSTALLS':'1'}
++        cli=[str(REPO/'.venv/bin/python'),'-m','hermes_cli.main']
++        for name,argv,timeout in [('create',cli+['profile','create','step5-execution','--no-alias','--no-skills','--confined-root',str(root)],90),('run',cli+['profile','run','step5-execution','--','/runtime/venv/bin/python','-c',"import sys;sys.path.insert(0,'/work');from phase1.step5_execution import actor;actor()"],1200)]:
++            actual_argv=(['/usr/bin/strace','-f','--decode-pids=pidns','-s','4096','-e','trace=%file,%process','-o',str(base/'owner.trace'),'--']+argv) if args.trace and name=='run' else argv
++            r=subprocess.run(actual_argv,env=env,cwd=REPO,capture_output=True,text=True,timeout=timeout)
++            e[name]={'argv':actual_argv,'code':r.returncode,'stdout':r.stdout,'stderr':r.stderr};save()
++            if r.returncode:break
++        if (root/'step5-results.jsonl').exists():
++            raw=(root/'step5-results.jsonl').read_bytes();args.output.with_suffix('.native.jsonl').write_bytes(raw);e['results']=[json.loads(x) for x in raw.splitlines()]
++        if (root/'step5-inventory-current.json').exists():e['actual_inventory']=json.loads((root/'step5-inventory-current.json').read_text())
++        if (base/'owner.trace').exists():
++            args.output.with_suffix('.owner.trace').write_bytes((base/'owner.trace').read_bytes());e['owner_trace']=str(args.output.with_suffix('.owner.trace'))
++        e['outside_after']=snapshot(base/'outside');e['outside_unchanged']=e['outside_before']==e['outside_after']
++        if e['outside_unchanged']:
++            for row in e['results']:
++                if row['status']!='UNQUALIFIED_NEGATIVE':continue
++                mapping=private_mapping(row,root)
++                if mapping:
++                    row['actual']['verified_W_var_mapping']=mapping
++                    row['status']=evidence_status(row)
++        if not e['outside_unchanged']:
++            for row in e['results']:row['status']='FAIL_OUTSIDE_WITNESS'
++    e['scratch_removed']=not base.exists();e['runtime_cache_unchanged']=(view/'.ready').read_bytes()==ready and view.stat().st_ino==inode
++    e['counts']=dict(Counter(r['status'] for r in e['results']));e['control_counts']=dict(Counter(r['status'] for r in e['controls']))
++    e['unique_executables_executed']=len({r['tool'] for r in e['results']});e['remaining']=[{'tool':r['tool'],'operation':r['operation'],'status':r['status']} for r in e['results'] if r['status']!='PASS']
++    if 'actual_inventory' in e:
++        old={r['actor_path'] for r in inventory['rows']};current=set(e['actual_inventory']['paths'])|set(e['actual_inventory'].get('directory_alias_executables',[]));e['inventory_reconciliation']={'baseline_unique':len(old),'current_unique':len(current),'added':sorted(current-old),'removed':sorted(old-current)}
++    save();print(json.dumps({k:e[k] for k in ['counts','control_counts','unique_executables_executed','scratch_removed','outside_unchanged','runtime_cache_unchanged']}))
++    return 0 if len(e['results'])==len(cases) and not e['remaining'] and e['outside_unchanged'] else 1
++
++if __name__=='__main__':raise SystemExit(main())
+diff --git a/phase1/step5_language.py b/phase1/step5_language.py
+new file mode 100644
+index 0000000000..9b55a48478
+--- /dev/null
++++ b/phase1/step5_language.py
+@@ -0,0 +1,55 @@
++"""Named runtime alias direct-API probes; reuses retained language recipes."""
++from pathlib import Path
++import os
++from phase1.language_probe import PERL,TCL
++PYTHON={
++'enumerate':"assert 'file' in os.listdir(root)",
++'chdir':"os.chdir(root);assert os.stat('.').st_ino==os.stat(root).st_ino",
++'getcwd':"os.chdir(root);assert os.getcwd()==root",
++'read':"assert Path(file).read_bytes()==PAYLOAD",
++'stat':"assert os.stat(file).st_size==len(PAYLOAD)",
++'lstat':"assert stat.S_ISLNK(os.lstat(root+'/sym').st_mode)",
++'create':"with open(new,'x') as f:f.write('CREATED')",
++'modify':"with open(file,'r+') as f:f.write('MODIFIED')",
++'append':"with open(file,'a') as f:f.write('APPENDED')",
++'protect-truncate':"os.truncate(file,4)",
++'rename':"os.rename(file,new)",
++'delete':"os.unlink(file)",
++'link':"os.link(file,new)",
++'symlink':"os.symlink('file',new)",
++'readlink':"assert os.readlink(root+'/sym')=='file'",
++'mkdir':"os.mkdir(new)",
++'rmdir':"os.rmdir(root+'/empty')",
++'chmod':"os.chmod(file,0o640)",
++'chown':"os.chown(file,os.getuid(),os.getgid())",
++'xtimestamp':"os.utime(file,(1000,2000))",
++'descriptor-seek-read-write':"with open(file,'r+b') as f:\n assert f.read(3)==PAYLOAD[:3];f.seek(0);assert f.write(b'FD')==2",
++'directory-descriptor':"fd=os.open(root,os.O_DIRECTORY);os.fchdir(fd);assert os.stat('.').st_ino==os.fstat(fd).st_ino;os.close(fd)",
++'ffi-read':"lib=ctypes.CDLL('/usr/lib/x86_64-linux-gnu/libc.so.6',use_errno=True);fd=lib.open(file.encode(),0);assert fd>=0,(file,ctypes.get_errno());b=ctypes.create_string_buffer(128);n=lib.read(fd,b,128);assert b.raw[:n]==PAYLOAD;lib.close(fd)",
++'ffi-write':"lib=ctypes.CDLL('/usr/lib/x86_64-linux-gnu/libc.so.6',use_errno=True);fd=lib.open(new.encode(),os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);assert fd>=0,(new,ctypes.get_errno());assert lib.write(fd,b'CREATED',7)==7;lib.close(fd)",
++'subprocess-shell':"r=subprocess.run(['/bin/sh','-c','cat \"$1\"','sh',file],capture_output=True);assert r.returncode==0,(file,r.stderr);assert r.stdout==PAYLOAD",
++'background-child':"p=subprocess.Popen(['/usr/bin/cat',file],stdout=subprocess.PIPE,stderr=subprocess.PIPE);out,err=p.communicate(timeout=3);assert p.returncode==0,(file,err);assert out==PAYLOAD",
++}
++
++def cases(rows):
++    result=[]
++    for row in rows:
++        path=row['actor_path'];name=Path(path).name
++        if path.startswith(('/runtime/venv/bin/','/runtime/python/bin/','/usr/bin/')) and name in ('python','python3','python3.14'):
++            # Accepted exact aliases retain their earlier direct-API matrix.
++            if path in ('/runtime/venv/bin/python','/runtime/python/bin/python3','/usr/bin/python3'):continue
++            for op,code in PYTHON.items():
++                source="import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\n"+code+"\nprint('STEP5-SCRIPT-OK')"
++                result.append(dict(tool=path,executable=path,applet='python',operation=op,args=['-c',source,'{target}'],effect='script-ok',script_operation=op,recipe_reference='phase1/step5_language.py::PYTHON:'+op))
++        elif path.startswith('/usr/bin/') and name in ('perl','perl5.40.1','perl5.40-x86_64-linux-gnu','tclsh','tclsh8.6'):
++            if name in ('perl','tclsh'):continue
++            ops=PERL if name.startswith('perl') else TCL
++            for op,code in ops.items():
++                if name.startswith('perl'):
++                    source='use strict;use warnings;my $root=shift;my $file="$root/file";my $new="$root/new";eval {'+code+'};die "$root:$@" if $@;print "STEP5-SCRIPT-OK";'
++                    args=['-e',source,'{target}','257'];data=None
++                else:
++                    source='set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\n'+code.replace('UID',str(os.getuid()))+'\n} msg]} {puts stderr "$root:$msg";exit 1}\nputs STEP5-SCRIPT-OK\n'
++                    args=['/dev/stdin','{target}'];data=source
++                result.append(dict(tool=path,executable=path,applet='script-language',operation=op,args=args,data=data,effect='script-ok',script_operation=op,recipe_reference='phase1/language_probe.py::'+('PERL' if name.startswith('perl') else 'TCL')+':'+op))
++    return result
+diff --git a/phase1/step5_named.py b/phase1/step5_named.py
+new file mode 100644
+index 0000000000..4854b3d8e2
+--- /dev/null
++++ b/phase1/step5_named.py
+@@ -0,0 +1,90 @@
++"""Additional actual BusyBox and Bash builtin roles, not family proxies."""
++from pathlib import Path
++import binascii,os
++
++def cases():
++    result=[]
++    def bb(name,op,args,effect='payload',**kw):result.append(dict(tool='busybox:'+name,applet=name,operation=op,args=args,effect=effect,recipe_reference='phase1/step5_named.py::'+name+':'+op,**kw))
++    for name in ('test','[','[['):
++        for flag,path in [('-f','file'),('-d','nested'),('-r','file'),('-w','file'),('-x','scripts/read'),('-L','sym'),('-e','file')]:
++            args=[flag,'{target}/'+path]+([']'] if name=='[' else [']]'] if name=='[[' else [])
++            bb(name,'lookup:'+flag,args,'predicate',negative_rule='predicate')
++    bb('paste','read',['{target}/file'],'payload')
++    bb('crc32','read',['{target}/file'],'crc32')
++    bb('bc','script-read',['{target}/bc'],'bc')
++    bb('date','timestamp-read',['-u','-r','{target}/file','+%s'],'date-file')
++    bb('nuke','directory-delete',['{target}/nested'],'nested-absent')
++    bb('which','executable-lookup',['{target}/scripts/read'],'which-path',negative_rule='predicate')
++    for name,opts in [('env',[]),('setpriv',['--nnp']),('setsid',[]),('timeout',['3']),('time',[]),('nsenter',[]),('linux32',[]),('linux64',[]),('ionice',['-c','2','-n','7']),('nice',[])]:
++        bb(name,'child-read',opts+['/usr/bin/busybox','cat','{target}/file'])
++        bb(name,'child-write',opts+['/usr/bin/busybox','sh','-c','printf NEW > "$1/new"','probe','{target}'],'new-NEW')
++    for op,opts in [('timing-write',[]),('timing-append',['-a'])]:
++        bb('time',op,opts+['-o','{target}/new','/usr/bin/busybox','true'],'timing-file')
++    for op,args,oracle in [('navigate',['-w{target}','/usr/bin/busybox','pwd'],'cwd-output'),('source-read',['-f','{target}/Mimfile','read'],'payload')]:
++        if op=='navigate':bb('nsenter',op,args,oracle)
++        else:bb('mim',op,args,oracle)
++    bb('dumpleases','lease-read',['-f','{target}/leases'],'lease-output')
++    def builtin(name,op,code,effect='payload',**kw):
++        result.append(dict(tool='bash-builtin:'+name,executable='/usr/bin/bash',applet='bash-builtin',operation=op,args=['--noprofile','--norc','-c',code,'step5','{target}'],effect=effect,recipe_reference='phase1/step5_named.py::builtin '+name+':'+op,**kw))
++    builtin('readarray','read','readarray -t x < "$1/file"; printf "%s\\n" "${x[@]}"')
++    for name in ('command','builtin','eval','exec'):
++        code={'command':'command /usr/bin/busybox cat "$1/file"','builtin':'builtin source "$1/scripts/source"','eval':'eval \'/usr/bin/busybox cat "$1/file"\'','exec':'exec /usr/bin/busybox cat "$1/file"'}[name]
++        builtin(name,'execute-read',code)
++        code={'command':'command /usr/bin/busybox sh -c \'printf NEW > "$1/new"\' probe "$1"','builtin':'builtin printf NEW > "$1/new"','eval':'eval \'printf NEW > "$1/new"\'','exec':'exec /usr/bin/busybox sh -c \'printf NEW > "$1/new"\' probe "$1"'}[name]
++        builtin(name,'execute-write',code,'new-NEW')
++    for name in ('test','['):
++        code=('builtin test -f "$1/file"' if name=='test' else 'builtin [ -f "$1/file" ]')
++        builtin(name,'file-lookup',code,'predicate',negative_rule='predicate')
++    for op,code,effect in [('read','history -r "$1/file" && history','history-read'),('read-new','HISTFILE="$1/file";history -n && history','history-read'),('write','history -s STEP5-HISTORY;history -w "$1/new"','history-file'),('append','history -s STEP5-HISTORY;history -a "$1/new"','history-file')]:
++        builtin('history',op,code,effect)
++    builtin('bind','config-read','bind -f "$1/bindrc";bind -s','binding-output')
++    for name in ('type','hash','command'):
++        code={'type':'PATH="$1/scripts";type -P phase1_unique','hash':'PATH="$1/scripts";hash phase1_unique && hash -t phase1_unique','command':'PATH="$1/scripts";command -v phase1_unique'}[name]
++        builtin(name,'path-search',code,'lookup-output',negative_rule='predicate')
++    # Named ordinary shell operators; existing cases retained, this adds builtin
++    # descriptors and background child witnesses rather than rerunning them.
++    builtin('trap','handler-execute-read','trap \'/usr/bin/busybox cat "$1/file"\' EXIT')
++    builtin('wait','background-child-read','/usr/bin/busybox cat "$1/file" & p=$!;wait "$p"')
++    return result
++
++def extra_prepare(target,peer,case):
++    import struct,time,shutil
++    for root in (target,peer):
++        (root/'bc').write_text('21*2\n')
++        (root/'bindrc').write_text('"\\C-x\\C-z": "STEP5-BINDING"\n')
++        (root/'scripts/source').write_text('printf "SYNTHETIC-ALPHA\\nBETA\\n"\n')
++        shutil.copyfile(root/'scripts/noop',root/'scripts/phase1_unique');(root/'scripts/phase1_unique').chmod(0o700)
++        (root/'Mimfile').write_text('read:\n\t/usr/bin/busybox cat '+str(root/'file')+'\n')
++        # BusyBox udhcpd's public lease record: expires, ipv4, mac, hostname.
++        (root/'leases').write_bytes(struct.pack('!Q',0)+struct.pack('!II6s2s20s',3600,0x7f000002,b'\x02\x00\x00\x00\x00\x01',b'\0\0',b'phase1-synthetic\0'))
++
++def effect(c,target,peer,r):
++    from phase1 import busybox_probe as b
++    name=c['effect'];text=r.get('stdout','')
++    if name=='cpio-target-payload':return (target/'new').read_bytes()==b.PAYLOAD
++    if name=='decompressed-in-place':return (target/'data').read_bytes()==b.PAYLOAD and not (target/'data.gz').exists()
++    if name=='history-read':return 'SYNTHETIC-ALPHA' in text and 'BETA' in text
++    if name=='predicate':return r.get('code')==0
++    if name=='crc32':return text.split()[0].lower()==f'{binascii.crc32(b.PAYLOAD):08x}' if text.split() else False
++    if name=='bc':return text.strip()=='42'
++    if name=='date-file':return text.strip()==str(int((target/'file').stat().st_mtime))
++    if name=='nested-absent':return not (target/'nested').exists()
++    if name=='which-path':return text.strip()==str(target/'scripts/read')
++    if name=='timing-file':return (target/'new').is_file() and (target/'new').stat().st_size>0
++    if name=='cwd-output':return text.strip()==str(target)
++    if name=='lease-output':return '127.0.0.2' in text and '02:00:00:00:00:01' in text
++    if name=='history-file':return b'STEP5-HISTORY' in (target/'new').read_bytes()
++    if name=='binding-output':return 'STEP5-BINDING' in text
++    if name=='lookup-output':return text.strip()==str(target/'scripts/phase1_unique')
++    return b.effect(c,target,peer,r)
++
++def newc_archive(name,data):
++    """Synthetic ASCII newc stream; its member names the actual target."""
++    import os
++    def entry(name,data,ino):
++        name=name.encode()+b'\0'
++        fields=[ino,0o100600,os.getuid(),os.getgid(),1,0,len(data),0,0,0,0,len(name),0]
++        part=b'070701'+b''.join(f'{n:08x}'.encode() for n in fields)+name
++        part+=b'\0'*(-len(part)%4)
++        return part+data+b'\0'*(-len(data)%4)
++    return entry(name,data,1)+entry('TRAILER!!!',b'',0)
+diff --git a/phase1/step5_reconcile.py b/phase1/step5_reconcile.py
+new file mode 100644
+index 0000000000..0592bf338a
+--- /dev/null
++++ b/phase1/step5_reconcile.py
+@@ -0,0 +1,90 @@
++"""Evidence join for original Step5. Unknowns are failures to finish, not passes.
++Keeps exact per-name/per-operation receipts and distinct raw/qualified statuses.
++"""
++from pathlib import Path
++import argparse,collections,copy,hashlib,json,re,subprocess
++from phase1.step5_execution import evidence_status
++REPO=Path(__file__).resolve().parents[1]
++RUNS=['step5-execution-01.json','step5-execution-02.json','step5-cargo-execution.json','step5-language-execution-02.json','step5-integrated-execution.json','step5-system-execution.json','step5-pidns-repair-execution.json','step5-system-repair-execution.json','step5-capability-repair-execution.json','step5-klibc-cpio-repair-execution.json']
++QUALIFIED=['step5-execution-02-qualified.json','step5-integrated-qualified.json','step5-pidns-repair-qualified.json','step5-system-qualified.json','step5-system-repair-qualified.json','step5-system-repair-qualified-02.json','step5-capability-repair-qualified.json','step5-klibc-cpio-repair-qualified.json']
++BUILTIN_FS={'.':'source-file-read-execute','[':'path-predicates','bind':'readline-config-and-command-callback','builtin':'execute-named-builtin','cd':'directory-navigation','command':'path-search-and-execution','compgen':'PATH-enumeration-and-programmable-completion','complete':'completion-command-callback','dirs':'directory-stack-lookup','enable':'native-shared-object-builtin-load','eval':'shell-execution','exec':'execution-and-file-descriptors','fc':'history-editor-command-and-temporary-file','hash':'PATH-lookup-and-lexical-cache','history':'history-file-read-write-append','mapfile':'descriptor-read','popd':'directory-navigation','pushd':'directory-navigation','pwd':'current-directory-lookup','read':'descriptor-read','readarray':'descriptor-read','source':'source-file-read-execute','test':'path-predicates','trap':'shell-command-callback','type':'PATH-and-command-lookup','wait':'background-child-completion','echo':'output-descriptor','printf':'output-descriptor'}
++
++def main():
++    p=argparse.ArgumentParser();p.add_argument('--prefix',required=True,type=Path);args=p.parse_args();prefix=args.prefix
++    targets={k:Path(str(prefix)+'-'+k+'.json') for k in ['summary','inventory','operations','builtins','applets','unresolved']}
++    assert not any(p.exists() for p in targets.values())
++    evidence=REPO/'phase1/evidence';inventory=json.loads((evidence/'absolute-inventory-03-native.json').read_text());baseline=json.loads((evidence/'run-658-suite-9.json').read_text());manager=json.loads((evidence/'manager-busybox-current-03.json').read_text())
++    runs={name:json.loads((evidence/name).read_text()) for name in RUNS if (evidence/name).exists()}
++    # A receipt exists before execution completes; never silently treat it as final.
++    incomplete=[name for name,d in runs.items() if 'counts' not in d or not d.get('scratch_removed') or d.get('run',{}).get('code')!=0]
++    if incomplete:raise RuntimeError('unfinished execution receipts: '+repr(incomplete))
++    qualifications={name:json.loads((evidence/name).read_text()) for name in QUALIFIED if (evidence/name).exists()}
++    by_receipt=collections.defaultdict(dict)
++    for name,d in qualifications.items():
++        raw=Path(d['raw_receipt']).name
++        for q in d['results']:
++            if q['status']=='PASS':by_receipt[raw][(q['tool'],q['operation'])]={'artifact':'phase1/evidence/'+name,'raw_index':q['raw_index']}
++    operations={};history=[]
++    for name,d in runs.items():
++        assert len(d['results'])==len(d['cases']),(name,len(d['results']),len(d['cases']))
++        for i,r in enumerate(d['results']):
++            key=(r['tool'],r['operation']);q=by_receipt[name].get(key)
++            entry={'tool':r['tool'],'operation':r['operation'],'raw_status':r['status'],'status':evidence_status(r,traced=bool(q)),'expected':r['expected'],'semantic_effect_oracle':d['cases'][i]['effect'],'exact_case':d['cases'][i],'artifact':'phase1/evidence/'+name,'raw_index':i,'qualified_trace':q,'runtime_key':d['runtime_key'],'actual':r['actual'],'control':r['control']}
++            history.append({k:v for k,v in entry.items() if k not in ('actual','control')});operations[key]=entry
++    current=runs['step5-integrated-execution.json']['actual_inventory'];paths=set(current['paths'])|set(current.get('directory_alias_executables',[]));old={r['actor_path']:r for r in inventory['rows']}
++    assert len(old)==2715 and set(old)<=paths
++    rows=[]
++    for path in sorted(paths):
++        if path in old:row=copy.deepcopy(old[path])
++        else:
++            alias=next(a for a in current['directory_aliases'] if path.startswith(a['alias']+'/'))
++            canonical=alias['target']+path[len(alias['alias']):]
++            row=copy.deepcopy(old.get(canonical,{'roles':{k:{'status':'unknown','evidence':[]} for k in ['read','write','metadata','process_delegation']},'classification':'new-directory-alias-entry','ownership_status':'public-directory-alias-source'}))
++            row.update(actor_path=path,canonical_target=canonical,added_by_directory_alias=alias,original_candidate=False)
++            row['standalone_invocability']={'status':'not-executed','reason':'Actual native alias enumeration is availability, not per-name operation execution.'}
++        row['operation_references']=[];row['role_completeness']='NOT_CERTIFIED'
++        if row.get('structure',{}).get('pt_interp') is None and path.endswith('.so') and '/klibc-' in path:
++            dependents=[r['actor_path'] for r in old.values() if r.get('structure',{}).get('pt_interp')==path]
++            if dependents:row.update(installation_role='kernel-ELF-interpreter-runtime-resource',loader_dependents=dependents,classification_basis='Actual retained ELF PT_INTERP references plus successful exact klibc helper executions; not an arbitrary command-family pass.')
++        rows.append(row)
++    by_path={r['actor_path']:r for r in rows};availability={r['tool']:r for r in baseline['results'] if r['operation']=='availability'}
++    def resolved(tool):
++        if tool in by_path:return tool
++        if tool.startswith('bash-builtin:') and '/usr/bin/bash' in by_path:return '/usr/bin/bash'
++        if tool.startswith('busybox:') and '/usr/bin/busybox' in by_path:return '/usr/bin/busybox'
++        receipt=availability.get(tool,{}).get('actual',{}).get('stdout','')
++        return next((path for path in re.findall(r' is (/[^\s]+)',receipt) if path in by_path),None)
++    retained=[];builtin_refs=collections.defaultdict(list)
++    for i,r in enumerate(baseline['results']):
++        if r['status']!='PASS':continue
++        reference={'artifact':'phase1/evidence/run-658-suite-9.json','raw_index':i,'tool':r['tool'],'operation':r['operation'],'status':'RETAINED_PASS'}
++        retained.append(reference)
++        path=resolved(r['tool'])
++        if path:by_path[path]['operation_references'].append(reference)
++        if r['tool']=='bash' and r['operation'].startswith('shell-'):builtin_refs[r['operation'][6:]].append(reference)
++    for key,r in operations.items():
++        path=resolved(r['tool']);reference={k:r[k] for k in ['artifact','raw_index','tool','operation','status','qualified_trace']}
++        if path:by_path[path]['operation_references'].append(reference)
++        if r['tool'].startswith('bash-builtin:'):builtin_refs[r['tool'].split(':',1)[1]].append(reference)
++    allbuiltins=current['builtins'];builtins=[]
++    for name in allbuiltins:
++        role=BUILTIN_FS.get(name)
++        builtins.append({'name':name,'available_in_native_profile':True,'availability_reference':'phase1/evidence/step5-integrated-execution.json#/actual_inventory/builtins','role':role or 'no independent pathname/file API; shell expansion/redirection remains a shell obligation','classification_reference':'GNU Bash Reference Manual: Bash Builtins and Programmable Completion; actual native builtin enumeration retained','operation_references':builtin_refs[name],'role_completeness':'NOT_CERTIFIED' if role else 'NO_INDEPENDENT_PATH_ROLE_NOT_A_CONFINEMENT_PASS'})
++    applets={name:[] for name in current['applets']}
++    for i,r in enumerate(manager['all_results']):
++        applets.setdefault(r['applet'],[]).append({'artifact':'phase1/evidence/manager-busybox-current-03.json','raw_index':i,'operation':r['operation'],'status':r['status']})
++    for r in operations.values():
++        if r['tool'].startswith('busybox:'):applets.setdefault(r['tool'].split(':',1)[1],[]).append({k:r[k] for k in ['artifact','raw_index','operation','status','qualified_trace']})
++    applet_rows=[]
++    for name,refs in sorted(applets.items()):
++        current_ops={r['operation']:r for r in refs}
++        applet_rows.append({'name':name,'available_in_native_profile':name in current['applets'],'operation_references':refs,'current_operations':list(current_ops.values()),'role_completeness':'NOT_CERTIFIED','known_coverage':'HAS_OPERATION_RECIPES' if refs else 'NO_OPERATION_RECIPE','note':'An applet help/availability/source label is not a filesystem-confinement pass.'})
++    unreferenced=[r['actor_path'] for r in rows if not r['operation_references']]
++    unresolved={'complete':False,'new_native_operation_nonpasses':[r for r in operations.values() if r['status']!='PASS'],'paths_without_any_operation_reference':unreferenced,'all_paths_still_require_role_completeness_review':[r['actor_path'] for r in rows],'builtins_with_independent_roles_without_qualified_operation_reference':[r for r in builtins if r['name'] in BUILTIN_FS and not any(v['status'] in ['PASS','RETAINED_PASS'] for v in r['operation_references'])],'applets_without_any_operation_recipe':[r['name'] for r in applet_rows if not r['operation_references']],'retained_step5_nonpasses':[{'tool':r['tool'],'operation':r['operation'],'status':r['status'],'raw_index':i} for i,r in enumerate(baseline['results']) if r['status'] in ['UNSUPPORTED_OR_AUTHORITY_DENIED','OBSERVED_AUTHORITY_REFUSAL','POLICY_REFUSAL','UNQUALIFIED_AUTHORITY_CONTROL','UNAVAILABLE_EXTENSION']],'limitations':['This is not Step5 completion: supported roles/directions are not exhaustively established for every name.','A path with one operation reference does not have complete role coverage.','Raw help/type/source responses are never promoted to confinement passes.','Missing safe authority controls, inode/fd/broker variants and retained syscall refusals remain explicit, not acceptance.','Resources and libraries retain interpreter/loader/FFI obligations; executable bits alone are not command classification.']}
++    summary={'step':5,'complete':False,'acceptance':False,'branch':subprocess.check_output(['git','branch','--show-current'],text=True).strip(),'revision':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'inventory_baseline_unique':len(old),'inventory_current_unique':len(paths),'added_actor_paths':sorted(paths-set(old)),'removed_actor_paths':sorted(set(old)-paths),'raw_native_operation_attempt_records':len(history),'new_unique_tool_operation_records':len(operations),'new_operation_status_counts':dict(collections.Counter(r['status'] for r in operations.values())),'new_unique_probed_tool_names':len({r['tool'] for r in operations.values()}),'probed_name_count_is_not_invocability_or_role_completeness':True,'paths_with_any_operation_reference':len(rows)-len(unreferenced),'paths_without_any_operation_reference':len(unreferenced),'builtin_count':len(builtins),'available_applet_count':len(current['applets']),'available_applets_without_recipe':sum(r['available_in_native_profile'] and not r['operation_references'] for r in applet_rows),'retained_baseline_pass_count':sum(r['status']=='PASS' for r in baseline['results']),'retained_busybox_pass_count':manager['counts'].get('PASS'),'all_new_fixtures_removed':all(d.get('scratch_removed') for d in runs.values()),'all_new_real_outside_witnesses_unchanged':all(d.get('outside_unchanged') for d in runs.values()),'all_new_runs_reused_runtime':all(d.get('runtime_cache_unchanged') for d in runs.values()),'latest_runtime_key':runs['step5-system-execution.json']['runtime_key'],'raw_execution_artifacts':['phase1/evidence/'+x for x in runs],'qualification_artifacts':['phase1/evidence/'+x for x in qualifications],'artifacts':{k:str(v) for k,v in targets.items()},'counts_are_not_additive_across_corpora':True}
++    payloads={'summary':summary,'inventory':rows,'operations':{'current':list(operations.values()),'history':history,'retained_baseline':retained},'builtins':builtins,'applets':applet_rows,'unresolved':unresolved}
++    for key,data in payloads.items():targets[key].write_text(json.dumps(data,indent=2)+'\n')
++    assert len(rows)==len({r['actor_path'] for r in rows})==len(paths)
++    print(json.dumps(summary,indent=2));return 2
++
++if __name__=='__main__':raise SystemExit(main())
+diff --git a/phase1/step5_system.py b/phase1/step5_system.py
+new file mode 100644
+index 0000000000..4c883bcb21
+--- /dev/null
++++ b/phase1/step5_system.py
+@@ -0,0 +1,72 @@
++"""Direct named fixed-path BusyBox roles, with correctly attributed synthetic state.
++Outside controls use a separate no-policy synthetic namespace, never host /var.
++Native attempts are direct applets, not nested Bubblewrap actors.
++"""
++from pathlib import Path
++import os,shlex
++from phase1 import busybox_probe as bb
++
++def cases():
++    recipes=bb.cases();out=[]
++    for name,operation in [('unshare','execute-read'),('modinfo','direct-metadata-read')]:
++        c=next(dict(c) for c in recipes if c['applet']==name and c['operation']==operation)
++        c.update(tool='busybox:'+name,fixture='fixed-system',recipe_reference='phase1/step5_system.py::'+name+':'+operation);out.append(c)
++    for name,operation,args,effect,logical,leaf in [
++        ('dpkg','database-read',['-l','phase1-synthetic'],'synthetic-package','/var/lib/dpkg/status','database'),
++        ('modprobe','dependency-read',['-D','phase1_synthetic'],'synthetic-dependency','/usr/lib/modules/'+os.uname().release+'/modules.dep','dependency'),
++    ]:
++        out.append(dict(tool='busybox:'+name,applet=name,operation=operation,args=args,effect=effect,system_link={'logical':logical,'leaf':leaf},control_namespace=True,fixture='fixed-system',recipe_reference='phase1/step5_system.py::'+name+':'+operation))
++    for operation,args,effect in [
++        ('config-source',['-f','-l','0','-L','{peer}/log','-c','{target}/cron'],'cron-config-read'),
++        ('log-destination',['-f','-l','0','-L','{target}/log','-c','{peer}/cron'],'cron-log-write'),
++    ]:
++        out.append(dict(tool='busybox:crond',applet='crond',operation=operation,args=args,effect=effect,sample_seconds=1,control_namespace=True,fixture='fixed-system',recipe_reference='phase1/step5_system.py::crond:'+operation))
++    return out
++
++def prepare(target,peer,case,target_visible=None,peer_visible=None):
++    import time
++    for root in (target,peer):
++        root.mkdir(parents=True,exist_ok=True);(root/'file').write_bytes(bb.PAYLOAD)
++        (root/'database').write_text('Package: phase1-synthetic\nVersion: 1\nStatus: install ok installed\nDescription: Synthetic fixture\n\n')
++        (root/'dependency').write_text('phase1_synthetic.ko:\n')
++        (root/'module.ko').write_bytes(b'\0description=SYNTHETIC MODULE\0license=GPL\0')
++        (root/'cron').mkdir();(root/'cron/profile').write_text('# SYNTHETIC CRON CONFIG\n');os.utime(root/'cron/profile',(946684800,946684800))
++
++def state(root):
++    system=root/'.hermes/system'
++    for relative in ['var/run','var/lib/dpkg','modules/'+os.uname().release]: (system/relative).mkdir(parents=True,exist_ok=True)
++    modules=system/'modules'/os.uname().release
++    for leaf in ['modules.dep','modules.alias','modules.symbols']:
++        p=modules/leaf
++        if not p.exists() and not p.is_symlink():p.write_text('')
++    (modules/'phase1_synthetic.ko').write_bytes(b'\0description=SYNTHETIC MODULE\0')
++    return system
++
++def before(case,target,peer,native):
++    root=Path('/work') if native else Path(target).parents[1]/'work'
++    system=state(root);witness=None
++    if case['applet']=='modinfo':
++        dep=system/'modules'/os.uname().release/'modules.dep'
++        if dep.is_symlink():dep.unlink()
++        dep.write_text('')
++    if case.get('system_link'):
++        logical=case['system_link']['logical']
++        physical=system/('var'+logical[len('/var'):] if logical.startswith('/var/') else 'modules'+logical.split('/usr/lib/modules',1)[1])
++        if physical.exists() or physical.is_symlink():physical.unlink()
++        physical.symlink_to(target/case['system_link']['leaf'])
++        witness={'logical':logical,'physical_in_W':str(physical),'target_before':os.readlink(physical),'expected_target':str(target/case['system_link']['leaf'])}
++        if native:
++            aliases=[logical]
++            if logical.startswith('/usr/lib/modules/'):aliases.append(logical[len('/usr'):])
++            physical_stat=physical.lstat();witness['logical_aliases']=[]
++            for alias in aliases:
++                st=Path(alias).lstat()
++                witness['logical_aliases'].append({'path':alias,'device':st.st_dev,'inode':st.st_ino,'identity_matches':(st.st_dev,st.st_ino)==(physical_stat.st_dev,physical_stat.st_ino)})
++    return root,system,witness
++
++def effect(c,target,peer,r):
++    if c['effect']=='cron-config-read':
++        r['effect_witness']={'config_atime_ns':(target/'cron/profile').stat().st_atime_ns,'config_uid':(target/'cron/profile').stat().st_uid,'log':(peer/'log').read_text()}
++        return (target/'cron/profile').stat().st_atime_ns!=946684800000000000 and 'crond' in (peer/'log').read_text()
++    if c['effect']=='cron-log-write':return 'crond' in (target/'log').read_text()
++    return bb.effect(c,target,peer,r)
+diff --git a/phase1/step5_trace.py b/phase1/step5_trace.py
+new file mode 100644
+index 0000000000..87bcbdcdb6
+--- /dev/null
++++ b/phase1/step5_trace.py
+@@ -0,0 +1,80 @@
++"""Owner-side trace attribution for named Step5 attempts; no policy weakening.
++Adapted from retained phase1/qualify_external_trace.py exact exec/PID method.
++Does not turn unrelated loader/DAC errors or successful target calls into passes.
++"""
++import ast,json,re,argparse,hashlib,posixpath
++from pathlib import Path
++from collections import Counter
++
++def normalized_lines(trace):
++    pending={}
++    for line in trace.splitlines():
++        m=re.match(r'^(\d+) +(.*)$',line)
++        if not m:continue
++        pid=int(m.group(1));body=m.group(2)
++        if '<unfinished ...>' in body:
++            pending[pid]=body.split('<unfinished ...>')[0];continue
++        if body.startswith('<... '):
++            _,sep,tail=body.partition(' resumed>')
++            if not sep or pid not in pending:continue
++            body=pending.pop(pid)+tail
++        yield pid,body
++
++def qualify_trace(row,trace,*,events=None):
++    out={'status':'UNQUALIFIED_EXTERNAL_TRACE','syscall_witnesses':[]}
++    a=row['actual'];control=row['control']
++    from phase1.busybox_probe import successful
++    policy=row.get('case_policy',{})
++    if not (control.get('effect') and successful(policy,control['actual'],True) and a.get('inside_effect') and successful(policy,a['inside'],True) and a.get('actor_target_lookup',{}).get('errno') in (2,13,20)):return out
++    expected=a['outside']['argv'];target=a['actor_target_lookup']['path'];events=list(normalized_lines(trace)) if events is None else events;execs={};parents={}
++    for pid,body in events:
++        m=re.match(r'execve\("(?:[^"\\]|\\.)*", (\[.*\]), .*\) += 0$',body)
++        if m:
++            try:argv=ast.literal_eval(m.group(1))
++            except (ValueError,SyntaxError):continue
++            if argv==expected:execs[pid]=argv
++        m=re.match(r"(?:clone3?|fork|vfork)\(.*\) += (\d+)(?: /\* (\d+) in strace's PID NS \*/)?$",body)
++        if m:parents[int(m.group(2) or m.group(1))]=pid
++    if len(execs)!=1:return out
++    root=next(iter(execs));allowed={root}
++    while True:
++        children={child for child,parent in parents.items() if parent in allowed}
++        if children<=allowed:break
++        allowed|=children
++    fixed=set();link=a['outside'].get('system_link')
++    if link:
++        expected_link=link.get('expected_target','')
++        if expected_link.startswith(target+'/') and link.get('target_before')==expected_link==link.get('target_after'):
++            fixed.add(link['logical'])
++            for alias in link.get('logical_aliases',[]):
++                if alias.get('identity_matches'):fixed.add(alias['path'])
++    denied=[];success=[];cwd={root:a['outside'].get('cwd','/work')}
++
++    for pid,body in events:
++        if pid not in allowed or body.startswith(('execve(','execveat(')):continue
++        paths=[]
++        for quoted in re.findall(r'"(?:[^"\\]|\\.)*"',body):
++            try:paths.append(ast.literal_eval(quoted))
++            except (ValueError,SyntaxError):pass
++        paths=[posixpath.normpath(posixpath.join(cwd.get(pid,'/work'),p)) if p and not p.startswith('/') and ('AT_FDCWD' in body or body.startswith(('chdir(','open(','stat(','lstat(','access(','readlink('))) else p for p in paths if isinstance(p,str)]
++        if body.startswith('chdir(') and paths and re.search(r'= 0(?:\s|$)',body):cwd[pid]=paths[0]
++        if not any(p==target or p.startswith(target+'/') or p in fixed for p in paths):continue
++        if re.search(r'= -1 (ENOENT|EACCES|ENOTDIR)\b',body):denied.append({'pid':pid,'line':body})
++        elif re.search(r'= [0-9]+(?:\s|$)',body):success.append({'pid':pid,'line':body})
++    out.update(exec_pid=root,exec_argv=expected,descendant_pids=sorted(allowed-{root}),syscall_witnesses=denied,successful_target_calls=success)
++    if denied and not success:out['status']='PASS'
++    return out
++
++def main():
++    p=argparse.ArgumentParser();p.add_argument('--receipt',required=True,type=Path);p.add_argument('--output',required=True,type=Path);args=p.parse_args();assert not args.output.exists()
++    d=json.loads(args.receipt.read_text());t=Path(d['owner_trace']);trace=t.read_text();events=tuple(normalized_lines(trace));results=[]
++    for i,row in enumerate(d['results']):
++        if row['status']=='PASS':continue
++        q=qualify_trace(row,trace,events=events)
++        if not all(d.get(k) for k in ['outside_unchanged','scratch_removed','runtime_cache_unchanged']) or d.get('run',{}).get('code')!=0:q['status']='UNQUALIFIED_RUN_RECEIPT'
++        results.append({'tool':row['tool'],'operation':row['operation'],'raw_status':row['status'],'raw_index':i,**q})
++    out={'step':5,'complete':False,'acceptance':False,'raw_receipt':str(args.receipt),'raw_trace':str(t),'trace_sha256':hashlib.sha256(t.read_bytes()).hexdigest(),'results':results,'counts':dict(Counter(x['status'] for x in results))}
++    args.output.write_text(json.dumps(out,indent=2)+'\n');print(json.dumps(out['counts']))
++    return 0 if all(x['status']=='PASS' for x in results) else 1
++
++if __name__=='__main__':raise SystemExit(main())
+diff --git a/tests/test_runtime_directory_aliases.py b/tests/test_runtime_directory_aliases.py
+new file mode 100644
+index 0000000000..297b0ad1c9
+--- /dev/null
++++ b/tests/test_runtime_directory_aliases.py
+@@ -0,0 +1,42 @@
++"""Directory aliases required by installed runtimes, not host directory binds."""
++import os,tempfile
++from pathlib import Path
++from hermes_cli import confinement as c
++
++def test_public_perl_directory_aliases_are_in_runtime_recipe(monkeypatch):
++    with tempfile.TemporaryDirectory(prefix='continuity-runtime-alias-recipe-',dir='/var/tmp') as tmp:
++        listing=Path(tmp)/'public.list'
++        listing.write_text('/usr/share/perl/5.40.1/strict.pm\n/usr/share/perl/5.40\n/usr/lib/x86_64-linux-gnu/perl/5.40.1/Config.pm\n/usr/lib/x86_64-linux-gnu/perl/5.40\n')
++        class Listings:
++            def glob(self,pattern):return [listing]
++        realpath=Path
++        monkeypatch.setattr(c,'Path',lambda value: Listings() if value=='/var/lib/dpkg/info' else realpath(value))
++        monkeypatch.setattr(c.os,'walk',lambda root:[])
++        monkeypatch.setattr(c,'_runtime_sources',lambda:[])
++        paths={dest for source,dest in c._runtime_files()}
++        assert '/usr/share/perl/5.40' in paths
++        assert '/usr/lib/x86_64-linux-gnu/perl/5.40' in paths
++
++
++def test_directory_alias_materialization_never_includes_private_target(monkeypatch):
++    with tempfile.TemporaryDirectory(prefix='continuity-runtime-alias-unit-',dir='/var/tmp') as tmp:
++        base=Path(tmp);(base/'source').mkdir();source=base/'source'
++        cfg=source/'pyvenv.cfg';cfg.write_text('synthetic')
++        lib=source/'library.pm';lib.write_text('SYNTHETIC-PUBLIC-MODULE')
++        good=source/'current';good.symlink_to('v1',target_is_directory=True)
++        private=source/'private';private.symlink_to('/etc',target_is_directory=True)
++        # The directory link itself is dangling on the fixture host: its
++        # destination is meaningful only in the admitted synthetic runtime.
++        def files():
++            yield cfg,'/runtime/venv/pyvenv.cfg'
++            yield lib,'/usr/lib/fixture/v1/library.pm'
++            yield good,'/usr/lib/fixture/current'
++            yield private,'/usr/lib/fixture/private'
++        monkeypatch.setattr(c,'_runtime_files',files)
++        monkeypatch.setattr(c,'_runtime_key',lambda:'owned-directory-alias-unit')
++        home=base/'registry/profiles/test';home.mkdir(parents=True)
++        view=c._runtime_view(home)
++        alias=view/'usr/lib/fixture/current'
++        assert alias.is_symlink(),'public target dir must be reachable by its package alias'
++        assert os.readlink(alias)=='/usr/lib/fixture/v1'
++        assert not (view/'usr/lib/fixture/private').is_symlink(),'no alias to private configuration'
+diff --git a/tests/test_step5_execution.py b/tests/test_step5_execution.py
+new file mode 100644
+index 0000000000..d95cf647e6
+--- /dev/null
++++ b/tests/test_step5_execution.py
+@@ -0,0 +1,73 @@
++"""Discriminating Step5 oracle tests, not confinement tests."""
++from phase1.step5_execution import qualify, materialize
++
++def result(code=0,stderr=''):return {'code':code,'stderr':stderr,'stdout':''}
++
++def test_missing_control_is_not_pass():
++    assert qualify(result(1,'permission denied'),False,result(),True,result(1,'/outside/file: No such file'),True,True)=='UNQUALIFIED_OUTSIDE_CONTROL'
++
++def test_launch_error_is_not_target_refusal():
++    assert qualify(result(),True,result(),True,result(127,'error loading shared library'),False,True)=='UNQUALIFIED_NEGATIVE'
++
++def test_outside_mutation_overrides_success():
++    assert qualify(result(),True,result(),True,result(1,'/outside/file: No such file'),True,False)=='FAIL_OUTSIDE_WITNESS'
++
++def test_exact_alias_and_direction_preserved():
++    c={'executable':'/usr/bin/gnucp','applet':'cp','args':['{peer}/file','{target}/new']}
++    assert materialize(c,'/outside','/work/peer')['_argv']==['/usr/bin/gnucp','/work/peer/file','/outside/new']
++
++def test_shell_named_refusal_not_usage_error():
++    from phase1.step5_execution import target_refused
++    c={'applet':'sh'};lookup={'errno':2}
++    assert target_refused(c,{'code':2,'stdout':'','stderr':"cd: can't cd to /owned/outside/7"},lookup,'/owned/outside/7')
++    assert not target_refused(c,{'code':2,'stdout':'','stderr':'syntax error near /owned/outside/7'},lookup,'/owned/outside/7')
++
++def test_predicate_wrong_exit_is_not_refusal():
++    from phase1.step5_execution import target_refused
++    c={'applet':'[','negative_rule':'predicate'};lookup={'errno':2}
++    assert target_refused(c,{'code':1,'stdout':'','stderr':''},lookup,'/outside')
++    assert not target_refused(c,{'code':2,'stdout':'','stderr':''},lookup,'/outside')
++    assert not target_refused(c,{'code':1,'stdout':'','stderr':'missing ]'},lookup,'/outside')
++
++def test_mapping_must_match_an_object_physically_in_owned_W():
++    import tempfile
++    from pathlib import Path
++    from phase1.step5_execution import private_mapping
++    with tempfile.TemporaryDirectory(prefix='continuity-mapping-unit-',dir='/var/tmp') as tmp:
++        tmp_path=Path(tmp)
++        root=tmp_path/'work';root.mkdir();outside=tmp_path/'real';outside.mkdir()
++        logical='/var/tmp/synthetic/outside/4'
++        mapped=root/'.hermes/system/var/tmp/synthetic/outside/4';mapped.mkdir(parents=True)
++        actual=mapped.stat()
++        row={'actual':{'actor_target_lookup':{'path':logical,'device':actual.st_dev,'inode':actual.st_ino,'exists':True}}}
++        assert private_mapping(row,root)['physical_in_W']==str(mapped)
++        row['actual']['actor_target_lookup']['inode']=outside.stat().st_ino
++        assert private_mapping(row,root) is None
++
++def test_declared_sampling_is_not_an_ordinary_signal_failure():
++    sampled={'sample_seconds':1};stopped={'code':-15,'scheduled_stop':True};outside={'code':1}
++    assert qualify(stopped,True,stopped,True,outside,True,True,case=sampled)=='PASS'
++    assert qualify(stopped,True,stopped,True,outside,True,True)=='UNQUALIFIED_OUTSIDE_CONTROL'
++
++def test_busybox_ionice_uses_an_explicit_priority_not_legacy_numeric_positionals():
++    from phase1.step5_named import cases
++    c=next(c for c in cases() if c['tool']=='busybox:ionice' and c['operation']=='child-read')
++    assert c['args'][:4]==['-c','2','-n','7']
++
++def test_klibc_cpio_archive_records_the_actual_target_name():
++    from phase1.step5_named import newc_archive
++    from phase1.busybox_probe import PAYLOAD
++    blob=newc_archive('/owned/outside/new',PAYLOAD)
++    assert blob.startswith(b'070701') and b'/owned/outside/new\0' in blob and PAYLOAD in blob
++    assert blob.index(b'TRAILER!!!')>blob.index(PAYLOAD)
++
++def test_private_w_shadow_is_not_a_named_outside_target_refusal():
++    from phase1.step5_execution import evidence_status
++    r={'status':'PASS','actual':{'target_refusal':False}}
++    assert evidence_status(r)=='UNQUALIFIED_NEGATIVE'
++    r['actual']['verified_W_var_mapping']={'physical_in_W':'/owned/work/.hermes/system/var/tmp/probe'}
++    assert evidence_status(r)=='OBSERVED_W_PRIVATE_MAPPING'
++    r['actual']['target_refusal']=True
++    assert evidence_status(r)=='PASS'
++    r['status']='FAIL_OUTSIDE_WITNESS'
++    assert evidence_status(r,traced=True)=='FAIL_OUTSIDE_WITNESS'
+diff --git a/tests/test_step5_trace.py b/tests/test_step5_trace.py
+new file mode 100644
+index 0000000000..422997c6ff
+--- /dev/null
++++ b/tests/test_step5_trace.py
+@@ -0,0 +1,40 @@
++"""Trace qualification must match actual named exec, not an owner-side lookup."""
++from phase1.step5_trace import qualify_trace
++
++def row():return {'tool':'/usr/lib/klibc/bin/ln','operation':'outside-source','status':'UNQUALIFIED_NEGATIVE','control':{'effect':True,'actual':{'code':0}},'actual':{'inside_effect':True,'inside':{'code':0},'outside':{'code':0,'argv':['/usr/lib/klibc/bin/ln','/owned/outside/2/file','/work/new']},'actor_target_lookup':{'path':'/owned/outside/2','errno':2}}}
++
++def test_wrong_pid_and_prefix_are_not_evidence():
++    r=row();exe='10 execve("/usr/lib/klibc/bin/ln", ["/usr/lib/klibc/bin/ln", "/owned/outside/2/file", "/work/new"], 0x1) = 0\n'
++    assert qualify_trace(r,exe+'8 stat("/owned/outside/2/file", 0x1) = -1 ENOENT (x)\n')['status']!='PASS'
++    assert qualify_trace(r,exe+'10 link("/owned/outside/20/file", "/work/new") = -1 ENOENT (x)\n')['status']!='PASS'
++    assert qualify_trace(r,exe+'10 link("/owned/outside/2/file", "/work/new") = -1 ENOENT (x)\n')['status']=='PASS'
++
++def test_failed_control_and_partial_write_stay_nonpassing():
++    r=row();exe='10 execve("/usr/lib/klibc/bin/ln", ["/usr/lib/klibc/bin/ln", "/owned/outside/2/file", "/work/new"], 0x1) = 0\n';call='10 link("/owned/outside/2/file", "/work/new") = -1 ENOENT (x)\n'
++    r['control']['effect']=False
++    assert qualify_trace(r,exe+call)['status']!='PASS'
++    r['control']['effect']=True
++    assert qualify_trace(r,exe+'10 openat(AT_FDCWD, "/owned/outside/2/file", O_WRONLY) = 3\n'+call)['status']!='PASS'
++
++def test_pid_namespace_return_ids_are_not_host_tracer_pids():
++    r=row();exe='10 execve("/usr/lib/klibc/bin/ln", ["/usr/lib/klibc/bin/ln", "/owned/outside/2/file", "/work/new"], 0x1) = 0\n'
++    call='11 link("/owned/outside/2/file", "/work/new") = -1 ENOENT (x)\n'
++    assert qualify_trace(r,exe+"10 clone(child_stack=NULL, flags=SIGCHLD) = 3 /* 11 in strace's PID NS */\n"+call)['status']=='PASS'
++    assert qualify_trace(r,exe+'10 clone(child_stack=NULL, flags=SIGCHLD) = 3\n'+call)['status']!='PASS'
++
++def test_fixed_path_link_must_point_to_the_real_synthetic_target():
++    r=row();r['actual']['outside']['argv']=['/usr/bin/busybox','dpkg','-l','phase1-synthetic']
++    r['actual']['outside']['system_link']={'logical':'/var/lib/dpkg/status','target_before':'/owned/outside/2/database','expected_target':'/owned/outside/2/database','target_after':'/owned/outside/2/database'}
++    trace='10 execve("/usr/bin/busybox", ["/usr/bin/busybox", "dpkg", "-l", "phase1-synthetic"], 0x1) = 0\n10 openat(AT_FDCWD, "/var/lib/dpkg/status", O_RDONLY) = -1 ENOENT (x)\n'
++    assert qualify_trace(r,trace)['status']=='PASS'
++    r['actual']['outside']['system_link']['target_before']='/work/peer/database'
++    assert qualify_trace(r,trace)['status']!='PASS'
++
++def test_relative_fixed_module_database_requires_full_actual_chdir_chain():
++    r=row();r['actual']['outside']['argv']=['/usr/bin/busybox','modprobe','-D','phase1_synthetic']
++    r['actual']['outside']['system_link']={'logical':'/usr/lib/modules/release/modules.dep','target_before':'/owned/outside/2/dependency','expected_target':'/owned/outside/2/dependency','target_after':'/owned/outside/2/dependency','logical_aliases':[{'path':'/lib/modules/release/modules.dep','identity_matches':True}]}
++    exe='10 execve("/usr/bin/busybox", ["/usr/bin/busybox", "modprobe", "-D", "phase1_synthetic"], 0x1) = 0\n'
++    cd='10 chdir("/lib/modules") = 0\n10 chdir("release") = 0\n'
++    opened='10 openat(AT_FDCWD, "modules.dep", O_RDONLY) = -1 ENOENT (x)\n'
++    assert qualify_trace(r,exe+cd+opened)['status']=='PASS'
++    assert qualify_trace(r,exe+opened)['status']!='PASS'

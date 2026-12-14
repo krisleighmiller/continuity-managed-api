@@ -1,0 +1,122 @@
+[
+  {
+    "id": "1b.01/create-bound",
+    "actual": "exercised in prepare: rc 0",
+    "ok": true,
+    "detail": "prepare stage created proc1b01b at /home/proof/.task1b01/root-a"
+  },
+  {
+    "id": "1b.01/stdin-pipe",
+    "actual": "rc=0 stdout=b'got:hello-from-stdin\\n'",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "1b.01/stdin-multi",
+    "actual": "rc=0 stdout=b'alphabeta\\n'",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "1b.01/pty-shell",
+    "actual": "rc=0 log-tail=\"it_status=0\\npty_got_prompt=True\\npty_sees_alive=True\\npty_out= /bin/sh: 0: can't access tty; job control turned off\\n$ echo TTY-SHELL-ALIVE; exit\\nTTY-SHELL-ALIVE\\n\\n\"",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "1b.01/binary-cat",
+    "actual": "rc=0 stdout-hex=fffe42494e4152592d434f4e54524f4c",
+    "ok": true,
+    "detail": "never 126, never decoded"
+  },
+  {
+    "id": "1b.01/real-exit-7",
+    "actual": "rc=7",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "1b.01/real-exit-1",
+    "actual": "rc=1",
+    "ok": true,
+    "detail": "child exit 1 is NOT a setup failure"
+  },
+  {
+    "id": "1b.01/p-path-roundtrip",
+    "actual": "set_rc=0 get_rc=0 out=b'/work-smoke\\n'",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "1b.01/setup-fail-distinct",
+    "actual": "rc=0 out=b'SETUP-FAIL-DISTINCT True\\n'",
+    "ok": true,
+    "detail": "setup failure is a ConfinementError, not child exit 1"
+  },
+  {
+    "id": "1b.01/body-error-raw",
+    "actual": "rc=0 out=b'BODY-ERROR-RAW True\\n'",
+    "ok": true,
+    "detail": "caller-body errors propagate unchanged"
+  },
+  {
+    "id": "1b.01/capture-bytes",
+    "actual": "rc=0 out=b'CAPTURE-BYTES True 0\\n'",
+    "ok": true,
+    "detail": "capture mode returns bytes, no decode"
+  },
+  {
+    "id": "1b.01/stdin-eof",
+    "actual": "rc=0 stdout=b''",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "1b.01/empty-stdin",
+    "actual": "rc=1",
+    "ok": true,
+    "detail": "read EOF status passes through"
+  },
+  {
+    "id": "1b.01/status-parse-child-1",
+    "actual": "rc=0",
+    "ok": true,
+    "detail": "completion document presence decides setup-failure classification"
+  },
+  {
+    "id": "1b.01/status-parse-mount-fail",
+    "actual": "rc=0",
+    "ok": true,
+    "detail": "completion document presence decides setup-failure classification"
+  },
+  {
+    "id": "1b.01/status-parse-empty",
+    "actual": "rc=0",
+    "ok": true,
+    "detail": "completion document presence decides setup-failure classification"
+  },
+  {
+    "id": "1b.01/unknown-stdio",
+    "actual": "rc=0 out=b'UNKNOWN-STDIO True\\n'",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "id": "1b.01/nfr-boundary",
+    "actual": "rc=0 out=b'1000\\nCapEff:\\t0000000000000000\\nNoNewPrivs:\\t1\\nSeccomp:\\t2\\n'",
+    "ok": true,
+    "detail": "accepted boundary unchanged: UID1000 CapEff0 NoNewPrivs1 Seccomp2"
+  },
+  {
+    "id": "1b.01/foreign-unchanged",
+    "actual": "foreign_equal=True",
+    "ok": true,
+    "detail": "bytes/metadata/xattr byte-identical"
+  },
+  {
+    "id": "1b.01/nfr-disclosure",
+    "actual": "hits=[]",
+    "ok": true,
+    "detail": "no foreign marker in any retained observation"
+  }
+]

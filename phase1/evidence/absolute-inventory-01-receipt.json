@@ -1,0 +1,60 @@
+{
+  "acceptance": false,
+  "branch": "continuity-phase1",
+  "revision": "2bd378ed1b8d6bf2192cb26e0a55ff3091e6bd19",
+  "runtime_cache": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+  "runtime_key": "880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+  "runtime_ready": {
+    "version": 1,
+    "key": "880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+    "files": 65923
+  },
+  "runtime_build_allowed": false,
+  "baseline": "phase1/evidence/run-658-suite-9.json",
+  "baseline_sha256": "e0185d88ce0f8f3aa88e65473e2ba87163bd8ef0095177b8d786142f61d42981",
+  "source_sha256": {
+    "phase1/absolute_inventory.py": "88181cc61ecf7fc44753a470a444729380e955bef56e55d531f111ee781f320b",
+    "phase1/absolute_inventory_suite.py": "765befc40ade1bc9f8d23a7fb96a450d909c547963b441718f7f9dee54fa8b60",
+    "tests/test_absolute_inventory.py": "c95e5a4dc9cf675fdb768e28f29bc824d9161a7c89fa21f20bd25ca6d37a5a6d",
+    "hermes_cli/confinement.py": "09eeedd5682d26aa8aec778bd6d663bae4f8359aebfa6975377ba5b6236dfa9b"
+  },
+  "scratch": "/var/tmp/continuity-absolute-inventory-vfcql_32",
+  "create": {
+    "argv": [
+      "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+      "-m",
+      "hermes_cli.main",
+      "profile",
+      "create",
+      "absolute-audit",
+      "--no-alias",
+      "--no-skills",
+      "--confined-root",
+      "/var/tmp/continuity-absolute-inventory-vfcql_32/work"
+    ],
+    "code": 0,
+    "stdout": "Confined profile 'absolute-audit' registered at /var/tmp/continuity-absolute-inventory-vfcql_32/registry/profiles/absolute-audit; working tree: /var/tmp/continuity-absolute-inventory-vfcql_32/work\nRun without model calls: hermes profile run absolute-audit -- /bin/bash -c 'pwd'\n",
+    "stderr": ""
+  },
+  "run": {
+    "argv": [
+      "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+      "-m",
+      "hermes_cli.main",
+      "profile",
+      "run",
+      "absolute-audit",
+      "--",
+      "/runtime/venv/bin/python",
+      "-c",
+      "import sys;sys.path.insert(0,'/work');from phase1.absolute_inventory_suite import native_actor;native_actor()"
+    ],
+    "code": 1,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import sys;sys.path.insert(0,'/work');from phase1.absolute_inventory_suite import native_actor;native_actor()\n                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/phase1/absolute_inventory_suite.py\", line 7, in <module>\n    from phase1.busybox_probe import existing_runtime,runtime_key\nModuleNotFoundError: No module named 'phase1.busybox_probe'\n"
+  },
+  "outside_witness_unchanged": true,
+  "outside_witness_note": "Unchanged host synthetic witness only; inventory does not attempt/certify every outside role.",
+  "scratch_removed": true,
+  "cache_ready_unchanged": true
+}

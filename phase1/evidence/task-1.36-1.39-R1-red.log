@@ -1,0 +1,174 @@
+▶ not activated — using HERMES_PYTHON: /home/kris/Development/continuity-vm-phase1/.venv/bin/python
+▶ running per-file parallel test suite via run_tests_parallel.py
+  (TZ=UTC LANG=C.UTF-8 PYTHONHASHSEED=0; clean env)
+▶ pre-compiling bytecode cache
+▶ launching test runner
+Discovered 1 test files (~4 tests) under ['tests/tools/test_atomic_write_parent_custody.py']; running with -j 1
+[100.0% |     4/~4 | ✓1 | ✗2] ✗ tests/tools/test_atomic_write_parent_custody.py (1✓ 2✗, 22.5s)
+
+  ╔╍ Failed: tests/tools/test_atomic_write_parent_custody.py ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍
+  ║             error = native._atomic_write_pinned(str(target), b"MUST NOT BE PUBLISHED")
+  ║             assert error and "File exists" in error
+  ║ >           after = collision.lstat()
+  ║                     ^^^^^^^^^^^^^^^^^
+  ║ 
+  ║ tests/tools/test_atomic_write_parent_custody.py:126: 
+  ║ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+  ║ /home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/pathlib/__init__.py:661: in lstat
+  ║     return os.lstat(self)
+  ║            ^^^^^^^^^^^^^^
+  ║ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+  ║ 
+  ║ args = (PosixPath('/home/kris/Development/continuity-vm-phase1/.task136139/pytest-R1-red/test_atomic_allocation_collisi1/collision-parent/.hermes-tmp.0123456789ab'),)
+  ║ kwargs = {}
+  ║ 
+  ║     @wraps(original)
+  ║     def guarded(*args, **kwargs):
+  ║         for index, (parameter, descriptor) in enumerate(parameters):
+  ║             value = args[index] if index < len(args) else kwargs.get(parameter)
+  ║             self.check(value, dir_fd=kwargs.get(descriptor) if descriptor else None, metadata=metadata,
+  ║                        destructive=destructive(args, kwargs) if callable(destructive) else destructive)
+  ║ >       return original(*args, **kwargs)
+  ║                ^^^^^^^^^^^^^^^^^^^^^^^^^
+  ║ E       FileNotFoundError: [Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/pytest-R1-red/test_atomic_allocation_collisi1/collision-parent/.hermes-tmp.0123456789ab'
+  ║ 
+  ║ tests/home_io_guard.py:189: FileNotFoundError
+  ║ =========================== short test summary info ============================
+  ║ FAILED tests/tools/test_atomic_write_parent_custody.py::test_atomic_allocation_collision_preserves_unowned_entry[file]
+  ║ FAILED tests/tools/test_atomic_write_parent_custody.py::test_atomic_allocation_collision_preserves_unowned_entry[symlink]
+  ║ 2 failed, 1 passed, 5 deselected in 17.19s
+  ║
+  ║  Repro: python -m pytest tests/tools/test_atomic_write_parent_custody.py -k allocation_collision --basetemp=/home/kris/Development/continuity-vm-phase1/.task136139/pytest-R1-red -p no:cacheprovider -q
+  ╚╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍
+
+
+=== Summary: 1 files, 1 tests passed, 2 failed; FAILED: 1 of 1 file (100% complete) in 22.7s (1 workers) ===
+
+=== Per-file subprocess time distribution ===
+  Files:   1
+  Total subprocess CPU-wall: 22.5s  (runner wall: 22.7s, parallelism: 1x)
+  P50: 22.47s  P90: 22.47s  P95: 22.47s  P99: 22.47s  Max: 22.47s
+  <1s: 0 files (0%)  <2s: 0 files (0%)
+  Top 10 slowest:
+     22.47s  tests/tools/test_atomic_write_parent_custody.py
+
+=== Failure output ===
+
+--- tests/tools/test_atomic_write_parent_custody.py ---
+FF.                                                                      [100%]
+=================================== FAILURES ===================================
+________ test_atomic_allocation_collision_preserves_unowned_entry[file] ________
+
+tmp_path = PosixPath('/home/kris/Development/continuity-vm-phase1/.task136139/pytest-R1-red/test_atomic_allocation_collisi0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a95cf278fc0>
+kind = 'file'
+
+    @pytest.mark.parametrize("kind", ["file", "symlink", "directory"])
+    def test_atomic_allocation_collision_preserves_unowned_entry(tmp_path, monkeypatch, kind):
+        parent = tmp_path / "collision-parent"
+        parent.mkdir()
+        target = parent / "target"
+        target.write_bytes(b"ORIGINAL TARGET")
+        collision = parent / ".hermes-tmp.0123456789ab"
+        referent = tmp_path / "referent"
+        referent.write_bytes(b"PREEXISTING REFERENT")
+        if kind == "file":
+            collision.write_bytes(b"PREEXISTING NOT OUR TEMP")
+        elif kind == "symlink":
+            collision.symlink_to(referent)
+        else:
+            collision.mkdir()
+            (collision / "kept").write_bytes(b"PREEXISTING DIRECTORY ENTRY")
+        before = collision.lstat()
+        target_before = target.stat()
+        entries = sorted(p.name for p in parent.iterdir())
+        fd_count = len(os.listdir("/proc/self/fd"))
+        monkeypatch.setattr(native.secrets, "token_hex", lambda n: "0123456789ab")
+        for _ in range(5):
+            error = native._atomic_write_pinned(str(target), b"MUST NOT BE PUBLISHED")
+            assert error and "File exists" in error
+>           after = collision.lstat()
+                    ^^^^^^^^^^^^^^^^^
+
+tests/tools/test_atomic_write_parent_custody.py:126: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/pathlib/__init__.py:661: in lstat
+    return os.lstat(self)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (PosixPath('/home/kris/Development/continuity-vm-phase1/.task136139/pytest-R1-red/test_atomic_allocation_collisi0/collision-parent/.hermes-tmp.0123456789ab'),)
+kwargs = {}
+
+    @wraps(original)
+    def guarded(*args, **kwargs):
+        for index, (parameter, descriptor) in enumerate(parameters):
+            value = args[index] if index < len(args) else kwargs.get(parameter)
+            self.check(value, dir_fd=kwargs.get(descriptor) if descriptor else None, metadata=metadata,
+                       destructive=destructive(args, kwargs) if callable(destructive) else destructive)
+>       return original(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/pytest-R1-red/test_atomic_allocation_collisi0/collision-parent/.hermes-tmp.0123456789ab'
+
+tests/home_io_guard.py:189: FileNotFoundError
+______ test_atomic_allocation_collision_preserves_unowned_entry[symlink] _______
+
+tmp_path = PosixPath('/home/kris/Development/continuity-vm-phase1/.task136139/pytest-R1-red/test_atomic_allocation_collisi1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a95cf347230>
+kind = 'symlink'
+
+    @pytest.mark.parametrize("kind", ["file", "symlink", "directory"])
+    def test_atomic_allocation_collision_preserves_unowned_entry(tmp_path, monkeypatch, kind):
+        parent = tmp_path / "collision-parent"
+        parent.mkdir()
+        target = parent / "target"
+        target.write_bytes(b"ORIGINAL TARGET")
+        collision = parent / ".hermes-tmp.0123456789ab"
+        referent = tmp_path / "referent"
+        referent.write_bytes(b"PREEXISTING REFERENT")
+        if kind == "file":
+            collision.write_bytes(b"PREEXISTING NOT OUR TEMP")
+        elif kind == "symlink":
+            collision.symlink_to(referent)
+        else:
+            collision.mkdir()
+            (collision / "kept").write_bytes(b"PREEXISTING DIRECTORY ENTRY")
+        before = collision.lstat()
+        target_before = target.stat()
+        entries = sorted(p.name for p in parent.iterdir())
+        fd_count = len(os.listdir("/proc/self/fd"))
+        monkeypatch.setattr(native.secrets, "token_hex", lambda n: "0123456789ab")
+        for _ in range(5):
+            error = native._atomic_write_pinned(str(target), b"MUST NOT BE PUBLISHED")
+            assert error and "File exists" in error
+>           after = collision.lstat()
+                    ^^^^^^^^^^^^^^^^^
+
+tests/tools/test_atomic_write_parent_custody.py:126: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/pathlib/__init__.py:661: in lstat
+    return os.lstat(self)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+args = (PosixPath('/home/kris/Development/continuity-vm-phase1/.task136139/pytest-R1-red/test_atomic_allocation_collisi1/collision-parent/.hermes-tmp.0123456789ab'),)
+kwargs = {}
+
+    @wraps(original)
+    def guarded(*args, **kwargs):
+        for index, (parameter, descriptor) in enumerate(parameters):
+            value = args[index] if index < len(args) else kwargs.get(parameter)
+            self.check(value, dir_fd=kwargs.get(descriptor) if descriptor else None, metadata=metadata,
+                       destructive=destructive(args, kwargs) if callable(destructive) else destructive)
+>       return original(*args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       FileNotFoundError: [Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/pytest-R1-red/test_atomic_allocation_collisi1/collision-parent/.hermes-tmp.0123456789ab'
+
+tests/home_io_guard.py:189: FileNotFoundError
+=========================== short test summary info ============================
+FAILED tests/tools/test_atomic_write_parent_custody.py::test_atomic_allocation_collision_preserves_unowned_entry[file]
+FAILED tests/tools/test_atomic_write_parent_custody.py::test_atomic_allocation_collision_preserves_unowned_entry[symlink]
+2 failed, 1 passed, 5 deselected in 17.19s
+
+=== 1 file with test failures ===
+  tests/tools/test_atomic_write_parent_custody.py  (2 tests failed)

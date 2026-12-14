@@ -1,0 +1,14 @@
+{
+  "red": "task-1.35-opt1final2-check.json",
+  "actual_failed_cases": [
+    "patch-1/out/file/absent/boundary-parent-cycle",
+    "patch-0/out/file/absent/boundary-parent-cycle"
+  ],
+  "remaining984": "strict checker had no other violations; original RED retained",
+  "reason": "Python resolve(strict=False) does not reject a symlink cycle; source validation then read cold OWN source before the ultimate ELOOP",
+  "repair": "strict parent resolution first; allow only FileNotFound fallback for legitimate Add/Move overlays; cycles fail before either payload read",
+  "before_sha256": "c43d7962e89d65a1b69bbab20504fff8b2554051424c828f58f8a619b4b493c1",
+  "after_sha256": "19917deb682ffabe768eaa400ff5a0c230ec39ac3770d1460527fd2ef65a60ac",
+  "process_check_exit": 0,
+  "no_native_bwrap_live_before_retry": true
+}

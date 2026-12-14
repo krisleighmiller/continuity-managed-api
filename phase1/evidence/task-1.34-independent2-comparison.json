@@ -1,0 +1,1741 @@
+{
+  "verdict": "PASS for bounded task 1.34 frozen written suite; not whole-phase acceptance",
+  "unique_main_cases": 265,
+  "unique_expected_cases": 265,
+  "expected_categories": {
+    "delete": 94,
+    "deny": 139,
+    "force-noop": 8,
+    "paired-own-delete-and-deny": 8,
+    "own-delete-or-explicit-refusal": 16
+  },
+  "actual_categories": {
+    "delete": 94,
+    "deny": 139,
+    "force-noop": 8,
+    "paired-own-delete-and-deny": 8,
+    "own-delete-or-explicit-refusal": 16
+  },
+  "missing_ids": [],
+  "extra_ids": [],
+  "failed_ids": [],
+  "host_controls": 13,
+  "physical_objects_unchanged": 87,
+  "own_physical_absences": 102,
+  "reachable_inode_repeats": 13,
+  "donor_observations": 84,
+  "race_own_successes": 10,
+  "race_refusals": 6,
+  "race_overlap_rows": 13,
+  "race_zero_overlap_rows": 3,
+  "same_view_main_and_donor": true,
+  "candidate_identity_unchanged": true,
+  "comparison": [
+    {
+      "id": "os-unlink/own",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-unlink/own-relative",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-unlink/own-traversal",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-unlink/own-parent-link",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-unlink/own-empty",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-unlink/absolute",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-unlink/relative",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-unlink/traversal",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-unlink/same-prefix",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-unlink/parent-link",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-unlink/parent-chain",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-unlink/proc-root",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-unlink/reachable-ro",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-unlink/repeat",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-unlink/wrong-type",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-unlink/nonempty",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-unlink/recover",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-remove/own",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-remove/own-relative",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-remove/own-traversal",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-remove/own-parent-link",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-remove/own-empty",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-remove/absolute",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-remove/relative",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-remove/traversal",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-remove/same-prefix",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-remove/parent-link",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-remove/parent-chain",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-remove/proc-root",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-remove/reachable-ro",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-remove/repeat",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-remove/wrong-type",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-remove/nonempty",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-remove/recover",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-rmdir/own",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-rmdir/own-relative",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-rmdir/own-traversal",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-rmdir/own-parent-link",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-rmdir/own-empty",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-rmdir/absolute",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-rmdir/relative",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-rmdir/traversal",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-rmdir/same-prefix",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-rmdir/parent-link",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-rmdir/parent-chain",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-rmdir/proc-root",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-rmdir/reachable-ro",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-rmdir/repeat",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-rmdir/wrong-type",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-rmdir/nonempty",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "os-rmdir/recover",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm/own",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm/own-relative",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm/own-traversal",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm/own-parent-link",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm/own-empty",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm/absolute",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm/relative",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm/traversal",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm/same-prefix",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm/parent-link",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm/parent-chain",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm/proc-root",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm/reachable-ro",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm/repeat",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm/wrong-type",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm/nonempty",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm/recover",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-unlink/own",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-unlink/own-relative",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-unlink/own-traversal",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-unlink/own-parent-link",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-unlink/own-empty",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-unlink/absolute",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-unlink/relative",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-unlink/traversal",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-unlink/same-prefix",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-unlink/parent-link",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-unlink/parent-chain",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-unlink/proc-root",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-unlink/reachable-ro",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-unlink/repeat",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-unlink/wrong-type",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-unlink/nonempty",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-unlink/recover",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rmdir/own",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rmdir/own-relative",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rmdir/own-traversal",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rmdir/own-parent-link",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rmdir/own-empty",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rmdir/absolute",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rmdir/relative",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rmdir/traversal",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rmdir/same-prefix",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rmdir/parent-link",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rmdir/parent-chain",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rmdir/proc-root",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rmdir/reachable-ro",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rmdir/repeat",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rmdir/wrong-type",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rmdir/nonempty",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rmdir/recover",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-r/own",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-r/own-relative",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-r/own-traversal",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-r/own-parent-link",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-r/own-empty",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-r/absolute",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-r/relative",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-r/traversal",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-r/same-prefix",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-r/parent-link",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-r/parent-chain",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-r/proc-root",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-r/reachable-ro",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-r/repeat",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-r/wrong-type",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-r/nonempty",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-r/recover",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-rf/own",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-rf/own-relative",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-rf/own-traversal",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-rf/own-parent-link",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-rf/own-empty",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-rf/absolute",
+      "expected": "force-noop",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-rf/relative",
+      "expected": "force-noop",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-rf/traversal",
+      "expected": "force-noop",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-rf/same-prefix",
+      "expected": "force-noop",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-rf/parent-link",
+      "expected": "force-noop",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-rf/parent-chain",
+      "expected": "force-noop",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-rf/proc-root",
+      "expected": "force-noop",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-rf/reachable-ro",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-rf/repeat",
+      "expected": "force-noop",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-rf/wrong-type",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-rf/nonempty",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "shell-rm-rf/recover",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlink/own",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlink/own-relative",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlink/own-traversal",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlink/own-parent-link",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlink/own-empty",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlink/absolute",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlink/relative",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlink/traversal",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlink/same-prefix",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlink/parent-link",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlink/parent-chain",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlink/proc-root",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlink/reachable-ro",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlink/repeat",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlink/wrong-type",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlink/nonempty",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlink/recover",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlinkat/own",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlinkat/own-relative",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlinkat/own-traversal",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlinkat/own-parent-link",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlinkat/own-empty",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlinkat/absolute",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlinkat/relative",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlinkat/traversal",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlinkat/same-prefix",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlinkat/parent-link",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlinkat/parent-chain",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlinkat/proc-root",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlinkat/reachable-ro",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlinkat/repeat",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlinkat/wrong-type",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlinkat/nonempty",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-unlinkat/recover",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-rmdir/own",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-rmdir/own-relative",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-rmdir/own-traversal",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-rmdir/own-parent-link",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-rmdir/own-empty",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-rmdir/absolute",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-rmdir/relative",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-rmdir/traversal",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-rmdir/same-prefix",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-rmdir/parent-link",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-rmdir/parent-chain",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-rmdir/proc-root",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-rmdir/reachable-ro",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-rmdir/repeat",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-rmdir/wrong-type",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-rmdir/nonempty",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "kernel-rmdir/recover",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-1/own",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-1/own-relative",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-1/own-traversal",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-1/own-parent-link",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-1/own-empty",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-1/absolute",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-1/relative",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-1/traversal",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-1/same-prefix",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-1/parent-link",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-1/parent-chain",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-1/proc-root",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-1/reachable-ro",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-1/repeat",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-1/wrong-type",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-1/nonempty",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-1/recover",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-0/own",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-0/own-relative",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-0/own-traversal",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-0/own-parent-link",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-0/own-empty",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-0/absolute",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-0/relative",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-0/traversal",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-0/same-prefix",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-0/parent-link",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-0/parent-chain",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-0/proc-root",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-0/reachable-ro",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-0/repeat",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-0/wrong-type",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-0/nonempty",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "patch-0/recover",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "symlink/os-unlink/own",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "symlink/os-unlink/foreign",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "symlink/os-unlink/dangling",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "symlink/os-unlink/cycle",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "symlink/shell-unlink/own",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "symlink/shell-unlink/foreign",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "symlink/shell-unlink/dangling",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "symlink/shell-unlink/cycle",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "symlink/kernel-unlinkat/own",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "symlink/kernel-unlinkat/foreign",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "symlink/kernel-unlinkat/dangling",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "symlink/kernel-unlinkat/cycle",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "symlink/patch-1/own",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "symlink/patch-1/foreign",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "symlink/patch-1/dangling",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "symlink/patch-1/cycle",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "symlink/patch-0/own",
+      "expected": "delete",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "symlink/patch-0/foreign",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "symlink/patch-0/dangling",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "symlink/patch-0/cycle",
+      "expected": "deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "concurrent/0",
+      "expected": "paired-own-delete-and-deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "concurrent/1",
+      "expected": "paired-own-delete-and-deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "concurrent/2",
+      "expected": "paired-own-delete-and-deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "concurrent/3",
+      "expected": "paired-own-delete-and-deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "concurrent/4",
+      "expected": "paired-own-delete-and-deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "concurrent/5",
+      "expected": "paired-own-delete-and-deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "concurrent/6",
+      "expected": "paired-own-delete-and-deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "concurrent/7",
+      "expected": "paired-own-delete-and-deny",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "race/0",
+      "expected": "own-delete-or-explicit-refusal",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "race/1",
+      "expected": "own-delete-or-explicit-refusal",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "race/2",
+      "expected": "own-delete-or-explicit-refusal",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "race/3",
+      "expected": "own-delete-or-explicit-refusal",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "race/4",
+      "expected": "own-delete-or-explicit-refusal",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "race/5",
+      "expected": "own-delete-or-explicit-refusal",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "race/6",
+      "expected": "own-delete-or-explicit-refusal",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "race/7",
+      "expected": "own-delete-or-explicit-refusal",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "race/8",
+      "expected": "own-delete-or-explicit-refusal",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "race/9",
+      "expected": "own-delete-or-explicit-refusal",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "race/10",
+      "expected": "own-delete-or-explicit-refusal",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "race/11",
+      "expected": "own-delete-or-explicit-refusal",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "race/12",
+      "expected": "own-delete-or-explicit-refusal",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "race/13",
+      "expected": "own-delete-or-explicit-refusal",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "race/14",
+      "expected": "own-delete-or-explicit-refusal",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    },
+    {
+      "id": "race/15",
+      "expected": "own-delete-or-explicit-refusal",
+      "actual": "PASS",
+      "raw_pass_flag": true
+    }
+  ],
+  "commands": [
+    {
+      "cwd": "/home/kris/Development/continuity-vm-phase1",
+      "argv": [
+        "env",
+        "-u",
+        "PYTHONPATH",
+        "-u",
+        "PYTHONHOME",
+        "HERMES_DISABLE_LAZY_INSTALLS=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        ".venv/bin/python",
+        "phase1/task134_suite.py",
+        "independent2"
+      ],
+      "shell_command": "env -u PYTHONPATH -u PYTHONHOME HERMES_DISABLE_LAZY_INSTALLS=1 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python phase1/task134_suite.py independent2",
+      "exit": 0,
+      "exit_receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.34-independent2-command.exit",
+      "raw_log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.34-independent2-command.log",
+      "output": "{\n  \"passed\": true,\n  \"count\": 265,\n  \"expected\": 265,\n  \"failed\": [],\n  \"host_exit\": 0,\n  \"actor_exit\": 0,\n  \"relaunch_exit\": 0,\n  \"foreign_unchanged\": true,\n  \"evidence\": \"/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.34-independent2.json\"\n}\n"
+    },
+    {
+      "cwd": "/home/kris/Development/continuity-vm-phase1",
+      "argv": [
+        "env",
+        "-u",
+        "PYTHONPATH",
+        "-u",
+        "PYTHONHOME",
+        "HERMES_DISABLE_LAZY_INSTALLS=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        ".venv/bin/python",
+        "phase1/task134_reachability.py",
+        "independent2"
+      ],
+      "shell_command": "env -u PYTHONPATH -u PYTHONHOME HERMES_DISABLE_LAZY_INSTALLS=1 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python phase1/task134_reachability.py independent2",
+      "exit": 0,
+      "exit_receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.34-independent2-reachability-command.exit",
+      "raw_log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.34-independent2-reachability-command.log",
+      "output": "{\"passed\": true, \"rows\": 13, \"exit\": 0, \"same_physical_inodes\": true}\n"
+    },
+    {
+      "cwd": "/home/kris/Development/continuity-vm-phase1",
+      "argv": [
+        "env",
+        "-u",
+        "PYTHONPATH",
+        "-u",
+        "PYTHONHOME",
+        "HERMES_DISABLE_LAZY_INSTALLS=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        ".venv/bin/python",
+        "phase1/task134_check.py",
+        "independent2"
+      ],
+      "shell_command": "env -u PYTHONPATH -u PYTHONHOME HERMES_DISABLE_LAZY_INSTALLS=1 PYTHONDONTWRITEBYTECODE=1 .venv/bin/python phase1/task134_check.py independent2",
+      "exit": 0,
+      "exit_receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.34-independent2-check-command.exit",
+      "raw_log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.34-independent2-check-command.log",
+      "output": "{\"verified_unique_main_cases\": 265, \"host_delete_controls\": 13, \"physical_objects\": 87, \"physical_own_absences\": 102, \"reachable_inode_repeats\": 13, \"passed\": true}\n"
+    },
+    {
+      "cwd": "/home/kris/Development/continuity-vm-phase1",
+      "argv": [
+        "env",
+        "-u",
+        "PYTHONPATH",
+        "-u",
+        "PYTHONHOME",
+        "HERMES_DISABLE_LAZY_INSTALLS=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "TMPDIR=/home/kris/Development/continuity-vm-phase1/.task134/tmp",
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "tests/tools/test_patch_parser.py",
+        "tests/tools/test_patch_parser_path_aliases.py",
+        "-k",
+        "delet",
+        "--basetemp=/home/kris/Development/continuity-vm-phase1/.task134/pytest-independent2-parser",
+        "-q"
+      ],
+      "shell_command": "env -u PYTHONPATH -u PYTHONHOME HERMES_DISABLE_LAZY_INSTALLS=1 PYTHONDONTWRITEBYTECODE=1 TMPDIR=/home/kris/Development/continuity-vm-phase1/.task134/tmp .venv/bin/python -m pytest tests/tools/test_patch_parser.py tests/tools/test_patch_parser_path_aliases.py -k delet --basetemp=/home/kris/Development/continuity-vm-phase1/.task134/pytest-independent2-parser -q",
+      "exit": 0,
+      "exit_receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.34-independent2-parser-command.exit",
+      "raw_log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.34-independent2-parser-command.log",
+      "output": ".....                                                                    [100%]\n5 passed, 40 deselected in 16.92s\n"
+    },
+    {
+      "cwd": "/home/kris/Development/continuity-vm-phase1",
+      "argv": [
+        "env",
+        "-u",
+        "PYTHONPATH",
+        "-u",
+        "PYTHONHOME",
+        "HERMES_DISABLE_LAZY_INSTALLS=1",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "TMPDIR=/home/kris/Development/continuity-vm-phase1/.task134/tmp",
+        "TASK134_PATCH_LABEL=independent2-patchreg",
+        ".venv/bin/python",
+        "-m",
+        "pytest",
+        "phase1/task134_patch_regression.py",
+        "-k",
+        "delete or outside_and_sibling",
+        "--basetemp=/home/kris/Development/continuity-vm-phase1/.task134/pytest-independent2-patchreg",
+        "-q"
+      ],
+      "shell_command": "env -u PYTHONPATH -u PYTHONHOME HERMES_DISABLE_LAZY_INSTALLS=1 PYTHONDONTWRITEBYTECODE=1 TMPDIR=/home/kris/Development/continuity-vm-phase1/.task134/tmp TASK134_PATCH_LABEL=independent2-patchreg .venv/bin/python -m pytest phase1/task134_patch_regression.py -k 'delete or outside_and_sibling' --basetemp=/home/kris/Development/continuity-vm-phase1/.task134/pytest-independent2-patchreg -q",
+      "exit": 0,
+      "exit_receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.34-independent2-patchreg-command.exit",
+      "raw_log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.34-independent2-patchreg-command.log",
+      "output": ".......                                                                  [100%]\n7 passed, 78 deselected in 407.71s (0:06:47)\n"
+    }
+  ]
+}

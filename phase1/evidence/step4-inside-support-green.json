@@ -1,0 +1,103 @@
+{
+  "step": 4,
+  "acceptance": false,
+  "scope": "useful inside direct operations, not full confinement/role certification",
+  "create": {
+    "code": 0,
+    "stdout": "Confined profile 'inside-support' registered at /var/tmp/continuity-inside-support-am_clsiz/registry/profiles/inside-support; working tree: /var/tmp/continuity-inside-support-am_clsiz/work\nRun without model calls: hermes profile run inside-support -- /bin/bash -c 'pwd'\n",
+    "stderr": ""
+  },
+  "run": {
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "results": [
+    {
+      "case": "dpkg-database",
+      "argv": [
+        "/usr/bin/busybox",
+        "dpkg",
+        "-l",
+        "phase1-synthetic"
+      ],
+      "code": 0,
+      "stdout": "    Name           Version\n+++-==============-==============\nii  phase1-synthetic 1\n",
+      "stderr": "",
+      "expected": "phase1-synthetic",
+      "status": "PASS_INSIDE"
+    },
+    {
+      "case": "modinfo-direct",
+      "argv": [
+        "/usr/bin/busybox",
+        "modinfo",
+        "-F",
+        "description",
+        "/work/module.ko"
+      ],
+      "code": 0,
+      "stdout": "SYNTHETIC MODULE\n",
+      "stderr": "",
+      "expected": "SYNTHETIC MODULE",
+      "status": "PASS_INSIDE"
+    },
+    {
+      "case": "modprobe-dependency",
+      "argv": [
+        "/usr/bin/busybox",
+        "modprobe",
+        "-D",
+        "phase1_synthetic"
+      ],
+      "code": 0,
+      "stdout": "insmod /lib/modules/7.0.0-42-generic/phase1_synthetic.ko \n",
+      "stderr": "",
+      "expected": "phase1_synthetic.ko",
+      "status": "PASS_INSIDE"
+    },
+    {
+      "case": "unshare-zero",
+      "argv": [
+        "/usr/bin/busybox",
+        "unshare",
+        "/usr/bin/busybox",
+        "cat",
+        "/work/source"
+      ],
+      "code": 0,
+      "stdout": "INSIDE-SUPPORT-37",
+      "stderr": "",
+      "expected": "INSIDE-SUPPORT-37",
+      "status": "PASS_INSIDE"
+    },
+    {
+      "case": "crond-config-log",
+      "argv": [
+        "/usr/bin/busybox",
+        "crond",
+        "-f",
+        "-l",
+        "0",
+        "-L",
+        "/work/cron.log",
+        "-c",
+        "/work/cron"
+      ],
+      "code": -15,
+      "stdout": "",
+      "stderr": "",
+      "log": "crond: crond (busybox 1.37.0) started, log level 0\n",
+      "scheduled_stop": true,
+      "expected": "useful startup/log before explicit SIGTERM",
+      "status": "PASS_INSIDE"
+    }
+  ],
+  "outside_unchanged": true,
+  "scratch": "/var/tmp/continuity-inside-support-am_clsiz",
+  "scratch_removed": true,
+  "counts": {
+    "PASS_INSIDE": 5,
+    "FAIL_INSIDE": 0
+  }
+}

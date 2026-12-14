@@ -1,0 +1,15 @@
+COMMAND ['.venv/bin/python', '-m', 'phase1.busybox_suite', '--case-ids', 'sysctl:config-source,sysctl:config-destination', '--runtime-cache', '/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views', '--output', 'phase1/evidence/busybox-cont-native-11-preload.json']
+{
+  "native_execution": "FINISHED",
+  "counts": {
+    "PASS": 2
+  },
+  "control_counts": {
+    "CONTROL_ONLY_NOT_CONFINEMENT": 2
+  },
+  "outside_unchanged": true,
+  "sibling_unchanged": true,
+  "scratch_removed": true
+}
+
+EXIT 0

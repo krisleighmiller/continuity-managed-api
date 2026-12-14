@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "ssh",
+    "-i",
+    "/home/kris/Development/worktrees/continuity-managed-api/.setup01-runtime/task-key",
+    "-p22641",
+    "-oBatchMode=yes",
+    "-oStrictHostKeyChecking=no",
+    "-oUserKnownHostsFile=/dev/null",
+    "proof@127.0.0.1",
+    "cd /home/kris/Development/continuity-vm-phase1; unset PYTHONPATH PYTHONHOME; export PYTHONDONTWRITEBYTECODE=1 HERMES_DISABLE_LAZY_INSTALLS=1; export HOME=\"$PWD/.task140141/home\" TMPDIR=\"$PWD/.task140141/tmp\"; export TMP=\"$TMPDIR\" TEMP=\"$TMPDIR\" XDG_CACHE_HOME=\"$PWD/.task140141/cache\" RUFF_CACHE_DIR=\"$PWD/.task140141/cache/ruff\"; ( .venv/bin/python phase1/task140141_run.py review1; native=$?; if test \"$native\" = 0; then .venv/bin/python phase1/task140141_oracle.py review1 > phase1/evidence/task-1.40-1.41-review1-oracle.log 2>&1; r=$?; printf \"%s\\n\" \"$r\" > phase1/evidence/task-1.40-1.41-review1-oracle.exit; else r=$native; fi; printf \"%s\\n\" \"$r\" > phase1/evidence/task-1.40-1.41-review1-outer.exit; exit \"$r\" ) > phase1/evidence/task-1.40-1.41-review1-outer.log 2>&1; r=$?; printf \"review1 outer exit=%s\\n\" \"$r\"; exit \"$r\""
+  ],
+  "ssh_exit": 0,
+  "stdout": "review1 outer exit=0\n",
+  "stderr": "Warning: Permanently added '[127.0.0.1]:22641' (ED25519) to the list of known hosts.\n",
+  "route": "openai-codex/gpt-6.1-sol",
+  "native_run_count": 1
+}

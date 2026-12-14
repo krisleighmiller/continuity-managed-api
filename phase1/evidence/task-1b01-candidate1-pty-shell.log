@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/phase1/task1b01_pty.py", line 21, in <module>
+    fcntl.ioctl(0, termios.TIOCSCTTY, 0)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 25] Inappropriate ioctl for device
+pty_exit_status= 1
+pty_got_prompt= False
+pty_sees_alive= True
+pty_out= echo TTY-SHELL-ALIVE; exit
+

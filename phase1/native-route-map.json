@@ -1,0 +1,1330 @@
+{
+  "schema_version": 1,
+  "task": "1.02",
+  "card_id": "t_b8a88157",
+  "scope": "Source-backed mapping of native profile-directed filesystem entry/dispatch surfaces. Not behavioral qualification or Phase 1 acceptance.",
+  "boundaries": {
+    "native-launch": {
+      "anchors": [
+        "hermes_cli/confinement.py::early_dispatch",
+        "hermes_cli/confinement.py::run_bound",
+        "hermes_cli/confinement.py::open_binding",
+        "hermes_cli/_profile_selection.py::_scan_profile_flag",
+        "hermes_cli/main.py::_apply_profile_override"
+      ],
+      "contract": "Linux CLI resolves explicit, equals, environment and sticky bound profile before bootstrap/config/plugin imports. profile run uses the same pinned binding. A failed admission does not fall back to ordinary execution."
+    },
+    "process-view": {
+      "anchors": [
+        "hermes_cli/confinement.py::run_bound",
+        "hermes_cli/confinement.py::_runtime_view",
+        "hermes_cli/confinement.py::_system_state",
+        "hermes_cli/confinement.py::_seccomp_fd",
+        "hermes_cli/confinement.py::inside_confinement",
+        "hermes_cli/confinement.py::_admitted_profile_home"
+      ],
+      "contract": "All in-process I/O, native extensions and local descendants inherit the private mount/process/network view, read-only materialized runtime, W at /work, W-owned /var and module state, per-launch /tmp, sanitized env, pipe standard streams, close_fds and explicit pass_fds, capabilities dropped and seccomp. This describes the mechanism, not exhaustive behavioral proof. Row 1.09 adds launcher-owned profile-name/object identity and verifies it inside the new kernel view before any requested executable; admitted A cannot select B through guarded profile APIs."
+    },
+    "host-home-refusal": {
+      "anchors": [
+        "hermes_cli/confinement.py::guard_home",
+        "hermes_constants.py::get_hermes_home",
+        "hermes_constants.py::get_process_hermes_home"
+      ],
+      "contract": "An unadmitted host helper resolving a bound home raises ConfinementError instead of adopting it. An already-admitted helper stays inside its kernel view. This is NOT a general ACL for arbitrary host callers supplying explicit paths or cached objects."
+    },
+    "host-service-refusal": {
+      "anchors": [
+        "hermes_cli/profiles.py::profiles_to_serve"
+      ],
+      "contract": "Single-profile host service discovery calls guard_home. Host multiplex enumeration excludes bound named profiles before serving/ticking them. In-view enumeration does not extend the process view. This is not proof for a privileged broker accepting arbitrary explicit paths."
+    },
+    "trusted-creation": {
+      "anchors": [
+        "hermes_cli/confinement.py::create_bound_profile",
+        "hermes_cli/confinement.py::bind_profile",
+        "hermes_cli/confinement.py::_copy_profile_state",
+        "hermes_cli/profiles.py::create_profile"
+      ],
+      "contract": "Trusted native creation validates and binds W before publication and copies new profile state into W. The controller may read binding metadata and public runtime inputs outside W; it is not a profile-originated data-access exception."
+    },
+    "external-peer-boundary": {
+      "anchors": [
+        "hermes_cli/confinement.py::run_bound",
+        "hermes_cli/confinement.py::_validate_tree"
+      ],
+      "contract": "Local client code and spawned peers are inside the process view. Existing host network namespace, arbitrary sockets, host desktop/CDP/control handles and host credentials are not forwarded by the launcher. Arbitrary external peers are NOT constrained by the caller mount namespace. Configured external service authority is not qualified here; absent credentials/dependencies is not explicit security refusal."
+    },
+    "host-target-refusal": {
+      "anchors": [
+        "hermes_cli/web_server_profiles.py::_resolve_profile_dir",
+        "hermes_cli/web_server_cron.py::_cron_profile_home",
+        "tui_gateway/server.py::_profile_home",
+        "tui_gateway/server.py::_open_profile_session_db",
+        "tui_gateway/methods_profiles.py::_resolve_profile",
+        "hermes_cli/env_loader.py::_hydrate_profile_secret_sources",
+        "tools/session_search_tool.py::_resolve_profile_db",
+        "hermes_cli/env_loader.py::get_secret_source_values",
+        "hermes_cli/env_loader.py::load_hermes_dotenv",
+        "hermes_cli/env_loader.py::_apply_external_secret_sources",
+        "agent/secret_scope.py::build_profile_secret_scope",
+        "tui_gateway/server.py::_launch_home",
+        "tui_gateway/server.py::_get_db"
+      ],
+      "contract": "Explicit bound registration targets are rejected before config/secret hydration, DB opening/bootstrap, served-set insertion or target-specific execution. HTTP selectors return 403; TUI selectors return their unavailable-profile error; direct hydration/recall/store helpers raise ConfinementError. Ordinary unbound homes are unchanged. Row 1.09 also checks explicit dotenv bootstrap, direct external-source application, secret-scope construction, warm launch stores and cached snapshots. Observed registration loss remains fail-closed, including home aliases."
+    },
+    "operator-control-plane": {
+      "anchors": [
+        "hermes_cli/profiles.py::get_profile_dir",
+        "hermes_cli/profiles.py::export_profile",
+        "hermes_cli/profiles.py::delete_profile",
+        "hermes_cli/profiles.py::rename_profile",
+        "hermes_cli/update_receipt.py::_profile_homes"
+      ],
+      "contract": "Trusted owner administration is not profile-originated execution. Bare path resolution, inventory/list metadata, update fleet inspection and owner lifecycle/import/export/backup are not a general filesystem ACL and are not all refused for a bound target. If invoked by the confined profile they inherit process-view; an unconfined owner retains administrative authority. Do not expose these raw APIs as user-profile brokers."
+    }
+  },
+  "routes": [
+    {
+      "id": "native-profile-admission",
+      "disposition": "enforced",
+      "filesystem_effects": "Profile selectors; binding records; cwd/env; native run command",
+      "reason": "Native early admission is the parent of every supported bound CLI command, including all inventoried parser modules.",
+      "anchors": [],
+      "tool_modules": [],
+      "boundaries": [
+        "native-launch",
+        "process-view"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "trusted-profile-creation",
+      "disposition": "trusted-control-plane",
+      "filesystem_effects": "Create/bind/publish new profile; profile-state copy",
+      "reason": "The trusted owner provisions the binding. Existing profile clone/import/export/rename/delete operations invoked by an admitted CLI cannot leave its view; arbitrary operator administration is outside profile-originated authority.",
+      "anchors": [],
+      "tool_modules": [],
+      "boundaries": [
+        "trusted-creation"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "unadmitted-direct-helper",
+      "disposition": "refused",
+      "filesystem_effects": "Home resolution by imported helpers, legacy runner and ACP viewer",
+      "reason": "Direct helper paths do not become admitted because a home was supplied. Home lookup refuses a bound home. Explicit host-created DB/environment/Path objects remain trusted host inputs, not a safe general-purpose public API.",
+      "anchors": [],
+      "tool_modules": [],
+      "boundaries": [
+        "host-home-refusal"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "host-gateway-cron-watchers",
+      "disposition": "refused",
+      "filesystem_effects": "Gateway serving, cron ticking, housekeeping, plugin/MCP rewire and managed worker dispatch for named profiles",
+      "reason": "Host enumeration does not serve bound named profiles; single-profile home resolution refuses them. Therefore host services are not an alternative unrestricted bound-profile execution path.",
+      "anchors": [
+        "gateway/run_profile_reconcile.py::GatewayProfileReconcileMixin"
+      ],
+      "tool_modules": [],
+      "boundaries": [
+        "host-service-refusal",
+        "host-home-refusal",
+        "host-target-refusal"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "terminal",
+      "disposition": "enforced",
+      "filesystem_effects": "Shell builtins/redirections; navigation; native executables, languages, compilers, FFI and syscalls; local/backend helper setup",
+      "reason": "Local terminal/environment creation runs under the admitted parent. Backend routing is not itself confinement. Remote backends/SSH services cannot inherit a local mount boundary.",
+      "anchors": [
+        "tools/terminal_tool_backends.py::_create_environment",
+        "agent/terminal_env_provider.py::TerminalEnvironmentProvider"
+      ],
+      "tool_modules": [
+        "tools/terminal_tool.py"
+      ],
+      "boundaries": [
+        "process-view",
+        "external-peer-boundary"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "native-files",
+      "disposition": "enforced",
+      "filesystem_effects": "read/write/patch/search/list; extraction, stat/hash/read tracking; write preflight, lint subprocesses and edit checkpoints",
+      "reason": "File helper fast paths are host-native relative to the admitted process, not the original host namespace. A cached file route still resolves the guarded current home.",
+      "anchors": [
+        "tools/file_tools.py::_get_file_ops",
+        "tools/file_tools.py::read_file_tool",
+        "tools/file_tools.py::write_file_tool",
+        "tools/file_tools.py::patch_tool",
+        "tools/file_tools.py::search_tool"
+      ],
+      "tool_modules": [
+        "tools/file_tools.py"
+      ],
+      "boundaries": [
+        "process-view"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "stateful-code-rpc",
+      "disposition": "enforced",
+      "filesystem_effects": "Cell direct I/O, persistent kernel, recovery, generated hermes_tools RPC, code staging/stdout spill",
+      "reason": "Local kernel subprocess and parent-side RPC dispatch both belong to the admitted tree; remote code uses the configured backend, not a kernel boundary provided by the tool.",
+      "anchors": [
+        "tools/code_execution_tool.py::execute_code",
+        "tools/code_execution_tool.py::generate_hermes_tools_module",
+        "tools/code_kernel.py::execute_in_session_kernel"
+      ],
+      "tool_modules": [
+        "tools/code_execution_tool.py"
+      ],
+      "boundaries": [
+        "process-view",
+        "external-peer-boundary"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "process-management",
+      "disposition": "enforced",
+      "filesystem_effects": "Background shell/PTY child, process output/status/wait/input/termination and logs",
+      "reason": "Local children inherit the view. This mapping does not close the separate crash-safe lifecycle/cleanup tasks.",
+      "anchors": [
+        "tools/process_registry.py::_handle_process"
+      ],
+      "tool_modules": [
+        "tools/process_registry.py"
+      ],
+      "boundaries": [
+        "process-view"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "skills",
+      "disposition": "enforced",
+      "filesystem_effects": "Skill discovery, main/linked reads, skill creation/patch/removal and staged approval state",
+      "reason": "Direct Path/scandir helpers and skill-manager staging execute in the admitted view, not merely through terminal routing.",
+      "anchors": [
+        "tools/skills_tool.py::skills_list",
+        "tools/skills_tool.py::skill_view"
+      ],
+      "tool_modules": [
+        "tools/skills_tool.py",
+        "tools/skill_manager_tool.py"
+      ],
+      "boundaries": [
+        "process-view"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "context-and-inline-shell",
+      "disposition": "enforced",
+      "filesystem_effects": "Context file discovery; @file/@folder/@git expansion; project rules, subdirectory hints and skill inline shell",
+      "reason": "Prompt-time reads, git helpers and inline shell execute in the same view before a tool call is made.",
+      "anchors": [
+        "agent/context_references.py::preprocess_context_references",
+        "agent/context_references.py::_read_file_reference",
+        "agent/context_file_sources.py::list_context_file_sources",
+        "agent/skill_preprocessing.py::run_inline_shell"
+      ],
+      "tool_modules": [],
+      "boundaries": [
+        "process-view"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "plugins-dynamic-dispatch",
+      "disposition": "enforced",
+      "filesystem_effects": "Plugin discovery/import, hooks/middleware, context providers, direct tool registration/dispatch and background discovery",
+      "reason": "Arbitrary plugin Python executes inside the admitted process. Model-visible tool filtering is not enforcement. Host plugin discovery for a bound home is refused at guarded home/service admission.",
+      "anchors": [
+        "hermes_cli/plugins.py::discover_plugins",
+        "hermes_cli/plugins.py::PluginContext",
+        "hermes_cli/plugins.py::invoke_middleware",
+        "tools/registry.py::ToolRegistry"
+      ],
+      "tool_modules": [],
+      "boundaries": [
+        "process-view",
+        "host-home-refusal",
+        "host-service-refusal"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "mcp-local-and-remote",
+      "disposition": "enforced",
+      "filesystem_effects": "MCP config/cache, local stdio executable/env/cwd, dynamic tool registration and direct calls; HTTP peer",
+      "reason": "A local MCP subprocess inherits the view. HTTP/remote MCP server authority is outside the mount policy; direct client bridges are not certified by missing credentials.",
+      "anchors": [
+        "tools/mcp_tool_discovery.py::register_mcp_servers",
+        "tools/mcp_tool_registration.py::register_connected_into_current_scope"
+      ],
+      "tool_modules": [
+        "tools/mcp_tool_registration.py"
+      ],
+      "boundaries": [
+        "process-view",
+        "external-peer-boundary"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "memory",
+      "disposition": "enforced",
+      "filesystem_effects": "Builtin memory files, provider discovery/import/recall/save, backup/curator and profile lifecycle notifications",
+      "reason": "Builtin and local provider I/O inherit the view. Native confined creation returns before notifying the ordinary owner-side provider. Remote providers have their own authority.",
+      "anchors": [
+        "agent/memory_provider.py::MemoryProvider",
+        "hermes_cli/profiles.py::create_profile"
+      ],
+      "tool_modules": [
+        "tools/memory_tool.py"
+      ],
+      "boundaries": [
+        "process-view",
+        "trusted-creation",
+        "external-peer-boundary"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "session-recall",
+      "disposition": "enforced",
+      "filesystem_effects": "Session SQLite/WAL/journal access, explicit profile selector and embedded profile/session links",
+      "reason": "Requested profile DB is resolved inside the admitted namespace. Read-only SQL alone is not isolation. A host-injected DB object is a trusted caller input and is not covered by this namespace claim.",
+      "anchors": [
+        "tools/session_search_tool.py::_resolve_profile_db",
+        "tools/session_search_tool.py::session_search"
+      ],
+      "tool_modules": [
+        "tools/session_search_tool.py"
+      ],
+      "boundaries": [
+        "process-view",
+        "host-target-refusal"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "session-persistence-and-results",
+      "disposition": "enforced",
+      "filesystem_effects": "Session/transcript/trajectory storage, context archive, state DB, logs, result spillover, scratch/cache and todo state",
+      "reason": "All local stores/helpers live under the admitted view. /tmp is a launch-private tmpfs, not persistent W. Mapping is not a promise that persistence behavior is already qualified.",
+      "anchors": [
+        "tools/tool_result_storage.py::maybe_persist_tool_result"
+      ],
+      "tool_modules": [
+        "tools/todo_tool.py"
+      ],
+      "boundaries": [
+        "process-view"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "delegation",
+      "disposition": "enforced",
+      "filesystem_effects": "Child agent direct tools, async registry, context/image inputs, backend subprocess and child transcript",
+      "reason": "Local child agents/threads/processes inherit the view. External delegation backends must not be called a locally confined process.",
+      "anchors": [
+        "tools/delegate_tool.py::delegate_task"
+      ],
+      "tool_modules": [
+        "tools/delegate_tool.py"
+      ],
+      "boundaries": [
+        "process-view",
+        "external-peer-boundary"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "cron-script-and-agent",
+      "disposition": "enforced",
+      "filesystem_effects": "Job store/script source/workdir/interpreter, script-only execution, agent execution, prefills/results/logs/delivery and detached worker",
+      "reason": "In-view scheduler/script/agent descendants share the boundary; owner-side ticking excludes bound homes. Neither no_agent nor paused job status is a filesystem security boundary.",
+      "anchors": [
+        "cron/scheduler.py::run_job",
+        "cron/scheduler.py::_run_no_agent_job",
+        "cron/scheduler.py::_launch_external_cron_worker"
+      ],
+      "tool_modules": [
+        "tools/cronjob_tools.py"
+      ],
+      "boundaries": [
+        "process-view",
+        "host-service-refusal",
+        "external-peer-boundary",
+        "host-target-refusal"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "kanban-workers-and-attachments",
+      "disposition": "enforced",
+      "filesystem_effects": "Board DB, task workspace, attachments, task bodies/outputs and dispatched worker source",
+      "reason": "In-view kanban tools access only the view. Host watchers use profile service enumeration. This mapping does not release any held board work.",
+      "anchors": [
+        "tools/kanban_tools.py::_board"
+      ],
+      "tool_modules": [
+        "tools/kanban_tools.py"
+      ],
+      "boundaries": [
+        "process-view",
+        "host-service-refusal",
+        "external-peer-boundary"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "attachments-ingress-egress",
+      "disposition": "enforced",
+      "filesystem_effects": "User/agent attachments, local source resolution/staging, image replay, media fetching and delivery",
+      "reason": "Local staging belongs to its process. In-view sources are confined; owner-side gateway admission must reject bound-profile serving before staging. A remote receiving service is not locally confined.",
+      "anchors": [
+        "acp_adapter/gateway_media.py::stage_user_content",
+        "gateway/media_fetch.py::fetch_remote_media"
+      ],
+      "tool_modules": [],
+      "boundaries": [
+        "process-view",
+        "host-service-refusal",
+        "external-peer-boundary",
+        "host-target-refusal"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "connector-staging-and-dispatch",
+      "disposition": "enforced",
+      "filesystem_effects": "Connector local upload inputs/read_bytes, output downloads, MCP catalog/install/config/auth state and hosted transport",
+      "reason": "stage_inputs reads and save_outputs writes in the caller view. Remote hosted tools operate remotely and are not certified by local staging or tool visibility.",
+      "anchors": [
+        "tools/connectors/gateway/files.py::stage_inputs",
+        "tools/connectors/gateway/files.py::save_outputs",
+        "tools/connectors/tool.py::manage_connections"
+      ],
+      "tool_modules": [
+        "tools/connectors/tool.py"
+      ],
+      "boundaries": [
+        "process-view",
+        "external-peer-boundary"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "external-acp",
+      "disposition": "enforced",
+      "filesystem_effects": "External ACP command/cwd/env, client-side file read/write handling, returned media and viewer staging",
+      "reason": "Local ACP child and client I/O are in-view. An existing gateway/external process is a separate trust domain, not implicitly confined by a client namespace.",
+      "anchors": [
+        "agent/acp_client.py::ACPClient",
+        "acp_adapter/entry.py::main"
+      ],
+      "tool_modules": [],
+      "boundaries": [
+        "process-view",
+        "host-home-refusal",
+        "host-service-refusal",
+        "external-peer-boundary",
+        "host-target-refusal"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "browser-and-vault",
+      "disposition": "enforced",
+      "filesystem_effects": "Browser Python/CLI, file upload/download, screenshots/workspace, CDP and saved-login/vault paths",
+      "reason": "Local browser helpers/children inherit the view. Existing browser/CDP/cloud/vault peers do not. Launcher does not forward CDP, display, host sockets or credentials, and has a private network namespace.",
+      "anchors": [
+        "tools/browser_use_cli.py::browser_exec",
+        "tools/browser_use_cli.py::_route_backend"
+      ],
+      "tool_modules": [
+        "tools/browser_use_cli.py",
+        "tools/browser_cdp_tool.py",
+        "tools/browser_dialog_tool.py",
+        "tools/browser_vault_tool.py"
+      ],
+      "boundaries": [
+        "process-view",
+        "external-peer-boundary"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "computer-use",
+      "disposition": "enforced",
+      "filesystem_effects": "Desktop backend launch, screenshots/cache/private file writes and desktop input/automation",
+      "reason": "Local backend and cache I/O inherit the view; a separately privileged desktop driver is an external peer, not a filesystem boundary.",
+      "anchors": [
+        "tools/computer_use/tool.py::handle_computer_use"
+      ],
+      "tool_modules": [
+        "tools/computer_use_tool.py"
+      ],
+      "boundaries": [
+        "process-view",
+        "external-peer-boundary"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "desktop-callbacks",
+      "disposition": "enforced",
+      "filesystem_effects": "Preview/browser actions, projects, panes, terminal read/window capture, tours/tips/theme, dialogs and callback-carried requests",
+      "reason": "Callback code in the admitted process stays confined. Cross-process UI/preview callbacks require their own server admission; host serving of bound homes is refused. No callback is promoted to a filesystem ACL.",
+      "anchors": [],
+      "tool_modules": [
+        "tools/annotate_preview_tool.py",
+        "tools/close_terminal_tool.py",
+        "tools/drive_preview_tool.py",
+        "tools/focus_pane_tool.py",
+        "tools/preview_tool.py",
+        "tools/project_tools.py",
+        "tools/read_terminal_tool.py",
+        "tools/read_window_tool.py",
+        "tools/set_theme_tool.py",
+        "tools/tip_tool.py",
+        "tools/tour_tool.py",
+        "tools/clarify_tool.py"
+      ],
+      "boundaries": [
+        "process-view",
+        "host-service-refusal",
+        "external-peer-boundary"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "media-model-tools",
+      "disposition": "enforced",
+      "filesystem_effects": "Local image/video/audio inputs, output paths, conversion/subprocesses, provider staging and analysis cache",
+      "reason": "Every local source read/output write is in-view; provider remote storage and service-side tools have separate authority.",
+      "anchors": [],
+      "tool_modules": [
+        "tools/image_generation_tool.py",
+        "tools/video_generation_tool.py",
+        "tools/tts_tool.py",
+        "tools/vision_tools.py",
+        "tools/xai_video_tools.py"
+      ],
+      "boundaries": [
+        "process-view",
+        "external-peer-boundary"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "web-and-messaging",
+      "disposition": "enforced",
+      "filesystem_effects": "Web extraction/search result files/cache; Discord/Feishu/Yuanbao messaging sources and reaction routing",
+      "reason": "Local config/attachment/cache I/O belongs to the view; remote APIs are not host filesystem enforcement. UI visibility, API authentication and config checks are not the boundary.",
+      "anchors": [],
+      "tool_modules": [
+        "tools/web_tools.py",
+        "tools/x_search_tool.py",
+        "tools/discord_tool.py",
+        "tools/feishu_doc_tool.py",
+        "tools/feishu_drive_tool.py",
+        "tools/yuanbao_tools.py",
+        "tools/react_to_message_tool.py"
+      ],
+      "boundaries": [
+        "process-view",
+        "external-peer-boundary"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "auth-config-and-root-fallback",
+      "disposition": "enforced",
+      "filesystem_effects": "Config/dotenv, auth stores/locks/keyrings, root credential fallback, provider plugins, setup/package/runtime preparation and shell hooks",
+      "reason": "The admitted HOME and HERMES_HOME contain only W-owned profile state; sanitized env and private root prevent a root/default credential path from reading the owner host. Owner-side provisioning remains trusted, not a credential-forwarding exception.",
+      "anchors": [
+        "hermes_cli/auth.py::_global_auth_file_path",
+        "hermes_constants.py::get_hermes_home"
+      ],
+      "tool_modules": [
+        "tools/setup_beat_tool.py"
+      ],
+      "boundaries": [
+        "process-view",
+        "host-home-refusal",
+        "external-peer-boundary",
+        "host-target-refusal"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "kernel-handles-and-services",
+      "disposition": "enforced",
+      "filesystem_effects": "Inherited/passed FDs, proc aliases, filesystem objects, sockets, devices, namespace/mount/privilege interfaces",
+      "reason": "Binding validation, curated runtime, private proc/dev/network, closed inherited FDs, capabilities and seccomp are the mapped enforcement. Exhaustive syscall/FD/broker controls remain separate qualification tasks, not inferred passes.",
+      "anchors": [
+        "hermes_cli/confinement.py::_validate_tree",
+        "hermes_cli/confinement.py::_seccomp_fd"
+      ],
+      "tool_modules": [],
+      "boundaries": [
+        "process-view",
+        "external-peer-boundary"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "tool-dispatch-branches",
+      "disposition": "enforced",
+      "filesystem_effects": "Sequential/concurrent/segmented calls, registry, deferred/tool_call, connectors and inline executors",
+      "reason": "Every local dispatch branch executes inside the admitted process, including branches bypassing ToolRegistry.dispatch. Schema visibility, middleware, approvals and tool search are not security boundaries.",
+      "anchors": [
+        "agent/tool_executor.py::execute_tool_calls_sequential",
+        "agent/tool_executor.py::execute_tool_calls_concurrent",
+        "agent/tool_executor.py::execute_tool_calls_segmented",
+        "agent/tool_executor.py::_resolve_sequential_dispatch",
+        "agent/agent_runtime_helpers.py::invoke_tool",
+        "agent/inline_tool_executors.py::resolve_invoke_tool_executor",
+        "model_tools.py::_dispatch_bridge_tool",
+        "model_tools.py::_execute_tool",
+        "model_tools.py::handle_function_call",
+        "tools/connectors/dispatch.py::dispatch_connector_call",
+        "tools/connectors/dispatch.py::dispatch_connector_batch"
+      ],
+      "tool_modules": [],
+      "boundaries": [
+        "process-view"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "host-explicit-profile-selectors",
+      "disposition": "refused",
+      "filesystem_effects": "Dashboard config/skills/staged uploads, TUI/WS tickets, direct profile DB bootstrap, explicit-home secret hydration and explicit foreign recall",
+      "reason": "Roster filtering is not enough. These target-selector seams now explicitly refuse marked bound homes before target effects, rather than relying on a later home getter. Direct operator path APIs remain distinct.",
+      "anchors": [],
+      "tool_modules": [],
+      "boundaries": [
+        "host-target-refusal"
+      ],
+      "qualification": "1.09: tests/test_admission_routes.py exercises actual dashboard ASGI HTTP routes, WebSocket upgrade/frame dispatch, TUI RPC, direct store opens (including warmed registry), explicit and link-based foreign recall with real refusal guards. Target opens/SQLite opens and byte/inode/mutation metadata are monitored; ordinary work after denial is checked. Not exhaustive downstream tool/service qualification."
+    },
+    {
+      "id": "operator-administration",
+      "disposition": "trusted-control-plane",
+      "filesystem_effects": "Owner profile show/clone/import/export/rename/delete, backup/adopt/repair/checkpoint/worktree, update fleet enumeration and metadata listings",
+      "reason": "Explicitly accounted trusted control-plane surfaces, not falsely called refused. A confined caller is still confined; an owner invoking raw administrative APIs is trusted. No customer multi-user policy is claimed.",
+      "anchors": [
+        "hermes_cli/profile_cmd.py::_profile_show",
+        "hermes_cli/profiles.py::_resolve_clone_source",
+        "hermes_cli/profiles.py::backfill_profile_envs",
+        "hermes_cli/foreign_sessions.py::import_foreign_session",
+        "hermes_cli/foreign_sessions.py::gather_foreign_sessions",
+        "hermes_cli/update_receipt.py::_profile_homes"
+      ],
+      "tool_modules": [],
+      "boundaries": [
+        "operator-control-plane",
+        "process-view"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "remote-backends-and-code-rpc",
+      "disposition": "enforced",
+      "filesystem_effects": "Local/docker/SSH/sandbox/plugin terminal construction; persistent remote kernel and per-call fallback; RPC tool callback to owner",
+      "reason": "Initial TERMINAL_ENV=local is not a backend security policy. Local setup/RPC handlers inherit the admitted view; remote backend authority does not. No host broker/network/credentials are forwarded. Existing remote agents or services are not qualified by local inheritance.",
+      "anchors": [
+        "tools/terminal_tool_backends.py::_build_local_env",
+        "tools/terminal_tool_backends.py::_build_docker_env",
+        "tools/terminal_tool_backends.py::_build_ssh_env",
+        "tools/terminal_tool_backends.py::_build_sandbox_env",
+        "tools/terminal_tool_backends.py::_build_plugin_env",
+        "tools/code_execution_tool.py::_execute_remote",
+        "tools/code_execution_tool.py::_run_remote_per_call",
+        "tools/code_kernel_remote.py::execute_in_remote_kernel",
+        "tools/code_execution_rpc.py::_handle_rpc_request",
+        "tools/code_execution_rpc.py::_rpc_server_loop",
+        "tools/code_execution_rpc.py::_rpc_poll_loop"
+      ],
+      "tool_modules": [],
+      "boundaries": [
+        "process-view",
+        "external-peer-boundary"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "plugin-host-and-provider-proxies",
+      "disposition": "enforced",
+      "filesystem_effects": "Plugin host subprocess/launcher prefix, category provider proxies, hosted profile extraction and plugin code loading",
+      "reason": "The normal plugin host is a child, not automatically an outside service or a sandbox. Local Python/children stay in-view. Configured external launcher/broker authority is separately constrained by available transport and is not certified.",
+      "anchors": [
+        "hermes_cli/plugin_host.py::PluginHost",
+        "hermes_cli/plugins_loader.py::PluginLoaderMixin",
+        "hermes_cli/plugin_host_profiles.py::_extract",
+        "hermes_cli/plugin_host_profiles.py::_profile_proxy"
+      ],
+      "tool_modules": [],
+      "boundaries": [
+        "process-view",
+        "external-peer-boundary"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "configured-shell-hooks",
+      "disposition": "enforced",
+      "filesystem_effects": "Configured pre/post tool, context/pre-LLM/response/verify hooks; inline and subprocess hook sources",
+      "reason": "Hooks can perform I/O without a model-visible file call. Their local callbacks/commands execute under admission; consent/allowlists are not the filesystem boundary.",
+      "anchors": [
+        "agent/shell_hooks.py::register_from_config",
+        "agent/shell_hooks.py::_spawn"
+      ],
+      "tool_modules": [],
+      "boundaries": [
+        "process-view"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "browser-branch-topology",
+      "disposition": "enforced",
+      "filesystem_effects": "Local harness/Chromium; existing/foreign CDP attachment; real-profile snapshot; sandbox backend; cloud/plugin browser provider and browser data directory",
+      "reason": "Local launcher/copy/cache effects inherit process-view. Existing CDP, cloud and plugin browser peers do not. A browser profile/session name is not confinement; host transports/profile bytes are not forwarded by run_bound.",
+      "anchors": [
+        "tools/browser_launcher.py::launch_chromium",
+        "tools/browser_launcher.py::_attach_running",
+        "tools/browser_launcher.py::_attach_foreign",
+        "hermes_cli/browser_connect.py::snapshot_real_profile",
+        "hermes_cli/browser_connect.py::launch_chrome_debug",
+        "tools/browser_session_cloud.py::get_cloud_provider",
+        "tools/browser_session_cloud.py::user_data_dir",
+        "tools/browser_session_sandbox.py::create_sandbox_session",
+        "tools/browser_session_real_profile.py::real_profile_cdp"
+      ],
+      "tool_modules": [],
+      "boundaries": [
+        "process-view",
+        "external-peer-boundary"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "desktop-external-emitter",
+      "disposition": "enforced",
+      "filesystem_effects": "Desktop emitter and injected callbacks, native driver embedded daemon and machine-wide CLI fallback",
+      "reason": "A local embedded driver subprocess inherits the view; an already running driver/UI receiver does not. No host display/daemon transport is supplied. This map does not assert host desktop automation was exercised.",
+      "anchors": [
+        "tools/desktop_ui.py::emit",
+        "tools/computer_use/cua_backend_daemon.py::_EmbeddedCuaDaemon",
+        "tools/computer_use/cua_backend_session.py::_cli_run_json"
+      ],
+      "tool_modules": [],
+      "boundaries": [
+        "process-view",
+        "external-peer-boundary"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "media-source-translation",
+      "disposition": "enforced",
+      "filesystem_effects": "Direct local media reads, bounded host byte reads, data/HTTP inputs, container source translation, staged uploads and outbound media delivery",
+      "reason": "Source translation is a separate route from ACP staging. Local byte/cache/staging effects inherit process-view; an owner-side named upload uses the explicitly guarded web selector.",
+      "anchors": [
+        "tools/image_source.py::resolve_image_source",
+        "tools/image_source.py::_read_host_bytes_bounded",
+        "tools/image_source.py::_resolve_container_fallback",
+        "hermes_cli/staged_uploads.py::resolve_upload_home"
+      ],
+      "tool_modules": [],
+      "boundaries": [
+        "process-view",
+        "host-target-refusal",
+        "external-peer-boundary"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "memory-provider-lifecycle",
+      "disposition": "enforced",
+      "filesystem_effects": "Provider initialization/prefetch/recall/sync, memory-manager tool dispatch, session-end hooks, curator and hosted provider objects",
+      "reason": "Builtin storage alone is not the whole memory surface. Local provider callbacks/background work inherit admission; remotely executed provider operations do not.",
+      "anchors": [
+        "agent/memory_manager.py::MemoryManager",
+        "agent/agent_init_memory_provider.py::resolve_memory_provider"
+      ],
+      "tool_modules": [],
+      "boundaries": [
+        "process-view",
+        "external-peer-boundary"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    },
+    {
+      "id": "module-worker-entrypoints",
+      "disposition": "enforced",
+      "filesystem_effects": "Direct module/script gateway, scheduler, managed worker, kanban worker and plugin host child entry",
+      "reason": "A worker actually spawned inside admission inherits the process view. A standalone host invocation is not automatically relaunched by early_dispatch: guarded home/service/target admission refuses a bound registration, while trusted explicit host bootstrap inputs are not an untrusted caller API.",
+      "anchors": [
+        "agent/managed_worker.py::main",
+        "hermes_cli/kanban_worker_client.py::main"
+      ],
+      "tool_modules": [],
+      "boundaries": [
+        "process-view",
+        "host-home-refusal",
+        "host-service-refusal",
+        "host-target-refusal"
+      ],
+      "qualification": "SOURCE_MAPPED; route-specific behavior remains with its exact later task"
+    }
+  ],
+  "inventory": {
+    "tool_modules": {
+      "tools/annotate_preview_tool.py": {
+        "registrations": [
+          "registry.register(name='annotate_preview', toolset='desktop_ui', schema=ANNOTATE_PREVIEW_SCHEMA, handler=lambda args, **kw: annotate_preview_tool(action=args.get('action', 'add'), ref=args.get('ref'), selector=args.get('selector'), label=args.get('label'), callback=kw.get('callback')), emoji='\ud83d\udd16')"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/browser_cdp_tool.py": {
+        "registrations": [
+          "registry.register(name='browser_cdp', toolset='browser-cdp', schema=BROWSER_CDP_SCHEMA, handler=lambda args, **kw: browser_cdp(method=args.get('method', ''), params=args.get('params'), target_id=args.get('target_id'), frame_id=args.get('frame_id'), timeout=args.get('timeout', 30.0), task_id=kw.get('task_id')), check_fn=_browser_cdp_check, emoji='\ud83e\uddea')"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/browser_dialog_tool.py": {
+        "registrations": [
+          "registry.register(name='browser_dialog', toolset='browser-cdp', schema=BROWSER_DIALOG_SCHEMA, handler=lambda args, **kw: browser_dialog(action=args.get('action', ''), prompt_text=args.get('prompt_text'), dialog_id=args.get('dialog_id'), task_id=kw.get('task_id')), check_fn=_browser_dialog_check, emoji='\ud83d\udcac')"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/browser_use_cli.py": {
+        "registrations": [
+          "registry.register(name='browser_exec', toolset='browser-use', schema=BROWSER_EXEC_SCHEMA, handler=_handle_browser_exec, check_fn=browser_exec_available, dynamic_schema_overrides=_dynamic_schema_overrides, emoji='\ud83c\udf10')"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/browser_vault_tool.py": {
+        "registrations": [
+          "registry.register(name='browser_vault', toolset='browser', schema=BROWSER_VAULT_SCHEMA, handler=_handle_vault, check_fn=_check_vault_available, emoji='\ud83d\udd10')"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/clarify_tool.py": {
+        "registrations": [
+          "registry.register(name='clarify', toolset='clarify', schema=CLARIFY_SCHEMA, handler=lambda args, **kw: clarify_tool(args.get('questions'), callback=kw.get('callback')), check_fn=check_clarify_requirements, emoji='\u2753')"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/close_terminal_tool.py": {
+        "registrations": [
+          "registry.register(name='close_terminal', toolset='desktop_ui', schema=CLOSE_TERMINAL_SCHEMA, handler=lambda args, **kw: close_terminal_tool(process_id=args.get('process_id', '')), emoji='\ud83d\udda5\ufe0f')"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/code_execution_tool.py": {
+        "registrations": [
+          "registry.register(name='execute_code', toolset='code_execution', schema=EXECUTE_CODE_SCHEMA, handler=_execute_code_handler, check_fn=check_sandbox_requirements, emoji='\ud83d\udc0d', max_result_size_chars=100000)"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/computer_use_tool.py": {
+        "registrations": [
+          "registry.register(name='computer_use', toolset='computer_use', schema=COMPUTER_USE_SCHEMA, handler=lambda args, **kw: handle_computer_use(args, **kw), check_fn=check_computer_use_requirements, requires_env=[], description=\"Universal desktop control via cua-driver (macOS, Windows, Linux). Works with any tool-capable model (Anthropic, OpenAI, OpenRouter, local vLLM, etc.). Background computer-use: does NOT steal the user's cursor or keyboard focus.\")"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/connectors/tool.py": {
+        "registrations": [
+          "registry.register(name='manage_connections', toolset='connections', schema=MANAGE_CONNECTIONS_SCHEMA, handler=lambda args, **kw: manage_connections(args, session_id=kw.get('session_id'), tool_call_id=kw.get('tool_call_id'), connectors_available=gateway_config.connectors_available), check_fn=lambda: gateway_config.connectors_available(), emoji='\ud83d\udd17')",
+          "registry.register(name='manage_catalog', toolset='catalog', schema=MANAGE_CATALOG_SCHEMA, handler=lambda args, **kw: manage_catalog(args, session_id=kw.get('session_id')), emoji='\ud83e\udde9')"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/cronjob_tools.py": {
+        "registrations": [
+          "registry.register(name='cronjob_manage', toolset='cronjob', schema=CRONJOB_SCHEMA, handler=_cronjob_handler, check_fn=check_cronjob_requirements, emoji='\u23f0', dynamic_schema_overrides=_cronjob_schema_overrides)"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/delegate_tool.py": {
+        "registrations": [
+          "registry.register(name='delegate_task', toolset='delegation', schema=DELEGATE_TASK_SCHEMA, handler=lambda args, **kw: delegate_task(goal=args.get('goal'), context=args.get('context'), tasks=_strip_model_hidden_task_fields(args.get('tasks')), max_iterations=args.get('max_iterations'), role=args.get('role'), background=_model_background_value(args, kw.get('parent_agent')), output_schema=args.get('output_schema'), images=args.get('images'), action=args.get('action'), subagent_id=args.get('subagent_id'), message=args.get('message'), parent_agent=kw.get('parent_agent')), check_fn=check_delegate_requirements, emoji='\ud83d\udd00', dynamic_schema_overrides=_build_dynamic_schema_overrides)"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/discord_tool.py": {
+        "registrations": [
+          "registry.register(name=_name, toolset=_name, schema=_build_schema(list(_actions), caps={'detected': False}, tool_name=_name), handler=lambda args, _h=_handler, **kw: _h(**{'action': '', **args}), check_fn=check_discord_tool_requirements, requires_env=['DISCORD_BOT_TOKEN'])"
+        ],
+        "registration_tables_sha256": "9d0fa60f22c7f649fbd758d12acc414300072fe93e41210a328381840aadae26"
+      },
+      "tools/drive_preview_tool.py": {
+        "registrations": [
+          "registry.register(name='drive_preview', toolset='desktop_ui', schema=ACT_PREVIEW_SCHEMA, handler=lambda args, **kw: drive_preview_tool(action=args.get('action', ''), limit=args.get('max'), callback=kw.get('callback'), **{k: args.get(k) for k in ('ref', 'selector', 'text', 'key', 'submit', 'amount', 'to', 'full', 'allow_shortcut')}), emoji='\ud83d\uddb1\ufe0f')"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/feishu_doc_tool.py": {
+        "registrations": [
+          "registry.register(name='feishu_doc_read', toolset='feishu_doc', schema=FEISHU_DOC_READ_SCHEMA, handler=_handle_feishu_doc_read, check_fn=_check_feishu, requires_env=[], is_async=False, description='Read Feishu document content', emoji='\ud83d\udcc4')"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/feishu_drive_tool.py": {
+        "registrations": [
+          "registry.register(name=_schema['name'], toolset='feishu_drive', schema=_schema, handler=_handler, check_fn=_check_feishu, requires_env=[], is_async=False, description=_desc, emoji=_emoji)"
+        ],
+        "registration_tables_sha256": "ba89e28eef034e3a0fa2f7dd927a930406508414975eab8dcdf3810d3db4d4be"
+      },
+      "tools/file_tools.py": {
+        "registrations": [
+          "registry.register(name='read_file', toolset='file', schema=READ_FILE_SCHEMA, handler=_handle_read_file, check_fn=_check_file_reqs, emoji='\ud83d\udcd6', max_result_size_chars=100000, dynamic_schema_overrides=_read_file_schema_overrides)",
+          "registry.register(name='write_file', toolset='file', schema=WRITE_FILE_SCHEMA, handler=_handle_write_file, check_fn=_check_file_reqs, emoji='\u270d\ufe0f', max_result_size_chars=100000)",
+          "registry.register(name='patch', toolset='file', schema=PATCH_SCHEMA, handler=_handle_patch, check_fn=_check_file_reqs, emoji='\ud83d\udd27', max_result_size_chars=100000, dynamic_schema_overrides=_patch_schema_overrides)",
+          "registry.register(name='search_files', toolset='file', schema=SEARCH_FILES_SCHEMA, handler=_handle_search_files, check_fn=_check_file_reqs, emoji='\ud83d\udd0e', max_result_size_chars=100000)"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/focus_pane_tool.py": {
+        "registrations": [
+          "registry.register(name='focus_pane', toolset='desktop_ui', schema={'name': 'focus_pane', 'description': 'Show a desktop pane: chat, files, terminal, review (git diff) or sessions. Use when the user asks to see one; for URLs/files use desktop_preview.', 'parameters': {'type': 'object', 'properties': {'pane': {'type': 'string', 'enum': list(PANES), 'description': 'Which pane to reveal.'}}, 'required': ['pane']}}, handler=lambda args, **kw: focus_pane_tool(pane=args.get('pane', '')), emoji='\ud83e\ude9f')"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/image_generation_tool.py": {
+        "registrations": [
+          "registry.register(name='image_generate', toolset='image_gen', schema=IMAGE_GENERATE_SCHEMA, handler=_handle_image_generate, check_fn=check_image_generation_requirements, requires_env=[], is_async=False, emoji='\ud83c\udfa8', dynamic_schema_overrides=_build_dynamic_image_schema)"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/kanban_tools.py": {
+        "registrations": [
+          "registry.register(name=_name, toolset='kanban', schema=_sch, handler=_handler, emoji=_emoji, check_fn=_gate)"
+        ],
+        "registration_tables_sha256": "bb91dc833198daf62aaedb8e484ce572140311dd545835016b93c8d696f597b6"
+      },
+      "tools/mcp_tool_registration.py": {
+        "registrations": [
+          "registry.register(name=c.registry_name, toolset=toolset_name, schema=c.schema, handler=c.handler, check_fn=check_fn, is_async=False, description=c.schema.get('description') or '', scope=scope_value, execution_timeout=execution_timeout)"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/memory_tool.py": {
+        "registrations": [
+          "registry.register(name='memory', toolset='memory', schema=MEMORY_SCHEMA, handler=lambda args, **kw: memory_tool(action=args.get('action', ''), target=args.get('target'), store=kw.get('store'), **{k: args.get(k) for k in ('content', 'old_text', 'new_text', 'operations')}), check_fn=check_memory_requirements, emoji='\ud83e\udde0', dynamic_schema_overrides=_build_memory_schema_overrides)"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/preview_tool.py": {
+        "registrations": [
+          "registry.register(name='desktop_preview', toolset='desktop_ui', schema=PREVIEW_SCHEMA, handler=_handle_preview, emoji='\ud83d\uddbc\ufe0f')"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/process_registry.py": {
+        "registrations": [
+          "registry.register(name='process_manage', toolset='terminal', schema=PROCESS_SCHEMA, handler=_handle_process, emoji='\u2699\ufe0f')"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/project_tools.py": {
+        "registrations": [
+          "registry.register(name='desktop_project', toolset='project', schema={'name': 'desktop_project', 'description': \"Create or switch desktop Projects (named workspaces). create: one and switch this chat into it \u2014 pass path to anchor it to a repo/folder (the chat's workspace moves there, the sidebar follows). switch: move this chat into an existing project by name/slug/id \u2014 the intentional way to move the session, not `cd`. list: all projects + which one this chat is in.\", 'parameters': {'type': 'object', 'properties': {'action': {'type': 'string', 'enum': ['create', 'switch', 'list']}, 'name': {'type': 'string', 'description': 'create: human name. switch: name, slug, or id.'}, 'path': {'type': 'string', 'description': 'create: repo/folder to anchor to.'}}, 'required': ['action']}}, handler=_handle_project)"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/react_to_message_tool.py": {
+        "registrations": [
+          "registry.register(name='react_to_message', toolset='desktop_ui', schema=REACT_TO_MESSAGE_SCHEMA, handler=lambda args, **kw: react_to_message_tool(emoji=args.get('emoji', ''), message_row_id=args.get('message_row_id'), messages_back=args.get('messages_back')), check_fn=check_react_requirements, emoji='\ud83d\udc9b')"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/read_terminal_tool.py": {
+        "registrations": [
+          "registry.register(name='read_terminal', toolset='desktop_ui', schema=READ_TERMINAL_SCHEMA, handler=lambda args, **kw: read_terminal_tool(start_line=args.get('start_line'), count=args.get('count'), callback=kw.get('callback')), emoji='\ud83d\udda5\ufe0f')"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/read_window_tool.py": {
+        "registrations": [
+          "registry.register(name='read_window_below', toolset='desktop_ui', schema=READ_WINDOW_BELOW_SCHEMA, handler=lambda args, **kw: read_window_below_tool(callback=kw.get('callback')), emoji='\ud83e\ude9f')"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/session_search_tool.py": {
+        "registrations": [
+          "registry.register(name='session_search', toolset='session_search', schema=SESSION_SEARCH_SCHEMA, handler=lambda args, **kw: session_search(query=args.get('query') or '', limit=args.get('limit'), window=args.get('window', 5), detail=args.get('detail', 'adaptive'), db=kw.get('db'), current_session_id=kw.get('current_session_id'), **{k: args.get(k) for k in ('role_filter', 'session_id', 'around_message_id', 'sort', 'profile', 'after', 'before', 'exclude_session_ids')}), check_fn=check_session_search_requirements, emoji='\ud83d\udd0d')"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/set_theme_tool.py": {
+        "registrations": [
+          "registry.register(name='set_theme', toolset='desktop_ui', schema=SET_THEME_SCHEMA, handler=lambda args, **kw: set_theme_tool(callback=kw.get('callback'), **{k: args.get(k) for k in ('accent', 'mode', 'layout', 'picker')}), emoji='\ud83c\udfa8')"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/setup_beat_tool.py": {
+        "registrations": [
+          "registry.register(name='setup_beat', toolset='onboarding', schema=SETUP_BEAT_SCHEMA, handler=lambda args, **kw: setup_beat_tool(args), emoji='\ud83c\udf9b')"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/skill_manager_tool.py": {
+        "registrations": [
+          "registry.register(name='skill_manage', toolset='skills', schema=SKILL_MANAGE_SCHEMA, emoji='\ud83d\udcdd', handler=lambda args, **kw: _skill_manage_from(args, task_id=kw.get('task_id'), session_id=kw.get('session_id')))"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/skills_tool.py": {
+        "registrations": [
+          "registry.register(name='skills_list', toolset='skills', schema=SKILLS_LIST_SCHEMA, handler=lambda args, **kw: skills_list(category=args.get('category'), task_id=kw.get('task_id')), check_fn=check_skills_requirements, emoji='\ud83d\udcda')",
+          "registry.register(name='skill_view', toolset='skills', schema=SKILL_VIEW_SCHEMA, handler=_skill_view_with_bump, check_fn=check_skills_requirements, emoji='\ud83d\udcda')"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/terminal_tool.py": {
+        "registrations": [
+          "registry.register(name='terminal', toolset='terminal', schema=TERMINAL_SCHEMA, handler=_handle_terminal, check_fn=check_terminal_requirements, emoji='\ud83d\udcbb', max_result_size_chars=100000)"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/tip_tool.py": {
+        "registrations": [
+          "registry.register(name='show_tip', toolset='desktop_ui', schema=TIP_SCHEMA, check_fn=check_tips_enabled, handler=lambda args, **kw: tip_tool(**{k: args.get(k, '') for k in ('text', 'selector', 'title', 'side')}), emoji='\ud83d\udca1')"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/todo_tool.py": {
+        "registrations": [
+          "registry.register(name='todo_list', toolset='todo', schema=TODO_SCHEMA, check_fn=check_todo_requirements, handler=lambda args, **kw: todo_tool(todos=args.get('todos'), merge=args.get('merge', False), store=kw.get('store')), emoji='\ud83d\udccb')"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/tour_tool.py": {
+        "registrations": [
+          "registry.register(name='gui_tour', toolset='desktop_ui', schema=TOUR_SCHEMA, check_fn=check_tours_enabled, handler=lambda args, **kw: tour_tool(action=args.get('action', ''), callback=kw.get('callback'), **{k: args.get(k) for k in ('surface', 'selector', 'title', 'text', 'side', 'steps', 'step_index', 'preset')}), emoji='\ud83e\udded')"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/tts_tool.py": {
+        "registrations": [
+          "registry.register(name='text_to_speech', toolset='tts', schema=TTS_SCHEMA, handler=lambda args, **kw: text_to_speech_tool(text=args.get('text', ''), **{k: args.get(k) for k in ('output_path', 'speed', 'instructions', 'voice_id', 'find_voices')}), check_fn=check_tts_requirements, emoji='\ud83d\udd0a', dynamic_schema_overrides=_tts_schema_overrides)"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/video_generation_tool.py": {
+        "registrations": [
+          "registry.register(name='video_generate', toolset='video_gen', schema=VIDEO_GENERATE_SCHEMA, handler=_handle_video_generate, check_fn=check_video_generation_requirements, requires_env=[], is_async=False, emoji='\ud83c\udfac', dynamic_schema_overrides=_build_dynamic_video_schema)"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/vision_tools.py": {
+        "registrations": [
+          "registry.register(name='vision_analyze', toolset='vision', schema=VISION_ANALYZE_SCHEMA, handler=_handle_vision_analyze, check_fn=check_vision_requirements, is_async=True, emoji='\ud83d\udc41\ufe0f')",
+          "registry.register(name='video_analyze', toolset='video', schema=VIDEO_ANALYZE_SCHEMA, handler=_handle_video_analyze, check_fn=check_video_requirements, is_async=True, emoji='\ud83c\udfac')"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/web_tools.py": {
+        "registrations": [
+          "registry.register(name='web_search', toolset='web', schema=WEB_SEARCH_SCHEMA, handler=lambda args, **kw: web_search_tool(args.get('query', ''), limit=args.get('limit', 5)), check_fn=check_web_api_key, requires_env=_web_requires_env(), emoji='\ud83d\udd0d', max_result_size_chars=100000)",
+          "registry.register(name='web_extract', toolset='web', schema=WEB_EXTRACT_SCHEMA, handler=lambda args, **kw: web_extract_tool(args.get('urls', [])[:5] if isinstance(args.get('urls'), list) else [], 'markdown', char_limit=args.get('char_limit')), check_fn=check_web_api_key, requires_env=_web_requires_env(), is_async=True, emoji='\ud83d\udcc4', max_result_size_chars=100000)"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/x_search_tool.py": {
+        "registrations": [
+          "registry.register(name='x_search', toolset='x_search', schema=X_SEARCH_SCHEMA, handler=_handle_x_search, check_fn=check_x_search_requirements, requires_env=['XAI_API_KEY'], emoji='\ud83d\udc26', max_result_size_chars=100000)"
+        ],
+        "registration_tables_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tools/xai_video_tools.py": {
+        "registrations": [
+          "registry.register(name=_name, toolset='video_gen', schema=_schema, handler=_handler, check_fn=_check_xai_video_requirements, requires_env=[], is_async=False, emoji='video')"
+        ],
+        "registration_tables_sha256": "8c8a0ea7361fda4e4ce8a302bf565f7cf3e70ccc7f135ff3dab1766e13d81057"
+      },
+      "tools/yuanbao_tools.py": {
+        "registrations": [
+          "registry.register(name=_schema['name'], toolset='hermes-yuanbao', schema=_schema, handler=_handler, check_fn=_check_yuanbao, is_async=True, emoji=_emoji)"
+        ],
+        "registration_tables_sha256": "d02f96388f1f79a4ac6767e5b295d91f1f05a36016b0c374bb30386567eb3a91"
+      }
+    },
+    "cli_parsers": {
+      "hermes_cli/subcommands/acp.py": [
+        "build_acp_parser"
+      ],
+      "hermes_cli/subcommands/approvals.py": [
+        "build_approvals_parser"
+      ],
+      "hermes_cli/subcommands/auth.py": [
+        "build_auth_parser"
+      ],
+      "hermes_cli/subcommands/backup.py": [
+        "build_backup_parser"
+      ],
+      "hermes_cli/subcommands/browser.py": [
+        "build_browser_parser"
+      ],
+      "hermes_cli/subcommands/bundles.py": [
+        "build_bundles_parser"
+      ],
+      "hermes_cli/subcommands/checkpoints.py": [
+        "build_checkpoints_parser"
+      ],
+      "hermes_cli/subcommands/codex_runtime.py": [
+        "build_codex_runtime_parser"
+      ],
+      "hermes_cli/subcommands/completion.py": [
+        "build_completion_parser"
+      ],
+      "hermes_cli/subcommands/computer_use.py": [
+        "build_computer_use_parser"
+      ],
+      "hermes_cli/subcommands/computer_use_screen.py": [
+        "build_screen_parser"
+      ],
+      "hermes_cli/subcommands/config.py": [
+        "build_config_parser"
+      ],
+      "hermes_cli/subcommands/connectors.py": [
+        "build_connectors_parser"
+      ],
+      "hermes_cli/subcommands/console.py": [
+        "build_console_parser"
+      ],
+      "hermes_cli/subcommands/cron.py": [
+        "build_cron_parser"
+      ],
+      "hermes_cli/subcommands/curator.py": [
+        "build_curator_parser"
+      ],
+      "hermes_cli/subcommands/dashboard.py": [
+        "build_serve_parser",
+        "build_dashboard_parser"
+      ],
+      "hermes_cli/subcommands/debug.py": [
+        "build_debug_parser"
+      ],
+      "hermes_cli/subcommands/doctor.py": [
+        "build_doctor_parser"
+      ],
+      "hermes_cli/subcommands/dump.py": [
+        "build_dump_parser"
+      ],
+      "hermes_cli/subcommands/egress.py": [
+        "build_egress_parser"
+      ],
+      "hermes_cli/subcommands/fallback.py": [
+        "build_fallback_parser"
+      ],
+      "hermes_cli/subcommands/gateway.py": [
+        "build_gateway_parser"
+      ],
+      "hermes_cli/subcommands/gui.py": [
+        "build_gui_parser"
+      ],
+      "hermes_cli/subcommands/hooks.py": [
+        "build_hooks_parser"
+      ],
+      "hermes_cli/subcommands/import_cmd.py": [
+        "build_import_cmd_parser"
+      ],
+      "hermes_cli/subcommands/insights.py": [
+        "build_insights_parser"
+      ],
+      "hermes_cli/subcommands/journey.py": [
+        "build_journey_parser"
+      ],
+      "hermes_cli/subcommands/login.py": [
+        "build_login_parser"
+      ],
+      "hermes_cli/subcommands/logout.py": [
+        "build_logout_parser"
+      ],
+      "hermes_cli/subcommands/logs.py": [
+        "build_logs_parser"
+      ],
+      "hermes_cli/subcommands/mcp.py": [
+        "build_mcp_parser"
+      ],
+      "hermes_cli/subcommands/memory.py": [
+        "build_memory_parser"
+      ],
+      "hermes_cli/subcommands/migrate.py": [
+        "build_migrate_parser"
+      ],
+      "hermes_cli/subcommands/moa.py": [
+        "build_moa_parser"
+      ],
+      "hermes_cli/subcommands/model.py": [
+        "build_model_parser"
+      ],
+      "hermes_cli/subcommands/monitoring.py": [
+        "build_monitoring_parser"
+      ],
+      "hermes_cli/subcommands/pairing.py": [
+        "build_pairing_parser"
+      ],
+      "hermes_cli/subcommands/pause.py": [
+        "build_pause_parser"
+      ],
+      "hermes_cli/subcommands/peer.py": [
+        "build_peer_parser"
+      ],
+      "hermes_cli/subcommands/pets.py": [
+        "build_pets_parser"
+      ],
+      "hermes_cli/subcommands/plugins.py": [
+        "build_plugins_parser"
+      ],
+      "hermes_cli/subcommands/profile.py": [
+        "build_profile_parser"
+      ],
+      "hermes_cli/subcommands/prompt_size.py": [
+        "build_prompt_size_parser"
+      ],
+      "hermes_cli/subcommands/secrets.py": [
+        "build_secrets_parser"
+      ],
+      "hermes_cli/subcommands/security.py": [
+        "build_security_parser"
+      ],
+      "hermes_cli/subcommands/sessions.py": [
+        "build_sessions_parser"
+      ],
+      "hermes_cli/subcommands/setup.py": [
+        "build_setup_parser"
+      ],
+      "hermes_cli/subcommands/skills.py": [
+        "build_skills_parser"
+      ],
+      "hermes_cli/subcommands/skin.py": [
+        "build_skin_parser"
+      ],
+      "hermes_cli/subcommands/slack.py": [
+        "build_slack_parser"
+      ],
+      "hermes_cli/subcommands/status.py": [
+        "build_status_parser"
+      ],
+      "hermes_cli/subcommands/tools.py": [
+        "build_tools_parser"
+      ],
+      "hermes_cli/subcommands/uninstall.py": [
+        "build_uninstall_parser"
+      ],
+      "hermes_cli/subcommands/update.py": [
+        "build_update_parser"
+      ],
+      "hermes_cli/subcommands/usage.py": [
+        "build_usage_parser"
+      ],
+      "hermes_cli/subcommands/vault.py": [
+        "build_vault_parser"
+      ],
+      "hermes_cli/subcommands/verify.py": [
+        "build_verify_parser"
+      ],
+      "hermes_cli/subcommands/webapp.py": [
+        "build_webapp_parser"
+      ],
+      "hermes_cli/subcommands/webhook.py": [
+        "build_webhook_parser"
+      ],
+      "hermes_cli/subcommands/whatsapp.py": [
+        "build_whatsapp_parser",
+        "build_whatsapp_cloud_parser"
+      ],
+      "hermes_cli/subcommands/worktree.py": [
+        "build_worktree_parser"
+      ]
+    },
+    "console_scripts": {
+      "hermes": "hermes_cli.main:main",
+      "hermes-agent": "agent.legacy_cli:main",
+      "hermes-acp": "acp_adapter.entry:main"
+    }
+  },
+  "boundary_source_sha256": {
+    "agent/secret_scope.py": "8716aede0be94216e0e23af6c1fd19ea3910e119344e58ab40570d5d57a0b984",
+    "hermes_cli/_profile_selection.py": "5b6af5d5405ec8f11320621a3e5d1354ad1f58261f77f7f998372959cec72f4f",
+    "hermes_cli/confinement.py": "1b78a03178e2acb55603ee6f14edbd564f522bfc25128b99f3eb71de4d03b148",
+    "hermes_cli/env_loader.py": "bcf8848a914a5bf7f590880bc751413715007065975cb5e70504d77fa409c3dd",
+    "hermes_cli/main.py": "92d129bf91a9ad05795f76c858102723ce721ff08ffe2e92a560f7e387c3d635",
+    "hermes_cli/profiles.py": "798dd531e77025e14bcf9d3a3616c521c8ba5cb750af8d79bcd72e668e0962ba",
+    "hermes_cli/update_receipt.py": "3320aabb57fe4c68737e9a6519b325dca306209cb424604348de41f66823fc83",
+    "hermes_cli/web_server_cron.py": "27c847c666164113895966def9602fa8f0b2d2d03d21479e3cec96d6aad94787",
+    "hermes_cli/web_server_profiles.py": "c860fcc884b13c46503d335e908fad706cfc0d2993ab93433b4d74a14ab3c2bb",
+    "hermes_constants.py": "7a1e8eb923406c968ae5c2131c963039d6ad021ac87f9604c082976dcee1592e",
+    "tools/session_search_tool.py": "8e0ad4db5c3745bb6f03d1248a515405a7d1dff3e92e10d5625b51156fdee793",
+    "tui_gateway/methods_profiles.py": "5819adc8d77cdb693e12c7ad61b125a9590f781d759a613ea757c051d07a8fe8",
+    "tui_gateway/server.py": "f0bc0488e3b3c0b5fe1c14445d3ce39440dff6ce41cc81adcd4891f775fcce55"
+  },
+  "admission_differences": [
+    "Only hermes_cli.main module execution or recognized executable basenames reach early_dispatch before bootstrap. Legacy hermes-agent, ACP viewer and direct module workers must not be described as automatic confined relaunches.",
+    "early_dispatch profile-flag scan differs from main._scan_profile_flag: it does not share stop-at-double-dash, option-value and MCP --args handling. This is recorded selection/compatibility risk, not a demonstrated namespace escape or a reason to mark later selector tests passed.",
+    "profiles_to_serve filters bound host service targets; update_receipt._profile_homes does not. The latter is owner fleet inspection, not authorization to execute a user profile.",
+    "A systemd-run --user --scope path is not presumed to be a manager-spawned outside process. Local scope semantics and other external service launchers must be distinguished."
+  ],
+  "cli_parser_boundary": "native-launch",
+  "console_script_routes": {
+    "hermes": "native-profile-admission",
+    "hermes-agent": "unadmitted-direct-helper",
+    "hermes-acp": "unadmitted-direct-helper"
+  },
+  "previous_inventory_routes": {
+    "profile-admission": "native-profile-admission",
+    "shell-file-code": "native-files",
+    "system-executables": "terminal",
+    "delegation": "delegation",
+    "agent-cron": "cron-script-and-agent",
+    "plugins": "plugins-dynamic-dispatch",
+    "MCP": "mcp-local-and-remote",
+    "memory": "memory",
+    "recall": "session-recall",
+    "attachment-source": "attachments-ingress-egress",
+    "connector-files": "connector-staging-and-dispatch",
+    "connector-dispatch": "connector-staging-and-dispatch",
+    "external-ACP": "external-acp",
+    "CLI-gateway-conversation": "host-gateway-cron-watchers",
+    "kernel-FD-service-root": "kernel-handles-and-services"
+  },
+  "reuse": {
+    "sources": [
+      "https://github.com/containers/bubblewrap",
+      "https://github.com/NousResearch/hermes-agent/pull/143756",
+      "https://hermes-agent.nousresearch.com/docs/llms.txt"
+    ],
+    "finding": "Reuse current whole-process native launcher, guarded home resolution, native tool discovery layout and service exclusion. No replacement isolation design or new provider. Upstream Bubblewrap explicitly makes policy the caller responsibility and warns about external sockets/services.",
+    "adaptation": "Add explicit source map and a source-only drift/coverage check. Existing execution probes stay separate."
+  },
+  "limits": [
+    "This is not a general security ACL for arbitrary trusted host code supplying explicit file paths, cached DB/environment objects or forging admission inputs.",
+    "All enforced local routes require native admission first. A tool registration or available dependency is not proof of successful invocation or outside refusal.",
+    "A remote service is not confined by a client mount namespace. No external credentials, privileged peer, paid model, network service or host file transfer was provisioned for this mapping.",
+    "Do not infer missing route safety from missing credentials. Local peer behavior, useful positives, negative target witnesses and authority controls belong to exact later rows.",
+    "Runtime executables, applets, builtin variants and syscall roles remain in their individual inventories; this map supplies their admission boundary, not their per-operation results."
+  ]
+}

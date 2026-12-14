@@ -1,0 +1,45 @@
+{
+  "task": "1b.03/1b.04/1b.05 (Phase 1b): UID model launch half, per-profile resource limits, launch-cost repair",
+  "label": "review1",
+  "frozen_candidate": "candidate5",
+  "date": "2026-11-19",
+  "verdict": "PASS",
+  "production_changes": "hermes_cli/confinement.py: _subuid_range/_allocate_subuid + subuid field in the binding record; launch --uid <subuid> --gid <operator-gid>; W contract 2775 setgid (root chmod at bind, dirs at state copy); PAYLOAD_RLIMITS (NPROC 64, NOFILE 256, AS 8GiB, FSIZE 2GiB, CPU 7200s) applied by the gate on both the egress and exec paths; _runtime_key rewritten (HEAD + recipe-scoped diff + untracked inventory + Supercronic stat identity, v3); Supercronic validated once per process by stat identity; _validate_tree records only nlink>1 files",
+  "design_record": "Phase 1b — UID Model Design (1b.03) 2026-11-18.md, APPROVED by Kris 2026-11-18 (summary-level); implementation verified consistent (subuid pool, operator gid, 2775 W, FD-authenticated egress unchanged)",
+  "execution": {
+    "freeze_verify": ["FROZEN-CANDIDATE-MATCH candidate5 (pre-run)", "FROZEN-CANDIDATE-MATCH candidate5 (post-run)", "orchestrator-internal replay"],
+    "stage_exits": {"suite": 0, "check": 0},
+    "progress_entries": 2
+  },
+  "results": {
+    "qualified_passed": true,
+    "qualified_errors": [],
+    "unique_cases": 16,
+    "synthetic_cases": 8,
+    "nfr_passed": 2,
+    "foreign_equal": true,
+    "foreign_sha256_both": "543db41090dabfdefe17f90e3c7a9c384906ecfd70c23a988a98607f2531f1b6",
+    "disclosure_hits": 0,
+    "key_timing_seconds": 1.04,
+    "fork_bomb_children": 62,
+    "subuids": [100000, 100001],
+    "operator_procs_before_after": [13, 13]
+  },
+  "reviewer_findings": [
+    "Human-suite md actual/verdict cells were unfilled at dispatch (generator limitation); filled by the parent from review1 receipts."
+  ],
+  "suite_only_defects_fixed": [
+    "prepare missing REGISTRY import (candidate1 crash)",
+    "half-prepared runtime from the crashed run (candidate2 create conflict; runtime removed, candidate3 prepared)",
+    "checker contracts too weak: synthetic fake 'uid 1000 reused' was accepted; every contract now parses and bounds the actual evidence values (posture prefix made optional after candidate4; local dry-run against real results before candidate5)",
+    "orchestrator freeze default corrected to candidate5 after the freeze (re-frozen under the same label)"
+  ],
+  "accepted_scope": {
+    "1b.04": "NPROC/NOFILE/AS/FSIZE/CPU + pid-ns containment (Kris-approved); /tmp tmpfs size and W disk quota are PRIVILEGED DEFERRALS parked as an admin follow-up",
+    "1b.03": "design record approved; public admission additionally requires no profile still running as uid 1000 (documented condition)"
+  },
+  "regressions": "tests/test_runtime_key.py 7 green (key semantics), tests/test_egress.py 33 green, enforcement_failure/bound_stdio/admission_identity green (116 fast tests total before the suite)",
+  "constraints_observed": "no production edits by reviewer, no git mutations, no deletions, task runtime untouched",
+  "acceptance": true,
+  "whole_phase_acceptance": false
+}

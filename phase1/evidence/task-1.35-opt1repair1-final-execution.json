@@ -1,0 +1,33 @@
+{
+  "contract": "OPTION1",
+  "independent_execution": false,
+  "meaning": "implementer uses this command; parent executes it independently under a fresh label",
+  "requested_stages": [
+    "prepare",
+    "runtime"
+  ],
+  "results": [
+    {
+      "stage": "prepare",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task135_prepare.py"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1repair1-final-prepare.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1repair1-final-prepare.exit"
+    },
+    {
+      "stage": "runtime",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task135_runtime_witness.py",
+        "opt1repair1"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1repair1-final-runtime.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1repair1-final-runtime.exit"
+    }
+  ],
+  "passed": true
+}

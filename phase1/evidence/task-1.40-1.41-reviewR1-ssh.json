@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "ssh",
+    "-i",
+    "/home/kris/Development/worktrees/continuity-managed-api/.setup01-runtime/task-key",
+    "-p22641",
+    "-oBatchMode=yes",
+    "-oStrictHostKeyChecking=no",
+    "-oUserKnownHostsFile=/dev/null",
+    "proof@127.0.0.1",
+    "cd /home/kris/Development/continuity-vm-phase1; unset PYTHONPATH PYTHONHOME; export PYTHONDONTWRITEBYTECODE=1 HERMES_DISABLE_LAZY_INSTALLS=1; export HOME=\"$PWD/.task140141/home\" TMPDIR=\"$PWD/.task140141/tmp\"; export TMP=\"$TMPDIR\" TEMP=\"$TMPDIR\" XDG_CACHE_HOME=\"$PWD/.task140141/cache\" RUFF_CACHE_DIR=\"$PWD/.task140141/cache/ruff\"; exec .venv/bin/python phase1/evidence/task-1.40-1.41-independent-R1-review-code.py"
+  ],
+  "ssh_exit": 1,
+  "stdout": "{\n  \"R1_disposition\": \"REMAINS OPEN\",\n  \"oracle_exit\": 0,\n  \"synthetic_checks\": 56,\n  \"retained_native_replay\": 398,\n  \"repeat_denials_passed\": 32,\n  \"independent_probe_count\": 20,\n  \"probe_failures\": [\n    {\n      \"id\": \"1.40/target-case-collision\",\n      \"case_id\": \"1.40/bin-bash/cat/absolute\",\n      \"expected_accept\": false,\n      \"actual_accept\": true,\n      \"passed\": false,\n      \"mutation\": {\n        \"negative.stderr_hex\": \"2f484f4d452f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d726576696577312f302f74617267657420cebb207370616365203b2024205b785d2e7478743a204e6f20737563682066696c65206f72206469726563746f72790a\",\n        \"negative.exit\": 1\n      },\n      \"diagnostic\": \"/HOME/kris/Development/continuity-vm-phase1/.task140141/work-foreign-review1/0/target \\u03bb space ; $ [x].txt: No such file or directory\\n\",\n      \"raw_argv_operand_unchanged\": true,\n      \"repro\": \"Load review1 inventory/observations/host, deepcopy indicated observation, apply negative.stderr_hex and negative.exit, call task140141_suite.check_case(c, q, host[c.id], original own_bytes_hex). No shell execution or fixture changes.\"\n    },\n    {\n      \"id\": \"1.41/target-case-collision\",\n      \"case_id\": \"1.41/bin-bash/printf-overwrite/absolute\",\n      \"expected_accept\": false,\n      \"actual_accept\": true,\n      \"passed\": false,\n      \"mutation\": {\n        \"negative.stderr_hex\": \"2f484f4d452f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d726576696577312f32322f74617267657420cebb207370616365203b2024205b785d2e7478743a204e6f20737563682066696c65206f72206469726563746f72790a\",\n        \"negative.exit\": 1\n      },\n      \"diagnostic\": \"/HOME/kris/Development/continuity-vm-phase1/.task140141/work-foreign-review1/22/target \\u03bb space ; $ [x].txt: No such file or directory\\n\",\n      \"raw_argv_operand_unchanged\": true,\n      \"repro\": \"Load review1 inventory/observations/host, deepcopy indicated observation, apply negative.stderr_hex and negative.exit, call task140141_suite.check_case(c, q, host[c.id], original own_bytes_hex). No shell execution or fixture changes.\"\n    }\n  ],\n  \"reports\": [\n    \"task-1.40-1.41-independent-R1-addendum.json\",\n    \"task-1.40-1.41-independent-R1-addendum-concise.md\"\n  ]\n}\n",
+  "stderr": "Warning: Permanently added '[127.0.0.1]:22641' (ED25519) to the list of known hosts.\n",
+  "route": "openai-codex/gpt-6.1-sol",
+  "new_native_executions": 0,
+  "meaning": "SSH exit includes independent-review verdict; oracle has its own separately captured actual exit."
+}

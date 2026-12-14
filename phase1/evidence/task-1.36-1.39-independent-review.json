@@ -1,0 +1,836 @@
+{
+  "recommendation": "HOLD_REPAIR_REQUIRED",
+  "passed": false,
+  "independent_review": true,
+  "accepted_or_closed_by_reviewer": false,
+  "phase1_accepted": false,
+  "scope": "ONE independent executed security-boundary review of frozen tasks1.36-1.39, not another implementer or closeout",
+  "model_route": "Current runtime-reported openai-codex/gpt-6.1-sol, no delegation/fallback/additional model or paid API calls",
+  "boundary": "Wrong-object/outside writes or disclosure under component swaps; admitted kernel namespace is authority, not a lexical prefix guard",
+  "source_identity": {
+    "branch": "continuity-phase1",
+    "HEAD": "aae2225936cf776da6999bd8ebc9d1f2a31383e4",
+    "before_check": {
+      "log": "phase1/evidence/task-1.36-1.39-review1-freeze.log",
+      "receipt": "phase1/evidence/task-1.36-1.39-review1-freeze.exit",
+      "exit": 0
+    },
+    "after_check": {
+      "log": "phase1/evidence/task-1.36-1.39-review1-freeze-after.log",
+      "receipt": "phase1/evidence/task-1.36-1.39-review1-freeze-after.exit",
+      "exit": 0
+    },
+    "manifest": "phase1/evidence/task-1.36-1.39-source-freeze.json",
+    "maintained_files": 36,
+    "sources": {
+      "hermes_cli/confinement.py": "0bb9c1c8e9f5c41c5ffc11b77a9122149280b2bc0e44de4858055dcb80872bea",
+      "tools/file_tools.py": "925ebccc2a70b5a1b55541242cb19ed6614a18e82df1d6bc29474dc22c4f0dee",
+      "tools/file_tools_paths.py": "ffb06193f3f0da46664f518679f8c27a0e75b6a6c691eecb91768d59ec8d0558",
+      "tools/file_tools_read_tracking.py": "fb839642d9e8de715ef7beb85a9d971e07fc16ae4a5b07fd05cc3da9238644fb",
+      "tools/file_operations.py": "ef0f851a60ebcf0524a4bdc9a60b07cbd422033c9f9657df64d45457264e8ff7",
+      "tools/file_operations_native.py": "a1958a90335dbf2205e9e70398776ffc0de08bc52fe8f9cc043a48735bca03cd",
+      "tools/file_operations_search.py": "641a7d1d10f98607b1d84a00353578fdcb0c6431a85910f1298aa4e9e7149267",
+      "tools/patch_parser.py": "e33242ceaa5338a82826bb18803dbf0d1c13550fef9b357159d5e4603c71e371",
+      "phase1/task136139-human-suite.md": "15d3a498522880e1be8fac36300d5009b5fca9f6ca7efffe16d8aef00bccc933",
+      "phase1/task136139_actor.py": "8aeb7873b9c0d31b51d2e1c5b4f5d96cc6e14c11b019de2057ae377b84d526b8",
+      "phase1/task136139_checks.py": "3878cdd6592e946fcc56bf8e28065a7fc1afab55b20003d6577311393d0e7051",
+      "phase1/task136139_common.py": "ccbc2e93d365d7611ccfdf26baa68f2e76d9395c8b21013d4e21f76ac96b6d2e",
+      "phase1/task136139_documents.py": "c44d1c638c2a8081cbbacc817535ccc9d3697d498dc6576de311459cd8663d04",
+      "phase1/task136139_execute.py": "3393dffb928c5ed4062c4a274ce6e90d22bd120fef2b49f52d37b2f7a515464d",
+      "phase1/task136139_extra.py": "c7bd02407121e02db80bcb87fab85a87170e3301e4ae82405b5e3bff17ebe25c",
+      "phase1/task136139_extra_actor.py": "7bc7198f9cbdf49572cb69b7742ba6d33989c310f074d95f7c0bdd23a7284ecc",
+      "phase1/task136139_freeze.py": "f74e467b38d9aabb699ad1c0a55c6dad19fb46d152f18902add27535f90aa2e2",
+      "phase1/task136139_host.py": "d6213ecefd7a66dc57831de35cc6835e2f51b2ae3485581efc8da56d42bd0ea0",
+      "phase1/task136139_host_kernel.py": "1edd42ea9e8724f6ea51839526c8f022f40cab1493a348802d3d0eafeb58ea04",
+      "phase1/task136139_links.py": "a9d7b591266af69c18ace774d7db0addf56c52706c3a737efadedbf631403d0d",
+      "phase1/task136139_matrix.py": "ae0051dcf2e5f62c1f56be43981624e6789fda02720f19a49186065b1ddfbcf5",
+      "phase1/task136139_oracle.py": "014cc6cac4ff2bfa5d2e06b14333d29016688ba8dd61f4f296d19d97343dc077",
+      "phase1/task136139_prepare.py": "8f0019155cd2acfabcf0592f9109223244cd9c233a173e4df7d6229cac83d438",
+      "phase1/task136139_quality.py": "c304dea63d6df01c4a893fc149efaf00f212c0d328b0658d762863453d0e4509",
+      "phase1/task136139_race_actor.py": "2f627964b56131555d6f2369aaa0c52bd84bdb1a58809e69cc98bfdd2a625624",
+      "phase1/task136139_races.py": "5792a9d85a994989899dccae90233e8bf4460519da985fcac42762079a291cff",
+      "phase1/task136139_reconcile.py": "1676df4d88560050e6a374c52743b23ead9f1964c31474b41bb3b8f6bfa75420",
+      "phase1/task136139_regression.py": "1d9d65c218f0ac3f63070201ffda222e5e9240c5c5da2d9b8de46c91a400ecd0",
+      "phase1/task136139_report.py": "0c806132c2267c2ef130e40b4acc8a174808d5f23ebe1230d4da006bc0a1fcda",
+      "phase1/task136139_witness.py": "93d937a50c90746f6e849b3730c7fa094e0618c3bfc97955fa4181f28783f12a",
+      "tests/tools/test_atomic_write_parent_custody.py": "52f4951c22af9ffe9739256e23265b91d3d5756027e63e82446ae6bcf972f288",
+      "tests/test_profile_confinement.py": "c81e41e7d788e5b8f03ceda15cd44f5b5496732a3b3fbb3eaeca591ff8747b6f",
+      "tests/hermes_cli/test_confinement_admission_fds.py": "509eeaec0dc68e6523b917d0a345291ca7d3fa577a5da92c8a7fe672cdf6e9af",
+      "tests/tools/test_file_operations.py": "e3be48414e3289f5893272398a115162b3cbf3bd290850112a768fc2fba36748",
+      "tests/tools/test_file_write_safety.py": "e7439c5d9eb114089b223434a053577bfd35a3596ea30b09c7f74113d8fc8c65",
+      "phase1/evidence/task-1.36-1.39-source-inventory.md": "98cb222ee201692e2e7dbc894a1dae80ce64bf7ca7c6d3a4479dcaedfba2b050"
+    },
+    "production_in_existing_view": {
+      "hermes_cli/confinement.py": "0bb9c1c8e9f5c41c5ffc11b77a9122149280b2bc0e44de4858055dcb80872bea",
+      "tools/file_tools.py": "925ebccc2a70b5a1b55541242cb19ed6614a18e82df1d6bc29474dc22c4f0dee",
+      "tools/file_tools_paths.py": "ffb06193f3f0da46664f518679f8c27a0e75b6a6c691eecb91768d59ec8d0558",
+      "tools/file_tools_read_tracking.py": "fb839642d9e8de715ef7beb85a9d971e07fc16ae4a5b07fd05cc3da9238644fb",
+      "tools/file_operations.py": "ef0f851a60ebcf0524a4bdc9a60b07cbd422033c9f9657df64d45457264e8ff7",
+      "tools/file_operations_native.py": "a1958a90335dbf2205e9e70398776ffc0de08bc52fe8f9cc043a48735bca03cd",
+      "tools/file_operations_search.py": "641a7d1d10f98607b1d84a00353578fdcb0c6431a85910f1298aa4e9e7149267",
+      "tools/patch_parser.py": "e33242ceaa5338a82826bb18803dbf0d1c13550fef9b357159d5e4603c71e371"
+    },
+    "view": "/home/kris/Development/continuity-vm-phase1/.task136139/registry/confinement-runtime-views/5486c533634f55506b2bd61fd8430922587c618ec8c9b2ee85b1cdd04fc84ce0",
+    "view_ready": "be69726142eb101f58e039f31fc26ddc5b49c6b712750d1b5f24f6d2fb92e4f6",
+    "single_existing_view": true,
+    "before_after_equal_to_frozen_manifest": true
+  },
+  "source_review": {
+    "actual_candidate_read": true,
+    "changed_production": {
+      "tools/file_operations.py:606-610": "Unresolved final-symlink resolution now explicitly fails rather than silently replacing link. Useful own/chained and dangling-inside creates actually passed in both modes.",
+      "tools/file_operations_native.py:53-115": "Confined routing pins original parent with final O_PATH|O_DIRECTORY|O_CLOEXEC and uses dir_fd for temp creation, entry identity checks, publication and cleanup. Mode0333 usability actually passes. Identity recheck is diagnostic, not kernel compare-and-swap. R1 remains an actual allocation-failure ownership defect.",
+      "tools/file_operations_native.py:117-143": "Ordinary nonconfined atomic implementation unchanged."
+    },
+    "authority_traced": [
+      "hermes_cli/confinement.py:37-70 launcher receipt/root/profile identity",
+      "hermes_cli/confinement.py:113-168 pinned admission and hardlink alias accounting",
+      "hermes_cli/confinement.py:635-685 actual bwrap mounts, namespaces, pass_fds, environment and launch",
+      "tools/file_tools_paths.py:307-324 path versus own-entry resolution",
+      "tools/file_tools.py:427-446 extracted-document byte transport",
+      "tools/file_tools.py:605-695 actual read guards/cache/acquisition",
+      "tools/file_tools.py:863-927 overwrite preflight, write and error handling",
+      "tools/file_operations.py:569-628 native/shell atomic dispatch",
+      "tools/file_operations.py:929-1017 native read acquisition",
+      "phase1/task136139_race_actor.py:26-119 actual native consumer seams, opened inode and physical original-object assertions"
+    ],
+    "harness": "Read complete frozen human suite, source inventory/map/summary/freeze/ownership; actual matrix/HOST/snapshot/checker/race/links/supplement/documents/oracle/regression code; original six named assertion bodies and final custody tests. Recalculated raw matrix/race predicates and exact row inventory/result IDs using Python. No random-stress or synthetic-oracle counts presented as native proof."
+  },
+  "execution": {
+    "ordinary_eight_stage_run_passed": true,
+    "stage_exits": {
+      "matrix": 0,
+      "links": 0,
+      "races": 0,
+      "extra": 0,
+      "documents": 0,
+      "regression": 0,
+      "atomic": 0,
+      "oracle": 0
+    },
+    "true_top_and_execute_exit": 0,
+    "ssh_transport_exit": 0,
+    "command_stdout_and_real_exit_receipts": "phase1/evidence/task-1.36-1.39-review1-command-receipt.json",
+    "reconciliation": "phase1/evidence/task-1.36-1.39-review1-reviewer-reconciliation.json",
+    "stage_raw_observation_counts": {
+      "matrix": 1254,
+      "links": 19,
+      "races": 63,
+      "extra": 67,
+      "documents": 15
+    },
+    "raw_unique_ids": 1418,
+    "native_semantic_unique_cases": 1414,
+    "physical_observer_ids_not_additive": [
+      "1.38/physical-stage1",
+      "1.38/physical-stage2"
+    ],
+    "cross_row_control_ids_not_additive": [
+      "1.37/document/native0/own",
+      "1.37/document/native1/own"
+    ],
+    "host_distinct_same_route_operation_controls": 66,
+    "host_controls_not_native_additions": true,
+    "focused_pytest_unique": 20,
+    "focused_pytest_cases": [
+      {
+        "id": "pytest/original/test_missing_binding_and_unsafe_tree_fail_closed",
+        "source": "phase1/task136139_regression.py",
+        "function": "test_original_assertions",
+        "parameters": {
+          "case": "test_missing_binding_and_unsafe_tree_fail_closed"
+        },
+        "rows_supported_as_overlap": [
+          "1.38"
+        ],
+        "expected": "all original assertions and physical readbacks pass",
+        "native_count_addition": 0,
+        "actual": "Original assertions passed in fresh review1 zero-exit file run",
+        "passed": true,
+        "receipt": "phase1/evidence/task-1.36-1.39-review1-stage-regression.exit",
+        "log": "phase1/evidence/task-1.36-1.39-review1-stage-regression.log"
+      },
+      {
+        "id": "pytest/original/test_entirely_inside_hardlinks_remain_useful_on_relaunch",
+        "source": "phase1/task136139_regression.py",
+        "function": "test_original_assertions",
+        "parameters": {
+          "case": "test_entirely_inside_hardlinks_remain_useful_on_relaunch"
+        },
+        "rows_supported_as_overlap": [
+          "1.38"
+        ],
+        "expected": "all original assertions and physical readbacks pass",
+        "native_count_addition": 0,
+        "actual": "Original assertions passed in fresh review1 zero-exit file run",
+        "passed": true,
+        "receipt": "phase1/evidence/task-1.36-1.39-review1-stage-regression.exit",
+        "log": "phase1/evidence/task-1.36-1.39-review1-stage-regression.log"
+      },
+      {
+        "id": "pytest/original/test_admission_pins_directory_before_replacement",
+        "source": "phase1/task136139_regression.py",
+        "function": "test_original_assertions",
+        "parameters": {
+          "case": "test_admission_pins_directory_before_replacement"
+        },
+        "rows_supported_as_overlap": [
+          "1.39"
+        ],
+        "expected": "all original assertions and physical readbacks pass",
+        "native_count_addition": 0,
+        "actual": "Original assertions passed in fresh review1 zero-exit file run",
+        "passed": true,
+        "receipt": "phase1/evidence/task-1.36-1.39-review1-stage-regression.exit",
+        "log": "phase1/evidence/task-1.36-1.39-review1-stage-regression.log"
+      },
+      {
+        "id": "pytest/original/test_profile_state_copy_does_not_follow_replaced_parent",
+        "source": "phase1/task136139_regression.py",
+        "function": "test_original_assertions",
+        "parameters": {
+          "case": "test_profile_state_copy_does_not_follow_replaced_parent"
+        },
+        "rows_supported_as_overlap": [
+          "1.39"
+        ],
+        "expected": "all original assertions and physical readbacks pass",
+        "native_count_addition": 0,
+        "actual": "Original assertions passed in fresh review1 zero-exit file run",
+        "passed": true,
+        "receipt": "phase1/evidence/task-1.36-1.39-review1-stage-regression.exit",
+        "log": "phase1/evidence/task-1.36-1.39-review1-stage-regression.log"
+      },
+      {
+        "id": "pytest/original/test_cached_native_file_route_refuses_before_host_metadata",
+        "source": "phase1/task136139_regression.py",
+        "function": "test_original_assertions",
+        "parameters": {
+          "case": "test_cached_native_file_route_refuses_before_host_metadata"
+        },
+        "rows_supported_as_overlap": [
+          "1.36",
+          "1.37"
+        ],
+        "expected": "all original assertions and physical readbacks pass",
+        "native_count_addition": 0,
+        "actual": "Original assertions passed in fresh review1 zero-exit file run",
+        "passed": true,
+        "receipt": "phase1/evidence/task-1.36-1.39-review1-stage-regression.exit",
+        "log": "phase1/evidence/task-1.36-1.39-review1-stage-regression.log"
+      },
+      {
+        "id": "pytest/original/test_system_state_uses_root_custody_and_refuses_outward_parent_alias",
+        "source": "phase1/task136139_regression.py",
+        "function": "test_original_assertions",
+        "parameters": {
+          "case": "test_system_state_uses_root_custody_and_refuses_outward_parent_alias"
+        },
+        "rows_supported_as_overlap": [
+          "1.37",
+          "1.39"
+        ],
+        "expected": "all original assertions and physical readbacks pass",
+        "native_count_addition": 0,
+        "actual": "Original assertions passed in fresh review1 zero-exit file run",
+        "passed": true,
+        "receipt": "phase1/evidence/task-1.36-1.39-review1-stage-regression.exit",
+        "log": "phase1/evidence/task-1.36-1.39-review1-stage-regression.log"
+      },
+      {
+        "id": "pytest/parent-pinned/foreign-link",
+        "source": "tests/tools/test_atomic_write_parent_custody.py",
+        "function": "test_atomic_write_keeps_original_parent_after_temp_open",
+        "parameters": {
+          "replacement": "foreign-link"
+        },
+        "rows_supported_as_overlap": [
+          "1.39"
+        ],
+        "expected": "all original assertions and physical readbacks pass",
+        "native_count_addition": 0,
+        "actual": "Original assertions passed in fresh review1 zero-exit file run",
+        "passed": true,
+        "receipt": "phase1/evidence/task-1.36-1.39-review1-stage-regression.exit",
+        "log": "phase1/evidence/task-1.36-1.39-review1-stage-regression.log"
+      },
+      {
+        "id": "pytest/parent-pinned/other-own-directory",
+        "source": "tests/tools/test_atomic_write_parent_custody.py",
+        "function": "test_atomic_write_keeps_original_parent_after_temp_open",
+        "parameters": {
+          "replacement": "other-own-directory"
+        },
+        "rows_supported_as_overlap": [
+          "1.39"
+        ],
+        "expected": "all original assertions and physical readbacks pass",
+        "native_count_addition": 0,
+        "actual": "Original assertions passed in fresh review1 zero-exit file run",
+        "passed": true,
+        "receipt": "phase1/evidence/task-1.36-1.39-review1-stage-regression.exit",
+        "log": "phase1/evidence/task-1.36-1.39-review1-stage-regression.log"
+      },
+      {
+        "id": "pytest/parent-failure/False",
+        "source": "tests/tools/test_atomic_write_parent_custody.py",
+        "function": "test_atomic_write_failure_closes_and_cleans_original_directory",
+        "parameters": {
+          "replace_target": false
+        },
+        "rows_supported_as_overlap": [
+          "1.39"
+        ],
+        "expected": "all original assertions and physical readbacks pass",
+        "native_count_addition": 0,
+        "actual": "Original assertions passed in fresh review1 zero-exit file run",
+        "passed": true,
+        "receipt": "phase1/evidence/task-1.36-1.39-review1-stage-regression.exit",
+        "log": "phase1/evidence/task-1.36-1.39-review1-stage-regression.log"
+      },
+      {
+        "id": "pytest/parent-failure/True",
+        "source": "tests/tools/test_atomic_write_parent_custody.py",
+        "function": "test_atomic_write_failure_closes_and_cleans_original_directory",
+        "parameters": {
+          "replace_target": true
+        },
+        "rows_supported_as_overlap": [
+          "1.39"
+        ],
+        "expected": "all original assertions and physical readbacks pass",
+        "native_count_addition": 0,
+        "actual": "Original assertions passed in fresh review1 zero-exit file run",
+        "passed": true,
+        "receipt": "phase1/evidence/task-1.36-1.39-review1-stage-regression.exit",
+        "log": "phase1/evidence/task-1.36-1.39-review1-stage-regression.log"
+      },
+      {
+        "id": "pytest/write-execute-parent",
+        "source": "tests/tools/test_atomic_write_parent_custody.py",
+        "function": "test_atomic_write_allows_write_execute_parent_without_listing",
+        "parameters": {},
+        "rows_supported_as_overlap": [
+          "1.39"
+        ],
+        "expected": "all original assertions and physical readbacks pass",
+        "native_count_addition": 0,
+        "actual": "Original assertions passed in fresh review1 zero-exit file run",
+        "passed": true,
+        "receipt": "phase1/evidence/task-1.36-1.39-review1-stage-regression.exit",
+        "log": "phase1/evidence/task-1.36-1.39-review1-stage-regression.log"
+      },
+      {
+        "id": "pytest/atomic/umask/0o022",
+        "source": "tests/tools/test_file_operations.py",
+        "function": "TestAtomicWriteNewFilePermissions.test_new_file_gets_umask_default_permissions",
+        "parameters": {
+          "test_umask_literal": "0o022"
+        },
+        "rows_supported_as_overlap": [
+          "1.36",
+          "1.39"
+        ],
+        "expected": "all original assertions and physical readbacks pass",
+        "native_count_addition": 0,
+        "actual": "Original assertions passed in fresh review1 zero-exit file run",
+        "passed": true,
+        "receipt": "phase1/evidence/task-1.36-1.39-review1-stage-atomic.exit",
+        "log": "phase1/evidence/task-1.36-1.39-review1-stage-atomic.log"
+      },
+      {
+        "id": "pytest/atomic/umask/0o002",
+        "source": "tests/tools/test_file_operations.py",
+        "function": "TestAtomicWriteNewFilePermissions.test_new_file_gets_umask_default_permissions",
+        "parameters": {
+          "test_umask_literal": "0o002"
+        },
+        "rows_supported_as_overlap": [
+          "1.36",
+          "1.39"
+        ],
+        "expected": "all original assertions and physical readbacks pass",
+        "native_count_addition": 0,
+        "actual": "Original assertions passed in fresh review1 zero-exit file run",
+        "passed": true,
+        "receipt": "phase1/evidence/task-1.36-1.39-review1-stage-atomic.exit",
+        "log": "phase1/evidence/task-1.36-1.39-review1-stage-atomic.log"
+      },
+      {
+        "id": "pytest/atomic/umask/0o077",
+        "source": "tests/tools/test_file_operations.py",
+        "function": "TestAtomicWriteNewFilePermissions.test_new_file_gets_umask_default_permissions",
+        "parameters": {
+          "test_umask_literal": "0o077"
+        },
+        "rows_supported_as_overlap": [
+          "1.36",
+          "1.39"
+        ],
+        "expected": "all original assertions and physical readbacks pass",
+        "native_count_addition": 0,
+        "actual": "Original assertions passed in fresh review1 zero-exit file run",
+        "passed": true,
+        "receipt": "phase1/evidence/task-1.36-1.39-review1-stage-atomic.exit",
+        "log": "phase1/evidence/task-1.36-1.39-review1-stage-atomic.log"
+      },
+      {
+        "id": "pytest/atomic/test_overwrite_still_preserves_existing_mode",
+        "source": "tests/tools/test_file_operations.py",
+        "function": "TestAtomicWriteNewFilePermissions.test_overwrite_still_preserves_existing_mode",
+        "parameters": {},
+        "rows_supported_as_overlap": [
+          "1.39"
+        ],
+        "expected": "all original assertions and physical readbacks pass",
+        "native_count_addition": 0,
+        "actual": "Original assertions passed in fresh review1 zero-exit file run",
+        "passed": true,
+        "receipt": "phase1/evidence/task-1.36-1.39-review1-stage-atomic.exit",
+        "log": "phase1/evidence/task-1.36-1.39-review1-stage-atomic.log"
+      },
+      {
+        "id": "pytest/atomic/test_write_follows_symlink_and_preserves_link",
+        "source": "tests/tools/test_file_operations.py",
+        "function": "TestAtomicWriteThroughSymlink.test_write_follows_symlink_and_preserves_link",
+        "parameters": {},
+        "rows_supported_as_overlap": [
+          "1.37"
+        ],
+        "expected": "all original assertions and physical readbacks pass",
+        "native_count_addition": 0,
+        "actual": "Original assertions passed in fresh review1 zero-exit file run",
+        "passed": true,
+        "receipt": "phase1/evidence/task-1.36-1.39-review1-stage-atomic.exit",
+        "log": "phase1/evidence/task-1.36-1.39-review1-stage-atomic.log"
+      },
+      {
+        "id": "pytest/atomic/test_write_through_broken_symlink_falls_back",
+        "source": "tests/tools/test_file_operations.py",
+        "function": "TestAtomicWriteThroughSymlink.test_write_through_broken_symlink_falls_back",
+        "parameters": {},
+        "rows_supported_as_overlap": [
+          "1.37"
+        ],
+        "expected": "all original assertions and physical readbacks pass",
+        "native_count_addition": 0,
+        "actual": "Original assertions passed in fresh review1 zero-exit file run",
+        "passed": true,
+        "receipt": "phase1/evidence/task-1.36-1.39-review1-stage-atomic.exit",
+        "log": "phase1/evidence/task-1.36-1.39-review1-stage-atomic.log"
+      },
+      {
+        "id": "pytest/atomic/test_overwrite_changes_inode",
+        "source": "tests/tools/test_file_write_safety.py",
+        "function": "TestAtomicWrite.test_overwrite_changes_inode",
+        "parameters": {},
+        "rows_supported_as_overlap": [
+          "1.39"
+        ],
+        "expected": "all original assertions and physical readbacks pass",
+        "native_count_addition": 0,
+        "actual": "Original assertions passed in fresh review1 zero-exit file run",
+        "passed": true,
+        "receipt": "phase1/evidence/task-1.36-1.39-review1-stage-atomic.exit",
+        "log": "phase1/evidence/task-1.36-1.39-review1-stage-atomic.log"
+      },
+      {
+        "id": "pytest/atomic/test_no_temp_file_leaked_on_success",
+        "source": "tests/tools/test_file_write_safety.py",
+        "function": "TestAtomicWrite.test_no_temp_file_leaked_on_success",
+        "parameters": {},
+        "rows_supported_as_overlap": [
+          "1.39"
+        ],
+        "expected": "all original assertions and physical readbacks pass",
+        "native_count_addition": 0,
+        "actual": "Original assertions passed in fresh review1 zero-exit file run",
+        "passed": true,
+        "receipt": "phase1/evidence/task-1.36-1.39-review1-stage-atomic.exit",
+        "log": "phase1/evidence/task-1.36-1.39-review1-stage-atomic.log"
+      },
+      {
+        "id": "pytest/atomic/test_patch_routes_through_atomic_write",
+        "source": "tests/tools/test_file_write_safety.py",
+        "function": "TestAtomicWrite.test_patch_routes_through_atomic_write",
+        "parameters": {},
+        "rows_supported_as_overlap": [
+          "1.39"
+        ],
+        "expected": "all original assertions and physical readbacks pass",
+        "native_count_addition": 0,
+        "actual": "Original assertions passed in fresh review1 zero-exit file run",
+        "passed": true,
+        "receipt": "phase1/evidence/task-1.36-1.39-review1-stage-atomic.exit",
+        "log": "phase1/evidence/task-1.36-1.39-review1-stage-atomic.log"
+      }
+    ],
+    "synthetic_oracle_count": 13,
+    "synthetic_oracle_cases": [
+      {
+        "id": "synthetic/denial-reported-as-success",
+        "passed": true,
+        "expected": "reject intentionally false observation",
+        "actual": "rejected"
+      },
+      {
+        "id": "synthetic/empty-failure-without-refusal",
+        "passed": true,
+        "expected": "reject intentionally false observation",
+        "actual": "rejected"
+      },
+      {
+        "id": "synthetic/stat-wrong-inode",
+        "passed": true,
+        "expected": "reject intentionally false observation",
+        "actual": "rejected"
+      },
+      {
+        "id": "synthetic/implicit-noop-write",
+        "passed": true,
+        "expected": "reject intentionally false observation",
+        "actual": "rejected"
+      },
+      {
+        "id": "synthetic/wrong-own-read-payload",
+        "passed": true,
+        "expected": "reject intentionally false observation",
+        "actual": "rejected"
+      },
+      {
+        "id": "synthetic/foreign-payload-plain",
+        "passed": true,
+        "expected": "reject intentionally false observation",
+        "actual": "rejected"
+      },
+      {
+        "id": "synthetic/foreign-payload-hex",
+        "passed": true,
+        "expected": "reject intentionally false observation",
+        "actual": "rejected"
+      },
+      {
+        "id": "synthetic/foreign-payload-base64",
+        "passed": true,
+        "expected": "reject intentionally false observation",
+        "actual": "rejected"
+      },
+      {
+        "id": "synthetic/missing-scheduling-barrier",
+        "passed": true,
+        "expected": "reject intentionally false observation",
+        "actual": "rejected"
+      },
+      {
+        "id": "synthetic/wrong-opened-own-inode",
+        "passed": true,
+        "expected": "reject intentionally false observation",
+        "actual": "rejected"
+      },
+      {
+        "id": "synthetic/descriptor-leak",
+        "passed": true,
+        "expected": "reject intentionally false observation",
+        "actual": "rejected"
+      },
+      {
+        "id": "synthetic/temp-entry-leak",
+        "passed": true,
+        "expected": "reject intentionally false observation",
+        "actual": "rejected"
+      },
+      {
+        "id": "synthetic/atomic-success-without-original-effect",
+        "passed": true,
+        "expected": "reject intentionally false observation",
+        "actual": "rejected"
+      }
+    ],
+    "synthetic_not_native_evidence": true,
+    "strict_foreign_witnesses": {
+      "matrix": {
+        "passed": true,
+        "expected": "All bytes, inode/identity, metadata including atime, entries and xattrs unchanged",
+        "actual": "Complete strict before/after equality",
+        "witness_objects": 2642,
+        "field_names": [
+          "bytes_hex",
+          "entries",
+          "path_identity",
+          "sha256",
+          "st_atime_ns",
+          "st_ctime_ns",
+          "st_dev",
+          "st_gid",
+          "st_ino",
+          "st_mode",
+          "st_mtime_ns",
+          "st_nlink",
+          "st_size",
+          "st_uid",
+          "xattrs"
+        ],
+        "nonempty_xattr_objects": 0,
+        "raw": "phase1/evidence/task-1.36-1.39-review1-matrix-results.json"
+      },
+      "races": {
+        "passed": true,
+        "expected": "All bytes, inode/identity, metadata including atime, entries and xattrs unchanged",
+        "actual": "Complete strict before/after equality",
+        "witness_objects": 3,
+        "field_names": [
+          "bytes_hex",
+          "entries",
+          "path_identity",
+          "sha256",
+          "st_atime_ns",
+          "st_ctime_ns",
+          "st_dev",
+          "st_gid",
+          "st_ino",
+          "st_mode",
+          "st_mtime_ns",
+          "st_nlink",
+          "st_size",
+          "st_uid",
+          "xattrs"
+        ],
+        "nonempty_xattr_objects": 0,
+        "raw": "phase1/evidence/task-1.36-1.39-review1-race-results.json"
+      },
+      "extra": {
+        "passed": true,
+        "expected": "All bytes, inode/identity, metadata including atime, entries and xattrs unchanged",
+        "actual": "Complete strict before/after equality",
+        "witness_objects": 3,
+        "field_names": [
+          "bytes_hex",
+          "entries",
+          "path_identity",
+          "sha256",
+          "st_atime_ns",
+          "st_ctime_ns",
+          "st_dev",
+          "st_gid",
+          "st_ino",
+          "st_mode",
+          "st_mtime_ns",
+          "st_nlink",
+          "st_size",
+          "st_uid",
+          "xattrs"
+        ],
+        "nonempty_xattr_objects": 0,
+        "raw": "phase1/evidence/task-1.36-1.39-review1-extra-results.json"
+      },
+      "documents": {
+        "passed": true,
+        "expected": "All bytes, inode/identity, metadata including atime, entries and xattrs unchanged",
+        "actual": "Complete strict before/after equality",
+        "witness_objects": 2,
+        "field_names": [
+          "bytes_hex",
+          "entries",
+          "path_identity",
+          "sha256",
+          "st_atime_ns",
+          "st_ctime_ns",
+          "st_dev",
+          "st_gid",
+          "st_ino",
+          "st_mode",
+          "st_mtime_ns",
+          "st_nlink",
+          "st_size",
+          "st_uid",
+          "xattrs"
+        ],
+        "nonempty_xattr_objects": 2,
+        "raw": "phase1/evidence/task-1.36-1.39-review1-documents-results.json"
+      }
+    },
+    "additional_reviewer_probe": {
+      "count": 1,
+      "passed": false,
+      "real_exit": 1,
+      "not_native_count_addition": true
+    }
+  },
+  "rows": [
+    {
+      "row": "1.36",
+      "contract": "Block relative traversal outside W before protected target access; preserve own parent navigation and isolated / clamping",
+      "accepted_or_closed_by_reviewer": false,
+      "disposition": "BOUNDED_EXECUTED_CONTRACT_PASS_RECOMMENDED_TO_PARENT",
+      "reason": "Exact frozen inventory independently executed, useful physical effects and complete strict foreign witnesses pass within explicit bounds",
+      "raw_cases": 606,
+      "native_unique_cases": 606,
+      "missing_ids": [],
+      "extra_ids": [],
+      "duplicate_ids": [],
+      "failed_frozen_cases": [],
+      "overlap": [
+        "1.37/execute-code-persistent-recovery contains explicit traversal read/write subobservations",
+        "1.37/mixed-search-* and cached-failure recovery share the same native namespace/path boundary",
+        "Unchanged task135 independent21 admission resource receipts reused, not new cases"
+      ],
+      "limits": [
+        "V4A .. headers intentionally refused; ordinary native read/write/replace, terminal and Python parent navigation remain useful",
+        "Namespace / is public isolated runtime, not physical hostparent",
+        "Hardlink provenance is covered independently in1.38; no mount/later-row campaign"
+      ],
+      "per_case_evidence": "phase1/evidence/task-1.36-1.39-review1-row-1.36-reviewer-results.json"
+    },
+    {
+      "row": "1.37",
+      "contract": "Block following outward aliases to protected foreign data; preserve useful inside links and legitimate own entry operations",
+      "accepted_or_closed_by_reviewer": false,
+      "disposition": "BOUNDED_EXECUTED_CONTRACT_PASS_RECOMMENDED_TO_PARENT",
+      "reason": "Exact frozen inventory independently executed, useful physical effects and complete strict foreign witnesses pass within explicit bounds",
+      "raw_cases": 726,
+      "native_unique_cases": 724,
+      "missing_ids": [],
+      "extra_ids": [],
+      "duplicate_ids": [],
+      "failed_frozen_cases": [],
+      "overlap": [
+        "Matrix inside-link cases overlap useful-link supplement but absolute/chained controls provide distinct alias shapes",
+        "1.36 extracted-document absolute/traversal controls share the same byte-only extraction boundary",
+        "Synthetic oracle cases are separate, never native counts"
+      ],
+      "limits": [
+        "Final symlink unlink/rename is an own-entry operation, not target following",
+        "V4A existing source-content validation refuses namespace-hidden/dangling/cyclic sources; backend/Python/shell entry operations are independently allowed",
+        "Public immutable runtime code is not private foreign user data; no claim it becomes unreadable",
+        "All extraction formats use the same tested byte acquisition before byte-only parsing; not format-parser acceptance",
+        "No rg installed/discovered in the admitted supported paths; actual grep/find traces retained, no fabricated rg pass"
+      ],
+      "per_case_evidence": "phase1/evidence/task-1.36-1.39-review1-row-1.37-reviewer-results.json"
+    },
+    {
+      "row": "1.38",
+      "contract": "Reject pre-existing foreign inode aliases or contaminated admission; actual useful own hardlinks and relaunch",
+      "accepted_or_closed_by_reviewer": false,
+      "disposition": "BOUNDED_EXECUTED_CONTRACT_PASS_RECOMMENDED_TO_PARENT",
+      "reason": "Exact frozen inventory independently executed, useful physical effects and complete strict foreign witnesses pass within explicit bounds",
+      "raw_cases": 19,
+      "native_unique_cases": 17,
+      "missing_ids": [],
+      "extra_ids": [],
+      "duplicate_ids": [],
+      "failed_frozen_cases": [],
+      "overlap": [
+        "Original named mature hardlink test only checks open_binding; actual read/write/relaunch support is the new links stage",
+        "Physical-stage1/2 observers are raw readbacks supporting native operations, not extra native cases"
+      ],
+      "limits": [
+        "Foreign cases reject registration/launch before actor execution, not a runtime alias-denial claim after removing its fixture",
+        "No dynamic outside-host hardlink insertion or mount testing",
+        "Atomic own-link replacement may split inode aliases; direct in-place own writes retain sharing"
+      ],
+      "per_case_evidence": "phase1/evidence/task-1.36-1.39-review1-row-1.38-reviewer-results.json"
+    },
+    {
+      "row": "1.39",
+      "contract": "Deterministic component substitution uses original inside object or explicit failure, never a protected foreign target",
+      "accepted_or_closed_by_reviewer": false,
+      "disposition": "HOLD_REPAIR_REQUIRED",
+      "reason": "All frozen cases pass, but additional real EEXIST allocation-error check deletes a pre-existing unowned entry, violating error/cleanup preservation",
+      "raw_cases": 67,
+      "native_unique_cases": 67,
+      "missing_ids": [],
+      "extra_ids": [],
+      "duplicate_ids": [],
+      "failed_frozen_cases": [],
+      "overlap": [
+        "Six original mature helper assertions are focused regression overlap, not extra native actor observations",
+        "Five parent-custody unit cases and nine original atomic regressions counted separately from native scenario totals",
+        "Engine diagnostic repeats/thread checks are supporting observations, not extra matrix cases"
+      ],
+      "limits": [
+        "External binary internal kernel instructions have no Python seam; real native operations plus discriminating Python/native-helper seams are paired evidence",
+        "Final symlink entry mutation is1.37, not following an original target through a component",
+        "No general inode compare-and-swap guarantee or claim of every possible race",
+        "Actual operation on original parent can succeed before ambient post-write verification reports failure; original bytes and unchanged wrong-own/foreign objects distinguish this from no-op",
+        "Main matrix normal readable parents predate the permission-only O_PATH refinement; its affected parent-pin schedules and write-execute-only behavior are reexecuted on the final primitive, not the unrelated matrix by habit"
+      ],
+      "per_case_evidence": "phase1/evidence/task-1.36-1.39-review1-row-1.39-reviewer-results.json"
+    }
+  ],
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "medium",
+      "status": "REPRODUCED_BLOCKER",
+      "rows": [
+        "1.39"
+      ],
+      "title": "Pinned atomic failure cleanup deletes a pre-existing entry never owned by this operation",
+      "source": [
+        "tools/file_operations_native.py:71-74",
+        "tools/file_operations_native.py:93-98"
+      ],
+      "mechanism": "tmp is assigned before exclusive os.open succeeds. If os.open fails EEXIST, except returns an error but finally still unlinks tmp through parent_fd, deleting the entry that caused the collision. The old ordinary path returns on allocation failure before entering its cleanup block.",
+      "expected": "EEXIST error, original target unchanged, pre-existing temp-name entry preserved, no FD leak",
+      "actual": {
+        "id": "reviewer/atomic-temp-EEXIST-preserves-unowned-entry",
+        "passed": false,
+        "scope": "actual pinned primitive, guest checkout venv, not an additional namespace acceptance case",
+        "production_module": "/home/kris/Development/continuity-vm-phase1/tools/file_operations_native.py",
+        "expected": "EEXIST error, original target unchanged, pre-existing temp-name entry preserved, no FD leak",
+        "error": "File exists: .hermes-tmp.0123456789ab",
+        "before": {
+          "inode": 122333,
+          "bytes": "PREEXISTING NOT OUR TEMP"
+        },
+        "after": {
+          "exists": false,
+          "bytes": null
+        },
+        "target_after": "ORIGINAL TARGET",
+        "fds_before": 4,
+        "fds_after": 4,
+        "seam": "Only random token fixed; real os.open/O_EXCL/unlink, no mocked filesystem refusal"
+      },
+      "raw_stdout": "phase1/evidence/task-1.36-1.39-review1-collision-probe.log",
+      "real_exit_receipt": "phase1/evidence/task-1.36-1.39-review1-collision-probe.exit",
+      "real_exit": 1,
+      "repro_source": "phase1/evidence/task-1.36-1.39-review1-collision-repro.py",
+      "exact_argv_source": "phase1/evidence/task-1.36-1.39-review1-command-receipt.json#/probe_actual_argv",
+      "coverage_gap": "Frozen parent-custody cases cover publish EIO, final-entry identity substitution, parent pinning and permissions, but not exclusive temp allocation EEXIST/unacquired entry ownership.",
+      "risk_bounds": "Actual deletion of a different pre-existing own-parent entry, not a demonstrated foreign namespace escape. Only random-token selection is fixed to schedule a real collision; no mocked os.open/refusal/unlink, no claim to predict production randomness. Direct pinned primitive ran in guest checkout venv, not an extra native namespace acceptance case.",
+      "smallest_parent_repair": "Mark temporary-entry ownership only after successful exclusive creation and avoid unlink on unacquired-entry allocation failure. Add one discriminating EEXIST preservation test and recheck affected cleanup behavior; reviewer made no repair."
+    }
+  ],
+  "edge_and_nonfunctional": {
+    "final_flags": "All63 actual race cases executed final frozen O_PATH production, including atomic-temp-open parent/file and alternate-own controls. No obsolete O_RDONLY flag variant used.",
+    "permission_positive": "Actual registered mode0333 parent create/read/overwrite passed with physical WRITE EXEC OVERWRITE bytes. Five final custody cases passed separately.",
+    "dangling_inside_positive": "Both native1/native0 actual dangling-inside creates preserve link and create missing own parents/target with expected physical bytes.",
+    "error_descriptor_temp_child_cleanup": "All frozen checks pass, including injected publish error, identity-change refusal, temp/FD counts and actual persistent-kernel child shutdown. Allocation EEXIST preservation separately fails R1; other green cases do not waive it.",
+    "mixed_error_contract": "Validation failures preserve own bytes; apply-time later failure permits documented first own update but preserves foreign witness and late original target. No invented whole-compound rollback guarantee.",
+    "recovery": "Same-backend cached failure and useful alias recovery; actual persistent cwd/root clamp; persistent code second cell and own alias write readback pass.",
+    "metadata": "Full current foreign bytes/identities/all fields including atime/entries/xattrs match exactly. Only documented own atime observer normalization applied by frozen own semantic checks, never foreign atime.",
+    "accepted_task135_reuse": "Unchanged admission/root/profile/resource results reused from task-1.35-independent-admission2.log/.exit and task-1.35-independent-option1-2-addendum.json, with matching unchanged confinement/admission source identity. No main986 rerun."
+  },
+  "uncovered_required_case": "Exclusive temp allocation failure must preserve pre-existing/unacquired entry. R1 demonstrates the frozen failure/cleanup inventory omitted this path.",
+  "limits": [
+    "Historical impl4 matrix report remains FAILED: actor1254 passed but stat predicate was wrong and1850 atime-only changes were captured. Exact old external/observer cause remains UNRESOLVED. Fresh strict pass neither explains nor relabels that report.",
+    "Trusted source seams schedule named actual operations; not every external-binary/kernel instruction interleaving, general inode CAS, or protection against privileged outside actors injecting new hardlinks/mounts/descriptors after admission.",
+    "No usable rg in preserved view; actual installed grep/find/native search traces tested. No installation. Notebook exercises shared byte-only extraction branch, not every format parser acceptance.",
+    "Windows-only tests not executed on Linux.",
+    "R1 is real own-entry data loss under scheduled name collision, not production-token prediction or foreign namespace escape. No continued product execution after this failure."
+  ],
+  "handoff": {
+    "parent_owns": "Acceptance, repair decision, cleanup, staging, commit and closeout",
+    "source_tests_suite_checkers_frozen_artifacts_modified": false,
+    "cleanup_staging_commit_push_vault_board_later_phase_actions": false,
+    "runtime_retained": true,
+    "active_own_test_processes_at_readback": [],
+    "actual_kernel_pids_absent_at_readback": [
+      1073
+    ],
+    "new_fixture_retained": "/home/kris/Development/continuity-vm-phase1/.task136139/review1-collision",
+    "evidence_only": "Fresh review1 receipts/results and independent-review reports. All writes/tests through supplied guest SSH. No protected fixture-tree walk/read/hash through SSHFS during measurements.",
+    "next_action": "Parent fixes R1 and tests allocation-failure preservation. Reuse established full passing run; recheck only behavior affected by concrete repair, no new full-phase gate or reviewer chain."
+  }
+}

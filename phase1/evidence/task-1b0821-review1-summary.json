@@ -1,0 +1,29 @@
+{
+  "label": "review1",
+  "unique_cases": 11,
+  "functional": 8,
+  "edge": 3,
+  "ok_cases": [
+    "1b.14/entry-dispatch",
+    "1b.16/gateway-native",
+    "1b.08/mknod-denied",
+    "1b.13/invalid-name",
+    "1b.18/exdev-native",
+    "1b.10/overlap-native",
+    "1b.09/canonical-native",
+    "1b.08/repair-cli",
+    "1b.12/receipt-unit",
+    "1b.15/unpublish-unit",
+    "1b.11/portability-unit"
+  ],
+  "failed_cases": [],
+  "nfr": {
+    "ok": [
+      "1b.0821/foreign-unchanged",
+      "1b.0821/nfr-disclosure",
+      "1b.0821/nfr-no-processes"
+    ],
+    "failed": []
+  },
+  "foreign_equal": true
+}

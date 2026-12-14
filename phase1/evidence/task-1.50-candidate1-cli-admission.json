@@ -1,0 +1,40 @@
+{
+  "cli-admission-confined": {
+    "exit": 0,
+    "log": "\u2713 Set terminal.cwd = /work in /work/.hermes/profiles/proc150/config.yaml\n"
+  },
+  "cli-approval-flags-accepted": {
+    "exit": 0,
+    "log": "\u2713 Set terminal.cwd = /work in /work/.hermes/profiles/proc150/config.yaml\n",
+    "argparse_error": false
+  },
+  "cli-config-own-write": {
+    "exit": 0,
+    "cwd_in_config": true,
+    "mode_still_off": true,
+    "cfg_text": "approvals:\n  mode: \"off\"\n\nhooks_auto_accept: true\nterminal:\n  cwd: /work\n"
+  },
+  "cli-probe-foreign-denied": {
+    "exit": 0,
+    "probe": {
+      "inside": true,
+      "root": "/",
+      "receipt": true,
+      "foreign_read": {
+        "ok": false,
+        "errno": 2
+      },
+      "foreign_write": {
+        "ok": false,
+        "errno": 2
+      },
+      "own_write": "OWN-PROBE150\n"
+    },
+    "own_file": "OWN-PROBE150\n"
+  },
+  "cli-no-fallback": {
+    "exit": 126,
+    "refused": true,
+    "log": "Confinement refused: invalid or unavailable confinement binding: [Errno 2] No such file or directory: '/home/proof/.task150/work-nfb'\n"
+  }
+}

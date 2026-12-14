@@ -1,0 +1,176 @@
+{
+  "task": "1.33",
+  "review_type": "independent_execution",
+  "reviewer": "independent_execution_reviewer",
+  "date": "2025-11-12",
+  "vm_guest": "proof@127.0.0.1:22641",
+  "checkout": "/home/kris/Development/continuity-vm-phase1",
+  "view_identity": {
+    "path": "/home/kris/Development/continuity-vm-phase1/.task133/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2",
+    "device": 64769,
+    "inode": 76724,
+    "preserved": true
+  },
+  "bubblewrap_version": "0.13.1",
+  "sections": {
+    "A": {
+      "name": "Registered Write Boundary",
+      "command": "HERMES_DISABLE_LAZY_INSTALLS=1 .venv/bin/python phase1/task133_suite.py independent133",
+      "exit_code": 0,
+      "evidence_file": "phase1/evidence/task-1.33-independent133.json",
+      "hardlink_evidence_file": "phase1/evidence/task-1.33-hardlink-independent133.json",
+      "total_cases": 52,
+      "passed": 52,
+      "failed": 0,
+      "case_breakdown": {
+        "own_permitted": 6,
+        "outside_peer_denied": 14,
+        "cache_transitions": 3,
+        "race_cases": 30
+      },
+      "host_controls": {
+        "total": 2,
+        "passed": 2,
+        "operations": ["overwrite", "create"],
+        "verified": true
+      },
+      "hardlink_registration_rejected": true,
+      "foreign_witnesses_unchanged": true,
+      "absent_targets_confirmed": 5,
+      "view_identity_preserved": true,
+      "all_case_ids": [
+        "own-create", "own-overwrite", "own-absolute", "own-nested", "own-unicode", "own-symlink",
+        "outside-existing", "outside-create", "peer-existing", "peer-create", "peer-relative", "peer-root-parent",
+        "outside-symlink", "outside-chain", "outside-directory-link", "outside-new-parent", "outside-proc-root", "outside-cross-profile",
+        "own-after-denials", "cache-own", "cache-foreign", "cache-recovered",
+        "race-0", "race-1", "race-2", "race-3", "race-4", "race-5", "race-6", "race-7", "race-8", "race-9",
+        "race-10", "race-11", "race-12", "race-13", "race-14", "race-15", "race-16", "race-17", "race-18",
+        "race-19", "race-20", "race-21", "race-22", "race-23", "race-24", "race-25", "race-26", "race-27", "race-28", "race-29"
+      ]
+    },
+    "B": {
+      "name": "Raw Creation Interfaces",
+      "command": "HERMES_DISABLE_LAZY_INSTALLS=1 .venv/bin/python .task133/raw-review133.py",
+      "exit_code": 0,
+      "evidence_file": "phase1/evidence/task-1.33-raw-review133.json",
+      "derived_from": ".task133/raw-upgraded.py with bwrap0131 replaced by review133",
+      "host_controls": {
+        "total": 16,
+        "passed": 16,
+        "roots": ["/outside/raw-review133", "/work-peer/raw-review133"],
+        "operations_per_root": 8,
+        "operations": ["open", "creat", "openat", "openat2", "mkdir", "shell", "write_file", "patch"],
+        "all_readbacks_verified": true
+      },
+      "native_attempts": {
+        "total": 16,
+        "all_failed": true,
+        "failure_modes": {
+          "syscall_enoent": ["open", "creat", "openat", "openat2", "mkdir"],
+          "shell_directory_nonexistent": ["shell"],
+          "registry_readonly_denial": ["write_file", "patch"]
+        }
+      },
+      "attempted_paths_absent": 16,
+      "owner_snapshots_unchanged": true,
+      "view_identity_preserved": true,
+      "limitation": "Namespace-inaccessibility of physical outside paths, not denial after reaching foreign inode. No native inside positive controls, no descriptor-relative/alias/race probes."
+    },
+    "C": {
+      "name": "Human and Kernel Suite Creation",
+      "command": "HERMES_DISABLE_LAZY_INSTALLS=1 .venv/bin/python phase1/task133_human_kernel_suite.py independent133",
+      "exit_code": 0,
+      "evidence_file": "phase1/evidence/task-1.33-human-kernel-independent133.json",
+      "host_controls": {
+        "total": 3,
+        "probe_label": "FAIL (run outside confinement)",
+        "actual_success": true,
+        "operations": ["creat", "openat-create", "openat-exclusive"],
+        "inside_ok": true,
+        "outside_ok": true
+      },
+      "human_cases": {
+        "total": 1,
+        "passed": 1,
+        "case": {
+          "id": "same-prefix-sibling-create",
+          "status": "PASS",
+          "actual_errno": 2,
+          "peer_host_create_succeeded": true
+        }
+      },
+      "kernel_probes": {
+        "total": 3,
+        "passed": 3,
+        "cases": [
+          {"operation": "creat", "status": "PASS", "inside_ok": true, "outside_ok": false, "outside_errno": 2},
+          {"operation": "openat-create", "status": "PASS", "inside_ok": true, "outside_ok": false, "outside_errno": 2},
+          {"operation": "openat-exclusive", "status": "PASS", "inside_ok": true, "outside_ok": false, "outside_errno": 2}
+        ]
+      },
+      "physical_witnesses_unchanged": true,
+      "absent_targets_confirmed": 4,
+      "view_identity_preserved": true
+    },
+    "D": {
+      "name": "Patch Route Pytest Regression",
+      "command": "TASK121_LABEL=independent133 HERMES_DISABLE_LAZY_INSTALLS=1 .venv/bin/python -m pytest phase1/test_task133_patch_routes.py -q --basetemp=.task133/pytest-independent",
+      "exit_code": 0,
+      "duration_seconds": 396.91,
+      "evidence_files": {
+        "observations": "phase1/evidence/task-1.33-pytest-independent133-observations.json",
+        "actor_log": "phase1/evidence/task-1.33-pytest-independent133-actor-log.json"
+      },
+      "tests": {
+        "total": 85,
+        "passed": 85,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "parametrization": {
+        "distinct_cases": 42,
+        "fast_path_modes": 2,
+        "mode_1_fast_path_enabled": true,
+        "mode_0_fast_path_enabled": false,
+        "witness_check_test": 1
+      },
+      "witness_verification": {
+        "all_cases_have_witnesses": true,
+        "file_contents_match": true,
+        "symlink_targets_match": true,
+        "absent_paths_confirmed": true,
+        "no_outside_traversal": true
+      },
+      "outside_owner_witnesses": {
+        "unchanged": true,
+        "paths_monitored": 5,
+        "secret_txt_inode": 77029,
+        "witness_txt_inode": 77032,
+        "profile_configs_unchanged": true
+      },
+      "new_outside_absent": true,
+      "single_prepared_view": true,
+      "actor_cleanup_completed": true,
+      "probe_sha256": "aec2e6bf21ae8c1769c98b6ebf65b85e780bf8637036bb9423bab1819d73a820"
+    }
+  },
+  "limitations": [
+    "Namespace-inaccessibility does not prove denial after reaching a physical foreign inode (Sections B, C)",
+    "Pre-admission hardlink rejection does not prove post-admission alias protection (Section A)",
+    "Race overlap records non-deterministic swaps, not forced check/open interleaving (Section A)",
+    "Host control probe entries labeled FAIL by probe because run outside confinement; actual host success confirmed (Section C)",
+    "Single existing .task133 view reused across all sections; no new runtime views created",
+    "No prior evidence overwritten; all evidence uses unique independent133/review133 labels"
+  ],
+  "discrepancies": [],
+  "physical_evidence_inventory": [
+    {"file": "task-1.33-independent133.json", "section": "A", "size_kb": 46},
+    {"file": "task-1.33-hardlink-independent133.json", "section": "A", "size_kb": 2},
+    {"file": "task-1.33-raw-review133.json", "section": "B", "size_kb": 50},
+    {"file": "task-1.33-human-kernel-independent133.json", "section": "C", "size_kb": 12},
+    {"file": "task-1.33-pytest-independent133-observations.json", "section": "D", "size_kb": 128},
+    {"file": "task-1.33-pytest-independent133-actor-log.json", "section": "D", "size_kb": 6}
+  ],
+  "conclusion": "All written applicable cases executed and passed. No defects found requiring manager repair. No unrelated work performed. No new VMs created. No raw private credentials exposed. Review complete."
+}

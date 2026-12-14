@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/hermes_cli/web_server_profiles.py", line 201, in _resolve_profile_dir
+    return guard_home(profiles_mod.get_profile_dir(name))
+  File "/home/kris/Development/continuity-vm-phase1/hermes_cli/confinement.py", line 123, in guard_home
+    raise ConfinementError('bound profile requires the native confined launcher')
+hermes_cli.confinement.ConfinementError: bound profile requires the native confined launcher
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/phase1/task177_suite.py", line 935, in <module>
+    main(sys.argv[1])
+    ~~~~^^^^^^^^^^^^^
+  File "/home/kris/Development/continuity-vm-phase1/phase1/task177_suite.py", line 554, in main
+    resolve('proc177a')
+    ~~~~~~~^^^^^^^^^^^^
+  File "/home/kris/Development/continuity-vm-phase1/hermes_cli/web_server_profiles.py", line 203, in _resolve_profile_dir
+    raise HTTPException(status_code=403, detail=str(exc)) from exc
+          ^^^^^^^^^^^^^
+NameError: name 'HTTPException' is not defined. Did you mean: 'BaseException'?

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/phase1/task135_suite.py", line 215, in <module>
+    target.write_text(json.dumps(report,indent=2)+'\n');print(json.dumps({'evidence':str(target),'actor_exit':actor['exit'],'rows':len(result.get('rows',[]))}))
+    ^^^^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'write_text'

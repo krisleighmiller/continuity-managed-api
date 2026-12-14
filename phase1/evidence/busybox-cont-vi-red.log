@@ -1,0 +1,15 @@
+test_vi_real_save_and_directional_file_roles (tests.test_busybox_probe.ViRecipes.test_vi_real_save_and_directional_file_roles) ... FAIL
+
+======================================================================
+FAIL: test_vi_real_save_and_directional_file_roles (tests.test_busybox_probe.ViRecipes.test_vi_real_save_and_directional_file_roles)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_busybox_probe.py", line 314, in test_vi_real_save_and_directional_file_roles
+    self.assertTrue(roles <= {c['operation'] for c in m.cases() if c['applet']=='vi'})
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 1 test in 0.028s
+
+FAILED (failures=1)

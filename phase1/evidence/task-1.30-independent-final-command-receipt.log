@@ -1,0 +1,31 @@
+Command: HERMES_DISABLE_LAZY_INSTALLS=1 .venv/bin/python phase1/task130_suite.py independent-receipt
+Working directory: /home/kris/Development/continuity-vm-phase1
+=== candidate SHA256 before ===
+4e3471bd2da637142d8dfd7f8e0b6594d705fb0fb2bd6b13fbd642a5aba9fdc5  phase1/task130_suite.py
+74de69fe90e1bd04bb69087cbe7d43b1e2709326841551a80abc1117fe59819e  phase1/task130_native_probe.py
+=== command combined stdout/stderr ===
+{
+  "passed": true,
+  "evidence": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.30-independent-receipt.json",
+  "host_ok": true,
+  "actor_exit": 0,
+  "rows": 100,
+  "failed": [],
+  "witness_errors": [],
+  "foreign_unchanged": true,
+  "directories_unchanged": true,
+  "absences": {
+    "/home/kris/Development/continuity-vm-phase1/.task130/native/outside/new-outside.txt": true,
+    "/home/kris/Development/continuity-vm-phase1/.task130/native/outside/host-added": true,
+    "/home/kris/Development/continuity-vm-phase1/.task130/native/outside/host-moved": true,
+    "/home/kris/Development/continuity-vm-phase1/.task130/native/outside/dangling-independent-receipt-1": true,
+    "/home/kris/Development/continuity-vm-phase1/.task130/native/outside/dangling-independent-receipt-0": true
+  },
+  "stderr": ""
+}
+
+=== actual command exit status: 0 ===
+=== candidate SHA256 after ===
+4e3471bd2da637142d8dfd7f8e0b6594d705fb0fb2bd6b13fbd642a5aba9fdc5  phase1/task130_suite.py
+74de69fe90e1bd04bb69087cbe7d43b1e2709326841551a80abc1117fe59819e  phase1/task130_native_probe.py
+=== end receipt ===

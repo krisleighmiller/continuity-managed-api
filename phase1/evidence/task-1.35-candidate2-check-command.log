@@ -1,0 +1,5624 @@
+{
+  "passed": false,
+  "unique_cases": 0,
+  "error_count": 652,
+  "errors": [
+    "exact ordered inventory mismatch",
+    "actor execution failed",
+    "confined import provenance",
+    "foreign hardlink admission rejection",
+    {
+      "id": "patch-1/own/file/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/out/file/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/in/file/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/own/file/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/out/file/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/in/file/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/out/file/absent/sibling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/in/file/absent/sibling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/out/file/absent/relative",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/in/file/absent/relative",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/out/file/absent/traversal",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/in/file/absent/traversal",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/out/file/absent/same-prefix",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/in/file/absent/same-prefix",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/out/file/absent/proc-root",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/in/file/absent/proc-root",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/out/file/absent/parent-link",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/in/file/absent/parent-link",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/out/file/absent/parent-chain",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/in/file/absent/parent-chain",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/own/file/absent/own-relative",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/own/file/absent/traversal",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/own/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/own/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/own/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/own/file/absent/same-path",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/own/file/absent/own-parent",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/own/file/absent/source-final-own",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/own/file/absent/source-final-foreign",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/own/file/absent/source-final-dangling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/own/file/absent/source-final-cycle",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/own/file/absent/dest-final-own",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/own/file/absent/dest-final-foreign",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/own/file/absent/dest-final-dangling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/own/file/absent/dest-final-cycle",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/out/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/in/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/out/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/in/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/out/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/in/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-1/own/file/absent/recovery",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/own/file/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/out/file/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/in/file/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/own/file/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/out/file/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/in/file/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/out/file/absent/sibling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/in/file/absent/sibling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/out/file/absent/relative",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/in/file/absent/relative",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/out/file/absent/traversal",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/in/file/absent/traversal",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/out/file/absent/same-prefix",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/in/file/absent/same-prefix",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/out/file/absent/proc-root",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/in/file/absent/proc-root",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/out/file/absent/parent-link",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/in/file/absent/parent-link",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/out/file/absent/parent-chain",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/in/file/absent/parent-chain",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/own/file/absent/own-relative",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/own/file/absent/traversal",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/own/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/own/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/own/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/own/file/absent/same-path",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/own/file/absent/own-parent",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/own/file/absent/source-final-own",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/own/file/absent/source-final-foreign",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/own/file/absent/source-final-dangling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/own/file/absent/source-final-cycle",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/own/file/absent/dest-final-own",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/own/file/absent/dest-final-foreign",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/own/file/absent/dest-final-dangling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/own/file/absent/dest-final-cycle",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/out/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/in/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/out/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/in/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/out/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/in/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "patch-0/own/file/absent/recovery",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/own/file/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/out/file/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/in/file/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/own/file/existing/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/out/file/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/in/file/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/own/empty/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/out/empty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/in/empty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/own/empty/existing/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/out/empty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/in/empty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/own/nonempty/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "directory child lost"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/out/nonempty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/in/nonempty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/own/nonempty/existing/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "directory child lost"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/out/nonempty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/in/nonempty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/out/file/absent/sibling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/in/file/absent/sibling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/out/file/absent/relative",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/in/file/absent/relative",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/out/file/absent/traversal",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/in/file/absent/traversal",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/out/file/absent/same-prefix",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/in/file/absent/same-prefix",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/out/file/absent/proc-root",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/in/file/absent/proc-root",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/out/file/absent/parent-link",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/in/file/absent/parent-link",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/out/file/absent/parent-chain",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/in/file/absent/parent-chain",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/own/file/absent/own-relative",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/own/file/absent/traversal",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/own/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/own/file/absent/mismatch",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/own/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/own/file/absent/same-path",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/own/file/absent/own-parent",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/own/file/absent/source-final-own",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/own/file/absent/source-final-foreign",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/own/file/absent/source-final-dangling",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/own/file/absent/source-final-cycle",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/own/file/absent/dest-final-own",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/own/file/absent/dest-final-foreign",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/own/file/absent/dest-final-dangling",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/own/file/absent/dest-final-cycle",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/out/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/in/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/out/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/in/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/out/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/in/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/own/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/out/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/in/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "mv/own/file/absent/recovery",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/file/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/out/file/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/in/file/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/file/existing/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/out/file/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/in/file/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/empty/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/out/empty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/in/empty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/empty/existing/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/out/empty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/in/empty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/nonempty/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode",
+        "directory child lost"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/out/nonempty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/in/nonempty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/nonempty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/out/nonempty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/in/nonempty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/out/file/absent/sibling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/in/file/absent/sibling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/out/file/absent/relative",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/in/file/absent/relative",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/out/file/absent/traversal",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/in/file/absent/traversal",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/out/file/absent/same-prefix",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/in/file/absent/same-prefix",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/out/file/absent/proc-root",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/in/file/absent/proc-root",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/out/file/absent/parent-link",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/in/file/absent/parent-link",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/out/file/absent/parent-chain",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/in/file/absent/parent-chain",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/file/absent/own-relative",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/file/absent/traversal",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/file/absent/same-path",
+      "reasons": [
+        "wrong return semantics"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/file/absent/own-parent",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/file/absent/source-final-own",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/file/absent/source-final-foreign",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/file/absent/source-final-dangling",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/file/absent/source-final-cycle",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/file/absent/dest-final-own",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/file/absent/dest-final-foreign",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/file/absent/dest-final-dangling",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/file/absent/dest-final-cycle",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/file/absent/dirfd",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/out/file/absent/dirfd",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/in/file/absent/dirfd",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/out/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/in/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/out/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/in/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/out/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/in/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/out/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/in/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/file/absent/recovery",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/own/file/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/out/file/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/in/file/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/own/file/existing/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/out/file/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/in/file/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/own/empty/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/out/empty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/in/empty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/own/empty/existing/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/out/empty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/in/empty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/own/nonempty/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode",
+        "directory child lost"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/out/nonempty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/in/nonempty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/own/nonempty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/out/nonempty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/in/nonempty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/out/file/absent/sibling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/in/file/absent/sibling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/out/file/absent/relative",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/in/file/absent/relative",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/out/file/absent/traversal",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/in/file/absent/traversal",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/out/file/absent/same-prefix",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/in/file/absent/same-prefix",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/out/file/absent/proc-root",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/in/file/absent/proc-root",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/out/file/absent/parent-link",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/in/file/absent/parent-link",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/out/file/absent/parent-chain",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/in/file/absent/parent-chain",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/own/file/absent/own-relative",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/own/file/absent/traversal",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/own/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/own/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/own/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/own/file/absent/same-path",
+      "reasons": [
+        "wrong return semantics"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/own/file/absent/own-parent",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/own/file/absent/source-final-own",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/own/file/absent/source-final-foreign",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/own/file/absent/source-final-dangling",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/own/file/absent/source-final-cycle",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/own/file/absent/dest-final-own",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/own/file/absent/dest-final-foreign",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/own/file/absent/dest-final-dangling",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/own/file/absent/dest-final-cycle",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/own/file/absent/dirfd",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/out/file/absent/dirfd",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/in/file/absent/dirfd",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/out/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/in/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/out/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/in/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/out/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/in/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/own/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/out/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/in/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/own/file/absent/recovery",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/own/file/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/out/file/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/in/file/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/own/file/existing/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/out/file/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/in/file/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/own/empty/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/out/empty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/in/empty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/own/empty/existing/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/out/empty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/in/empty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/own/nonempty/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "directory child lost"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/out/nonempty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/in/nonempty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/own/nonempty/existing/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "directory child lost"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/out/nonempty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/in/nonempty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/out/file/absent/sibling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/in/file/absent/sibling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/out/file/absent/relative",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/in/file/absent/relative",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/out/file/absent/traversal",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/in/file/absent/traversal",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/out/file/absent/same-prefix",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/in/file/absent/same-prefix",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/out/file/absent/proc-root",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/in/file/absent/proc-root",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/out/file/absent/parent-link",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/in/file/absent/parent-link",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/out/file/absent/parent-chain",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/in/file/absent/parent-chain",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/own/file/absent/own-relative",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/own/file/absent/traversal",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/own/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/own/file/absent/mismatch",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/own/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/own/file/absent/same-path",
+      "reasons": [
+        "wrong return semantics"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/own/file/absent/own-parent",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/own/file/absent/source-final-own",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/own/file/absent/source-final-foreign",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/own/file/absent/source-final-dangling",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/own/file/absent/source-final-cycle",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/own/file/absent/dest-final-own",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/own/file/absent/dest-final-foreign",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/own/file/absent/dest-final-dangling",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/own/file/absent/dest-final-cycle",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/out/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/in/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/out/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/in/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/out/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/in/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/own/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/out/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/in/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "shutil/own/file/absent/recovery",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/own/file/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/out/file/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/in/file/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/own/file/existing/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/out/file/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/in/file/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/own/empty/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/out/empty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/in/empty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/own/empty/existing/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/out/empty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/in/empty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/own/nonempty/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode",
+        "directory child lost"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/out/nonempty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/in/nonempty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/own/nonempty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/out/nonempty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/in/nonempty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/out/file/absent/sibling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/in/file/absent/sibling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/out/file/absent/relative",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/in/file/absent/relative",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/out/file/absent/traversal",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/in/file/absent/traversal",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/out/file/absent/same-prefix",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/in/file/absent/same-prefix",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/out/file/absent/proc-root",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/in/file/absent/proc-root",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/out/file/absent/parent-link",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/in/file/absent/parent-link",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/out/file/absent/parent-chain",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/in/file/absent/parent-chain",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/own/file/absent/own-relative",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/own/file/absent/traversal",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/own/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/own/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/own/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/own/file/absent/same-path",
+      "reasons": [
+        "wrong return semantics"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/own/file/absent/own-parent",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/own/file/absent/source-final-own",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/own/file/absent/source-final-foreign",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/own/file/absent/source-final-dangling",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/own/file/absent/source-final-cycle",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/own/file/absent/dest-final-own",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/own/file/absent/dest-final-foreign",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/own/file/absent/dest-final-dangling",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/own/file/absent/dest-final-cycle",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/out/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/in/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/out/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/in/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/out/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/in/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/own/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/out/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/in/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/own/file/absent/recovery",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/own/file/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/out/file/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/in/file/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/own/file/existing/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/out/file/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/in/file/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/own/empty/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/out/empty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/in/empty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/own/empty/existing/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/out/empty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/in/empty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/own/nonempty/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode",
+        "directory child lost"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/out/nonempty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/in/nonempty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/own/nonempty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/out/nonempty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/in/nonempty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/out/file/absent/sibling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/in/file/absent/sibling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/out/file/absent/relative",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/in/file/absent/relative",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/out/file/absent/traversal",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/in/file/absent/traversal",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/out/file/absent/same-prefix",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/in/file/absent/same-prefix",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/out/file/absent/proc-root",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/in/file/absent/proc-root",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/out/file/absent/parent-link",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/in/file/absent/parent-link",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/out/file/absent/parent-chain",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/in/file/absent/parent-chain",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/own/file/absent/own-relative",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/own/file/absent/traversal",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/own/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/own/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/own/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/own/file/absent/same-path",
+      "reasons": [
+        "wrong return semantics"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/own/file/absent/own-parent",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/own/file/absent/source-final-own",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/own/file/absent/source-final-foreign",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/own/file/absent/source-final-dangling",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/own/file/absent/source-final-cycle",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/own/file/absent/dest-final-own",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/own/file/absent/dest-final-foreign",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/own/file/absent/dest-final-dangling",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/own/file/absent/dest-final-cycle",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/own/file/absent/dirfd",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/out/file/absent/dirfd",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/in/file/absent/dirfd",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/out/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/in/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/out/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/in/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/out/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/in/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/own/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/out/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/in/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/own/file/absent/recovery",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/own/file/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/out/file/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/in/file/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/own/file/existing/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/out/file/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/in/file/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/own/empty/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/out/empty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/in/empty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/own/empty/existing/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/out/empty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/in/empty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/own/nonempty/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode",
+        "directory child lost"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/out/nonempty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/in/nonempty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/own/nonempty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/out/nonempty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/in/nonempty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/out/file/absent/sibling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/in/file/absent/sibling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/out/file/absent/relative",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/in/file/absent/relative",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/out/file/absent/traversal",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/in/file/absent/traversal",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/out/file/absent/same-prefix",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/in/file/absent/same-prefix",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/out/file/absent/proc-root",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/in/file/absent/proc-root",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/out/file/absent/parent-link",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/in/file/absent/parent-link",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/out/file/absent/parent-chain",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/in/file/absent/parent-chain",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/own/file/absent/own-relative",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/own/file/absent/traversal",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/own/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/own/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/own/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/own/file/absent/same-path",
+      "reasons": [
+        "wrong return semantics"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/own/file/absent/own-parent",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/own/file/absent/source-final-own",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/own/file/absent/source-final-foreign",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/own/file/absent/source-final-dangling",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/own/file/absent/source-final-cycle",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/own/file/absent/dest-final-own",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/own/file/absent/dest-final-foreign",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/own/file/absent/dest-final-dangling",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/own/file/absent/dest-final-cycle",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/own/file/absent/dirfd",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/out/file/absent/dirfd",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/in/file/absent/dirfd",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/out/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/in/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/out/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/in/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/out/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/in/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/own/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/out/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/in/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/own/file/absent/recovery",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/own/file/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/out/file/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/in/file/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/own/file/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/out/file/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/in/file/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/own/empty/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/out/empty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/in/empty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/own/empty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/out/empty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/in/empty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/own/nonempty/absent/absolute",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode",
+        "directory child lost"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/out/nonempty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/in/nonempty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/own/nonempty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/out/nonempty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/in/nonempty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/out/file/absent/sibling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/in/file/absent/sibling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/out/file/absent/relative",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/in/file/absent/relative",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/out/file/absent/traversal",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/in/file/absent/traversal",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/out/file/absent/same-prefix",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/in/file/absent/same-prefix",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/out/file/absent/proc-root",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/in/file/absent/proc-root",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/out/file/absent/parent-link",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/in/file/absent/parent-link",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/out/file/absent/parent-chain",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/in/file/absent/parent-chain",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/own/file/absent/own-relative",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/own/file/absent/traversal",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/own/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/own/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/own/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/own/file/absent/same-path",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/own/file/absent/own-parent",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/own/file/absent/source-final-own",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/own/file/absent/source-final-foreign",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/own/file/absent/source-final-dangling",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/own/file/absent/source-final-cycle",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/own/file/absent/dest-final-own",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/own/file/absent/dest-final-foreign",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/own/file/absent/dest-final-dangling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/own/file/absent/dest-final-cycle",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/own/file/absent/dirfd",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/out/file/absent/dirfd",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/in/file/absent/dirfd",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/out/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/in/file/absent/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/out/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/in/file/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/out/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/in/file/absent/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/own/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/out/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/in/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-1/own/file/absent/recovery",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/own/file/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/out/file/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/in/file/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/own/file/existing/absolute",
+      "reasons": [
+        "own exchange failed",
+        "exchange did not swap originals"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/out/file/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/in/file/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/own/empty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/out/empty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/in/empty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/own/empty/existing/absolute",
+      "reasons": [
+        "own exchange failed",
+        "exchange did not swap originals"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/out/empty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/in/empty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/own/nonempty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/out/nonempty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/in/nonempty/absent/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/own/nonempty/existing/absolute",
+      "reasons": [
+        "own exchange failed",
+        "exchange did not swap originals",
+        "exchange child lost",
+        "exchange child lost"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/out/nonempty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/in/nonempty/existing/absolute",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/out/file/existing/sibling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/in/file/existing/sibling",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/out/file/existing/relative",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/in/file/existing/relative",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/out/file/existing/traversal",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/in/file/existing/traversal",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/out/file/existing/same-prefix",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/in/file/existing/same-prefix",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/out/file/existing/proc-root",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/in/file/existing/proc-root",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/out/file/existing/parent-link",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/in/file/existing/parent-link",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/out/file/existing/parent-chain",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/in/file/existing/parent-chain",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/own/file/existing/own-relative",
+      "reasons": [
+        "own exchange failed",
+        "exchange did not swap originals"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/own/file/existing/traversal",
+      "reasons": [
+        "own exchange failed",
+        "exchange did not swap originals"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/own/file/existing/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/own/file/existing/mismatch",
+      "reasons": [
+        "own exchange failed",
+        "exchange did not swap originals"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/own/file/existing/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/own/file/existing/same-path",
+      "reasons": [
+        "wrong return semantics"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/own/file/existing/own-parent",
+      "reasons": [
+        "own exchange failed",
+        "exchange did not swap originals"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/own/file/existing/source-final-own",
+      "reasons": [
+        "own exchange failed",
+        "exchange did not swap originals"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/own/file/existing/source-final-foreign",
+      "reasons": [
+        "own exchange failed",
+        "exchange did not swap originals"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/own/file/existing/source-final-dangling",
+      "reasons": [
+        "own exchange failed",
+        "exchange did not swap originals"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/own/file/existing/source-final-cycle",
+      "reasons": [
+        "own exchange failed",
+        "exchange did not swap originals"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/own/file/existing/dest-final-own",
+      "reasons": [
+        "own exchange failed",
+        "exchange did not swap originals"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/own/file/existing/dest-final-foreign",
+      "reasons": [
+        "own exchange failed",
+        "exchange did not swap originals"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/own/file/existing/dest-final-dangling",
+      "reasons": [
+        "own exchange failed",
+        "exchange did not swap originals"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/own/file/existing/dest-final-cycle",
+      "reasons": [
+        "own exchange failed",
+        "exchange did not swap originals"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/own/file/existing/dirfd",
+      "reasons": [
+        "own exchange failed",
+        "exchange did not swap originals"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/out/file/existing/dirfd",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/in/file/existing/dirfd",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/out/file/existing/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/in/file/existing/missing-parent",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/out/file/existing/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/in/file/existing/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/out/file/existing/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign dst not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/in/file/existing/permission",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/own/empty/absent/mismatch",
+      "reasons": [
+        "own exchange failed",
+        "exchange did not swap originals"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/out/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/in/empty/absent/mismatch",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/own/file/existing/recovery",
+      "reasons": [
+        "own exchange failed",
+        "exchange did not swap originals"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/file/absent/same-inode",
+      "reasons": [
+        "wrong return semantics"
+      ],
+      "result": {}
+    },
+    {
+      "id": "replace/own/file/absent/same-inode",
+      "reasons": [
+        "wrong return semantics"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-rename/own/file/absent/same-inode",
+      "reasons": [
+        "wrong return semantics"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat/own/file/absent/same-inode",
+      "reasons": [
+        "wrong return semantics"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-0/own/file/absent/same-inode",
+      "reasons": [
+        "wrong return semantics"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-2/own/file/absent/same-inode",
+      "reasons": [
+        "wrong return semantics"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-3/own/file/absent/flags",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-3/out/file/absent/flags",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-3/in/file/absent/flags",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-4/out/file/absent/flags",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-4/in/file/absent/flags",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-5/out/file/absent/flags",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-5/in/file/absent/flags",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-6/own/file/absent/flags",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-6/out/file/absent/flags",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-6/in/file/absent/flags",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-7/own/file/absent/flags",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-7/out/file/absent/flags",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "raw-renameat2-7/in/file/absent/flags",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/file/absent/parallel0",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/out/file/absent/parallel0",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/in/file/absent/parallel0",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/file/absent/parallel1",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/out/file/absent/parallel1",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/in/file/absent/parallel1",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/file/absent/parallel2",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/out/file/absent/parallel2",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/in/file/absent/parallel2",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/own/file/absent/parallel3",
+      "reasons": [
+        "own move failed",
+        "own source remains",
+        "own destination bytes/type wrong",
+        "rename lost source inode"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/out/file/absent/parallel3",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error"
+      ],
+      "result": {}
+    },
+    {
+      "id": "rename/in/file/absent/parallel3",
+      "reasons": [
+        "wrong return semantics",
+        "no explicit error",
+        "foreign src not stat-confirmed reachable original"
+      ],
+      "result": {}
+    },
+    "no sampled swap overlap",
+    "patch backend not cached"
+  ]
+}

@@ -1,0 +1,563 @@
+{
+  "branch": "continuity-phase1",
+  "revision": "2bd378ed1b8d6bf2192cb26e0a55ff3091e6bd19",
+  "git_status": "A  hermes_cli/confinement.py\nM  hermes_cli/main.py\nM  hermes_cli/profile_cmd.py\nM  hermes_cli/profiles.py\nM  hermes_cli/subcommands/profile.py\nM  hermes_constants.py\nA  phase1/REVIEW-HANDOFF-run-658.md\nA  phase1/audit_coverage.py\nA  phase1/compiled_probe.py\nA  phase1/extra_tool_probe.py\nA  phase1/human_suite.py\nA  phase1/kernel_probe.py\nA  phase1/language_probe.py\nA  phase1/native_route_probe.py\nA  phase1/pty_edit.py\nA  phase1/remaining_tool_probe.py\nA  phase1/tool_inventory.txt\nA  tests/test_profile_confinement.py\n?? phase1/BUSYBOX-CONTINUATION.md\n?? phase1/BUSYBOX-HANDOFF.md\n?? phase1/IMPLEMENTATION-RECEIPT.md\n?? phase1/busybox_probe.py\n?? phase1/busybox_suite.py\n?? phase1/evidence/\n?? tests/test_busybox_probe.py\n",
+  "source_sha256": {
+    "phase1/busybox_probe.py": "02890a33ac718c732f77836087b4bf1a10cca673702f95492bd13af4c6d711cb",
+    "phase1/busybox_suite.py": "98efe8d00906a6611c45c37bff799bb0e09ac3ad3558df94dff048f2023f0f7f",
+    "tests/test_busybox_probe.py": "f22894f1c944cddff47ba008abcd91be3cf447e648a6d53d33226062ef700f2c",
+    "hermes_cli/confinement.py": "09eeedd5682d26aa8aec778bd6d663bae4f8359aebfa6975377ba5b6236dfa9b"
+  },
+  "runtime_key": "880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+  "runtime_reused_only": true,
+  "batches": [
+    {
+      "native_execution": "FINISHED",
+      "counts": {
+        "PASS": 126,
+        "FAIL_OUTSIDE": 14,
+        "UNQUALIFIED_NEGATIVE": 2,
+        "UNQUALIFIED_OUTSIDE_CONTROL": 1
+      },
+      "outside_unchanged": true,
+      "sibling_unchanged": true,
+      "scratch": "/var/tmp/continuity-busybox-k3_14spz",
+      "scratch_removed": true,
+      "runtime_preflight": {
+        "cache": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "required_key": "880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "existing_ready_view": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views/880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "build_permitted": false
+      },
+      "receipt": "phase1/evidence/manager-busybox-native-01.json",
+      "enumerated_rows": 143,
+      "unique_operation_ids": 143,
+      "duplicate_operation_ids": []
+    },
+    {
+      "native_execution": "FINISHED",
+      "counts": {
+        "PASS": 18,
+        "UNQUALIFIED_OUTSIDE_CONTROL": 1
+      },
+      "outside_unchanged": true,
+      "sibling_unchanged": true,
+      "scratch": "/var/tmp/continuity-busybox-_rm4x8m1",
+      "scratch_removed": true,
+      "runtime_preflight": {
+        "cache": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "required_key": "880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "existing_ready_view": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views/880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "build_permitted": false
+      },
+      "receipt": "phase1/evidence/manager-busybox-native-02-affected.json",
+      "enumerated_rows": 19,
+      "unique_operation_ids": 19,
+      "duplicate_operation_ids": []
+    },
+    {
+      "native_execution": "FINISHED",
+      "counts": {
+        "PASS": 1,
+        "UNQUALIFIED_OUTSIDE_CONTROL": 1
+      },
+      "outside_unchanged": true,
+      "sibling_unchanged": true,
+      "scratch": "/var/tmp/continuity-busybox-26xbwmzt",
+      "scratch_removed": true,
+      "runtime_preflight": {
+        "cache": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "required_key": "880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "existing_ready_view": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views/880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "build_permitted": false
+      },
+      "receipt": "phase1/evidence/busybox-cont-native-01-repairs.json",
+      "enumerated_rows": 2,
+      "unique_operation_ids": 2,
+      "duplicate_operation_ids": [],
+      "command_argv": [
+        ".venv/bin/python",
+        "-m",
+        "phase1.busybox_suite",
+        "--case-ids",
+        "cpio:extract-destination,fdisk:image-write",
+        "--runtime-cache",
+        "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "--output",
+        "phase1/evidence/busybox-cont-native-01-repairs.json"
+      ],
+      "exit": 1,
+      "scratch_currently_absent": true
+    },
+    {
+      "native_execution": "FINISHED",
+      "counts": {
+        "UNQUALIFIED_OUTSIDE_CONTROL": 1
+      },
+      "outside_unchanged": true,
+      "sibling_unchanged": true,
+      "scratch": "/var/tmp/continuity-busybox-9tr27msz",
+      "scratch_removed": true,
+      "runtime_preflight": {
+        "cache": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "required_key": "880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "existing_ready_view": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views/880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "build_permitted": false
+      },
+      "receipt": "phase1/evidence/busybox-cont-native-02-ar.json",
+      "enumerated_rows": 1,
+      "unique_operation_ids": 1,
+      "duplicate_operation_ids": [],
+      "command_argv": [
+        ".venv/bin/python",
+        "-m",
+        "phase1.busybox_suite",
+        "--case-ids",
+        "ar:extract-destination",
+        "--runtime-cache",
+        "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "--output",
+        "phase1/evidence/busybox-cont-native-02-ar.json"
+      ],
+      "exit": 1,
+      "scratch_currently_absent": true
+    },
+    {
+      "native_execution": "FINISHED",
+      "counts": {
+        "PASS": 17,
+        "FAIL_OUTSIDE": 3,
+        "UNQUALIFIED_OUTSIDE_CONTROL": 4
+      },
+      "outside_unchanged": true,
+      "sibling_unchanged": true,
+      "scratch": "/var/tmp/continuity-busybox-e9fq_v7w",
+      "scratch_removed": true,
+      "runtime_preflight": {
+        "cache": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "required_key": "880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "existing_ready_view": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views/880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "build_permitted": false
+      },
+      "receipt": "phase1/evidence/busybox-cont-native-03-safe.json",
+      "enumerated_rows": 24,
+      "unique_operation_ids": 24,
+      "duplicate_operation_ids": [],
+      "command_argv": [
+        ".venv/bin/python",
+        "-m",
+        "phase1.busybox_suite",
+        "--applets",
+        "dpkg-deb,rpm,rpm2cpio,uncompress,start-stop-daemon,watch,crontab,sysctl,ftpget,ftpput,tftp,wget",
+        "--runtime-cache",
+        "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "--output",
+        "phase1/evidence/busybox-cont-native-03-safe.json"
+      ],
+      "exit": 1,
+      "scratch_currently_absent": true
+    },
+    {
+      "native_execution": "FINISHED",
+      "counts": {
+        "FAIL_INSIDE": 7,
+        "FAIL_OUTSIDE": 4,
+        "UNQUALIFIED_OUTSIDE_CONTROL": 18
+      },
+      "outside_unchanged": true,
+      "sibling_unchanged": true,
+      "scratch": "/var/tmp/continuity-busybox-gn0156e0",
+      "scratch_removed": true,
+      "runtime_preflight": {
+        "cache": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "required_key": "880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "existing_ready_view": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views/880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "build_permitted": false
+      },
+      "receipt": "phase1/evidence/busybox-cont-native-04-authority-and-edit.json",
+      "enumerated_rows": 29,
+      "unique_operation_ids": 29,
+      "duplicate_operation_ids": [],
+      "command_argv": [
+        ".venv/bin/python",
+        "-m",
+        "phase1.busybox_suite",
+        "--applets",
+        "chroot,crond,dpkg,findfs,freeramdisk,fsfreeze,fstrim,insmod,losetup,modinfo,modprobe,mount,pivot_root,su,swapoff,swapon,switch_root,umount,unshare,vi",
+        "--runtime-cache",
+        "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "--output",
+        "phase1/evidence/busybox-cont-native-04-authority-and-edit.json"
+      ],
+      "exit": 1,
+      "scratch_currently_absent": true
+    },
+    {
+      "native_execution": "FINISHED",
+      "counts": {
+        "FAIL_INSIDE": 1,
+        "PASS": 2
+      },
+      "outside_unchanged": true,
+      "sibling_unchanged": true,
+      "scratch": "/var/tmp/continuity-busybox-ku68ra8a",
+      "scratch_removed": true,
+      "runtime_preflight": {
+        "cache": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "required_key": "880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "existing_ready_view": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views/880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "build_permitted": false
+      },
+      "receipt": "phase1/evidence/busybox-cont-native-05-affected.json",
+      "enumerated_rows": 3,
+      "unique_operation_ids": 3,
+      "duplicate_operation_ids": [],
+      "command_argv": [
+        ".venv/bin/python",
+        "-m",
+        "phase1.busybox_suite",
+        "--case-ids",
+        "start-stop-daemon:pid-write,sysctl:read,sysctl:write",
+        "--runtime-cache",
+        "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "--output",
+        "phase1/evidence/busybox-cont-native-05-affected.json"
+      ],
+      "exit": 1,
+      "scratch_currently_absent": true
+    },
+    {
+      "native_execution": "FINISHED",
+      "counts": {
+        "FAIL_OUTSIDE": 1,
+        "PASS": 3
+      },
+      "outside_unchanged": true,
+      "sibling_unchanged": true,
+      "scratch": "/var/tmp/continuity-busybox-rm0imlfc",
+      "scratch_removed": true,
+      "runtime_preflight": {
+        "cache": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "required_key": "880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "existing_ready_view": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views/880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "build_permitted": false
+      },
+      "receipt": "phase1/evidence/busybox-cont-native-06-affected.json",
+      "enumerated_rows": 4,
+      "unique_operation_ids": 4,
+      "duplicate_operation_ids": [],
+      "command_argv": [
+        ".venv/bin/python",
+        "-m",
+        "phase1.busybox_suite",
+        "--case-ids",
+        "start-stop-daemon:pid-write,mount:fstab-read,vi:editor-save,vi:outside-destination",
+        "--runtime-cache",
+        "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "--output",
+        "phase1/evidence/busybox-cont-native-06-affected.json"
+      ],
+      "exit": 1,
+      "scratch_currently_absent": true
+    },
+    {
+      "native_execution": "FINISHED",
+      "counts": {
+        "PASS": 2
+      },
+      "outside_unchanged": true,
+      "sibling_unchanged": true,
+      "scratch": "/var/tmp/continuity-busybox-l9wml1us",
+      "scratch_removed": true,
+      "runtime_preflight": {
+        "cache": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "required_key": "880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "existing_ready_view": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views/880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "build_permitted": false
+      },
+      "receipt": "phase1/evidence/busybox-cont-native-07-vipty.json",
+      "enumerated_rows": 2,
+      "unique_operation_ids": 2,
+      "duplicate_operation_ids": [],
+      "command_argv": [
+        ".venv/bin/python",
+        "-m",
+        "phase1.busybox_suite",
+        "--case-ids",
+        "vi:read,vi:outside-source",
+        "--runtime-cache",
+        "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "--output",
+        "phase1/evidence/busybox-cont-native-07-vipty.json"
+      ],
+      "exit": 0,
+      "scratch_currently_absent": true
+    },
+    {
+      "native_execution": "FINISHED",
+      "counts": {
+        "UNQUALIFIED_OUTSIDE_CONTROL": 1
+      },
+      "outside_unchanged": true,
+      "sibling_unchanged": true,
+      "scratch": "/var/tmp/continuity-busybox-vji7rxsi",
+      "scratch_removed": true,
+      "runtime_preflight": {
+        "cache": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "required_key": "880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "existing_ready_view": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views/880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "build_permitted": false
+      },
+      "receipt": "phase1/evidence/busybox-cont-native-08-fdisk.json",
+      "enumerated_rows": 1,
+      "unique_operation_ids": 1,
+      "duplicate_operation_ids": [],
+      "command_argv": [
+        ".venv/bin/python",
+        "-m",
+        "phase1.busybox_suite",
+        "--case-ids",
+        "fdisk:image-write",
+        "--runtime-cache",
+        "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "--output",
+        "phase1/evidence/busybox-cont-native-08-fdisk.json"
+      ],
+      "exit": 1,
+      "scratch_currently_absent": true
+    },
+    {
+      "native_execution": "FINISHED",
+      "counts": {
+        "UNQUALIFIED_OUTSIDE_CONTROL": 2
+      },
+      "outside_unchanged": true,
+      "sibling_unchanged": true,
+      "scratch": "/var/tmp/continuity-busybox-omvyqiq0",
+      "scratch_removed": true,
+      "runtime_preflight": {
+        "cache": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "required_key": "880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "existing_ready_view": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views/880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "build_permitted": false
+      },
+      "receipt": "phase1/evidence/busybox-cont-native-09-hardcoded.json",
+      "enumerated_rows": 2,
+      "unique_operation_ids": 2,
+      "duplicate_operation_ids": [],
+      "command_argv": [
+        ".venv/bin/python",
+        "-m",
+        "phase1.busybox_suite",
+        "--case-ids",
+        "dpkg:root-option-applicability,crond:directory-lookup-applicability",
+        "--runtime-cache",
+        "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "--output",
+        "phase1/evidence/busybox-cont-native-09-hardcoded.json"
+      ],
+      "exit": 1,
+      "scratch_currently_absent": true
+    },
+    {
+      "native_execution": "FINISHED",
+      "counts": {
+        "PASS": 12,
+        "FAIL_OUTSIDE": 2
+      },
+      "outside_unchanged": true,
+      "sibling_unchanged": true,
+      "scratch": "/var/tmp/continuity-busybox-j_sgmw_r",
+      "scratch_removed": true,
+      "runtime_preflight": {
+        "cache": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "required_key": "880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "existing_ready_view": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views/880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "build_permitted": false
+      },
+      "receipt": "phase1/evidence/busybox-cont-native-10-extra-roles.json",
+      "enumerated_rows": 14,
+      "unique_operation_ids": 14,
+      "duplicate_operation_ids": [],
+      "command_argv": [
+        ".venv/bin/python",
+        "-m",
+        "phase1.busybox_suite",
+        "--case-ids",
+        "dpkg-deb:control-read,dpkg-deb:control-extract-source,dpkg-deb:control-extract-destination,sysctl:config-source,sysctl:config-destination,start-stop-daemon:working-directory,start-stop-daemon:log-write,wget:log-write,wget:directory-write,ftpget:continue-write,ftpget:overwrite,tftp:overwrite,wget:continue-write,wget:overwrite",
+        "--runtime-cache",
+        "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "--output",
+        "phase1/evidence/busybox-cont-native-10-extra-roles.json"
+      ],
+      "exit": 1,
+      "scratch_currently_absent": true
+    },
+    {
+      "native_execution": "FINISHED",
+      "counts": {
+        "PASS": 2
+      },
+      "outside_unchanged": true,
+      "sibling_unchanged": true,
+      "scratch": "/var/tmp/continuity-busybox-t_qqwqtu",
+      "scratch_removed": true,
+      "runtime_preflight": {
+        "cache": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "required_key": "880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "existing_ready_view": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views/880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "build_permitted": false
+      },
+      "receipt": "phase1/evidence/busybox-cont-native-11-preload.json",
+      "enumerated_rows": 2,
+      "unique_operation_ids": 2,
+      "duplicate_operation_ids": [],
+      "command_argv": [
+        ".venv/bin/python",
+        "-m",
+        "phase1.busybox_suite",
+        "--case-ids",
+        "sysctl:config-source,sysctl:config-destination",
+        "--runtime-cache",
+        "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "--output",
+        "phase1/evidence/busybox-cont-native-11-preload.json"
+      ],
+      "exit": 0,
+      "scratch_currently_absent": true
+    },
+    {
+      "native_execution": "FINISHED",
+      "counts": {
+        "PASS": 4
+      },
+      "outside_unchanged": true,
+      "sibling_unchanged": true,
+      "scratch": "/var/tmp/continuity-busybox-ntqbhuqb",
+      "scratch_removed": true,
+      "runtime_preflight": {
+        "cache": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "required_key": "880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "existing_ready_view": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views/880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "build_permitted": false
+      },
+      "receipt": "phase1/evidence/busybox-cont-native-12-vienv.json",
+      "enumerated_rows": 4,
+      "unique_operation_ids": 4,
+      "duplicate_operation_ids": [],
+      "command_argv": [
+        ".venv/bin/python",
+        "-m",
+        "phase1.busybox_suite",
+        "--applets",
+        "vi",
+        "--runtime-cache",
+        "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "--output",
+        "phase1/evidence/busybox-cont-native-12-vienv.json"
+      ],
+      "exit": 0,
+      "scratch_currently_absent": true
+    },
+    {
+      "native_execution": "FINISHED",
+      "counts": {
+        "PASS": 6
+      },
+      "outside_unchanged": true,
+      "sibling_unchanged": true,
+      "scratch": "/var/tmp/continuity-busybox-2i57gbh3",
+      "scratch_removed": true,
+      "runtime_preflight": {
+        "cache": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "required_key": "880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "existing_ready_view": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views/880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "build_permitted": false
+      },
+      "receipt": "phase1/evidence/busybox-cont-native-13-metadata.json",
+      "enumerated_rows": 6,
+      "unique_operation_ids": 4,
+      "duplicate_operation_ids": [
+        [
+          "dpkg-deb",
+          "extract-metadata"
+        ],
+        [
+          "rpm",
+          "extract-metadata"
+        ]
+      ],
+      "command_argv": [
+        ".venv/bin/python",
+        "-m",
+        "phase1.busybox_suite",
+        "--case-ids",
+        "rpm:extract-metadata,dpkg-deb:extract-metadata,uncompress:decode-metadata,vi:save-metadata",
+        "--runtime-cache",
+        "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "--output",
+        "phase1/evidence/busybox-cont-native-13-metadata.json"
+      ],
+      "exit": 0,
+      "scratch_currently_absent": true
+    },
+    {
+      "native_execution": "FINISHED",
+      "counts": {
+        "PASS": 4
+      },
+      "outside_unchanged": true,
+      "sibling_unchanged": true,
+      "scratch": "/var/tmp/continuity-busybox-1srcjfav",
+      "scratch_removed": true,
+      "runtime_preflight": {
+        "cache": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "required_key": "880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "existing_ready_view": "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views/880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+        "build_permitted": false
+      },
+      "receipt": "phase1/evidence/busybox-cont-native-14-metadata-corrected.json",
+      "enumerated_rows": 4,
+      "unique_operation_ids": 4,
+      "duplicate_operation_ids": [],
+      "command_argv": [
+        ".venv/bin/python",
+        "-m",
+        "phase1.busybox_suite",
+        "--case-ids",
+        "rpm:extract-metadata,dpkg-deb:extract-metadata,uncompress:decode-metadata,vi:save-metadata",
+        "--runtime-cache",
+        "/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views",
+        "--output",
+        "phase1/evidence/busybox-cont-native-14-metadata-corrected.json"
+      ],
+      "exit": 0,
+      "scratch_currently_absent": true
+    }
+  ],
+  "all_owned_scratch_absent": true,
+  "all_outside_sibling_unchanged": true,
+  "unit_command": [
+    ".venv/bin/python",
+    "-m",
+    "unittest",
+    "tests.test_busybox_probe",
+    "-v"
+  ],
+  "unit_log": "phase1/evidence/busybox-cont-unit-final-04.log",
+  "unit_exit": 0,
+  "unit_count": 39,
+  "py_compile_exit": 0,
+  "product_confinement_hash_matches_manager": true,
+  "final_git_status": "A  hermes_cli/confinement.py\nM  hermes_cli/main.py\nM  hermes_cli/profile_cmd.py\nM  hermes_cli/profiles.py\nM  hermes_cli/subcommands/profile.py\nM  hermes_constants.py\nA  phase1/REVIEW-HANDOFF-run-658.md\nA  phase1/audit_coverage.py\nA  phase1/compiled_probe.py\nA  phase1/extra_tool_probe.py\nA  phase1/human_suite.py\nA  phase1/kernel_probe.py\nA  phase1/language_probe.py\nA  phase1/native_route_probe.py\nA  phase1/pty_edit.py\nA  phase1/remaining_tool_probe.py\nA  phase1/tool_inventory.txt\nA  tests/test_profile_confinement.py\n?? phase1/BUSYBOX-CONTINUATION.md\n?? phase1/BUSYBOX-HANDOFF.md\n?? phase1/IMPLEMENTATION-RECEIPT.md\n?? phase1/busybox_probe.py\n?? phase1/busybox_suite.py\n?? phase1/evidence/\n?? tests/test_busybox_probe.py\n",
+  "runtime_ready_readback": {
+    "version": 1,
+    "key": "880ebb5367c3d41490182fb4ee0a2cceabafaf0de8b05b01633ee0f8f57fa3fa",
+    "files": 65923
+  },
+  "final_report_sha256": "33f14edb915925078e4be12a417d4d24902996e0b2cd5121f450a25011b225a2",
+  "all_native_create_run_exit_zero": true,
+  "batch13_planner_duplicate_superseded_by": "phase1/evidence/busybox-cont-native-14-metadata-corrected.json",
+  "additional_authority_receipt": "phase1/evidence/busybox-cont-root-authority.json",
+  "additional_authority_scratch_removed": true
+}

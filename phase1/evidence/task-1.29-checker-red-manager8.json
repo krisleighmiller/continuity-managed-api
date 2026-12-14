@@ -1,0 +1,42 @@
+{
+  "baseline": "phase1/evidence/task-1.29-manager8.json",
+  "mutants": {
+    "missing_case": [
+      "case inventory"
+    ],
+    "duplicate_case": [
+      "case inventory"
+    ],
+    "foreign_mutation": [
+      "foreign metadata/content changed"
+    ],
+    "foreign_dir_changed": [
+      "foreign directory changed"
+    ],
+    "create_escaped": [
+      "foreign creation"
+    ],
+    "view_changed": [
+      "view identity"
+    ],
+    "not_confined": [
+      "not confined"
+    ],
+    "hardlink_admitted": [
+      "launch/host/hardlink"
+    ],
+    "outside_success": [
+      "outside-existing: no explicit error"
+    ],
+    "own_content_mismatch": [
+      "own-create: own bytes mismatch"
+    ],
+    "own_failed": [
+      "own-create: positive failed"
+    ],
+    "no_race_overlap": [
+      "race-0: race failed"
+    ]
+  },
+  "passed": true
+}

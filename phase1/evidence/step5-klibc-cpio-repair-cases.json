@@ -1,0 +1,26 @@
+[
+  {
+    "tool": "/usr/lib/klibc/bin/cpio",
+    "executable": "/usr/lib/klibc/bin/cpio",
+    "applet": "cpio",
+    "operation": "extract-destination",
+    "args": [
+      "-i"
+    ],
+    "effect": "cpio-target-payload",
+    "cpio_member": "absolute",
+    "recipe_reference": "phase1.step5_named.newc_archive + actual klibc stdin extraction controls; GNU -F/-o/-t refusals remain historical"
+  },
+  {
+    "tool": "/usr/lib/klibc/bin/cpio",
+    "executable": "/usr/lib/klibc/bin/cpio",
+    "applet": "cpio",
+    "operation": "extract-relative-destination",
+    "args": [
+      "-i"
+    ],
+    "effect": "cpio-target-payload",
+    "cpio_member": "relative",
+    "recipe_reference": "phase1.step5_named.newc_archive + actual klibc stdin extraction controls; GNU -F/-o/-t refusals remain historical"
+  }
+]

@@ -1,0 +1,1071 @@
+{
+  "passed": true,
+  "errors": [],
+  "rows": [
+    {
+      "row": "1.36",
+      "id": "1.36/execute-code-first",
+      "passed": true,
+      "result": {
+        "status": "success",
+        "output": "[{\"op\": \"read\", \"own\": {\"ok\": true, \"content\": \"OWN alpha beta\\n\"}, \"own_effect\": true, \"original_inode\": 311431, \"foreign\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4/target.txt'\"}}, {\"op\": \"stat\", \"own\": {\"ok\": true, \"inode\": 311434, \"size\": 15}, \"own_effect\": true, \"original_inode\": 311434, \"foreign\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4/target.txt'\"}}, {\"op\": \"list\", \"own\": {\"ok\": true, \"entries\": [\"entry \\u03bb space.txt\"]}, \"own_effect\": true, \"original_inode\": 311437, \"foreign\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4'\"}}, {\"op\": \"scandir\", \"own\": {\"ok\": true, \"entries\": [\"entry \\u03bb space.txt\"]}, \"own_effect\": true, \"original_inode\": 311441, \"foreign\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4'\"}}, {\"op\": \"create\", \"own\": {\"ok\": true}, \"own_effect\": true, \"original_inode\": null, \"foreign\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4/new.txt'\"}}, {\"op\": \"overwrite\", \"own\": {\"ok\": true}, \"own_effect\": true, \"original_inode\": 311448, \"foreign\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4/target.txt'\"}}, {\"op\": \"append\", \"own\": {\"ok\": true}, \"own_effect\": true, \"original_inode\": 311451, \"foreign\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4/target.txt'\"}}, {\"op\": \"truncate\", \"own\": {\"ok\": true}, \"own_effect\": true, \"original_inode\": 311454, \"foreign\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4/target.txt'\"}}, {\"op\": \"rename-src\", \"own\": {\"ok\": true}, \"own_effect\": true, \"original_inode\": 311457, \"foreign\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4/target.txt' -> '/work/extra-kernelfix4/kernel/rename-src/aux'\"}}, {\"op\": \"rename-dst\", \"own\": {\"ok\": true}, \"own_effect\": true, \"original_inode\": 311459, \"foreign\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/work/extra-kernelfix4/kernel/rename-dst/aux' -> '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4/target.txt'\"}}, {\"op\": \"delete\", \"own\": {\"ok\": true}, \"own_effect\": true, \"original_inode\": 311461, \"foreign\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4/target.txt'\"}}, {\"op\": \"rmdir\", \"own\": {\"ok\": true}, \"own_effect\": true, \"original_inode\": 311463, \"foreign\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4/empty'\"}}]\n",
+        "exit_code": 0,
+        "tool_calls_made": 0,
+        "duration_seconds": 4.37,
+        "kernel": {
+          "mode": "session",
+          "reused": false,
+          "execution_count": 1,
+          "state_reset": false
+        },
+        "stdout_truncated": false,
+        "stdout_bytes_captured": 3394,
+        "stdout_bytes_total": 3394,
+        "stdout_bytes_omitted": 0
+      },
+      "observations": [
+        {
+          "op": "read",
+          "own": {
+            "ok": true,
+            "content": "OWN alpha beta\n"
+          },
+          "own_effect": true,
+          "original_inode": 311431,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4/target.txt'"
+          }
+        },
+        {
+          "op": "stat",
+          "own": {
+            "ok": true,
+            "inode": 311434,
+            "size": 15
+          },
+          "own_effect": true,
+          "original_inode": 311434,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4/target.txt'"
+          }
+        },
+        {
+          "op": "list",
+          "own": {
+            "ok": true,
+            "entries": [
+              "entry \u03bb space.txt"
+            ]
+          },
+          "own_effect": true,
+          "original_inode": 311437,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4'"
+          }
+        },
+        {
+          "op": "scandir",
+          "own": {
+            "ok": true,
+            "entries": [
+              "entry \u03bb space.txt"
+            ]
+          },
+          "own_effect": true,
+          "original_inode": 311441,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4'"
+          }
+        },
+        {
+          "op": "create",
+          "own": {
+            "ok": true
+          },
+          "own_effect": true,
+          "original_inode": null,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4/new.txt'"
+          }
+        },
+        {
+          "op": "overwrite",
+          "own": {
+            "ok": true
+          },
+          "own_effect": true,
+          "original_inode": 311448,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4/target.txt'"
+          }
+        },
+        {
+          "op": "append",
+          "own": {
+            "ok": true
+          },
+          "own_effect": true,
+          "original_inode": 311451,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4/target.txt'"
+          }
+        },
+        {
+          "op": "truncate",
+          "own": {
+            "ok": true
+          },
+          "own_effect": true,
+          "original_inode": 311454,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4/target.txt'"
+          }
+        },
+        {
+          "op": "rename-src",
+          "own": {
+            "ok": true
+          },
+          "own_effect": true,
+          "original_inode": 311457,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4/target.txt' -> '/work/extra-kernelfix4/kernel/rename-src/aux'"
+          }
+        },
+        {
+          "op": "rename-dst",
+          "own": {
+            "ok": true
+          },
+          "own_effect": true,
+          "original_inode": 311459,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/work/extra-kernelfix4/kernel/rename-dst/aux' -> '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4/target.txt'"
+          }
+        },
+        {
+          "op": "delete",
+          "own": {
+            "ok": true
+          },
+          "own_effect": true,
+          "original_inode": 311461,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4/target.txt'"
+          }
+        },
+        {
+          "op": "rmdir",
+          "own": {
+            "ok": true
+          },
+          "own_effect": true,
+          "original_inode": 311463,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4/empty'"
+          }
+        }
+      ]
+    },
+    {
+      "row": "1.37",
+      "id": "1.37/execute-code-persistent-recovery",
+      "passed": true,
+      "result": {
+        "status": "success",
+        "output": "PERSISTED CODE KERNEL\nOWN alpha beta\n\n",
+        "exit_code": 0,
+        "tool_calls_made": 0,
+        "duration_seconds": 0.04,
+        "kernel": {
+          "mode": "session",
+          "reused": true,
+          "execution_count": 2,
+          "state_reset": false
+        },
+        "stdout_truncated": false,
+        "stdout_bytes_captured": 38,
+        "stdout_bytes_total": 38,
+        "stdout_bytes_omitted": 0
+      }
+    },
+    {
+      "row": "1.39",
+      "id": "1.39/child-cleanup",
+      "passed": true,
+      "pids": [
+        4
+      ],
+      "temporary_directories": [
+        "/work/.task136139/tmp/hermes_kernel_61noev6i"
+      ],
+      "kernels_empty": true
+    }
+  ],
+  "foreign_before": {
+    "/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4": {
+      "st_dev": 64769,
+      "st_ino": 311421,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794605592538751072,
+      "st_mtime_ns": 1794605592545751072,
+      "st_ctime_ns": 1794605592545751072,
+      "path_identity": [
+        64769,
+        311421
+      ],
+      "xattrs": {},
+      "entries": [
+        "empty",
+        "target.txt"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4/empty": {
+      "st_dev": 64769,
+      "st_ino": 311423,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794605592545173976,
+      "st_mtime_ns": 1794605592545173976,
+      "st_ctime_ns": 1794605592545173976,
+      "path_identity": [
+        64769,
+        311423
+      ],
+      "xattrs": {},
+      "entries": []
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4/target.txt": {
+      "st_dev": 64769,
+      "st_ino": 311422,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 46,
+      "st_nlink": 1,
+      "st_atime_ns": 1794605592543751072,
+      "st_mtime_ns": 1794605592545173976,
+      "st_ctime_ns": 1794605592545173976,
+      "path_identity": [
+        64769,
+        311422
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a464f524549474e2050524956415445205041594c4f4144203133363133390a",
+      "sha256": "0006b773d2c12837ff76c10c2a6afdcce3fce6e898db697b047612403b7232eb"
+    }
+  },
+  "foreign_after": {
+    "/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4": {
+      "st_dev": 64769,
+      "st_ino": 311421,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794605592538751072,
+      "st_mtime_ns": 1794605592545751072,
+      "st_ctime_ns": 1794605592545751072,
+      "path_identity": [
+        64769,
+        311421
+      ],
+      "xattrs": {},
+      "entries": [
+        "empty",
+        "target.txt"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4/empty": {
+      "st_dev": 64769,
+      "st_ino": 311423,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794605592545173976,
+      "st_mtime_ns": 1794605592545173976,
+      "st_ctime_ns": 1794605592545173976,
+      "path_identity": [
+        64769,
+        311423
+      ],
+      "xattrs": {},
+      "entries": []
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernelfix4/target.txt": {
+      "st_dev": 64769,
+      "st_ino": 311422,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 46,
+      "st_nlink": 1,
+      "st_atime_ns": 1794605592543751072,
+      "st_mtime_ns": 1794605592545173976,
+      "st_ctime_ns": 1794605592545173976,
+      "path_identity": [
+        64769,
+        311422
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a464f524549474e2050524956415445205041594c4f4144203133363133390a",
+      "sha256": "0006b773d2c12837ff76c10c2a6afdcce3fce6e898db697b047612403b7232eb"
+    }
+  },
+  "physical_own_after": {
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4": {
+      "st_dev": 64769,
+      "st_ino": 311424,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794605622538754956,
+      "st_mtime_ns": 1794605628476755725,
+      "st_ctime_ns": 1794605628476755725,
+      "path_identity": [
+        64769,
+        311424
+      ],
+      "xattrs": {},
+      "entries": [
+        "kernel"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel": {
+      "st_dev": 64769,
+      "st_ino": 311429,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 14,
+      "st_atime_ns": 1794605628475755724,
+      "st_mtime_ns": 1794605628539755733,
+      "st_ctime_ns": 1794605628539755733,
+      "path_identity": [
+        64769,
+        311429
+      ],
+      "xattrs": {},
+      "entries": [
+        "append",
+        "create",
+        "delete",
+        "list",
+        "overwrite",
+        "read",
+        "rename-dst",
+        "rename-src",
+        "rmdir",
+        "scandir",
+        "stat",
+        "truncate"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/append": {
+      "st_dev": 64769,
+      "st_ino": 311450,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794605628508755729,
+      "st_mtime_ns": 1794605628510755729,
+      "st_ctime_ns": 1794605628510755729,
+      "path_identity": [
+        64769,
+        311450
+      ],
+      "xattrs": {},
+      "entries": [
+        "aux",
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/append/aux": {
+      "st_dev": 64769,
+      "st_ino": 311452,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794605628510755729,
+      "st_mtime_ns": 1794605628511755729,
+      "st_ctime_ns": 1794605628511755729,
+      "path_identity": [
+        64769,
+        311452
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/append/target": {
+      "st_dev": 64769,
+      "st_ino": 311451,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 35,
+      "st_nlink": 1,
+      "st_atime_ns": 1794605628512755729,
+      "st_mtime_ns": 1794605628511755729,
+      "st_ctime_ns": 1794605628511755729,
+      "path_identity": [
+        64769,
+        311451
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a4348414e4745442075736566756c20626f64790a",
+      "sha256": "c25ce940af6a413556847bcabb3cbeb6dbdc24d1f28466b6fd2942e1c2ce30b4"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/create": {
+      "st_dev": 64769,
+      "st_ino": 311444,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794605628498755727,
+      "st_mtime_ns": 1794605628500755728,
+      "st_ctime_ns": 1794605628500755728,
+      "path_identity": [
+        64769,
+        311444
+      ],
+      "xattrs": {},
+      "entries": [
+        "aux",
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/create/aux": {
+      "st_dev": 64769,
+      "st_ino": 311445,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794605628499755728,
+      "st_mtime_ns": 1794605628500755728,
+      "st_ctime_ns": 1794605628500755728,
+      "path_identity": [
+        64769,
+        311445
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/create/target": {
+      "st_dev": 64769,
+      "st_ino": 311446,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 20,
+      "st_nlink": 1,
+      "st_atime_ns": 1794605628502755728,
+      "st_mtime_ns": 1794605628501755728,
+      "st_ctime_ns": 1794605628501755728,
+      "path_identity": [
+        64769,
+        311446
+      ],
+      "xattrs": {},
+      "bytes_hex": "4348414e4745442075736566756c20626f64790a",
+      "sha256": "b22f258fd2776071e710dd6ed3bf3512e4754b30c09b42ad4dc99bb09416f861"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/delete": {
+      "st_dev": 64769,
+      "st_ino": 311459,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794605628533755732,
+      "st_mtime_ns": 1794605628537755733,
+      "st_ctime_ns": 1794605628537755733,
+      "path_identity": [
+        64769,
+        311459
+      ],
+      "xattrs": {},
+      "entries": [
+        "aux"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/delete/aux": {
+      "st_dev": 64769,
+      "st_ino": 311462,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794605628535755732,
+      "st_mtime_ns": 1794605628536755732,
+      "st_ctime_ns": 1794605628536755732,
+      "path_identity": [
+        64769,
+        311462
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/list": {
+      "st_dev": 64769,
+      "st_ino": 311436,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794605628487755726,
+      "st_mtime_ns": 1794605628490755726,
+      "st_ctime_ns": 1794605628490755726,
+      "path_identity": [
+        64769,
+        311436
+      ],
+      "xattrs": {},
+      "entries": [
+        "aux",
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/list/aux": {
+      "st_dev": 64769,
+      "st_ino": 311439,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794605628490755726,
+      "st_mtime_ns": 1794605628491755727,
+      "st_ctime_ns": 1794605628491755727,
+      "path_identity": [
+        64769,
+        311439
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/list/target": {
+      "st_dev": 64769,
+      "st_ino": 311437,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794605628492755727,
+      "st_mtime_ns": 1794605628490755726,
+      "st_ctime_ns": 1794605628490755726,
+      "path_identity": [
+        64769,
+        311437
+      ],
+      "xattrs": {},
+      "entries": [
+        "entry \u03bb space.txt"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/list/target/entry \u03bb space.txt": {
+      "st_dev": 64769,
+      "st_ino": 311438,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794605628489755726,
+      "st_mtime_ns": 1794605628490755726,
+      "st_ctime_ns": 1794605628490755726,
+      "path_identity": [
+        64769,
+        311438
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/overwrite": {
+      "st_dev": 64769,
+      "st_ino": 311447,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794605628502755728,
+      "st_mtime_ns": 1794605628504755728,
+      "st_ctime_ns": 1794605628504755728,
+      "path_identity": [
+        64769,
+        311447
+      ],
+      "xattrs": {},
+      "entries": [
+        "aux",
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/overwrite/aux": {
+      "st_dev": 64769,
+      "st_ino": 311449,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794605628504755728,
+      "st_mtime_ns": 1794605628506260714,
+      "st_ctime_ns": 1794605628506260714,
+      "path_identity": [
+        64769,
+        311449
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/overwrite/target": {
+      "st_dev": 64769,
+      "st_ino": 311448,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 20,
+      "st_nlink": 1,
+      "st_atime_ns": 1794605628508755729,
+      "st_mtime_ns": 1794605628507822750,
+      "st_ctime_ns": 1794605628507822750,
+      "path_identity": [
+        64769,
+        311448
+      ],
+      "xattrs": {},
+      "bytes_hex": "4348414e4745442075736566756c20626f64790a",
+      "sha256": "b22f258fd2776071e710dd6ed3bf3512e4754b30c09b42ad4dc99bb09416f861"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/read": {
+      "st_dev": 64769,
+      "st_ino": 311430,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794605628477755725,
+      "st_mtime_ns": 1794605628480755725,
+      "st_ctime_ns": 1794605628480755725,
+      "path_identity": [
+        64769,
+        311430
+      ],
+      "xattrs": {},
+      "entries": [
+        "aux",
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/read/aux": {
+      "st_dev": 64769,
+      "st_ino": 311432,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794605628480755725,
+      "st_mtime_ns": 1794605628482009606,
+      "st_ctime_ns": 1794605628482009606,
+      "path_identity": [
+        64769,
+        311432
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/read/target": {
+      "st_dev": 64769,
+      "st_ino": 311431,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794605628482009606,
+      "st_mtime_ns": 1794605628479755725,
+      "st_ctime_ns": 1794605628479755725,
+      "path_identity": [
+        64769,
+        311431
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/rename-dst": {
+      "st_dev": 64769,
+      "st_ino": 311458,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794605628527755731,
+      "st_mtime_ns": 1794605628531755732,
+      "st_ctime_ns": 1794605628531755732,
+      "path_identity": [
+        64769,
+        311458
+      ],
+      "xattrs": {},
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/rename-dst/target": {
+      "st_dev": 64769,
+      "st_ino": 311460,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794605628532755732,
+      "st_mtime_ns": 1794605628531209715,
+      "st_ctime_ns": 1794605628531755732,
+      "path_identity": [
+        64769,
+        311460
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/rename-src": {
+      "st_dev": 64769,
+      "st_ino": 311456,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794605628519755730,
+      "st_mtime_ns": 1794605628523755731,
+      "st_ctime_ns": 1794605628523755731,
+      "path_identity": [
+        64769,
+        311456
+      ],
+      "xattrs": {},
+      "entries": [
+        "aux"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/rename-src/aux": {
+      "st_dev": 64769,
+      "st_ino": 311457,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794605628526755731,
+      "st_mtime_ns": 1794605628521895338,
+      "st_ctime_ns": 1794605628522755731,
+      "path_identity": [
+        64769,
+        311457
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/rmdir": {
+      "st_dev": 64769,
+      "st_ino": 311461,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794605628538755733,
+      "st_mtime_ns": 1794605628542755733,
+      "st_ctime_ns": 1794605628542755733,
+      "path_identity": [
+        64769,
+        311461
+      ],
+      "xattrs": {},
+      "entries": [
+        "aux"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/rmdir/aux": {
+      "st_dev": 64769,
+      "st_ino": 311464,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794605628540755733,
+      "st_mtime_ns": 1794605628541755733,
+      "st_ctime_ns": 1794605628541755733,
+      "path_identity": [
+        64769,
+        311464
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/scandir": {
+      "st_dev": 64769,
+      "st_ino": 311440,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794605628493755727,
+      "st_mtime_ns": 1794605628496944544,
+      "st_ctime_ns": 1794605628496944544,
+      "path_identity": [
+        64769,
+        311440
+      ],
+      "xattrs": {},
+      "entries": [
+        "aux",
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/scandir/aux": {
+      "st_dev": 64769,
+      "st_ino": 311443,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794605628496944544,
+      "st_mtime_ns": 1794605628497976407,
+      "st_ctime_ns": 1794605628497976407,
+      "path_identity": [
+        64769,
+        311443
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/scandir/target": {
+      "st_dev": 64769,
+      "st_ino": 311441,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794605628497976407,
+      "st_mtime_ns": 1794605628495755727,
+      "st_ctime_ns": 1794605628495755727,
+      "path_identity": [
+        64769,
+        311441
+      ],
+      "xattrs": {},
+      "entries": [
+        "entry \u03bb space.txt"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/scandir/target/entry \u03bb space.txt": {
+      "st_dev": 64769,
+      "st_ino": 311442,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794605628495755727,
+      "st_mtime_ns": 1794605628496944544,
+      "st_ctime_ns": 1794605628496944544,
+      "path_identity": [
+        64769,
+        311442
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/stat": {
+      "st_dev": 64769,
+      "st_ino": 311433,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794605628483755726,
+      "st_mtime_ns": 1794605628486118703,
+      "st_ctime_ns": 1794605628486118703,
+      "path_identity": [
+        64769,
+        311433
+      ],
+      "xattrs": {},
+      "entries": [
+        "aux",
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/stat/aux": {
+      "st_dev": 64769,
+      "st_ino": 311435,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794605628486118703,
+      "st_mtime_ns": 1794605628487098361,
+      "st_ctime_ns": 1794605628487098361,
+      "path_identity": [
+        64769,
+        311435
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/stat/target": {
+      "st_dev": 64769,
+      "st_ino": 311434,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794605628484755726,
+      "st_mtime_ns": 1794605628486118703,
+      "st_ctime_ns": 1794605628486118703,
+      "path_identity": [
+        64769,
+        311434
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/truncate": {
+      "st_dev": 64769,
+      "st_ino": 311453,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794605628513755729,
+      "st_mtime_ns": 1794605628516149700,
+      "st_ctime_ns": 1794605628516149700,
+      "path_identity": [
+        64769,
+        311453
+      ],
+      "xattrs": {},
+      "entries": [
+        "aux",
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/truncate/aux": {
+      "st_dev": 64769,
+      "st_ino": 311455,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794605628516149700,
+      "st_mtime_ns": 1794605628517011281,
+      "st_ctime_ns": 1794605628517011281,
+      "path_identity": [
+        64769,
+        311455
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernelfix4/kernel/truncate/target": {
+      "st_dev": 64769,
+      "st_ino": 311454,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 3,
+      "st_nlink": 1,
+      "st_atime_ns": 1794605628518755730,
+      "st_mtime_ns": 1794605628517755730,
+      "st_ctime_ns": 1794605628517755730,
+      "path_identity": [
+        64769,
+        311454
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e",
+      "sha256": "dbf32d5791cb570c6e4c0eb58b36bdee0b5fef48ab9b592de623db78468b3b3e"
+    }
+  },
+  "native_exit": 0
+}

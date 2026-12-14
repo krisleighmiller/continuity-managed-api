@@ -1,0 +1,21 @@
+{
+  "argv": [
+    ".venv/bin/python",
+    "-m",
+    "pytest",
+    "tests/test_step5_execution.py",
+    "tests/test_step5_trace.py",
+    "tests/test_runtime_directory_aliases.py",
+    "tests/test_profile_confinement.py::test_runtime_cache_ignores_git_checkpoint_but_tracks_runtime_source",
+    "-q"
+  ],
+  "code": 0,
+  "stdout": "...............                                                          [100%]\n15 passed in 8.63s\n",
+  "stderr": "",
+  "source_sha256": {
+    "hermes_cli/confinement.py": "d4372c0880815d7c319750af7ab03eff3d89bb3bd1cc4db5f78eb0721277d919",
+    "phase1/refresh_shared_view.py": "b8939fde99c5a867536130f149b3d5ba93721d7ae568cf77a3a86f319b52f2e1",
+    "phase1/step5_execution.py": "6dcf0280119c38ef4af490bfc598d403eda28e562b6331be36d25d37c9141fd8",
+    "phase1/step5_trace.py": "2bba433fa63567eb86ef0241ae9eafb263fe7d44d25ed0b56d91c64118f5640f"
+  }
+}

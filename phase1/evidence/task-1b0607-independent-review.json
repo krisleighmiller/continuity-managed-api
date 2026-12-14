@@ -1,0 +1,42 @@
+{
+  "task": "1b.06/1b.07 (Phase 1b): dependency-aware cache key + runtime-view GC",
+  "label": "review1",
+  "frozen_candidate": "candidate3",
+  "date": "2026-11-19",
+  "verdict": "PASS",
+  "production_changes": "hermes_cli/confinement.py: _runtime_key v4 folds in every site-packages dist-info RECORD hash (pip -U invalidates) and the stdlib tree listing (no __pycache__); venv/base root-dir stats removed from the key (stray root file no longer forces a rebuild); _gc_views removes obsolete sibling views with no live holder (exclusive try-flock), run_bound holds a shared .inuse.lock flock per launch, GC runs before a build (makes room) and after a successful build",
+  "execution": {
+    "freeze_verify": ["FROZEN-CANDIDATE-MATCH candidate3 (pre-run)", "FROZEN-CANDIDATE-MATCH candidate3 (post-run)", "orchestrator-internal replay"],
+    "stage_exits": {"suite": 0, "check": 0},
+    "progress_entries": 2
+  },
+  "results": {
+    "qualified_passed": true,
+    "qualified_errors": [],
+    "unique_cases": 10,
+    "synthetic_cases": 8,
+    "nfr_passed": 2,
+    "foreign_equal": true,
+    "foreign_sha256_both": "0748ef5953267c5868599763248268d1d2fc3fbe31ccdf7da7bb1813e67b4fb5",
+    "disclosure_hits": 0,
+    "key_timing_seconds": 1.67,
+    "bwrap_leftovers": 0
+  },
+  "reviewer_findings": [
+    "One truncated hex prefix in the brief (parent's error; the reviewer also grepped the true payload hex and found hits only in the excluded foreign manifests).",
+    "Human-suite md actual/verdict cells unfilled at dispatch; filled by the parent from review1 receipts."
+  ],
+  "suite_only_defects_fixed": [
+    "nfr-no-processes self-matched the suite process (pgrep task name); narrowed to bwrap leftover count",
+    "GC only runs on builds: the suite now removes its own task-owned current view first so every label exercises a real build (candidate1 fakes survived candidate2's reuse launch)",
+    "orchestrator freeze default corrected to candidate3 (re-frozen under the same label)"
+  ],
+  "unavailable_by_design": [
+    "native pip install -U (would mutate the real venv; unit-tested with fake venv trees in tests/test_runtime_key.py)",
+    "a second real build during the suite (unit-tested GC semantics in tests/test_view_gc.py)"
+  ],
+  "regressions": "tests/test_runtime_key.py 10 green + tests/test_view_gc.py 3 green",
+  "constraints_observed": "no production edits by reviewer, no git mutations, no deletions, task runtime untouched",
+  "acceptance": true,
+  "whole_phase_acceptance": false
+}

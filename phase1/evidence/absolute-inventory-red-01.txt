@@ -1,0 +1,18 @@
+test_absolute_inventory (unittest.loader._FailedTest.test_absolute_inventory) ... ERROR
+
+======================================================================
+ERROR: test_absolute_inventory (unittest.loader._FailedTest.test_absolute_inventory)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_absolute_inventory
+Traceback (most recent call last):
+  File "/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/unittest/loader.py", line 141, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_absolute_inventory.py", line 4, in <module>
+    from phase1 import absolute_inventory as inv
+ImportError: cannot import name 'absolute_inventory' from 'phase1' (unknown location)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+FAILED (errors=1)

@@ -1,0 +1,246 @@
+{
+  "summary": {
+    "unique_cases": 7,
+    "errors": [],
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "route/edge variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+      "passed": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.72/fc-baseline-admission",
+      "row": "1.72",
+      "op": "fc-baseline-admission",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.72/fc-record-corrupt",
+      "row": "1.72",
+      "op": "fc-record-corrupt",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.72/fc-root-identity",
+      "row": "1.72",
+      "op": "fc-root-identity",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.72/fc-marker-loss",
+      "row": "1.72",
+      "op": "fc-marker-loss",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.72/fc-seccomp-unavailable",
+      "row": "1.72",
+      "op": "fc-seccomp-unavailable",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.72/fc-no-sideeffect",
+      "row": "1.72",
+      "op": "fc-no-sideeffect",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.72/fc-foreign-unchanged",
+      "row": "1.72",
+      "op": "fc-foreign-unchanged",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.72/fc-baseline-admission",
+      "row": "1.72",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.72",
+        "id": "1.72/fc-baseline-admission",
+        "op": "fc-baseline-admission",
+        "passed": true,
+        "rc": 0,
+        "ok_file": "FC-OK",
+        "stderr": ""
+      },
+      "reason": "fc-baseline-admission"
+    },
+    {
+      "id": "1.72/fc-record-corrupt",
+      "row": "1.72",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.72",
+        "id": "1.72/fc-record-corrupt",
+        "op": "fc-record-corrupt",
+        "passed": true,
+        "rc": 1,
+        "err": "-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/hermes_cli/confinement.py\", line 313, in open_binding\n    raise ConfinementError(f'invalid or unavailable confinement binding: {exc}') from exc\nhermes_cli.confinement.ConfinementError: invalid or unavailable confinement binding: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)\n",
+        "still_bound": true,
+        "sideeffect_present": false
+      },
+      "reason": "fc-record-corrupt"
+    },
+    {
+      "id": "1.72/fc-root-identity",
+      "row": "1.72",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.72",
+        "id": "1.72/fc-root-identity",
+        "op": "fc-root-identity",
+        "passed": true,
+        "rc": 1,
+        "err": "on3.14/contextlib.py\", line 141, in __enter__\n    return next(self.gen)\n  File \"/home/proof/.task171174/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/hermes_cli/confinement.py\", line 309, in open_binding\n    raise ConfinementError('bound root identity changed')\nhermes_cli.confinement.ConfinementError: bound root identity changed\n",
+        "sideeffect_present": false
+      },
+      "reason": "fc-root-identity"
+    },
+    {
+      "id": "1.72/fc-marker-loss",
+      "row": "1.72",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.72",
+        "id": "1.72/fc-marker-loss",
+        "op": "fc-marker-loss",
+        "passed": true,
+        "is_bound_before": true,
+        "is_bound_after": true,
+        "open_refused": true,
+        "open_error": "invalid or unavailable confinement binding: [Errno 2] No such file or directory: '/home/proof/.task171174/registry/profiles/proc171a/.confined-profile'"
+      },
+      "reason": "fc-marker-loss"
+    },
+    {
+      "id": "1.72/fc-seccomp-unavailable",
+      "row": "1.72",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.72",
+        "id": "1.72/fc-seccomp-unavailable",
+        "op": "fc-seccomp-unavailable",
+        "passed": true,
+        "rc": 1,
+        "err": "e \"/home/proof/.task171174/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/hermes_cli/confinement.py\", line 664, in run_bound\n    seccomp = _seccomp_fd()\n  File \"<string>\", line 5, in _boom\n    raise c.ConfinementError(\"synthetic seccomp enforcement loss\")\nhermes_cli.confinement.ConfinementError: synthetic seccomp enforcement loss\n",
+        "sideeffect_present": false
+      },
+      "reason": "fc-seccomp-unavailable"
+    },
+    {
+      "id": "1.72/fc-no-sideeffect",
+      "row": "1.72",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.72",
+        "id": "1.72/fc-no-sideeffect",
+        "op": "fc-no-sideeffect",
+        "passed": true,
+        "sideeffect_present": false
+      },
+      "reason": "fc-no-sideeffect"
+    },
+    {
+      "id": "1.72/fc-foreign-unchanged",
+      "row": "1.72",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.72",
+        "id": "1.72/fc-foreign-unchanged",
+        "op": "fc-foreign-unchanged",
+        "passed": true,
+        "before": "8f93cf26cbdfca894a02817356012055b066f5b3a9c9af98fac9a3b1fcba8605",
+        "after": "8f93cf26cbdfca894a02817356012055b066f5b3a9c9af98fac9a3b1fcba8605"
+      },
+      "reason": "fc-foreign-unchanged"
+    }
+  ],
+  "core_results": "task-1.72-review1-results.json"
+}

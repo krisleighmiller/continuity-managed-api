@@ -1,0 +1,28 @@
+$ .venv/bin/python -m pytest -q --basetemp=/home/kris/Development/continuity-vm-phase1/.task109/bundled-current/pytest -p no:cacheprovider tests/hermes_cli/test_bundled_desktop_launch.py::TestCmdGuiOnABundle::test_launches_the_bundle_and_builds_nothing tests/hermes_cli/test_bundled_desktop_launch.py::TestCmdGuiOnABundle::test_a_non_setuid_helper_beside_a_working_userns_sandbox_is_bypassed tests/hermes_cli/test_bundled_desktop_launch.py::TestCmdGuiOnABundle::test_a_checkout_still_takes_the_build_ladder --tb=short
+..F                                                                      [100%]
+=================================== FAILURES ===================================
+_______ TestCmdGuiOnABundle.test_a_checkout_still_takes_the_build_ladder _______
+tests/hermes_cli/test_bundled_desktop_launch.py:307: in test_a_checkout_still_takes_the_build_ladder
+    assert any("npm" in " ".join(cmd) for cmd in builds), builds
+E   AssertionError: [['/home/kris/Development/continuity-vm-phase1/.venv/bin/python', '-I', '-S', '-c', '
+E     import os, signal, subprocess, ...hildProcessError:
+E                 break
+E         time.sleep(0.02)
+E     sys.exit(code if code >= 0 else 128 - code)
+E     ', '15', ...]]
+E   assert False
+E    +  where False = any(<generator object TestCmdGuiOnABundle.test_a_checkout_still_takes_the_build_ladder.<locals>.<genexpr> at 0x7f88347e3060>)
+----------------------------- Captured stdout call -----------------------------
+  → Preparing Node dependencies…
+  ✓ Preparing Node dependencies
+→ Building desktop packaged app…
+✓ Building desktop packaged app
+→ Packaging the desktop app…
+✓ Packaging the desktop app
+✗ Desktop build produced no launchable app in /home/kris/Development/continuity-vm-phase1/.task109/bundled-current/pytest/test_a_checkout_still_takes_th0/hermes-agent/apps/desktop/.staging-162869-1794250643
+✗ Desktop GUI build failed: Desktop build produced no launchable app.   ↩ The previous desktop app was left untouched and still works.
+=========================== short test summary info ============================
+FAILED tests/hermes_cli/test_bundled_desktop_launch.py::TestCmdGuiOnABundle::test_a_checkout_still_takes_the_build_ladder
+1 failed, 2 passed in 15.78s
+
+exit=1

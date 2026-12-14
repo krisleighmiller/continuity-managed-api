@@ -1,0 +1,162 @@
+{
+  "rows": [
+    {
+      "row": "1.76",
+      "id": "1.76/oper-create-ordinary",
+      "op": "oper-create-ordinary",
+      "passed": true,
+      "rc": 0,
+      "is_bound": false,
+      "created_now": true,
+      "stderr": ""
+    },
+    {
+      "row": "1.76",
+      "id": "1.76/oper-config-set-get",
+      "op": "oper-config-set-get",
+      "passed": true,
+      "set_rc": 0,
+      "get_rc": 0,
+      "stdout": "/work\n",
+      "host_cwd": true,
+      "stderr": ""
+    },
+    {
+      "row": "1.76",
+      "id": "1.76/oper-guard-home",
+      "op": "oper-guard-home",
+      "passed": true,
+      "ordinary": {
+        "ok": true,
+        "value": "/home/proof/.task175176/registry/profiles/oper176"
+      },
+      "bound": {
+        "ok": false,
+        "err_type": "ConfinementError",
+        "err": "bound profile requires the native confined launcher"
+      }
+    },
+    {
+      "row": "1.76",
+      "id": "1.76/oper-secret-hydrate",
+      "op": "oper-secret-hydrate",
+      "passed": true,
+      "ordinary": {
+        "ok": true,
+        "value": "{}"
+      },
+      "bound": {
+        "ok": false,
+        "err_type": "ConfinementError",
+        "err": "bound profile requires the native confined launcher"
+      }
+    },
+    {
+      "row": "1.76",
+      "id": "1.76/oper-store-open",
+      "op": "oper-store-open",
+      "passed": true,
+      "ordinary": {
+        "ok": true,
+        "value": "<hermes_state.SessionDB object at 0x7bde94d01160>"
+      },
+      "bound": {
+        "ok": false,
+        "err_type": "ConfinementError",
+        "err": "bound profile requires the native confined launcher"
+      },
+      "db_created": true
+    },
+    {
+      "row": "1.76",
+      "id": "1.76/oper-recall",
+      "op": "oper-recall",
+      "passed": true,
+      "ordinary": {
+        "ok": true,
+        "value": "<hermes_state.SessionDB object at 0x7bde94d023c0>"
+      },
+      "bound": {
+        "ok": false,
+        "err_type": "ConfinementError",
+        "err": "bound profile requires the native confined launcher"
+      }
+    },
+    {
+      "row": "1.76",
+      "id": "1.76/oper-web-selector",
+      "op": "oper-web-selector",
+      "passed": true,
+      "ordinary": {
+        "ok": true,
+        "value": "/home/proof/.task175176/registry/profiles/oper176"
+      },
+      "bound": {
+        "ok": false,
+        "err_type": "HTTPException",
+        "err": "403: bound profile requires the native confined launcher"
+      }
+    },
+    {
+      "row": "1.76",
+      "id": "1.76/oper-cron-selector",
+      "op": "oper-cron-selector",
+      "passed": true,
+      "ordinary": {
+        "ok": true,
+        "value": "('oper176', PosixPath('/home/proof/.task175176/registry/profiles/oper176'))"
+      },
+      "bound": {
+        "ok": false,
+        "err_type": "HTTPException",
+        "err": "403: bound profile requires the native confined launcher"
+      }
+    },
+    {
+      "row": "1.76",
+      "id": "1.76/oper-tui-selector",
+      "op": "oper-tui-selector",
+      "passed": true,
+      "ordinary": {
+        "ok": true,
+        "value": "/home/proof/.task175176/registry/profiles/oper176"
+      },
+      "bound": {
+        "ok": false,
+        "err_type": "ProfileUnavailableError",
+        "err": "bound profile requires the native confined launcher"
+      }
+    },
+    {
+      "row": "1.76",
+      "id": "1.76/oper-admin-export",
+      "op": "oper-admin-export",
+      "passed": true,
+      "rc": 0,
+      "size": 102177,
+      "stderr": ""
+    },
+    {
+      "row": "1.76",
+      "id": "1.76/oper-admin-list",
+      "op": "oper-admin-list",
+      "passed": true,
+      "rc": 0,
+      "stdout": "    Model                        Gateway      Alias        Distribution\n \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500    \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\n \u25c6default         \u2014                            stopped      \u2014            \u2014\n  oper176         \u2014                            stopped      \u2014            \u2014\n  proc175a        \u2014                            stopped      \u2014            \u2014\n\n",
+      "stderr": ""
+    },
+    {
+      "row": "1.76",
+      "id": "1.76/oper-concurrent-vs-confined",
+      "op": "oper-concurrent-vs-confined",
+      "passed": true,
+      "ordinary_get_rc": 0,
+      "confined_run_rc": 0,
+      "confined_marker": true,
+      "ordinary_stdout": "/work\n",
+      "confined_output": ""
+    }
+  ],
+  "oper_home": "/home/proof/.task175176/registry/profiles/oper176",
+  "bound_home": "/home/proof/.task175176/registry/profiles/proc175a"
+}

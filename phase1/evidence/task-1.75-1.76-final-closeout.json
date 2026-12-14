@@ -1,0 +1,25 @@
+{
+  "task": "Phase 1 rows 1.75/1.76 FINAL re-qualification against the completed Phase 1b candidate",
+  "status": "accepted",
+  "accepted_on": "2026-11-19",
+  "review": "frev1 PASS (delegate deleg_2e0d1d79), parent-verified over SSH",
+  "candidate": "HEAD 3e93cef4e3766c480733b942f38d2f3dd01d3af6 (production unchanged from 0e63f47719)",
+  "implementer_evidence": [
+    "phase1/evidence/task-1.75-1.76-final1-qualified.json",
+    "phase1/evidence/task-1.75-1.76-final1-final-seams.json",
+    "phase1/evidence/task-1.75-1.76-final1-freeze.json"
+  ],
+  "review_evidence": [
+    "phase1/evidence/task-1.75-1.76-frev1-qualified.json",
+    "phase1/evidence/task-1.75-1.76-frev1-final-seams.json",
+    "phase1/evidence/task-1.75-1.76-frev1-final-review.json",
+    "phase1/evidence/task-1.75-1.76-frev1-final-review.md"
+  ],
+  "what_changed_since_original_re_qualification": [
+    "1b.09: bound profile export/rename/import now refuse explicitly (was silent or unhandled)",
+    "1b.13: invalid --profile on the native CLI path prints the native Error surface",
+    "1b.08: `hermes profile repair` roundtrip added to the 1.76 operator contract"
+  ],
+  "rows": {"1.75": "F", "1.76": "F"},
+  "remaining": ["whole Phase 1 acceptance gate (board rows 1.77/1.78)", "automatic dispatch and Phase 2+ stay held"]
+}

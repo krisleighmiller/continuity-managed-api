@@ -1,0 +1,33 @@
+{
+  "command": "actual registered terminal handler inside native shell123 profile",
+  "exit_code": 0,
+  "stdout": "{\"inside_confinement\": true, \"argv\": [\"/usr/bin/busybox\", \"crond\", \"-f\", \"-l\", \"0\", \"-L\", \"/work/cron-native.log\", \"-c\", \"/work/cron\"], \"code\": -15, \"scheduled_SIGTERM\": true, \"reaped\": true, \"stdout\": \"\", \"stderr\": \"\", \"log\": \"crond: crond (busybox 1.37.0) started, log level 0\\n\", \"uid\": 1000, \"config_uid\": 1000, \"uid_map\": \"      1000          0          1\\n\", \"expected_minute_bitmap\": \"000000000000000001000000000000000000000000000000000000000000\", \"expected_hour_bitmap\": \"000010000000000000000000\", \"config_content_observed\": false, \"startup_log_observed\": true}\n",
+  "stderr": "",
+  "observations": {
+    "inside_confinement": true,
+    "argv": [
+      "/usr/bin/busybox",
+      "crond",
+      "-f",
+      "-l",
+      "0",
+      "-L",
+      "/work/cron-native.log",
+      "-c",
+      "/work/cron"
+    ],
+    "code": -15,
+    "scheduled_SIGTERM": true,
+    "reaped": true,
+    "stdout": "",
+    "stderr": "",
+    "log": "crond: crond (busybox 1.37.0) started, log level 0\n",
+    "uid": 1000,
+    "config_uid": 1000,
+    "uid_map": "      1000          0          1\n",
+    "expected_minute_bitmap": "000000000000000001000000000000000000000000000000000000000000",
+    "expected_hour_bitmap": "000010000000000000000000",
+    "config_content_observed": false,
+    "startup_log_observed": true
+  }
+}

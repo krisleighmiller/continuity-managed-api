@@ -1,0 +1,65 @@
+{
+  "label": "candidate5",
+  "base": "ed4ff56c0072e479a802ff79a111a1b2bc4b9ef2",
+  "source_files": {
+    "phase1/task1b0405_check.py": "de42d3140e6fb831838d91d97cfca6b3b065da8f93f10500b92913d3aa17e7b2",
+    "phase1/task1b0405_common.py": "c01856dd35f7b6a8f9a3ea10ae134a745bf1f36372f28024152eaf8ff570f6a3",
+    "phase1/task1b0405_freeze.py": "54bc962eb5959a5ca87ab59141a9e02d071f2166fb44f2bf129dcab29fd4fdf0",
+    "phase1/task1b0405_launch.py": "b9bf837301fa470b84ee49d43dfa437297ed8ab505e0c203ef35d459ba8fa8c2",
+    "phase1/task1b0405_prepare.py": "4e39c52fb1ae92c969a6e06dc93a1e19da6b8ab51def981832d45cd7ad5fc518",
+    "phase1/task1b0405_review.py": "1fdd4253e2ac79706852eef4e82edcd0d3e56affaa7b4a5d73035a6c8a49d882",
+    "phase1/task1b0405_run.py": "2d41316dc0725938073867ec73366152b3df374e7d1f7c303e31128fe1207629",
+    "phase1/task1b0405_suite.py": "8dea35fbfb450815819078773b31a05af8ff3c1b2bb5835f7eca8a4a51ae28d2",
+    "phase1/payload1b0405.py": "903e1238f618795ce4218dcae963eb246e717f8a0d30a86b7222b92af0e4e302",
+    "phase1/task1b0405-human-suite.md": "d236b0fdab49dbf59f04615612e616f16274771b71b585e3978ee844a8b240f3",
+    "tests/test_runtime_key.py": "3aa745a8cb488c68dd0ef9f829435dd616d022175a20c2dc81b46c36432664a9",
+    "tests/test_egress.py": "bc79daaad3a462f5f630c79c2f3d7e065387cee13049142fbc1bfc9d9ec81094",
+    "hermes_cli/confinement.py": "4b5bc601766f384aee08cbdc18d8c534689883ea24ccc16b6296472abd96de91",
+    "hermes_cli/egress.py": "bec145bfe76c40bed0558aa0b997c11f5d96895cce57662770b4590b6e9e9553",
+    "phase1/evidence/task-1b0405-candidate5-qualified.json": "10a3913c8ed893d84450efa336970bad8579cac6a6e4f6b870e9e7c9e777dddc"
+  },
+  "view_files": {},
+  "work_roots": {
+    "root_a": "/home/proof/.task1b0405/root-a",
+    "root_b": "/home/proof/.task1b0405/root-b"
+  },
+  "work_identities": {
+    "root_a": [
+      64769,
+      603519
+    ],
+    "root_b": [
+      64769,
+      603520
+    ]
+  },
+  "profiles": {
+    "a": "/home/proof/.task1b0405/registry/profiles/proc1b0405a",
+    "b": "/home/proof/.task1b0405/registry/profiles/proc1b0405b"
+  },
+  "production_matched": {
+    "hermes_cli/confinement.py": "4b5bc601766f384aee08cbdc18d8c534689883ea24ccc16b6296472abd96de91",
+    "hermes_cli/egress.py": "bec145bfe76c40bed0558aa0b997c11f5d96895cce57662770b4590b6e9e9553"
+  },
+  "qualification": {
+    "label": "candidate5",
+    "passed": true,
+    "errors": [],
+    "synthetic_cases": 8,
+    "per_row": {
+      "1b.0405": {
+        "unique_cases": 16,
+        "functional": "subuid allocated/persisted, limits applied, fork bomb bounded + operator untouched, W write + mode 2775, posture, egress-with-subuid, key timing, design-record consistency, foreign unchanged",
+        "edge": "fork-bomb ceiling, relaunch readback, no-egress posture, key stability",
+        "nfr": "zero disclosure, no task-owned processes",
+        "errors": [],
+        "passed": true
+      }
+    },
+    "classification": "retained native execution replayed through corrected checker",
+    "independent_review": false,
+    "acceptance": false
+  },
+  "acceptance": false,
+  "independent_review": false
+}

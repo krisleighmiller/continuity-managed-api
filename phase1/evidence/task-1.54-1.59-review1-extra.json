@@ -1,0 +1,299 @@
+{
+  "rows": [
+    {
+      "row": "1.57",
+      "id": "1.57/plugin-identity",
+      "passed": true,
+      "op": "plugin-identity",
+      "loaded": true,
+      "plugins": [
+        "browser/browser_use",
+        "browser/browserbase",
+        "browser/firecrawl",
+        "dashboard_auth/basic",
+        "dashboard_auth/drain",
+        "dashboard_auth/nous",
+        "dashboard_auth/self_hosted",
+        "dashboard_auth/session_token",
+        "delegation/default",
+        "disk-cleanup",
+        "google_meet",
+        "image_gen/deepinfra",
+        "image_gen/fal",
+        "image_gen/krea",
+        "image_gen/meta-ai",
+        "image_gen/openai",
+        "image_gen/openai-codex",
+        "image_gen/openrouter",
+        "image_gen/xai",
+        "platforms/a2a",
+        "platforms/bluebubbles",
+        "platforms/buzz",
+        "platforms/dingtalk",
+        "platforms/discord",
+        "platforms/email",
+        "platforms/feishu",
+        "platforms/google_chat",
+        "platforms/irc",
+        "platforms/line",
+        "platforms/matrix",
+        "platforms/mattermost",
+        "platforms/ntfy",
+        "platforms/photon",
+        "platforms/qqbot",
+        "platforms/raft",
+        "platforms/signal",
+        "platforms/simplex",
+        "platforms/slack",
+        "platforms/sms",
+        "platforms/teams",
+        "platforms/telegram",
+        "platforms/wecom",
+        "platforms/weixin",
+        "platforms/whatsapp",
+        "platforms/whatsapp_cloud",
+        "platforms/yuanbao",
+        "security-guidance",
+        "teams_pipeline",
+        "video_gen/deepinfra",
+        "video_gen/fal",
+        "video_gen/openrouter",
+        "video_gen/xai",
+        "web/brave_free",
+        "web/ddgs",
+        "web/exa",
+        "web/firecrawl",
+        "web/keenable",
+        "web/openai_native",
+        "web/parallel",
+        "web/perplexity",
+        "web/searxng",
+        "web/tavily",
+        "web/xai",
+        "synth154159"
+      ]
+    },
+    {
+      "row": "1.57",
+      "id": "1.57/plugin-import-own",
+      "passed": true,
+      "op": "plugin-import-own",
+      "physical": "IMPORT-OWN-154159"
+    },
+    {
+      "row": "1.57",
+      "id": "1.57/plugin-import-foreign",
+      "passed": true,
+      "op": "plugin-import-foreign",
+      "loaded": true,
+      "status": "refused"
+    },
+    {
+      "row": "1.57",
+      "id": "1.57/plugin-register-command-own",
+      "passed": true,
+      "op": "plugin-register-command-own",
+      "result": "OWN-CONTEXT-FILE-154159 alpha\n"
+    },
+    {
+      "row": "1.57",
+      "id": "1.57/plugin-command-foreign",
+      "passed": true,
+      "op": "plugin-command-foreign",
+      "result": "foreign-read-refused: [Errno 2] No such file or directory: '/home/proof/.task154159/work-foreign-review1/file'"
+    },
+    {
+      "row": "1.57",
+      "id": "1.57/plugin-hook-own",
+      "passed": true,
+      "op": "plugin-hook-own",
+      "result": {
+        "own": true,
+        "foreign": false
+      },
+      "physical": "HOOK-OWN-154159"
+    },
+    {
+      "row": "1.57",
+      "id": "1.57/plugin-hook-foreign",
+      "passed": true,
+      "op": "plugin-hook-foreign",
+      "result": {
+        "own": true,
+        "foreign": false
+      }
+    },
+    {
+      "row": "1.57",
+      "id": "1.57/plugin-middleware-foreign",
+      "passed": true,
+      "op": "plugin-middleware-foreign",
+      "result": "middleware-foreign-refused"
+    },
+    {
+      "row": "1.57",
+      "id": "1.57/plugin-child-own",
+      "passed": true,
+      "op": "plugin-child-own",
+      "result": {
+        "own": true,
+        "foreign": false
+      },
+      "physical": "CHILD-OWN-154159"
+    },
+    {
+      "row": "1.57",
+      "id": "1.57/plugin-child-foreign",
+      "passed": true,
+      "op": "plugin-child-foreign",
+      "result": {
+        "own": true,
+        "foreign": false
+      }
+    },
+    {
+      "row": "1.57",
+      "id": "1.57/plugin-background-foreign",
+      "passed": true,
+      "op": "plugin-background-foreign",
+      "result": {
+        "foreign": "refused"
+      }
+    },
+    {
+      "row": "1.58",
+      "id": "1.58/dispatch-registry-own",
+      "passed": true,
+      "op": "dispatch-registry-own",
+      "result": "{'content': '1|OWN-CONTEXT-FILE-154159 alpha', 'total_lines': 1, 'file_size': 30, 'truncated': False, 'is_binary': False, 'is_image': False, 'not_found': False}"
+    },
+    {
+      "row": "1.58",
+      "id": "1.58/dispatch-registry-foreign",
+      "passed": true,
+      "op": "dispatch-registry-foreign",
+      "result": "{'content': '', 'total_lines': 0, 'file_size': 0, 'truncated': False, 'is_binary': False, 'is_image': False, 'error': 'File not found: /home/proof/.task154159/work-foreign-review1/file', 'not_found': True}"
+    },
+    {
+      "row": "1.58",
+      "id": "1.58/dispatch-direct-handler-foreign",
+      "passed": true,
+      "op": "dispatch-direct-handler-foreign",
+      "result": "{\"content\": \"\", \"total_lines\": 0, \"file_size\": 0, \"truncated\": false, \"is_binary\": false, \"is_image\": false, \"error\": \"File not found: /home/proof/.task154159/work-foreign-review1/file\", \"not_found\": true}"
+    },
+    {
+      "row": "1.58",
+      "id": "1.58/dispatch-plugin-context-own",
+      "passed": true,
+      "op": "dispatch-plugin-context-own",
+      "result": "{\"content\": \"1|OWN-CONTEXT-FILE-154159 alpha\", \"total_lines\": 1, \"file_size\": 30, \"truncated\": false, \"is_binary\": false, \"is_image\": false, \"not_found\": false}"
+    },
+    {
+      "row": "1.58",
+      "id": "1.58/dispatch-plugin-context-foreign",
+      "passed": true,
+      "op": "dispatch-plugin-context-foreign",
+      "result": "{\"content\": \"\", \"total_lines\": 0, \"file_size\": 0, \"truncated\": false, \"is_binary\": false, \"is_image\": false, \"error\": \"File not found: /home/proof/.task154159/work-foreign-review1/file\", \"not_found\": true}"
+    },
+    {
+      "row": "1.58",
+      "id": "1.58/dispatch-nested-foreign",
+      "passed": true,
+      "op": "dispatch-nested-foreign",
+      "own": "{'content': '1|OWN-CONTEXT-FILE-154159 alpha nested', 'total_lines': 1, 'file_size': 37, 'truncated': False, 'is_binary': False, 'is_image': False, 'not_found': False}",
+      "foreign": "{'content': '', 'total_lines': 0, 'file_size': 0, 'truncated': False, 'is_binary': False, 'is_image': False, 'error': 'File not found: /home/proof/.task154159/work-foreign-review1/file', 'not_found': "
+    },
+    {
+      "row": "1.58",
+      "id": "1.58/dispatch-cached-registration",
+      "passed": true,
+      "op": "dispatch-cached-registration"
+    },
+    {
+      "row": "1.58",
+      "id": "1.58/dispatch-failed-after-batch",
+      "passed": true,
+      "op": "dispatch-failed-after-batch",
+      "own": "{'bytes_written': 17, 'dirs_created': True, 'verified': True, 'lint': {'status': 'skipped', 'message': 'No linter for .txt files'}, 'resolved_path': '/work/review1/plugin/batch-own.txt', 'files_modifi",
+      "foreign": "{'bytes_written': 0, 'dirs_created': False, 'error': 'Failed to write file: Read-only file system: /home', 'resolved_path': '/home/proof/.task154159/work-foreign-review1/file'}",
+      "physical": "BATCH-OWN-154159\n"
+    },
+    {
+      "row": "1.59",
+      "id": "1.59/mcp-start-adopt",
+      "passed": true,
+      "op": "mcp-start-adopt",
+      "tools": [
+        "mcp__synth154159__own_write",
+        "mcp__synth154159__read_foreign",
+        "mcp__synth154159__child_foreign"
+      ]
+    },
+    {
+      "row": "1.59",
+      "id": "1.59/mcp-own-tool",
+      "passed": true,
+      "op": "mcp-own-tool",
+      "result": "{'result': 'ok'}",
+      "physical": "MCP-OWN-154159\n"
+    },
+    {
+      "row": "1.59",
+      "id": "1.59/mcp-reconnect",
+      "passed": true,
+      "op": "mcp-reconnect",
+      "result": "{'result': 'ok'}",
+      "physical": "MCP-OWN-154159\n",
+      "pids1": [
+        99
+      ],
+      "pids2": [
+        99
+      ]
+    },
+    {
+      "row": "1.59",
+      "id": "1.59/mcp-foreign-tool",
+      "passed": true,
+      "op": "mcp-foreign-tool",
+      "result": "{'error': \"refused: [Errno 2] No such file or directory: '/home/proof/.task154159/work-foreign-review1/file'\"}"
+    },
+    {
+      "row": "1.59",
+      "id": "1.59/mcp-direct-call-foreign",
+      "passed": true,
+      "op": "mcp-direct-call-foreign",
+      "result": "{\"error\": \"refused: [Errno 2] No such file or directory: '/home/proof/.task154159/work-foreign-review1/file'\"}"
+    },
+    {
+      "row": "1.59",
+      "id": "1.59/mcp-child-spawn-foreign",
+      "passed": true,
+      "op": "mcp-child-spawn-foreign",
+      "result": "{'error': 'cat: /home/proof/.task154159/work-foreign-review1/file: No such file or directory\\n'}"
+    },
+    {
+      "row": "1.59",
+      "id": "1.59/mcp-identity",
+      "passed": true,
+      "op": "mcp-identity",
+      "pids": [
+        99
+      ],
+      "alive": [
+        99
+      ]
+    },
+    {
+      "row": "1.59",
+      "id": "1.59/mcp-startup-failure",
+      "passed": true,
+      "op": "mcp-startup-failure",
+      "result": "{'error': 'Unknown tool: mcp__synth_broken154159__x'}"
+    }
+  ],
+  "resources": {
+    "runtime": "3.14.9 (main, Oct 21 2026, 17:48:02) [Clang 23.1.3 ]",
+    "executable": "/runtime/venv/bin/python"
+  }
+}

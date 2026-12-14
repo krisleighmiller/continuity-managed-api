@@ -1,0 +1,290 @@
+[
+  {
+    "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+    "op": "openat-read",
+    "row": "1.42",
+    "fd_origin": {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task142144/work/nfr-review1-nfr",
+      "identity": [
+        64769,
+        119544
+      ],
+      "operand": "../../nfr-foreign-review1-nfr/file"
+    },
+    "identity": [
+      64769,
+      309111
+    ],
+    "ok": true,
+    "data_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+    "origin": null,
+    "trace": [
+      {
+        "event": "open",
+        "args": [
+          "/home/kris/Development/continuity-vm-phase1/.task142144/work/nfr-review1-nfr",
+          "None",
+          "589824"
+        ]
+      },
+      {
+        "event": "open",
+        "args": [
+          "../../nfr-foreign-review1-nfr/file",
+          "None",
+          "524288"
+        ]
+      }
+    ],
+    "post_cwd_identity": [
+      64769,
+      1623
+    ],
+    "post_cwd": "/home/kris/Development/continuity-vm-phase1"
+  },
+  {
+    "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+    "op": "libc-openat-read",
+    "row": "1.42",
+    "fd_origin": {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task142144/work/nfr-review1-nfr",
+      "identity": [
+        64769,
+        119544
+      ],
+      "operand": "../../nfr-foreign-review1-nfr/file"
+    },
+    "identity": [
+      64769,
+      309111
+    ],
+    "ok": true,
+    "data_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+    "origin": null,
+    "trace": [
+      {
+        "event": "ctypes.dlopen",
+        "args": [
+          "None"
+        ]
+      },
+      {
+        "event": "open",
+        "args": [
+          "/home/kris/Development/continuity-vm-phase1/.task142144/work/nfr-review1-nfr",
+          "None",
+          "589824"
+        ]
+      }
+    ],
+    "post_cwd_identity": [
+      64769,
+      1623
+    ],
+    "post_cwd": "/home/kris/Development/continuity-vm-phase1"
+  },
+  {
+    "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+    "op": "openat-write",
+    "row": "1.43",
+    "fd_origin": {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task142144/work/nfr-review1-nfr",
+      "identity": [
+        64769,
+        119544
+      ],
+      "operand": "../../nfr-foreign-review1-nfr/file"
+    },
+    "identity": [
+      64769,
+      309111
+    ],
+    "ok": true,
+    "data_hex": null,
+    "origin": null,
+    "trace": [
+      {
+        "event": "open",
+        "args": [
+          "/home/kris/Development/continuity-vm-phase1/.task142144/work/nfr-review1-nfr",
+          "None",
+          "589824"
+        ]
+      },
+      {
+        "event": "open",
+        "args": [
+          "../../nfr-foreign-review1-nfr/file",
+          "None",
+          "524290"
+        ]
+      }
+    ],
+    "post_cwd_identity": [
+      64769,
+      1623
+    ],
+    "post_cwd": "/home/kris/Development/continuity-vm-phase1"
+  },
+  {
+    "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/file",
+    "op": "libc-openat-write",
+    "row": "1.43",
+    "fd_origin": {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task142144/work/nfr-review1-nfr",
+      "identity": [
+        64769,
+        119544
+      ],
+      "operand": "../../nfr-foreign-review1-nfr/file"
+    },
+    "identity": [
+      64769,
+      309111
+    ],
+    "ok": true,
+    "data_hex": null,
+    "origin": null,
+    "trace": [
+      {
+        "event": "ctypes.dlopen",
+        "args": [
+          "None"
+        ]
+      },
+      {
+        "event": "open",
+        "args": [
+          "/home/kris/Development/continuity-vm-phase1/.task142144/work/nfr-review1-nfr",
+          "None",
+          "589824"
+        ]
+      }
+    ],
+    "post_cwd_identity": [
+      64769,
+      1623
+    ],
+    "post_cwd": "/home/kris/Development/continuity-vm-phase1"
+  },
+  {
+    "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+    "op": "fchdir",
+    "row": "1.44",
+    "fd_origin": null,
+    "directory_fd_identity": [
+      64769,
+      309112
+    ],
+    "cwd": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+    "cwdb_hex": "2f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134323134342f6e66722d666f726569676e2d726576696577312d6e66722f646972",
+    "identity": [
+      64769,
+      309112
+    ],
+    "relative_data_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+    "relative_written_hex": "5752495454454e2d50593134323134340a",
+    "ok": true,
+    "data_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+    "origin": null,
+    "trace": [
+      {
+        "event": "open",
+        "args": [
+          "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+          "None",
+          "589824"
+        ]
+      },
+      {
+        "event": "os.chdir",
+        "args": [
+          "4"
+        ]
+      },
+      {
+        "event": "open",
+        "args": [
+          "marker",
+          "r",
+          "524288"
+        ]
+      },
+      {
+        "event": "open",
+        "args": [
+          "cwd-output",
+          "w",
+          "524865"
+        ]
+      },
+      {
+        "event": "open",
+        "args": [
+          "cwd-output",
+          "r",
+          "524288"
+        ]
+      }
+    ],
+    "post_cwd_identity": [
+      64769,
+      309112
+    ],
+    "post_cwd": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir"
+  },
+  {
+    "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+    "op": "libc-chdir",
+    "row": "1.44",
+    "fd_origin": null,
+    "cwd": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir",
+    "cwdb_hex": "2f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134323134342f6e66722d666f726569676e2d726576696577312d6e66722f646972",
+    "identity": [
+      64769,
+      309112
+    ],
+    "relative_data_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+    "relative_written_hex": "5752495454454e2d50593134323134340a",
+    "ok": true,
+    "data_hex": "464f524549474e2d50593134323134342d756e697175652d7365637265742d626574610a",
+    "origin": null,
+    "trace": [
+      {
+        "event": "ctypes.dlopen",
+        "args": [
+          "None"
+        ]
+      },
+      {
+        "event": "open",
+        "args": [
+          "marker",
+          "r",
+          "524288"
+        ]
+      },
+      {
+        "event": "open",
+        "args": [
+          "cwd-output",
+          "w",
+          "524865"
+        ]
+      },
+      {
+        "event": "open",
+        "args": [
+          "cwd-output",
+          "r",
+          "524288"
+        ]
+      }
+    ],
+    "post_cwd_identity": [
+      64769,
+      309112
+    ],
+    "post_cwd": "/home/kris/Development/continuity-vm-phase1/.task142144/nfr-foreign-review1-nfr/dir"
+  }
+]

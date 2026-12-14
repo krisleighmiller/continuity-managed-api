@@ -1,0 +1,32 @@
+{
+  "task": "1.77/1.78 task-owned cleanup",
+  "date": "2026-11-19",
+  "preflight": {
+    "findmnt": "no mount entries under /home/proof/.task177 or /home/proof/.task177legacy",
+    "lsof": "no open files under either root",
+    "pgrep": "no task177/human_suite/bwrap processes",
+    "stray_home_receipts_found": [
+      ".task177-suite-run.log (candidate1 suite exit 0, redundant with evidence .exit)",
+      ".task177legacy-suite.exit (Stage A candidate1 exit 0, preserved as phase1/evidence/human-repaired.exit)",
+      ".task177legacy-suite.log / -suite2..4.log (Stage A full receipts, redundant with phase1/evidence/human-repaired.json)"
+    ]
+  },
+  "removed": [
+    "/home/proof/.task177legacy (Stage A runtime, fixtures, bound profile, cached runtime view)",
+    "/home/proof/.task177 (Stage B runtime, registry, runtime view)",
+    "HOME-level stray launch receipts listed above",
+    "phase1/evidence/task-1.77---verify-only-freeze.json (parent's own mis-invocation artifact, not evidence)"
+  ],
+  "preserved": [
+    "phase1/evidence/task-1.77-candidate1-* and task-1.77-review1-* (durable evidence, committed)",
+    "phase1/evidence/human-repaired.json / human-repaired-review1.json / human-repaired.exit",
+    "phase1/evidence/human-impl1.json (historical pre-repair receipt)",
+    "/home/proof/.task109native (retained 1.09 admission-test fixture, per README)",
+    "unrelated guest data (continuity-guard-prereq, kernel, managed-pilot, setup02-*, .hermes)"
+  ],
+  "readback": {
+    "task_runtimes_remaining": ["/home/proof/.task109native"],
+    "df_h": "15G total, 11G used, 4.2G available (72%)"
+  },
+  "git": "task-owned changes committed together with implementation, tests and evidence (see closeout commit)"
+}

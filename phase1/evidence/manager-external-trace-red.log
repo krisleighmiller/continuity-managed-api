@@ -1,0 +1,18 @@
+test_external_busybox_trace (unittest.loader._FailedTest.test_external_busybox_trace) ... ERROR
+
+======================================================================
+ERROR: test_external_busybox_trace (unittest.loader._FailedTest.test_external_busybox_trace)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_external_busybox_trace
+Traceback (most recent call last):
+  File "/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/unittest/loader.py", line 141, in loadTestsFromName
+    module = __import__(module_name)
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_external_busybox_trace.py", line 2, in <module>
+    from phase1.qualify_external_trace import qualify_trace
+ModuleNotFoundError: No module named 'phase1.qualify_external_trace'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+FAILED (errors=1)

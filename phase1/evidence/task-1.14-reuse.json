@@ -1,0 +1,29 @@
+{
+  "task": "1.14",
+  "native_sources": [
+    "hermes_cli/confinement.py::_seccomp_fd",
+    "hermes_cli/confinement.py::run_bound",
+    "hermes_cli/main.py:11-24",
+    "tests/test_profile_confinement.py",
+    "phase1/task109_prepare.py"
+  ],
+  "public_sources": [
+    {
+      "url": "https://github.com/WebKit/WebKit/blob/main/Source/WebKit/UIProcess/Launcher/glib/BubblewrapLauncher.cpp",
+      "finding": "Native libseccomp setup checks init/rule/export/lseek failures and aborts; retain local implementation, not donor launcher."
+    },
+    {
+      "url": "https://github.com/containers/bubblewrap/issues/727",
+      "finding": "Upstream distinguishes caller-provided policy failure from application unsafe unsandboxed fallback."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/containers/bubblewrap/main/bubblewrap.c",
+      "finding": "Native BPF reader validates 8-byte instruction alignment; kernel filter-install failure is fatal; child exit status is preserved."
+    }
+  ],
+  "documentation_lookup_failures": [
+    "https://raw.githubusercontent.com/libseccomp/libseccomp/main/doc/man/man3/seccomp_export_bpf.3",
+    "https://raw.githubusercontent.com/libseccomp/libseccomp/main/doc/man/man3/seccomp_init.3"
+  ],
+  "reuse": "Reuse local ctypes/Bubblewrap launcher and existing one-copy runtime preparation; no packages or architecture replacement. Only normalize required-enforcement errors, reject unresolved required rules, and fix context/descriptor cleanup."
+}

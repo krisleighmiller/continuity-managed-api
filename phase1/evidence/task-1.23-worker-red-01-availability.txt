@@ -1,0 +1,16 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________________________ test_adapter_available ____________________________
+
+    def test_adapter_available():
+>       assert importlib.util.find_spec("hermes_cli.rootless_crond"), "rootless adapter is missing"
+E       AssertionError: rootless adapter is missing
+E       assert None
+E        +  where None = <function find_spec at 0x773354ba2e50>('hermes_cli.rootless_crond')
+E        +    where <function find_spec at 0x773354ba2e50> = <module 'importlib.util' (frozen)>.find_spec
+E        +      where <module 'importlib.util' (frozen)> = importlib.util
+
+tests/test_rootless_crond.py:47: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rootless_crond.py::test_adapter_available - AssertionError:...
+1 failed, 1 deselected in 5.19s

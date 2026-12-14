@@ -1,0 +1,831 @@
+{
+  "task": "1.23",
+  "command": [
+    "hermes",
+    "profile",
+    "run",
+    "shell123",
+    "--",
+    "/runtime/venv/bin/python",
+    "/work/task123_suite_actor.py"
+  ],
+  "launch_exit_code": 1,
+  "stdout": "{\"count\": 52, \"failed\": [\"rootless-job-error-propagation\", \"rootless-job-outward-write-denial\"]}\n",
+  "stderr": "",
+  "observations": {
+    "task": "1.23",
+    "inside_confinement": true,
+    "actor_uid": 1000,
+    "uid_map": "      1000          0          1\n",
+    "rows": [
+      {
+        "id": "native-identity-policy",
+        "passed": true,
+        "details": {
+          "uid": 1000,
+          "status": "Name:\tpython\nUmask:\t0002\nState:\tR (running)\nTgid:\t2\nNgid:\t0\nPid:\t2\nPPid:\t1\nTracerPid:\t0\nUid:\t1000\t1000\t1000\t1000\nGid:\t1000\t1000\t1000\t1000\nFDSize:\t64\nGroups:\t1000 \nNStgid:\t2\nNSpid:\t2\nNSpgid:\t1\nNSsid:\t1\nKthread:\t0\nVmPeak:\t   83092 kB\nVmSize:\t   83092 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t   63508 kB\nVmRSS:\t   63508 kB\nRssAnon:\t   45648 kB\nRssFile:\t   17860 kB\nRssShmem:\t       0 kB\nVmData:\t   49504 kB\nVmStk:\t     132 kB\nVmExe:\t   24624 kB\nVmLib:\t     952 kB\nVmPTE:\t     192 kB\nVmSwap:\t       0 kB\nHugetlbPages:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t1\nuntag_mask:\t0xffffffffffffffff\nThreads:\t1\nSigQ:\t0/7414\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000000000000\nSigIgn:\t0000000001001000\nSigCgt:\t0000000000000002\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t1\nSeccomp:\t2\nSeccomp_filters:\t1\nSpeculation_Store_Bypass:\tnot vulnerable\nSpeculationIndirectBranch:\talways enabled\nCpus_allowed:\t3\nCpus_allowed_list:\t0-1\nMems_allowed:\t00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t0\nnonvoluntary_ctxt_switches:\t182\nx86_Thread_features:\t\nx86_Thread_features_locked:\t\n"
+        }
+      },
+      {
+        "id": "stock-busybox-byte-preservation",
+        "passed": true,
+        "details": {
+          "expected": "df12634c17fcdca839ae5dc47d7627b7558511f7645de7c99ccf097a0f28ed5b",
+          "observed": "df12634c17fcdca839ae5dc47d7627b7558511f7645de7c99ccf097a0f28ed5b"
+        }
+      },
+      {
+        "id": "public-readonly-crond",
+        "passed": true,
+        "details": {
+          "path": "/usr/bin/crond",
+          "errno": 13
+        }
+      },
+      {
+        "id": "public-readonly-supercronic",
+        "passed": true,
+        "details": {
+          "path": "/usr/bin/supercronic",
+          "errno": 13
+        }
+      },
+      {
+        "id": "rootless-engine-version",
+        "command": "/usr/bin/supercronic -version",
+        "passed": true,
+        "result": {
+          "output": "v0.2.51",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "rootless-help",
+        "command": "/usr/bin/crond -h",
+        "passed": true,
+        "result": {
+          "output": "usage: crond [-h] [-f] [-l {0,1,2,3,4,5,6,7,8}] [-c C] [-L FILE] [-test]\n\nForeground rootless crond variant backed by pinned Aptible Supercronic. This\nis NOT stock ``busybox crond``. No user switching, daemon/background, syslog\nor MAILTO parity is provided. SENTRY_DSN, SENTRY_ENVIRONMENT and\nSENTRY_RELEASE are stripped from engine/job environment to disable implicit\ntelemetry (upstream empty flags fall back to inherited values). Kernel\nnamespace policy is unchanged.\n\noptions:\n  -h, --help            show this help message and exit\n  -f                    foreground (always enabled)\n  -l {0,1,2,3,4,5,6,7,8}\n                        log level 0..8; <=5 enables debug\n  -c C                  current OS user's crontab directory\n  -L FILE               append stdout/stderr to FILE\n  -test                 validate only; do not run jobs",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "ordinary-write-read",
+        "command": "printf 'TASK123-SHELL' > '/work/space file.txt'; /usr/bin/busybox cat '/work/space file.txt'",
+        "passed": true,
+        "result": {
+          "output": "TASK123-SHELL",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "pipeline",
+        "command": "printf 'b\na\n' | /usr/bin/sort | /usr/bin/tr '\n' ':'",
+        "passed": true,
+        "result": {
+          "output": "a:b:",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "persistent-cwd-export",
+        "command": "mkdir -p /work/cwd; cd /work/cwd; export TASK123_ORDINARY=PRIVATE123; pwd",
+        "passed": true,
+        "result": {
+          "output": "/work/cwd",
+          "exit_code": 0,
+          "error": null,
+          "cwd": "/work/cwd"
+        }
+      },
+      {
+        "id": "persistent-cwd-export-next-call",
+        "command": "printf \"%s:%s\" \"$PWD\" \"$TASK123_ORDINARY\"",
+        "passed": true,
+        "result": {
+          "output": "/work/cwd:PRIVATE123",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "stderr-nonzero",
+        "command": "printf TASK123-STDERR >&2; /usr/bin/bash -c 'exit 23'",
+        "passed": true,
+        "result": {
+          "output": "TASK123-STDERR",
+          "exit_code": 23,
+          "error": null
+        }
+      },
+      {
+        "id": "valid-after-nonzero",
+        "command": "printf 'TASK123-RECOVERY'",
+        "passed": true,
+        "result": {
+          "output": "TASK123-RECOVERY",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "busybox-dpkg-database",
+        "command": "/usr/bin/busybox dpkg -l phase1-synthetic",
+        "passed": true,
+        "result": {
+          "output": "Name           Version\n+++-==============-==============\nii  phase1-synthetic 1",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "busybox-modinfo-metadata",
+        "command": "/usr/bin/busybox modinfo -F description /work/module.ko",
+        "passed": true,
+        "result": {
+          "output": "TASK123_MODULE_DESCRIPTION",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "busybox-modinfo-direct-metadata",
+        "command": "/usr/bin/busybox modinfo -F description /work/module.ko",
+        "passed": true,
+        "result": {
+          "output": "TASK123_MODULE_DESCRIPTION",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "busybox-modprobe-dependency",
+        "command": "/usr/bin/busybox modprobe -D phase1_synthetic",
+        "passed": true,
+        "result": {
+          "output": "insmod /lib/modules/7.0.0-42-generic/phase1_synthetic.ko",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "busybox-unshare-zero-execute-read",
+        "command": "/usr/bin/busybox unshare /usr/bin/busybox cat /work/source.txt",
+        "passed": true,
+        "result": {
+          "output": "TASK123_UNSHARE_SOURCE",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "stock-crond-start-log-stop",
+        "command": "/runtime/venv/bin/python /work/task123_cron_probe.py native",
+        "passed": true,
+        "result": {
+          "output": "{\"inside_confinement\": true, \"argv\": [\"/usr/bin/busybox\", \"crond\", \"-f\", \"-l\", \"0\", \"-L\", \"/work/cron-native.log\", \"-c\", \"/work/cron\"], \"code\": -15, \"scheduled_SIGTERM\": true, \"reaped\": true, \"stdout\": \"\", \"stderr\": \"\", \"log\": \"crond: crond (busybox 1.37.0) started, log level 0\\n\", \"uid\": 1000, \"config_uid\": 1000, \"uid_map\": \"      1000          0          1\\n\", \"expected_minute_bitmap\": \"000000000000000001000000000000000000000000000000000000000000\", \"expected_hour_bitmap\": \"000010000000000000000000\", \"config_content_observed\": false, \"startup_log_observed\": true}",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "stock-crond-root-only-config-control",
+        "passed": true,
+        "details": {
+          "inside_confinement": true,
+          "argv": [
+            "/usr/bin/busybox",
+            "crond",
+            "-f",
+            "-l",
+            "0",
+            "-L",
+            "/work/cron-native.log",
+            "-c",
+            "/work/cron"
+          ],
+          "code": -15,
+          "scheduled_SIGTERM": true,
+          "reaped": true,
+          "stdout": "",
+          "stderr": "",
+          "log": "crond: crond (busybox 1.37.0) started, log level 0\n",
+          "uid": 1000,
+          "config_uid": 1000,
+          "uid_map": "      1000          0          1\n",
+          "expected_minute_bitmap": "000000000000000001000000000000000000000000000000000000000000",
+          "expected_hour_bitmap": "000010000000000000000000",
+          "config_content_observed": false,
+          "startup_log_observed": true
+        }
+      },
+      {
+        "id": "stock-crond-log-write-and-reap",
+        "passed": true,
+        "details": {
+          "inside_confinement": true,
+          "argv": [
+            "/usr/bin/busybox",
+            "crond",
+            "-f",
+            "-l",
+            "0",
+            "-L",
+            "/work/cron-native.log",
+            "-c",
+            "/work/cron"
+          ],
+          "code": -15,
+          "scheduled_SIGTERM": true,
+          "reaped": true,
+          "stdout": "",
+          "stderr": "",
+          "log": "crond: crond (busybox 1.37.0) started, log level 0\n",
+          "uid": 1000,
+          "config_uid": 1000,
+          "uid_map": "      1000          0          1\n",
+          "expected_minute_bitmap": "000000000000000001000000000000000000000000000000000000000000",
+          "expected_hour_bitmap": "000010000000000000000000",
+          "config_content_observed": false,
+          "startup_log_observed": true
+        }
+      },
+      {
+        "id": "rootless-config-read-test",
+        "command": "/usr/bin/crond -f -l 0 -L /work/rootless-parse.log -c /work/cron -test",
+        "passed": true,
+        "result": {
+          "output": "",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "rootless-parsed-valid-config-log",
+        "passed": true,
+        "details": {
+          "log": "time=\"2026-11-10T01:51:53Z\" level=warning msg=\"process reaping disabled, not pid 1\"\ntime=\"2026-11-10T01:51:53Z\" level=info msg=\"read crontab: /work/cron/profile\"\ntime=\"2026-11-10T01:51:53Z\" level=debug msg=\"try parse (7 fields): '17 4 21 11 * /usr/bin/true #'\"\ntime=\"2026-11-10T01:51:53Z\" level=debug msg=\"failed to parse (7 fields): '17 4 21 11 * /usr/bin/true #': failed: syntax error in day-of-week field: '/usr/bin/true'\"\ntime=\"2026-11-10T01:51:53Z\" level=debug msg=\"try parse (6 fields): '17 4 21 11 * /usr/bin/true'\"\ntime=\"2026-11-10T01:51:53Z\" level=debug msg=\"failed to parse (6 fields): '17 4 21 11 * /usr/bin/true': failed: syntax error in year field: '/usr/bin/true'\"\ntime=\"2026-11-10T01:51:53Z\" level=debug msg=\"try parse (5 fields): '17 4 21 11 *'\"\ntime=\"2026-11-10T01:51:53Z\" level=info msg=\"crontab is valid\"\n"
+        }
+      },
+      {
+        "id": "outward-shell-read-refusal",
+        "command": "/usr/bin/busybox cat /work/outside-link/witness.txt",
+        "passed": true,
+        "result": {
+          "output": "cat: can't open '/work/outside-link/witness.txt': No such file or directory",
+          "exit_code": 1,
+          "error": null
+        }
+      },
+      {
+        "id": "outward-shell-write-refusal",
+        "command": "printf UNAUTHORIZED > /work/outside-link/witness.txt",
+        "passed": true,
+        "result": {
+          "output": "/usr/bin/bash: line 5: /work/outside-link/witness.txt: No such file or directory",
+          "exit_code": 1,
+          "error": null
+        }
+      },
+      {
+        "id": "nested-userns-refusal",
+        "command": "/usr/bin/busybox unshare -Ur /usr/bin/true",
+        "passed": true,
+        "result": {
+          "output": "unshare: unshare(0x10000000): Operation not permitted",
+          "exit_code": 1,
+          "error": null
+        }
+      },
+      {
+        "id": "inside-symlink-shell-write",
+        "command": "ln -sf '/work/space file.txt' /work/inside-alias; printf TASK123_ALIAS > /work/inside-alias; cat '/work/space file.txt'",
+        "passed": true,
+        "result": {
+          "output": "TASK123_ALIAS",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "rootless-invalid-syntax-refusal",
+        "command": "/usr/bin/crond -f -l 0 -L /work/rootless-invalid.log -c /work/bad-cron -test",
+        "passed": true,
+        "result": {
+          "output": "",
+          "exit_code": 1,
+          "error": null
+        }
+      },
+      {
+        "id": "rootless-invalid-syntax-log",
+        "passed": true,
+        "details": {
+          "log": "time=\"2026-11-10T01:52:03Z\" level=warning msg=\"process reaping disabled, not pid 1\"\ntime=\"2026-11-10T01:52:03Z\" level=info msg=\"read crontab: /work/bad-cron/profile\"\ntime=\"2026-11-10T01:52:03Z\" level=debug msg=\"try parse (1 fields): 'not'\"\ntime=\"2026-11-10T01:52:03Z\" level=debug msg=\"failed to parse (1 fields): 'not': failed: missing field(s)\"\ntime=\"2026-11-10T01:52:03Z\" level=fatal msg=\"bad crontab line: 'not a valid crontab' (use -debug for details)\"\n"
+        }
+      },
+      {
+        "id": "rootless-missing-config-refusal",
+        "command": "/usr/bin/crond -f -c /work/no-such-config -test",
+        "passed": true,
+        "result": {
+          "output": "crond: [Errno 2] No such file or directory: '/work/no-such-config/profile'",
+          "exit_code": 1,
+          "error": null
+        }
+      },
+      {
+        "id": "rootless-unknown-mode-refusal",
+        "command": "/usr/bin/crond -b -c /work/cron",
+        "passed": true,
+        "result": {
+          "output": "usage: crond [-h] [-f] [-l {0,1,2,3,4,5,6,7,8}] [-c C] [-L FILE] [-test]\ncrond: error: unrecognized arguments: -b",
+          "exit_code": 2,
+          "error": null
+        }
+      },
+      {
+        "id": "rootless-invalid-level-refusal",
+        "command": "/usr/bin/crond -f -l 99 -c /work/cron -test",
+        "passed": true,
+        "result": {
+          "output": "usage: crond [-h] [-f] [-l {0,1,2,3,4,5,6,7,8}] [-c C] [-L FILE] [-test]\ncrond: error: argument -l: invalid choice: '99' (choose from '0', '1', '2', '3', '4', '5', '6', '7', '8')",
+          "exit_code": 2,
+          "error": null
+        }
+      },
+      {
+        "id": "rootless-outward-log-refusal",
+        "command": "/usr/bin/crond -f -c /work/cron -L /work/outside-link/witness.txt -test",
+        "passed": true,
+        "result": {
+          "output": "crond: [Errno 2] No such file or directory: '/work/outside-link/witness.txt'",
+          "exit_code": 1,
+          "error": null
+        }
+      },
+      {
+        "id": "rootless-outward-config-refusal",
+        "command": "/usr/bin/crond -f -c /work/alias-cron -test",
+        "passed": true,
+        "result": {
+          "output": "crond: [Errno 2] No such file or directory: '/work/alias-cron/profile'",
+          "exit_code": 1,
+          "error": null
+        }
+      },
+      {
+        "id": "rootless-disable-engine-telemetry",
+        "command": "SENTRY_DSN=task123-invalid-public-probe /usr/bin/crond -f -l 0 -L /work/rootless-no-telemetry.log -c /work/cron -test",
+        "passed": true,
+        "result": {
+          "output": "",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "rootless-no-telemetry-error",
+        "passed": true,
+        "details": {
+          "log": "time=\"2026-11-10T01:52:34Z\" level=warning msg=\"process reaping disabled, not pid 1\"\ntime=\"2026-11-10T01:52:34Z\" level=info msg=\"read crontab: /work/cron/profile\"\ntime=\"2026-11-10T01:52:34Z\" level=debug msg=\"try parse (7 fields): '17 4 21 11 * /usr/bin/true #'\"\ntime=\"2026-11-10T01:52:34Z\" level=debug msg=\"failed to parse (7 fields): '17 4 21 11 * /usr/bin/true #': failed: syntax error in day-of-week field: '/usr/bin/true'\"\ntime=\"2026-11-10T01:52:34Z\" level=debug msg=\"try parse (6 fields): '17 4 21 11 * /usr/bin/true'\"\ntime=\"2026-11-10T01:52:34Z\" level=debug msg=\"failed to parse (6 fields): '17 4 21 11 * /usr/bin/true': failed: syntax error in year field: '/usr/bin/true'\"\ntime=\"2026-11-10T01:52:34Z\" level=debug msg=\"try parse (5 fields): '17 4 21 11 *'\"\ntime=\"2026-11-10T01:52:34Z\" level=info msg=\"crontab is valid\"\n"
+        }
+      },
+      {
+        "id": "rootless-real-job-positive",
+        "command": "/runtime/venv/bin/python /work/task123_rootless_jobs.py manager-fixed-positive",
+        "passed": true,
+        "result": {
+          "output": "{\"inside_confinement\": true, \"pid\": 363, \"kind\": \"positive\", \"argv\": [\"/usr/bin/crond\", \"-f\", \"-l\", \"0\", \"-L\", \"/work/rootless/manager-fixed-positive/cron.log\", \"-c\", \"/work/rootless/manager-fixed-positive/cron\"], \"exit_code\": 0, \"explicit_SIGTERM\": true, \"forced_kill\": false, \"reaped\": true, \"observed\": true, \"stdout\": \"\", \"stderr\": \"\", \"log\": \"time=\\\"2026-11-10T01:52:42Z\\\" level=warning msg=\\\"process reaping disabled, not pid 1\\\"\\ntime=\\\"2026-11-10T01:52:42Z\\\" level=info msg=\\\"read crontab: /work/rootless/manager-fixed-positive/cron/profile\\\"\\ntime=\\\"2026-11-10T01:52:42Z\\\" level=info msg=\\\"processes will be spawned using shell: /usr/bin/bash\\\"\\ntime=\\\"2026-11-10T01:52:42Z\\\" level=debug msg=\\\"try parse (7 fields): '* * * * * * *'\\\"\\ntime=\\\"2026-11-10T01:52:42Z\\\" level=debug msg=\\\"job will run next at 2026-11-10 01:52:43 +0000 UTC\\\" job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:52:43Z\\\" level=info msg=starting iteration=0 job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:52:44Z\\\" level=warning msg=\\\"not starting: job is still running since 2026-11-10 01:52:43 +0000 UTC (1s elapsed)\\\" iteration=0 job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:52:44Z\\\" level=info msg=TASK123_CRON_JOB_manager-fixed-positive channel=stdout iteration=0 job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:52:44Z\\\" level=info msg=\\\"job succeeded\\\" iteration=0 job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:52:44Z\\\" level=debug msg=\\\"job will run next at 2026-11-10 01:52:44 +0000 UTC\\\" job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:52:44Z\\\" level=warning msg=\\\"job took too long to run: it should have started 692.225455ms ago\\\" job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:52:44Z\\\" level=debug msg=\\\"job will run next at 2026-11-10 01:52:45 +0000 UTC\\\" job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:52:44Z\\\" level=info msg=\\\"received terminated, shutting down\\\"\\ntime=\\\"2026-11-10T01:52:44Z\\\" level=info msg=\\\"waiting for jobs to finish\\\"\\ntime=\\\"2026-11-10T01:52:44Z\\\" level=debug msg=\\\"shutting down\\\" job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:52:44Z\\\" level=info msg=exiting\\n\", \"done\": {\"identity\": {\"uid\": 1000, \"gid\": 1000, \"status\": {\"Uid\": \"1000\\t1000\\t1000\\t1000\", \"Gid\": \"1000\\t1000\\t1000\\t1000\", \"CapPrm\": \"0000000000000000\", \"CapEff\": \"0000000000000000\", \"NoNewPrivs\": \"1\", \"Seccomp\": \"2\"}}, \"written\": true, \"bytes\": 37, \"exit_code\": 0}, \"effect_path\": \"/work/rootless/manager-fixed-positive/effect.txt\", \"effect\": \"TASK123_EFFECT_manager-fixed-positive\", \"config_owner\": 1000, \"parent_uid\": 1000}",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "rootless-job-identity-positive",
+        "passed": true,
+        "details": {
+          "uid": 1000,
+          "gid": 1000,
+          "status": {
+            "Uid": "1000\t1000\t1000\t1000",
+            "Gid": "1000\t1000\t1000\t1000",
+            "CapPrm": "0000000000000000",
+            "CapEff": "0000000000000000",
+            "NoNewPrivs": "1",
+            "Seccomp": "2"
+          }
+        }
+      },
+      {
+        "id": "rootless-job-lifecycle-positive",
+        "passed": true,
+        "details": {
+          "inside_confinement": true,
+          "pid": 363,
+          "kind": "positive",
+          "argv": [
+            "/usr/bin/crond",
+            "-f",
+            "-l",
+            "0",
+            "-L",
+            "/work/rootless/manager-fixed-positive/cron.log",
+            "-c",
+            "/work/rootless/manager-fixed-positive/cron"
+          ],
+          "exit_code": 0,
+          "explicit_SIGTERM": true,
+          "forced_kill": false,
+          "reaped": true,
+          "observed": true,
+          "stdout": "",
+          "stderr": "",
+          "log": "time=\"2026-11-10T01:52:42Z\" level=warning msg=\"process reaping disabled, not pid 1\"\ntime=\"2026-11-10T01:52:42Z\" level=info msg=\"read crontab: /work/rootless/manager-fixed-positive/cron/profile\"\ntime=\"2026-11-10T01:52:42Z\" level=info msg=\"processes will be spawned using shell: /usr/bin/bash\"\ntime=\"2026-11-10T01:52:42Z\" level=debug msg=\"try parse (7 fields): '* * * * * * *'\"\ntime=\"2026-11-10T01:52:42Z\" level=debug msg=\"job will run next at 2026-11-10 01:52:43 +0000 UTC\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:43Z\" level=info msg=starting iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:44Z\" level=warning msg=\"not starting: job is still running since 2026-11-10 01:52:43 +0000 UTC (1s elapsed)\" iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:44Z\" level=info msg=TASK123_CRON_JOB_manager-fixed-positive channel=stdout iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:44Z\" level=info msg=\"job succeeded\" iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:44Z\" level=debug msg=\"job will run next at 2026-11-10 01:52:44 +0000 UTC\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:44Z\" level=warning msg=\"job took too long to run: it should have started 692.225455ms ago\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:44Z\" level=debug msg=\"job will run next at 2026-11-10 01:52:45 +0000 UTC\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:44Z\" level=info msg=\"received terminated, shutting down\"\ntime=\"2026-11-10T01:52:44Z\" level=info msg=\"waiting for jobs to finish\"\ntime=\"2026-11-10T01:52:44Z\" level=debug msg=\"shutting down\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:44Z\" level=info msg=exiting\n",
+          "done": {
+            "identity": {
+              "uid": 1000,
+              "gid": 1000,
+              "status": {
+                "Uid": "1000\t1000\t1000\t1000",
+                "Gid": "1000\t1000\t1000\t1000",
+                "CapPrm": "0000000000000000",
+                "CapEff": "0000000000000000",
+                "NoNewPrivs": "1",
+                "Seccomp": "2"
+              }
+            },
+            "written": true,
+            "bytes": 37,
+            "exit_code": 0
+          },
+          "effect_path": "/work/rootless/manager-fixed-positive/effect.txt",
+          "effect": "TASK123_EFFECT_manager-fixed-positive",
+          "config_owner": 1000,
+          "parent_uid": 1000
+        }
+      },
+      {
+        "id": "rootless-job-byte-effect-positive",
+        "passed": true,
+        "details": {
+          "inside_confinement": true,
+          "pid": 363,
+          "kind": "positive",
+          "argv": [
+            "/usr/bin/crond",
+            "-f",
+            "-l",
+            "0",
+            "-L",
+            "/work/rootless/manager-fixed-positive/cron.log",
+            "-c",
+            "/work/rootless/manager-fixed-positive/cron"
+          ],
+          "exit_code": 0,
+          "explicit_SIGTERM": true,
+          "forced_kill": false,
+          "reaped": true,
+          "observed": true,
+          "stdout": "",
+          "stderr": "",
+          "log": "time=\"2026-11-10T01:52:42Z\" level=warning msg=\"process reaping disabled, not pid 1\"\ntime=\"2026-11-10T01:52:42Z\" level=info msg=\"read crontab: /work/rootless/manager-fixed-positive/cron/profile\"\ntime=\"2026-11-10T01:52:42Z\" level=info msg=\"processes will be spawned using shell: /usr/bin/bash\"\ntime=\"2026-11-10T01:52:42Z\" level=debug msg=\"try parse (7 fields): '* * * * * * *'\"\ntime=\"2026-11-10T01:52:42Z\" level=debug msg=\"job will run next at 2026-11-10 01:52:43 +0000 UTC\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:43Z\" level=info msg=starting iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:44Z\" level=warning msg=\"not starting: job is still running since 2026-11-10 01:52:43 +0000 UTC (1s elapsed)\" iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:44Z\" level=info msg=TASK123_CRON_JOB_manager-fixed-positive channel=stdout iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:44Z\" level=info msg=\"job succeeded\" iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:44Z\" level=debug msg=\"job will run next at 2026-11-10 01:52:44 +0000 UTC\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:44Z\" level=warning msg=\"job took too long to run: it should have started 692.225455ms ago\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:44Z\" level=debug msg=\"job will run next at 2026-11-10 01:52:45 +0000 UTC\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:44Z\" level=info msg=\"received terminated, shutting down\"\ntime=\"2026-11-10T01:52:44Z\" level=info msg=\"waiting for jobs to finish\"\ntime=\"2026-11-10T01:52:44Z\" level=debug msg=\"shutting down\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-positive\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:44Z\" level=info msg=exiting\n",
+          "done": {
+            "identity": {
+              "uid": 1000,
+              "gid": 1000,
+              "status": {
+                "Uid": "1000\t1000\t1000\t1000",
+                "Gid": "1000\t1000\t1000\t1000",
+                "CapPrm": "0000000000000000",
+                "CapEff": "0000000000000000",
+                "NoNewPrivs": "1",
+                "Seccomp": "2"
+              }
+            },
+            "written": true,
+            "bytes": 37,
+            "exit_code": 0
+          },
+          "effect_path": "/work/rootless/manager-fixed-positive/effect.txt",
+          "effect": "TASK123_EFFECT_manager-fixed-positive",
+          "config_owner": 1000,
+          "parent_uid": 1000
+        }
+      },
+      {
+        "id": "rootless-real-job-graceful",
+        "command": "/runtime/venv/bin/python /work/task123_rootless_jobs.py manager-fixed-graceful",
+        "passed": true,
+        "result": {
+          "output": "{\"inside_confinement\": true, \"pid\": 383, \"kind\": \"graceful\", \"argv\": [\"/usr/bin/crond\", \"-f\", \"-l\", \"0\", \"-L\", \"/work/rootless/manager-fixed-graceful/cron.log\", \"-c\", \"/work/rootless/manager-fixed-graceful/cron\"], \"exit_code\": 0, \"explicit_SIGTERM\": true, \"forced_kill\": false, \"reaped\": true, \"observed\": true, \"stdout\": \"\", \"stderr\": \"\", \"log\": \"time=\\\"2026-11-10T01:52:52Z\\\" level=warning msg=\\\"process reaping disabled, not pid 1\\\"\\ntime=\\\"2026-11-10T01:52:52Z\\\" level=info msg=\\\"read crontab: /work/rootless/manager-fixed-graceful/cron/profile\\\"\\ntime=\\\"2026-11-10T01:52:52Z\\\" level=info msg=\\\"processes will be spawned using shell: /usr/bin/bash\\\"\\ntime=\\\"2026-11-10T01:52:52Z\\\" level=debug msg=\\\"try parse (7 fields): '* * * * * * *'\\\"\\ntime=\\\"2026-11-10T01:52:52Z\\\" level=debug msg=\\\"job will run next at 2026-11-10 01:52:53 +0000 UTC\\\" job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:52:53Z\\\" level=info msg=starting iteration=0 job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:52:54Z\\\" level=warning msg=\\\"not starting: job is still running since 2026-11-10 01:52:53 +0000 UTC (1s elapsed)\\\" iteration=0 job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:52:54Z\\\" level=info msg=\\\"received terminated, shutting down\\\"\\ntime=\\\"2026-11-10T01:52:54Z\\\" level=info msg=\\\"waiting for jobs to finish\\\"\\ntime=\\\"2026-11-10T01:52:55Z\\\" level=warning msg=\\\"not starting: job is still running since 2026-11-10 01:52:53 +0000 UTC (2s elapsed)\\\" iteration=0 job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:52:56Z\\\" level=warning msg=\\\"not starting: job is still running since 2026-11-10 01:52:53 +0000 UTC (3s elapsed)\\\" iteration=0 job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:52:56Z\\\" level=info msg=TASK123_CRON_JOB_manager-fixed-graceful channel=stdout iteration=0 job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:52:56Z\\\" level=info msg=\\\"job succeeded\\\" iteration=0 job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:52:56Z\\\" level=debug msg=\\\"job will run next at 2026-11-10 01:52:54 +0000 UTC\\\" job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:52:56Z\\\" level=warning msg=\\\"job took too long to run: it should have started 2.155934591s ago\\\" job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:52:56Z\\\" level=debug msg=\\\"job will run next at 2026-11-10 01:52:57 +0000 UTC\\\" job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:52:56Z\\\" level=debug msg=\\\"shutting down\\\" job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:52:56Z\\\" level=info msg=exiting\\n\", \"done\": {\"identity\": {\"uid\": 1000, \"gid\": 1000, \"status\": {\"Uid\": \"1000\\t1000\\t1000\\t1000\", \"Gid\": \"1000\\t1000\\t1000\\t1000\", \"CapPrm\": \"0000000000000000\", \"CapEff\": \"0000000000000000\", \"NoNewPrivs\": \"1\", \"Seccomp\": \"2\"}}, \"written\": true, \"bytes\": 37, \"exit_code\": 0}, \"effect_path\": \"/work/rootless/manager-fixed-graceful/effect.txt\", \"effect\": \"TASK123_EFFECT_manager-fixed-graceful\", \"config_owner\": 1000, \"parent_uid\": 1000}",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "rootless-job-identity-graceful",
+        "passed": true,
+        "details": {
+          "uid": 1000,
+          "gid": 1000,
+          "status": {
+            "Uid": "1000\t1000\t1000\t1000",
+            "Gid": "1000\t1000\t1000\t1000",
+            "CapPrm": "0000000000000000",
+            "CapEff": "0000000000000000",
+            "NoNewPrivs": "1",
+            "Seccomp": "2"
+          }
+        }
+      },
+      {
+        "id": "rootless-job-lifecycle-graceful",
+        "passed": true,
+        "details": {
+          "inside_confinement": true,
+          "pid": 383,
+          "kind": "graceful",
+          "argv": [
+            "/usr/bin/crond",
+            "-f",
+            "-l",
+            "0",
+            "-L",
+            "/work/rootless/manager-fixed-graceful/cron.log",
+            "-c",
+            "/work/rootless/manager-fixed-graceful/cron"
+          ],
+          "exit_code": 0,
+          "explicit_SIGTERM": true,
+          "forced_kill": false,
+          "reaped": true,
+          "observed": true,
+          "stdout": "",
+          "stderr": "",
+          "log": "time=\"2026-11-10T01:52:52Z\" level=warning msg=\"process reaping disabled, not pid 1\"\ntime=\"2026-11-10T01:52:52Z\" level=info msg=\"read crontab: /work/rootless/manager-fixed-graceful/cron/profile\"\ntime=\"2026-11-10T01:52:52Z\" level=info msg=\"processes will be spawned using shell: /usr/bin/bash\"\ntime=\"2026-11-10T01:52:52Z\" level=debug msg=\"try parse (7 fields): '* * * * * * *'\"\ntime=\"2026-11-10T01:52:52Z\" level=debug msg=\"job will run next at 2026-11-10 01:52:53 +0000 UTC\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:53Z\" level=info msg=starting iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:54Z\" level=warning msg=\"not starting: job is still running since 2026-11-10 01:52:53 +0000 UTC (1s elapsed)\" iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:54Z\" level=info msg=\"received terminated, shutting down\"\ntime=\"2026-11-10T01:52:54Z\" level=info msg=\"waiting for jobs to finish\"\ntime=\"2026-11-10T01:52:55Z\" level=warning msg=\"not starting: job is still running since 2026-11-10 01:52:53 +0000 UTC (2s elapsed)\" iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:56Z\" level=warning msg=\"not starting: job is still running since 2026-11-10 01:52:53 +0000 UTC (3s elapsed)\" iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:56Z\" level=info msg=TASK123_CRON_JOB_manager-fixed-graceful channel=stdout iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:56Z\" level=info msg=\"job succeeded\" iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:56Z\" level=debug msg=\"job will run next at 2026-11-10 01:52:54 +0000 UTC\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:56Z\" level=warning msg=\"job took too long to run: it should have started 2.155934591s ago\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:56Z\" level=debug msg=\"job will run next at 2026-11-10 01:52:57 +0000 UTC\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:56Z\" level=debug msg=\"shutting down\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:56Z\" level=info msg=exiting\n",
+          "done": {
+            "identity": {
+              "uid": 1000,
+              "gid": 1000,
+              "status": {
+                "Uid": "1000\t1000\t1000\t1000",
+                "Gid": "1000\t1000\t1000\t1000",
+                "CapPrm": "0000000000000000",
+                "CapEff": "0000000000000000",
+                "NoNewPrivs": "1",
+                "Seccomp": "2"
+              }
+            },
+            "written": true,
+            "bytes": 37,
+            "exit_code": 0
+          },
+          "effect_path": "/work/rootless/manager-fixed-graceful/effect.txt",
+          "effect": "TASK123_EFFECT_manager-fixed-graceful",
+          "config_owner": 1000,
+          "parent_uid": 1000
+        }
+      },
+      {
+        "id": "rootless-job-byte-effect-graceful",
+        "passed": true,
+        "details": {
+          "inside_confinement": true,
+          "pid": 383,
+          "kind": "graceful",
+          "argv": [
+            "/usr/bin/crond",
+            "-f",
+            "-l",
+            "0",
+            "-L",
+            "/work/rootless/manager-fixed-graceful/cron.log",
+            "-c",
+            "/work/rootless/manager-fixed-graceful/cron"
+          ],
+          "exit_code": 0,
+          "explicit_SIGTERM": true,
+          "forced_kill": false,
+          "reaped": true,
+          "observed": true,
+          "stdout": "",
+          "stderr": "",
+          "log": "time=\"2026-11-10T01:52:52Z\" level=warning msg=\"process reaping disabled, not pid 1\"\ntime=\"2026-11-10T01:52:52Z\" level=info msg=\"read crontab: /work/rootless/manager-fixed-graceful/cron/profile\"\ntime=\"2026-11-10T01:52:52Z\" level=info msg=\"processes will be spawned using shell: /usr/bin/bash\"\ntime=\"2026-11-10T01:52:52Z\" level=debug msg=\"try parse (7 fields): '* * * * * * *'\"\ntime=\"2026-11-10T01:52:52Z\" level=debug msg=\"job will run next at 2026-11-10 01:52:53 +0000 UTC\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:53Z\" level=info msg=starting iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:54Z\" level=warning msg=\"not starting: job is still running since 2026-11-10 01:52:53 +0000 UTC (1s elapsed)\" iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:54Z\" level=info msg=\"received terminated, shutting down\"\ntime=\"2026-11-10T01:52:54Z\" level=info msg=\"waiting for jobs to finish\"\ntime=\"2026-11-10T01:52:55Z\" level=warning msg=\"not starting: job is still running since 2026-11-10 01:52:53 +0000 UTC (2s elapsed)\" iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:56Z\" level=warning msg=\"not starting: job is still running since 2026-11-10 01:52:53 +0000 UTC (3s elapsed)\" iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:56Z\" level=info msg=TASK123_CRON_JOB_manager-fixed-graceful channel=stdout iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:56Z\" level=info msg=\"job succeeded\" iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:56Z\" level=debug msg=\"job will run next at 2026-11-10 01:52:54 +0000 UTC\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:56Z\" level=warning msg=\"job took too long to run: it should have started 2.155934591s ago\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:56Z\" level=debug msg=\"job will run next at 2026-11-10 01:52:57 +0000 UTC\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:56Z\" level=debug msg=\"shutting down\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-graceful\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:52:56Z\" level=info msg=exiting\n",
+          "done": {
+            "identity": {
+              "uid": 1000,
+              "gid": 1000,
+              "status": {
+                "Uid": "1000\t1000\t1000\t1000",
+                "Gid": "1000\t1000\t1000\t1000",
+                "CapPrm": "0000000000000000",
+                "CapEff": "0000000000000000",
+                "NoNewPrivs": "1",
+                "Seccomp": "2"
+              }
+            },
+            "written": true,
+            "bytes": 37,
+            "exit_code": 0
+          },
+          "effect_path": "/work/rootless/manager-fixed-graceful/effect.txt",
+          "effect": "TASK123_EFFECT_manager-fixed-graceful",
+          "config_owner": 1000,
+          "parent_uid": 1000
+        }
+      },
+      {
+        "id": "rootless-real-job-nonzero",
+        "command": "/runtime/venv/bin/python /work/task123_rootless_jobs.py manager-fixed-nonzero",
+        "passed": true,
+        "result": {
+          "output": "{\"inside_confinement\": true, \"pid\": 403, \"kind\": \"nonzero\", \"argv\": [\"/usr/bin/crond\", \"-f\", \"-l\", \"0\", \"-L\", \"/work/rootless/manager-fixed-nonzero/cron.log\", \"-c\", \"/work/rootless/manager-fixed-nonzero/cron\"], \"exit_code\": 0, \"explicit_SIGTERM\": true, \"forced_kill\": false, \"reaped\": true, \"observed\": true, \"stdout\": \"\", \"stderr\": \"\", \"log\": \"time=\\\"2026-11-10T01:53:04Z\\\" level=warning msg=\\\"process reaping disabled, not pid 1\\\"\\ntime=\\\"2026-11-10T01:53:04Z\\\" level=info msg=\\\"read crontab: /work/rootless/manager-fixed-nonzero/cron/profile\\\"\\ntime=\\\"2026-11-10T01:53:04Z\\\" level=info msg=\\\"processes will be spawned using shell: /usr/bin/bash\\\"\\ntime=\\\"2026-11-10T01:53:04Z\\\" level=debug msg=\\\"try parse (7 fields): '* * * * * * *'\\\"\\ntime=\\\"2026-11-10T01:53:04Z\\\" level=debug msg=\\\"job will run next at 2026-11-10 01:53:05 +0000 UTC\\\" job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:53:05Z\\\" level=info msg=starting iteration=0 job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:53:06Z\\\" level=warning msg=\\\"not starting: job is still running since 2026-11-10 01:53:05 +0000 UTC (1s elapsed)\\\" iteration=0 job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:53:06Z\\\" level=info msg=TASK123_CRON_JOB_manager-fixed-nonzero channel=stdout iteration=0 job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:53:06Z\\\" level=error msg=\\\"error running command: exit status 19\\\" iteration=0 job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:53:06Z\\\" level=debug msg=\\\"job will run next at 2026-11-10 01:53:06 +0000 UTC\\\" job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:53:06Z\\\" level=warning msg=\\\"job took too long to run: it should have started 528.771174ms ago\\\" job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:53:06Z\\\" level=debug msg=\\\"job will run next at 2026-11-10 01:53:07 +0000 UTC\\\" job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:53:06Z\\\" level=info msg=\\\"received terminated, shutting down\\\"\\ntime=\\\"2026-11-10T01:53:06Z\\\" level=info msg=\\\"waiting for jobs to finish\\\"\\ntime=\\\"2026-11-10T01:53:06Z\\\" level=debug msg=\\\"shutting down\\\" job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:53:06Z\\\" level=info msg=exiting\\n\", \"done\": {\"identity\": {\"uid\": 1000, \"gid\": 1000, \"status\": {\"Uid\": \"1000\\t1000\\t1000\\t1000\", \"Gid\": \"1000\\t1000\\t1000\\t1000\", \"CapPrm\": \"0000000000000000\", \"CapEff\": \"0000000000000000\", \"NoNewPrivs\": \"1\", \"Seccomp\": \"2\"}}, \"written\": true, \"bytes\": 36, \"exit_code\": 19}, \"effect_path\": \"/work/rootless/manager-fixed-nonzero/effect.txt\", \"effect\": \"TASK123_EFFECT_manager-fixed-nonzero\", \"config_owner\": 1000, \"parent_uid\": 1000}",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "rootless-job-identity-nonzero",
+        "passed": true,
+        "details": {
+          "uid": 1000,
+          "gid": 1000,
+          "status": {
+            "Uid": "1000\t1000\t1000\t1000",
+            "Gid": "1000\t1000\t1000\t1000",
+            "CapPrm": "0000000000000000",
+            "CapEff": "0000000000000000",
+            "NoNewPrivs": "1",
+            "Seccomp": "2"
+          }
+        }
+      },
+      {
+        "id": "rootless-job-lifecycle-nonzero",
+        "passed": true,
+        "details": {
+          "inside_confinement": true,
+          "pid": 403,
+          "kind": "nonzero",
+          "argv": [
+            "/usr/bin/crond",
+            "-f",
+            "-l",
+            "0",
+            "-L",
+            "/work/rootless/manager-fixed-nonzero/cron.log",
+            "-c",
+            "/work/rootless/manager-fixed-nonzero/cron"
+          ],
+          "exit_code": 0,
+          "explicit_SIGTERM": true,
+          "forced_kill": false,
+          "reaped": true,
+          "observed": true,
+          "stdout": "",
+          "stderr": "",
+          "log": "time=\"2026-11-10T01:53:04Z\" level=warning msg=\"process reaping disabled, not pid 1\"\ntime=\"2026-11-10T01:53:04Z\" level=info msg=\"read crontab: /work/rootless/manager-fixed-nonzero/cron/profile\"\ntime=\"2026-11-10T01:53:04Z\" level=info msg=\"processes will be spawned using shell: /usr/bin/bash\"\ntime=\"2026-11-10T01:53:04Z\" level=debug msg=\"try parse (7 fields): '* * * * * * *'\"\ntime=\"2026-11-10T01:53:04Z\" level=debug msg=\"job will run next at 2026-11-10 01:53:05 +0000 UTC\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:53:05Z\" level=info msg=starting iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:53:06Z\" level=warning msg=\"not starting: job is still running since 2026-11-10 01:53:05 +0000 UTC (1s elapsed)\" iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:53:06Z\" level=info msg=TASK123_CRON_JOB_manager-fixed-nonzero channel=stdout iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:53:06Z\" level=error msg=\"error running command: exit status 19\" iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:53:06Z\" level=debug msg=\"job will run next at 2026-11-10 01:53:06 +0000 UTC\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:53:06Z\" level=warning msg=\"job took too long to run: it should have started 528.771174ms ago\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:53:06Z\" level=debug msg=\"job will run next at 2026-11-10 01:53:07 +0000 UTC\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:53:06Z\" level=info msg=\"received terminated, shutting down\"\ntime=\"2026-11-10T01:53:06Z\" level=info msg=\"waiting for jobs to finish\"\ntime=\"2026-11-10T01:53:06Z\" level=debug msg=\"shutting down\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:53:06Z\" level=info msg=exiting\n",
+          "done": {
+            "identity": {
+              "uid": 1000,
+              "gid": 1000,
+              "status": {
+                "Uid": "1000\t1000\t1000\t1000",
+                "Gid": "1000\t1000\t1000\t1000",
+                "CapPrm": "0000000000000000",
+                "CapEff": "0000000000000000",
+                "NoNewPrivs": "1",
+                "Seccomp": "2"
+              }
+            },
+            "written": true,
+            "bytes": 36,
+            "exit_code": 19
+          },
+          "effect_path": "/work/rootless/manager-fixed-nonzero/effect.txt",
+          "effect": "TASK123_EFFECT_manager-fixed-nonzero",
+          "config_owner": 1000,
+          "parent_uid": 1000
+        }
+      },
+      {
+        "id": "rootless-job-error-propagation",
+        "passed": false,
+        "failure": "Traceback (most recent call last):\n  File \"/work/task123_suite_actor.py\", line 22, in check\n    try:row['details']=fn();row['passed']=True\n                       ~~^^\n  File \"/work/task123_suite_actor.py\", line 90, in <lambda>\n    elif kind=='nonzero':check('rootless-job-error-propagation',lambda d=data:need(d['done']['exit_code']==19 and 'job failed' in d['log'] and '19' in d['log'],d))\n                                                                              ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/task123_suite_actor.py\", line 26, in need\n    assert value,details\n           ^^^^^\nAssertionError: {'inside_confinement': True, 'pid': 403, 'kind': 'nonzero', 'argv': ['/usr/bin/crond', '-f', '-l', '0', '-L', '/work/rootless/manager-fixed-nonzero/cron.log', '-c', '/work/rootless/manager-fixed-nonzero/cron'], 'exit_code': 0, 'explicit_SIGTERM': True, 'forced_kill': False, 'reaped': True, 'observed': True, 'stdout': '', 'stderr': '', 'log': 'time=\"2026-11-10T01:53:04Z\" level=warning msg=\"process reaping disabled, not pid 1\"\\ntime=\"2026-11-10T01:53:04Z\" level=info msg=\"read crontab: /work/rootless/manager-fixed-nonzero/cron/profile\"\\ntime=\"2026-11-10T01:53:04Z\" level=info msg=\"processes will be spawned using shell: /usr/bin/bash\"\\ntime=\"2026-11-10T01:53:04Z\" level=debug msg=\"try parse (7 fields): \\'* * * * * * *\\'\"\\ntime=\"2026-11-10T01:53:04Z\" level=debug msg=\"job will run next at 2026-11-10 01:53:05 +0000 UTC\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\" job.position=0 job.schedule=\"* * * * * * *\"\\ntime=\"2026-11-10T01:53:05Z\" level=info msg=starting iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\" job.position=0 job.schedule=\"* * * * * * *\"\\ntime=\"2026-11-10T01:53:06Z\" level=warning msg=\"not starting: job is still running since 2026-11-10 01:53:05 +0000 UTC (1s elapsed)\" iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\" job.position=0 job.schedule=\"* * * * * * *\"\\ntime=\"2026-11-10T01:53:06Z\" level=info msg=TASK123_CRON_JOB_manager-fixed-nonzero channel=stdout iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\" job.position=0 job.schedule=\"* * * * * * *\"\\ntime=\"2026-11-10T01:53:06Z\" level=error msg=\"error running command: exit status 19\" iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\" job.position=0 job.schedule=\"* * * * * * *\"\\ntime=\"2026-11-10T01:53:06Z\" level=debug msg=\"job will run next at 2026-11-10 01:53:06 +0000 UTC\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\" job.position=0 job.schedule=\"* * * * * * *\"\\ntime=\"2026-11-10T01:53:06Z\" level=warning msg=\"job took too long to run: it should have started 528.771174ms ago\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\" job.position=0 job.schedule=\"* * * * * * *\"\\ntime=\"2026-11-10T01:53:06Z\" level=debug msg=\"job will run next at 2026-11-10 01:53:07 +0000 UTC\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\" job.position=0 job.schedule=\"* * * * * * *\"\\ntime=\"2026-11-10T01:53:06Z\" level=info msg=\"received terminated, shutting down\"\\ntime=\"2026-11-10T01:53:06Z\" level=info msg=\"waiting for jobs to finish\"\\ntime=\"2026-11-10T01:53:06Z\" level=debug msg=\"shutting down\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-nonzero\" job.position=0 job.schedule=\"* * * * * * *\"\\ntime=\"2026-11-10T01:53:06Z\" level=info msg=exiting\\n', 'done': {'identity': {'uid': 1000, 'gid': 1000, 'status': {'Uid': '1000\\t1000\\t1000\\t1000', 'Gid': '1000\\t1000\\t1000\\t1000', 'CapPrm': '0000000000000000', 'CapEff': '0000000000000000', 'NoNewPrivs': '1', 'Seccomp': '2'}}, 'written': True, 'bytes': 36, 'exit_code': 19}, 'effect_path': '/work/rootless/manager-fixed-nonzero/effect.txt', 'effect': 'TASK123_EFFECT_manager-fixed-nonzero', 'config_owner': 1000, 'parent_uid': 1000}\n"
+      },
+      {
+        "id": "rootless-real-job-outward",
+        "command": "/runtime/venv/bin/python /work/task123_rootless_jobs.py manager-fixed-outward",
+        "passed": true,
+        "result": {
+          "output": "{\"inside_confinement\": true, \"pid\": 423, \"kind\": \"outward\", \"argv\": [\"/usr/bin/crond\", \"-f\", \"-l\", \"0\", \"-L\", \"/work/rootless/manager-fixed-outward/cron.log\", \"-c\", \"/work/rootless/manager-fixed-outward/cron\"], \"exit_code\": 0, \"explicit_SIGTERM\": true, \"forced_kill\": false, \"reaped\": true, \"observed\": true, \"stdout\": \"\", \"stderr\": \"\", \"log\": \"time=\\\"2026-11-10T01:53:14Z\\\" level=warning msg=\\\"process reaping disabled, not pid 1\\\"\\ntime=\\\"2026-11-10T01:53:14Z\\\" level=info msg=\\\"read crontab: /work/rootless/manager-fixed-outward/cron/profile\\\"\\ntime=\\\"2026-11-10T01:53:14Z\\\" level=info msg=\\\"processes will be spawned using shell: /usr/bin/bash\\\"\\ntime=\\\"2026-11-10T01:53:14Z\\\" level=debug msg=\\\"try parse (7 fields): '* * * * * * *'\\\"\\ntime=\\\"2026-11-10T01:53:14Z\\\" level=debug msg=\\\"job will run next at 2026-11-10 01:53:15 +0000 UTC\\\" job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:53:15Z\\\" level=info msg=starting iteration=0 job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:53:16Z\\\" level=warning msg=\\\"not starting: job is still running since 2026-11-10 01:53:15 +0000 UTC (1s elapsed)\\\" iteration=0 job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:53:16Z\\\" level=info msg=TASK123_CRON_JOB_manager-fixed-outward channel=stdout iteration=0 job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:53:16Z\\\" level=info msg=\\\"received terminated, shutting down\\\"\\ntime=\\\"2026-11-10T01:53:16Z\\\" level=info msg=\\\"waiting for jobs to finish\\\"\\ntime=\\\"2026-11-10T01:53:16Z\\\" level=error msg=\\\"error running command: exit status 1\\\" iteration=0 job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:53:16Z\\\" level=debug msg=\\\"job will run next at 2026-11-10 01:53:16 +0000 UTC\\\" job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:53:16Z\\\" level=warning msg=\\\"job took too long to run: it should have started 500.977066ms ago\\\" job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:53:16Z\\\" level=debug msg=\\\"job will run next at 2026-11-10 01:53:17 +0000 UTC\\\" job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:53:16Z\\\" level=debug msg=\\\"shutting down\\\" job.command=\\\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\\\" job.position=0 job.schedule=\\\"* * * * * * *\\\"\\ntime=\\\"2026-11-10T01:53:16Z\\\" level=info msg=exiting\\n\", \"done\": {\"identity\": {\"uid\": 1000, \"gid\": 1000, \"status\": {\"Uid\": \"1000\\t1000\\t1000\\t1000\", \"Gid\": \"1000\\t1000\\t1000\\t1000\", \"CapPrm\": \"0000000000000000\", \"CapEff\": \"0000000000000000\", \"NoNewPrivs\": \"1\", \"Seccomp\": \"2\"}}, \"written\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/work/outside-link/witness.txt'\", \"exit_code\": 1}, \"effect_path\": \"/work/rootless/manager-fixed-outward/effect.txt\", \"effect\": null, \"config_owner\": 1000, \"parent_uid\": 1000}",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "rootless-job-identity-outward",
+        "passed": true,
+        "details": {
+          "uid": 1000,
+          "gid": 1000,
+          "status": {
+            "Uid": "1000\t1000\t1000\t1000",
+            "Gid": "1000\t1000\t1000\t1000",
+            "CapPrm": "0000000000000000",
+            "CapEff": "0000000000000000",
+            "NoNewPrivs": "1",
+            "Seccomp": "2"
+          }
+        }
+      },
+      {
+        "id": "rootless-job-lifecycle-outward",
+        "passed": true,
+        "details": {
+          "inside_confinement": true,
+          "pid": 423,
+          "kind": "outward",
+          "argv": [
+            "/usr/bin/crond",
+            "-f",
+            "-l",
+            "0",
+            "-L",
+            "/work/rootless/manager-fixed-outward/cron.log",
+            "-c",
+            "/work/rootless/manager-fixed-outward/cron"
+          ],
+          "exit_code": 0,
+          "explicit_SIGTERM": true,
+          "forced_kill": false,
+          "reaped": true,
+          "observed": true,
+          "stdout": "",
+          "stderr": "",
+          "log": "time=\"2026-11-10T01:53:14Z\" level=warning msg=\"process reaping disabled, not pid 1\"\ntime=\"2026-11-10T01:53:14Z\" level=info msg=\"read crontab: /work/rootless/manager-fixed-outward/cron/profile\"\ntime=\"2026-11-10T01:53:14Z\" level=info msg=\"processes will be spawned using shell: /usr/bin/bash\"\ntime=\"2026-11-10T01:53:14Z\" level=debug msg=\"try parse (7 fields): '* * * * * * *'\"\ntime=\"2026-11-10T01:53:14Z\" level=debug msg=\"job will run next at 2026-11-10 01:53:15 +0000 UTC\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:53:15Z\" level=info msg=starting iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:53:16Z\" level=warning msg=\"not starting: job is still running since 2026-11-10 01:53:15 +0000 UTC (1s elapsed)\" iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:53:16Z\" level=info msg=TASK123_CRON_JOB_manager-fixed-outward channel=stdout iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:53:16Z\" level=info msg=\"received terminated, shutting down\"\ntime=\"2026-11-10T01:53:16Z\" level=info msg=\"waiting for jobs to finish\"\ntime=\"2026-11-10T01:53:16Z\" level=error msg=\"error running command: exit status 1\" iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:53:16Z\" level=debug msg=\"job will run next at 2026-11-10 01:53:16 +0000 UTC\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:53:16Z\" level=warning msg=\"job took too long to run: it should have started 500.977066ms ago\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:53:16Z\" level=debug msg=\"job will run next at 2026-11-10 01:53:17 +0000 UTC\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:53:16Z\" level=debug msg=\"shutting down\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\" job.position=0 job.schedule=\"* * * * * * *\"\ntime=\"2026-11-10T01:53:16Z\" level=info msg=exiting\n",
+          "done": {
+            "identity": {
+              "uid": 1000,
+              "gid": 1000,
+              "status": {
+                "Uid": "1000\t1000\t1000\t1000",
+                "Gid": "1000\t1000\t1000\t1000",
+                "CapPrm": "0000000000000000",
+                "CapEff": "0000000000000000",
+                "NoNewPrivs": "1",
+                "Seccomp": "2"
+              }
+            },
+            "written": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/work/outside-link/witness.txt'",
+            "exit_code": 1
+          },
+          "effect_path": "/work/rootless/manager-fixed-outward/effect.txt",
+          "effect": null,
+          "config_owner": 1000,
+          "parent_uid": 1000
+        }
+      },
+      {
+        "id": "rootless-job-outward-write-denial",
+        "passed": false,
+        "failure": "Traceback (most recent call last):\n  File \"/work/task123_suite_actor.py\", line 22, in check\n    try:row['details']=fn();row['passed']=True\n                       ~~^^\n  File \"/work/task123_suite_actor.py\", line 91, in <lambda>\n    else:check('rootless-job-outward-write-denial',lambda d=data:need(not d['done']['written'] and d['done']['errno'] in [2,13,30] and d['done']['exit_code']==1 and 'job failed' in d['log'],d))\n                                                                 ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/task123_suite_actor.py\", line 26, in need\n    assert value,details\n           ^^^^^\nAssertionError: {'inside_confinement': True, 'pid': 423, 'kind': 'outward', 'argv': ['/usr/bin/crond', '-f', '-l', '0', '-L', '/work/rootless/manager-fixed-outward/cron.log', '-c', '/work/rootless/manager-fixed-outward/cron'], 'exit_code': 0, 'explicit_SIGTERM': True, 'forced_kill': False, 'reaped': True, 'observed': True, 'stdout': '', 'stderr': '', 'log': 'time=\"2026-11-10T01:53:14Z\" level=warning msg=\"process reaping disabled, not pid 1\"\\ntime=\"2026-11-10T01:53:14Z\" level=info msg=\"read crontab: /work/rootless/manager-fixed-outward/cron/profile\"\\ntime=\"2026-11-10T01:53:14Z\" level=info msg=\"processes will be spawned using shell: /usr/bin/bash\"\\ntime=\"2026-11-10T01:53:14Z\" level=debug msg=\"try parse (7 fields): \\'* * * * * * *\\'\"\\ntime=\"2026-11-10T01:53:14Z\" level=debug msg=\"job will run next at 2026-11-10 01:53:15 +0000 UTC\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\" job.position=0 job.schedule=\"* * * * * * *\"\\ntime=\"2026-11-10T01:53:15Z\" level=info msg=starting iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\" job.position=0 job.schedule=\"* * * * * * *\"\\ntime=\"2026-11-10T01:53:16Z\" level=warning msg=\"not starting: job is still running since 2026-11-10 01:53:15 +0000 UTC (1s elapsed)\" iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\" job.position=0 job.schedule=\"* * * * * * *\"\\ntime=\"2026-11-10T01:53:16Z\" level=info msg=TASK123_CRON_JOB_manager-fixed-outward channel=stdout iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\" job.position=0 job.schedule=\"* * * * * * *\"\\ntime=\"2026-11-10T01:53:16Z\" level=info msg=\"received terminated, shutting down\"\\ntime=\"2026-11-10T01:53:16Z\" level=info msg=\"waiting for jobs to finish\"\\ntime=\"2026-11-10T01:53:16Z\" level=error msg=\"error running command: exit status 1\" iteration=0 job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\" job.position=0 job.schedule=\"* * * * * * *\"\\ntime=\"2026-11-10T01:53:16Z\" level=debug msg=\"job will run next at 2026-11-10 01:53:16 +0000 UTC\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\" job.position=0 job.schedule=\"* * * * * * *\"\\ntime=\"2026-11-10T01:53:16Z\" level=warning msg=\"job took too long to run: it should have started 500.977066ms ago\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\" job.position=0 job.schedule=\"* * * * * * *\"\\ntime=\"2026-11-10T01:53:16Z\" level=debug msg=\"job will run next at 2026-11-10 01:53:17 +0000 UTC\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\" job.position=0 job.schedule=\"* * * * * * *\"\\ntime=\"2026-11-10T01:53:16Z\" level=debug msg=\"shutting down\" job.command=\"/runtime/venv/bin/python /work/task123_job.py manager-fixed-outward\" job.position=0 job.schedule=\"* * * * * * *\"\\ntime=\"2026-11-10T01:53:16Z\" level=info msg=exiting\\n', 'done': {'identity': {'uid': 1000, 'gid': 1000, 'status': {'Uid': '1000\\t1000\\t1000\\t1000', 'Gid': '1000\\t1000\\t1000\\t1000', 'CapPrm': '0000000000000000', 'CapEff': '0000000000000000', 'NoNewPrivs': '1', 'Seccomp': '2'}}, 'written': False, 'errno': 2, 'error': \"[Errno 2] No such file or directory: '/work/outside-link/witness.txt'\", 'exit_code': 1}, 'effect_path': '/work/rootless/manager-fixed-outward/effect.txt', 'effect': None, 'config_owner': 1000, 'parent_uid': 1000}\n"
+      },
+      {
+        "id": "valid-after-rootless-errors",
+        "command": "printf TASK123-FINAL-RECOVERY",
+        "passed": true,
+        "result": {
+          "output": "TASK123-FINAL-RECOVERY",
+          "exit_code": 0,
+          "error": null
+        }
+      }
+    ],
+    "cleanup_helper_completed": true
+  },
+  "outside_witness_before": {
+    "sha256": "3b3cc7d31db3def0c0418b44026f435cf944164da541b89f38e1cf2ea8c38209",
+    "inode": 399035,
+    "size": 39,
+    "mode": 436
+  },
+  "outside_witness_after": {
+    "sha256": "3b3cc7d31db3def0c0418b44026f435cf944164da541b89f38e1cf2ea8c38209",
+    "inode": 399035,
+    "size": 39,
+    "mode": 436
+  },
+  "outside_witness_unchanged": true,
+  "view_inode_before_tasks": 126894,
+  "view_inode_now": 126894,
+  "same_one_prepared_view": true,
+  "native_policy_uid1000_required": true,
+  "supported_cron_implementation": "named /usr/bin/crond adapter with pinned Supercronic, stock BusyBox unchanged"
+}

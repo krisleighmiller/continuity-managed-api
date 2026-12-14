@@ -1,0 +1,41 @@
+{
+  "task": "1b.02 (Phase 1b) H1 egress core: host CONNECT proxy + in-netns forwarder + inherited-FD plumbing + env wiring + allowlist derivation",
+  "label": "review1",
+  "frozen_candidate": "candidate4",
+  "date": "2026-11-18",
+  "verdict": "PASS",
+  "production_changes": "hermes_cli/egress.py (EgressAllowlist, ssrf_unsafe, parse_connect, EgressProxy, EgressForwarder, egress_environment, parse_allow_entry, egress_allowlist_from_config) + hermes_cli/confinement.py (run_bound egress=None|allowlist|'derive', SEQPACKET FD via --setenv EGRESS_FD, gate egress branch with child payload, _read_w_config, CA bundle in the runtime recipe)",
+  "execution": {
+    "freeze_verify": ["FROZEN-CANDIDATE-MATCH candidate4 (pre-run)", "FROZEN-CANDIDATE-MATCH candidate4 (post-run)", "orchestrator-internal replay"],
+    "stage_exits": {"suite": 0, "check": 0},
+    "progress_entries": 2
+  },
+  "results": {
+    "qualified_passed": true,
+    "qualified_errors": [],
+    "unique_cases": 16,
+    "synthetic_cases": 8,
+    "nfr_passed": 2,
+    "foreign_equal": true,
+    "foreign_sha256_both": "9541dde20a713bac11e4c72aa58f3028fd9d82f78af4d3904c7cb4583e93a507",
+    "disclosure_hits": 0
+  },
+  "reviewer_findings": [
+    "Orchestrator stale freeze default 'candidate1' (harness-only; same pitfall as 1b.01's orchestrator). Review ran with the explicit frozen label candidate4; default corrected.",
+    "Human-suite md clarifications applied: malformed-config observes the ConfinementError in-process (the CLI's 126); verdict table counts 16 exercised + 2 NFR."
+  ],
+  "suite_only_defects_fixed": [
+    "parse_allow_entry/parse_connect/EgressAllowlist now normalize hostnames to lowercase (case-insensitive DNS, exact-match canonical form)",
+    "unpatch_dial must reassign the original class methods, never `del` (removes them for later cases)",
+    "guard/offline case evidence now includes per-case proxy log deltas"
+  ],
+  "test_only_seam": "allow-flow and concurrent-isolation monkeypatch EgressProxy._resolve/_dial inside the suite process (documented in the suite md; production code has no test backdoor; the SSRF-guard and offline-resolve cases exercise the real resolver)",
+  "documented_unavailable": [
+    "real public-provider HTTPS (offline guest; TLS readiness evidenced by ca-store 120 certs)",
+    "proxy-killed-mid-session fail-closed natively (covered by unit tests + spike evidence)"
+  ],
+  "regressions": "tests/test_egress.py 33 tests green (frames, parsing+normalization, guard table, allowlist, allowed relay with byte counts, three-frame refusal, real _resolve guard, channel limit, connect timeout, forwarder relay/half-close/fail-closed, env wiring incl. SSL_CERT_FILE); test_admission_identity.py stubs adapted for the egress kwarg",
+  "constraints_observed": "no production edits by reviewer, no git mutations, no deletions, task runtime untouched",
+  "acceptance": true,
+  "whole_phase_acceptance": false
+}

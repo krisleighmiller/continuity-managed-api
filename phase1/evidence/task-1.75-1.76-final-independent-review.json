@@ -1,0 +1,27 @@
+{
+  "label": "frev1",
+  "task": "Phase 1 rows 1.75/1.76 FINAL re-qualification against the completed Phase 1b candidate",
+  "delegate": "deleg_2e0d1d79",
+  "reviewer_verdict": "PASS",
+  "prior_attempt": "deleg_41c66121 correctly gate-failed on briefing errors (wrong HEAD, verify flag, uncommitted harness, colliding label); fixed by commit 3e93cef4e3 and re-dispatch",
+  "parent_verification": {
+    "gate_before": true,
+    "gate_after": true,
+    "head": "3e93cef4e3766c480733b942f38d2f3dd01d3af6",
+    "stages": {"prepare": 0, "suite": 0, "final_seams": 0, "regression": 0, "report": 0, "nfr": 0, "freeze": 0},
+    "qualified": {"passed": true, "errors": [], "unique_cases": 28},
+    "regression_synthetic_cases": 97,
+    "final_seams": {"passed": true, "failed": [], "cases": 7},
+    "foreign_byte_identical": true,
+    "foreign_sha256": "24c01555d43ed196080f28a5ab46e6125406108fc0482b376e24b4c04dd74172",
+    "observation_disclosure": 0,
+    "marker_hits_in_reviewer_receipt_only": 1,
+    "bwrap_processes": 0,
+    "freeze_verify": "FROZEN-CANDIDATE-MATCH frev1"
+  },
+  "review_receipts": [
+    "phase1/evidence/task-1.75-1.76-frev1-final-review.json",
+    "phase1/evidence/task-1.75-1.76-frev1-final-review.md"
+  ],
+  "classification": "independent reviewer executed the full flow fresh (label frev1, fresh runtime); parent re-verified every receipt over SSH"
+}

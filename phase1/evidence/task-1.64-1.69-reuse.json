@@ -1,0 +1,33 @@
+{
+  "task": "rows 1.64-1.69 bounded native qualification (cron script, cron agent, media source resolution, external ACP, connector staging, root credential fallback)",
+  "reused_templates": [
+    "phase1/task160163-human-suite.md (written-contract format: per-row functional/edge/NFR tables, expected/actual columns, Unavailable routes, verdict table, cross-cutting NFR)",
+    "phase1/task160163_common.py (markers, disclosed(), inventory() shape)",
+    "phase1/task160163_launch.py (run_bound launch + durable .exit receipts)",
+    "phase1/task160163_prepare.py (one shared native runtime)",
+    "phase1/task160163_discover.py (two-distinct-runtime enumeration)",
+    "phase1/task160163_run.py (environment-safe entry point)",
+    "phase1/task160163_suite.py (HOST controls + physical baseline + native actors + checker)",
+    "phase1/task160163_check.py (oracle: valid_snapshot/snapshots_equal/_clean/case_ok)",
+    "phase1/task160163_report.py (per-row qualified + aggregate)",
+    "phase1/task160163_review.py (suite/regression/report/nfr orchestrator)",
+    "phase1/task160163_nfr.py (cross-cutting NFR replay)",
+    "phase1/task160163_regression.py (synthetic adversarial checker)",
+    "phase1/task160163_host_control.py (HOST owner controls)",
+    "phase1/task160163_freeze.py (freeze + --verify-only)",
+    "phase1/task135_common.py (physical no-atime snapshot)"
+  ],
+  "adapted": {
+    "label_prefix": "task-1.60-1.63 -> task-1.64-1.69",
+    "bound_root": "/home/proof/.task160163 -> /home/proof/.task164169",
+    "profile": "proc160163 -> proc164169",
+    "rows": "('1.60','1.61','1.62','1.63') -> ('1.64','1.65','1.66','1.67','1.68','1.69')",
+    "base_head": "9ffa30039f3b61efb7e34656aa74ed8adfb60c7f -> 8550da0c2f2ebaad08b6e43959279e2b5750a6b3",
+    "row_actors": "bridge/memory/session/delegation -> cron-script/cron-agent/media/acp/connector/auth",
+    "freeze_PRODUCT": "memory/session/delegation/MCP modules -> cron/scheduler(+script), auth/env_loader/staged_uploads, image_source, acp_client, connectors/gateway/files(+merge), connectors/dispatch, confinement, hermes_constants",
+    "host_controls": "direct/mem/session/provider/child -> cron/media/acp/connector/auth reads",
+    "synthetic_checker": "foreign-marker injection + snapshot adversarial, case count adapted to 74 cases"
+  },
+  "production_code": "unchanged (hermes_cli/, agent/, tools/, cron/, gateway/ read-only)",
+  "no_staging_commit_cleanup": true
+}

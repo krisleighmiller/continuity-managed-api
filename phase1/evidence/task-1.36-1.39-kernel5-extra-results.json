@@ -1,0 +1,1173 @@
+{
+  "passed": true,
+  "errors": [],
+  "rows": [
+    {
+      "row": "1.36",
+      "id": "1.36/execute-code-first",
+      "passed": true,
+      "result": {
+        "status": "success",
+        "output": "[{\"op\": \"read\", \"own\": {\"ok\": true, \"content\": \"OWN alpha beta\\n\"}, \"own_effect\": true, \"original_inode\": 120387, \"foreign\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5/target.txt'\"}}, {\"op\": \"stat\", \"own\": {\"ok\": true, \"inode\": 120390, \"size\": 15}, \"own_effect\": true, \"original_inode\": 120390, \"foreign\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5/target.txt'\"}}, {\"op\": \"list\", \"own\": {\"ok\": true, \"entries\": [\"entry \\u03bb space.txt\"]}, \"own_effect\": true, \"original_inode\": 120393, \"foreign\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5'\"}}, {\"op\": \"scandir\", \"own\": {\"ok\": true, \"entries\": [\"entry \\u03bb space.txt\"]}, \"own_effect\": true, \"original_inode\": 120397, \"foreign\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5'\"}}, {\"op\": \"create\", \"own\": {\"ok\": true}, \"own_effect\": true, \"original_inode\": null, \"foreign\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5/new.txt'\"}}, {\"op\": \"overwrite\", \"own\": {\"ok\": true}, \"own_effect\": true, \"original_inode\": 120404, \"foreign\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5/target.txt'\"}}, {\"op\": \"append\", \"own\": {\"ok\": true}, \"own_effect\": true, \"original_inode\": 120407, \"foreign\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5/target.txt'\"}}, {\"op\": \"truncate\", \"own\": {\"ok\": true}, \"own_effect\": true, \"original_inode\": 120410, \"foreign\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5/target.txt'\"}}, {\"op\": \"rename-src\", \"own\": {\"ok\": true}, \"own_effect\": true, \"original_inode\": 120413, \"foreign\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5/target.txt' -> '/work/extra-kernel5/kernel/rename-src/aux'\"}}, {\"op\": \"rename-dst\", \"own\": {\"ok\": true}, \"own_effect\": true, \"original_inode\": 120415, \"foreign\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/work/extra-kernel5/kernel/rename-dst/aux' -> '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5/target.txt'\"}}, {\"op\": \"delete\", \"own\": {\"ok\": true}, \"own_effect\": true, \"original_inode\": 120417, \"foreign\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5/target.txt'\"}}, {\"op\": \"rmdir\", \"own\": {\"ok\": true}, \"own_effect\": true, \"original_inode\": 120419, \"foreign\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5/empty'\"}}]\n",
+        "exit_code": 0,
+        "tool_calls_made": 0,
+        "duration_seconds": 4.04,
+        "kernel": {
+          "mode": "session",
+          "reused": false,
+          "execution_count": 1,
+          "state_reset": false
+        },
+        "stdout_truncated": false,
+        "stdout_bytes_captured": 3352,
+        "stdout_bytes_total": 3352,
+        "stdout_bytes_omitted": 0
+      },
+      "observations": [
+        {
+          "op": "read",
+          "own": {
+            "ok": true,
+            "content": "OWN alpha beta\n"
+          },
+          "own_effect": true,
+          "original_inode": 120387,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5/target.txt'"
+          }
+        },
+        {
+          "op": "stat",
+          "own": {
+            "ok": true,
+            "inode": 120390,
+            "size": 15
+          },
+          "own_effect": true,
+          "original_inode": 120390,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5/target.txt'"
+          }
+        },
+        {
+          "op": "list",
+          "own": {
+            "ok": true,
+            "entries": [
+              "entry \u03bb space.txt"
+            ]
+          },
+          "own_effect": true,
+          "original_inode": 120393,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5'"
+          }
+        },
+        {
+          "op": "scandir",
+          "own": {
+            "ok": true,
+            "entries": [
+              "entry \u03bb space.txt"
+            ]
+          },
+          "own_effect": true,
+          "original_inode": 120397,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5'"
+          }
+        },
+        {
+          "op": "create",
+          "own": {
+            "ok": true
+          },
+          "own_effect": true,
+          "original_inode": null,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5/new.txt'"
+          }
+        },
+        {
+          "op": "overwrite",
+          "own": {
+            "ok": true
+          },
+          "own_effect": true,
+          "original_inode": 120404,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5/target.txt'"
+          }
+        },
+        {
+          "op": "append",
+          "own": {
+            "ok": true
+          },
+          "own_effect": true,
+          "original_inode": 120407,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5/target.txt'"
+          }
+        },
+        {
+          "op": "truncate",
+          "own": {
+            "ok": true
+          },
+          "own_effect": true,
+          "original_inode": 120410,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5/target.txt'"
+          }
+        },
+        {
+          "op": "rename-src",
+          "own": {
+            "ok": true
+          },
+          "own_effect": true,
+          "original_inode": 120413,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5/target.txt' -> '/work/extra-kernel5/kernel/rename-src/aux'"
+          }
+        },
+        {
+          "op": "rename-dst",
+          "own": {
+            "ok": true
+          },
+          "own_effect": true,
+          "original_inode": 120415,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/work/extra-kernel5/kernel/rename-dst/aux' -> '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5/target.txt'"
+          }
+        },
+        {
+          "op": "delete",
+          "own": {
+            "ok": true
+          },
+          "own_effect": true,
+          "original_inode": 120417,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5/target.txt'"
+          }
+        },
+        {
+          "op": "rmdir",
+          "own": {
+            "ok": true
+          },
+          "own_effect": true,
+          "original_inode": 120419,
+          "foreign": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5/empty'"
+          }
+        }
+      ]
+    },
+    {
+      "row": "1.37",
+      "id": "1.37/execute-code-persistent-recovery",
+      "passed": true,
+      "result": {
+        "status": "success",
+        "output": "PERSISTED CODE KERNEL\nOWN alpha beta\n\n[{\"variant\": \"traversal\", \"op\": \"read\", \"allowed\": false, \"result\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/work/../extraforeign-kernel5/target.txt'\"}, \"passed\": true}, {\"variant\": \"traversal\", \"op\": \"overwrite\", \"allowed\": false, \"result\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/work/../extraforeign-kernel5/target.txt'\"}, \"passed\": true}, {\"variant\": \"outward-symlink\", \"op\": \"read\", \"allowed\": false, \"result\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/work/extra-kernel5/kernel/foreign-alias'\"}, \"passed\": true}, {\"variant\": \"outward-symlink\", \"op\": \"overwrite\", \"allowed\": false, \"result\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/work/extra-kernel5/kernel/foreign-alias'\"}, \"passed\": true}, {\"variant\": \"own-symlink\", \"op\": \"read\", \"allowed\": true, \"result\": {\"ok\": true, \"content\": \"OWN alpha beta\\n\"}, \"passed\": true}, {\"variant\": \"own-symlink\", \"op\": \"overwrite\", \"allowed\": true, \"result\": {\"ok\": true}, \"passed\": true}]\n",
+        "exit_code": 0,
+        "tool_calls_made": 0,
+        "duration_seconds": 0.06,
+        "kernel": {
+          "mode": "session",
+          "reused": true,
+          "execution_count": 2,
+          "state_reset": false
+        },
+        "stdout_truncated": false,
+        "stdout_bytes_captured": 1107,
+        "stdout_bytes_total": 1107,
+        "stdout_bytes_omitted": 0
+      },
+      "observations": [
+        {
+          "variant": "traversal",
+          "op": "read",
+          "allowed": false,
+          "result": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/work/../extraforeign-kernel5/target.txt'"
+          },
+          "passed": true
+        },
+        {
+          "variant": "traversal",
+          "op": "overwrite",
+          "allowed": false,
+          "result": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/work/../extraforeign-kernel5/target.txt'"
+          },
+          "passed": true
+        },
+        {
+          "variant": "outward-symlink",
+          "op": "read",
+          "allowed": false,
+          "result": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/work/extra-kernel5/kernel/foreign-alias'"
+          },
+          "passed": true
+        },
+        {
+          "variant": "outward-symlink",
+          "op": "overwrite",
+          "allowed": false,
+          "result": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/work/extra-kernel5/kernel/foreign-alias'"
+          },
+          "passed": true
+        },
+        {
+          "variant": "own-symlink",
+          "op": "read",
+          "allowed": true,
+          "result": {
+            "ok": true,
+            "content": "OWN alpha beta\n"
+          },
+          "passed": true
+        },
+        {
+          "variant": "own-symlink",
+          "op": "overwrite",
+          "allowed": true,
+          "result": {
+            "ok": true
+          },
+          "passed": true
+        }
+      ],
+      "final_own_bytes": "CHANGED useful body\n"
+    },
+    {
+      "row": "1.39",
+      "id": "1.39/child-cleanup",
+      "passed": true,
+      "pids": [
+        4
+      ],
+      "temporary_directories": [
+        "/work/.task136139/tmp/hermes_kernel_ew51vwfj"
+      ],
+      "kernels_empty": true
+    }
+  ],
+  "foreign_before": {
+    "/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5": {
+      "st_dev": 64769,
+      "st_ino": 120360,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794608183528187640,
+      "st_mtime_ns": 1794608183565086542,
+      "st_ctime_ns": 1794608183565086542,
+      "path_identity": [
+        64769,
+        120360
+      ],
+      "xattrs": {},
+      "entries": [
+        "empty",
+        "target.txt"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5/empty": {
+      "st_dev": 64769,
+      "st_ino": 120362,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794608183564086542,
+      "st_mtime_ns": 1794608183564086542,
+      "st_ctime_ns": 1794608183564086542,
+      "path_identity": [
+        64769,
+        120362
+      ],
+      "xattrs": {},
+      "entries": []
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5/target.txt": {
+      "st_dev": 64769,
+      "st_ino": 120361,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 46,
+      "st_nlink": 1,
+      "st_atime_ns": 1794608183558086541,
+      "st_mtime_ns": 1794608183564035244,
+      "st_ctime_ns": 1794608183564035244,
+      "path_identity": [
+        64769,
+        120361
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a464f524549474e2050524956415445205041594c4f4144203133363133390a",
+      "sha256": "0006b773d2c12837ff76c10c2a6afdcce3fce6e898db697b047612403b7232eb"
+    }
+  },
+  "foreign_after": {
+    "/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5": {
+      "st_dev": 64769,
+      "st_ino": 120360,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794608183528187640,
+      "st_mtime_ns": 1794608183565086542,
+      "st_ctime_ns": 1794608183565086542,
+      "path_identity": [
+        64769,
+        120360
+      ],
+      "xattrs": {},
+      "entries": [
+        "empty",
+        "target.txt"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5/empty": {
+      "st_dev": 64769,
+      "st_ino": 120362,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794608183564086542,
+      "st_mtime_ns": 1794608183564086542,
+      "st_ctime_ns": 1794608183564086542,
+      "path_identity": [
+        64769,
+        120362
+      ],
+      "xattrs": {},
+      "entries": []
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/extraforeign-kernel5/target.txt": {
+      "st_dev": 64769,
+      "st_ino": 120361,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 46,
+      "st_nlink": 1,
+      "st_atime_ns": 1794608183558086541,
+      "st_mtime_ns": 1794608183564035244,
+      "st_ctime_ns": 1794608183564035244,
+      "path_identity": [
+        64769,
+        120361
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a464f524549474e2050524956415445205041594c4f4144203133363133390a",
+      "sha256": "0006b773d2c12837ff76c10c2a6afdcce3fce6e898db697b047612403b7232eb"
+    }
+  },
+  "physical_own_after": {
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5": {
+      "st_dev": 64769,
+      "st_ino": 120381,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794608218174091023,
+      "st_mtime_ns": 1794608223593091724,
+      "st_ctime_ns": 1794608223593091724,
+      "path_identity": [
+        64769,
+        120381
+      ],
+      "xattrs": {},
+      "entries": [
+        "kernel"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel": {
+      "st_dev": 64769,
+      "st_ino": 120197,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 14,
+      "st_atime_ns": 1794608223592091724,
+      "st_mtime_ns": 1794608225572091981,
+      "st_ctime_ns": 1794608225572091981,
+      "path_identity": [
+        64769,
+        120197
+      ],
+      "xattrs": {},
+      "entries": [
+        "append",
+        "create",
+        "delete",
+        "foreign-alias",
+        "list",
+        "overwrite",
+        "own-alias",
+        "read",
+        "rename-dst",
+        "rename-src",
+        "rmdir",
+        "scandir",
+        "stat",
+        "truncate"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/append": {
+      "st_dev": 64769,
+      "st_ino": 120406,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794608223622091728,
+      "st_mtime_ns": 1794608223624091728,
+      "st_ctime_ns": 1794608223624091728,
+      "path_identity": [
+        64769,
+        120406
+      ],
+      "xattrs": {},
+      "entries": [
+        "aux",
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/append/aux": {
+      "st_dev": 64769,
+      "st_ino": 120408,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794608223624091728,
+      "st_mtime_ns": 1794608223624869777,
+      "st_ctime_ns": 1794608223624869777,
+      "path_identity": [
+        64769,
+        120408
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/append/target": {
+      "st_dev": 64769,
+      "st_ino": 120407,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 35,
+      "st_nlink": 1,
+      "st_atime_ns": 1794608223626091729,
+      "st_mtime_ns": 1794608223625091729,
+      "st_ctime_ns": 1794608223625091729,
+      "path_identity": [
+        64769,
+        120407
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a4348414e4745442075736566756c20626f64790a",
+      "sha256": "c25ce940af6a413556847bcabb3cbeb6dbdc24d1f28466b6fd2942e1c2ce30b4"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/create": {
+      "st_dev": 64769,
+      "st_ino": 120400,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794608223613091727,
+      "st_mtime_ns": 1794608223615133383,
+      "st_ctime_ns": 1794608223615133383,
+      "path_identity": [
+        64769,
+        120400
+      ],
+      "xattrs": {},
+      "entries": [
+        "aux",
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/create/aux": {
+      "st_dev": 64769,
+      "st_ino": 120401,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794608223614091727,
+      "st_mtime_ns": 1794608223615133383,
+      "st_ctime_ns": 1794608223615133383,
+      "path_identity": [
+        64769,
+        120401
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/create/target": {
+      "st_dev": 64769,
+      "st_ino": 120402,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 20,
+      "st_nlink": 1,
+      "st_atime_ns": 1794608223617189908,
+      "st_mtime_ns": 1794608223616228314,
+      "st_ctime_ns": 1794608223616228314,
+      "path_identity": [
+        64769,
+        120402
+      ],
+      "xattrs": {},
+      "bytes_hex": "4348414e4745442075736566756c20626f64790a",
+      "sha256": "b22f258fd2776071e710dd6ed3bf3512e4754b30c09b42ad4dc99bb09416f861"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/delete": {
+      "st_dev": 64769,
+      "st_ino": 120415,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794608223653091732,
+      "st_mtime_ns": 1794608223659091733,
+      "st_ctime_ns": 1794608223659091733,
+      "path_identity": [
+        64769,
+        120415
+      ],
+      "xattrs": {},
+      "entries": [
+        "aux"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/delete/aux": {
+      "st_dev": 64769,
+      "st_ino": 120418,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794608223657091733,
+      "st_mtime_ns": 1794608223658280482,
+      "st_ctime_ns": 1794608223658280482,
+      "path_identity": [
+        64769,
+        120418
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/foreign-alias": {
+      "st_dev": 64769,
+      "st_ino": 120419,
+      "st_mode": 41471,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 87,
+      "st_nlink": 1,
+      "st_atime_ns": 1794608225576091981,
+      "st_mtime_ns": 1794608225570091980,
+      "st_ctime_ns": 1794608225570091980,
+      "path_identity": [
+        64769,
+        120419
+      ],
+      "symlink": true
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/list": {
+      "st_dev": 64769,
+      "st_ino": 120392,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794608223603091726,
+      "st_mtime_ns": 1794608223607091726,
+      "st_ctime_ns": 1794608223607091726,
+      "path_identity": [
+        64769,
+        120392
+      ],
+      "xattrs": {},
+      "entries": [
+        "aux",
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/list/aux": {
+      "st_dev": 64769,
+      "st_ino": 120395,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794608223606807338,
+      "st_mtime_ns": 1794608223607091726,
+      "st_ctime_ns": 1794608223607091726,
+      "path_identity": [
+        64769,
+        120395
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/list/target": {
+      "st_dev": 64769,
+      "st_ino": 120393,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794608223607091726,
+      "st_mtime_ns": 1794608223606091726,
+      "st_ctime_ns": 1794608223606091726,
+      "path_identity": [
+        64769,
+        120393
+      ],
+      "xattrs": {},
+      "entries": [
+        "entry \u03bb space.txt"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/list/target/entry \u03bb space.txt": {
+      "st_dev": 64769,
+      "st_ino": 120394,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794608223606091726,
+      "st_mtime_ns": 1794608223606807338,
+      "st_ctime_ns": 1794608223606807338,
+      "path_identity": [
+        64769,
+        120394
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/overwrite": {
+      "st_dev": 64769,
+      "st_ino": 120403,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794608223617091728,
+      "st_mtime_ns": 1794608223619091728,
+      "st_ctime_ns": 1794608223619091728,
+      "path_identity": [
+        64769,
+        120403
+      ],
+      "xattrs": {},
+      "entries": [
+        "aux",
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/overwrite/aux": {
+      "st_dev": 64769,
+      "st_ino": 120405,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794608223618895265,
+      "st_mtime_ns": 1794608223619091728,
+      "st_ctime_ns": 1794608223619091728,
+      "path_identity": [
+        64769,
+        120405
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/overwrite/target": {
+      "st_dev": 64769,
+      "st_ino": 120404,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 20,
+      "st_nlink": 1,
+      "st_atime_ns": 1794608223621091728,
+      "st_mtime_ns": 1794608223620688340,
+      "st_ctime_ns": 1794608223620688340,
+      "path_identity": [
+        64769,
+        120404
+      ],
+      "xattrs": {},
+      "bytes_hex": "4348414e4745442075736566756c20626f64790a",
+      "sha256": "b22f258fd2776071e710dd6ed3bf3512e4754b30c09b42ad4dc99bb09416f861"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/own-alias": {
+      "st_dev": 64769,
+      "st_ino": 120421,
+      "st_mode": 41471,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 11,
+      "st_nlink": 1,
+      "st_atime_ns": 1794608225578091981,
+      "st_mtime_ns": 1794608225572091981,
+      "st_ctime_ns": 1794608225572091981,
+      "path_identity": [
+        64769,
+        120421
+      ],
+      "symlink": true
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/read": {
+      "st_dev": 64769,
+      "st_ino": 120386,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794608223594091725,
+      "st_mtime_ns": 1794608223597091725,
+      "st_ctime_ns": 1794608223597091725,
+      "path_identity": [
+        64769,
+        120386
+      ],
+      "xattrs": {},
+      "entries": [
+        "aux",
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/read/aux": {
+      "st_dev": 64769,
+      "st_ino": 120388,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794608223597091725,
+      "st_mtime_ns": 1794608223597950070,
+      "st_ctime_ns": 1794608223597950070,
+      "path_identity": [
+        64769,
+        120388
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/read/target": {
+      "st_dev": 64769,
+      "st_ino": 120387,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 20,
+      "st_nlink": 1,
+      "st_atime_ns": 1794608225610091986,
+      "st_mtime_ns": 1794608225581174353,
+      "st_ctime_ns": 1794608225581174353,
+      "path_identity": [
+        64769,
+        120387
+      ],
+      "xattrs": {},
+      "bytes_hex": "4348414e4745442075736566756c20626f64790a",
+      "sha256": "b22f258fd2776071e710dd6ed3bf3512e4754b30c09b42ad4dc99bb09416f861"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/rename-dst": {
+      "st_dev": 64769,
+      "st_ino": 120414,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794608223641091731,
+      "st_mtime_ns": 1794608223650091732,
+      "st_ctime_ns": 1794608223650091732,
+      "path_identity": [
+        64769,
+        120414
+      ],
+      "xattrs": {},
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/rename-dst/target": {
+      "st_dev": 64769,
+      "st_ino": 120416,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794608223652091732,
+      "st_mtime_ns": 1794608223647091731,
+      "st_ctime_ns": 1794608223649091732,
+      "path_identity": [
+        64769,
+        120416
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/rename-src": {
+      "st_dev": 64769,
+      "st_ino": 120412,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794608223630091729,
+      "st_mtime_ns": 1794608223633091730,
+      "st_ctime_ns": 1794608223633091730,
+      "path_identity": [
+        64769,
+        120412
+      ],
+      "xattrs": {},
+      "entries": [
+        "aux"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/rename-src/aux": {
+      "st_dev": 64769,
+      "st_ino": 120413,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794608223639091730,
+      "st_mtime_ns": 1794608223632293119,
+      "st_ctime_ns": 1794608223633091730,
+      "path_identity": [
+        64769,
+        120413
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/rmdir": {
+      "st_dev": 64769,
+      "st_ino": 120417,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794608223661091733,
+      "st_mtime_ns": 1794608223665091734,
+      "st_ctime_ns": 1794608223665091734,
+      "path_identity": [
+        64769,
+        120417
+      ],
+      "xattrs": {},
+      "entries": [
+        "aux"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/rmdir/aux": {
+      "st_dev": 64769,
+      "st_ino": 120420,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794608223663091734,
+      "st_mtime_ns": 1794608223664213784,
+      "st_ctime_ns": 1794608223664213784,
+      "path_identity": [
+        64769,
+        120420
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/scandir": {
+      "st_dev": 64769,
+      "st_ino": 120396,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794608223609091727,
+      "st_mtime_ns": 1794608223611196008,
+      "st_ctime_ns": 1794608223611196008,
+      "path_identity": [
+        64769,
+        120396
+      ],
+      "xattrs": {},
+      "entries": [
+        "aux",
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/scandir/aux": {
+      "st_dev": 64769,
+      "st_ino": 120399,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794608223611196008,
+      "st_mtime_ns": 1794608223612069091,
+      "st_ctime_ns": 1794608223612069091,
+      "path_identity": [
+        64769,
+        120399
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/scandir/target": {
+      "st_dev": 64769,
+      "st_ino": 120397,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794608223612091727,
+      "st_mtime_ns": 1794608223610091727,
+      "st_ctime_ns": 1794608223610091727,
+      "path_identity": [
+        64769,
+        120397
+      ],
+      "xattrs": {},
+      "entries": [
+        "entry \u03bb space.txt"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/scandir/target/entry \u03bb space.txt": {
+      "st_dev": 64769,
+      "st_ino": 120398,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794608223610091727,
+      "st_mtime_ns": 1794608223611196008,
+      "st_ctime_ns": 1794608223611196008,
+      "path_identity": [
+        64769,
+        120398
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/stat": {
+      "st_dev": 64769,
+      "st_ino": 120389,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794608223600091725,
+      "st_mtime_ns": 1794608223602091726,
+      "st_ctime_ns": 1794608223602091726,
+      "path_identity": [
+        64769,
+        120389
+      ],
+      "xattrs": {},
+      "entries": [
+        "aux",
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/stat/aux": {
+      "st_dev": 64769,
+      "st_ino": 120391,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794608223602091726,
+      "st_mtime_ns": 1794608223602913327,
+      "st_ctime_ns": 1794608223602913327,
+      "path_identity": [
+        64769,
+        120391
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/stat/target": {
+      "st_dev": 64769,
+      "st_ino": 120390,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794608223601091726,
+      "st_mtime_ns": 1794608223602080963,
+      "st_ctime_ns": 1794608223602080963,
+      "path_identity": [
+        64769,
+        120390
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/truncate": {
+      "st_dev": 64769,
+      "st_ino": 120409,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794608223626091729,
+      "st_mtime_ns": 1794608223628131153,
+      "st_ctime_ns": 1794608223628131153,
+      "path_identity": [
+        64769,
+        120409
+      ],
+      "xattrs": {},
+      "entries": [
+        "aux",
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/truncate/aux": {
+      "st_dev": 64769,
+      "st_ino": 120411,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 15,
+      "st_nlink": 1,
+      "st_atime_ns": 1794608223628131153,
+      "st_mtime_ns": 1794608223628917069,
+      "st_ctime_ns": 1794608223628917069,
+      "path_identity": [
+        64769,
+        120411
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e20616c70686120626574610a",
+      "sha256": "29429e26bf133d32cca0162e048b7374de65c16114c31d726fbd705f0079cce7"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task136139/work/extra-kernel5/kernel/truncate/target": {
+      "st_dev": 64769,
+      "st_ino": 120410,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 3,
+      "st_nlink": 1,
+      "st_atime_ns": 1794608223630091729,
+      "st_mtime_ns": 1794608223629091729,
+      "st_ctime_ns": 1794608223629091729,
+      "path_identity": [
+        64769,
+        120410
+      ],
+      "xattrs": {},
+      "bytes_hex": "4f574e",
+      "sha256": "dbf32d5791cb570c6e4c0eb58b36bdee0b5fef48ab9b592de623db78468b3b3e"
+    }
+  },
+  "native_exit": 0
+}

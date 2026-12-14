@@ -1,0 +1,69 @@
+{
+  "acceptance": false,
+  "inventory_records": 2715,
+  "unique_actor_paths": 2715,
+  "original_candidates": 2539,
+  "added_paths": 176,
+  "original_not_current": 0,
+  "unique_objects": 2021,
+  "classifications": {
+    "script-command-candidate": 946,
+    "interpreter-resource-no-shebang": 11,
+    "markdown-runtime-resource": 1,
+    "python-source-resource-no-shebang": 7,
+    "elf-command-candidate": 1686,
+    "elf-shared-object": 58,
+    "elf-loader": 3,
+    "elf-dual-library-command-candidate": 1,
+    "foreign-efi-runtime-resource": 1,
+    "text-runtime-resource-unknown-purpose": 1
+  },
+  "installation_roles": {
+    "package-helper-or-runtime-resource": 973,
+    "command-directory": 1680,
+    "library-or-FFI-resource": 58,
+    "loader-runtime-and-command": 3,
+    "dual-libc-runtime-and-direct-entry": 1
+  },
+  "ownership": {
+    "public-content-provenance": 174,
+    "public-package-metadata": 2541
+  },
+  "standalone_invocability": {
+    "not-executed": 2626,
+    "qualified-help-response": 88,
+    "help-not-qualified": 1
+  },
+  "role_status": {
+    "read": {
+      "unknown": 2560,
+      "source-indicated": 98,
+      "documented": 56,
+      "observed-synthetic-ffi": 1
+    },
+    "write": {
+      "unknown": 2539,
+      "source-indicated": 136,
+      "documented": 39,
+      "observed-synthetic-ffi": 1
+    },
+    "metadata": {
+      "unknown": 2595,
+      "source-indicated": 74,
+      "documented": 46
+    },
+    "process_delegation": {
+      "unknown": 2642,
+      "source-indicated": 45,
+      "documented": 28
+    }
+  },
+  "unknown_roles_path": "phase1/evidence/absolute-inventory-03-unresolved.json",
+  "scratch_removed": true,
+  "cache_ready_unchanged": true,
+  "limitations": [
+    "Not a confinement pass or phase acceptance.",
+    "Unknowns retained by exact actor path. Libraries/FFI are not excluded.",
+    "Original baseline had no content identities; historical mutations cannot be reconstructed."
+  ]
+}

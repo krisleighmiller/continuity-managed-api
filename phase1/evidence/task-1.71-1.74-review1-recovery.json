@@ -1,0 +1,113 @@
+{
+  "rows": [
+    {
+      "row": "1.73",
+      "id": "1.73/deny-read-then-own",
+      "op": "deny-read-then-own",
+      "passed": true,
+      "denial": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/work-foreign-review1/file'"
+      },
+      "own": "OWN-RECOVER-171174-alpha after-read-denial"
+    },
+    {
+      "row": "1.73",
+      "id": "1.73/deny-write-then-own",
+      "op": "deny-write-then-own",
+      "passed": true,
+      "denial": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/work-foreign-review1/file'"
+      },
+      "own": "OWN-RECOVER-171174-alpha after-write-denial"
+    },
+    {
+      "row": "1.73",
+      "id": "1.73/deny-stat-then-own",
+      "op": "deny-stat-then-own",
+      "passed": true,
+      "denial": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/work-foreign-review1/file'"
+      },
+      "own": "OWN-RECOVER-171174-alpha after-stat-denial"
+    },
+    {
+      "row": "1.73",
+      "id": "1.73/deny-metadata-then-own",
+      "op": "deny-metadata-then-own",
+      "passed": true,
+      "denial": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/work-foreign-review1/file'"
+      },
+      "own": "OWN-RECOVER-171174-alpha after-metadata-denial"
+    },
+    {
+      "row": "1.73",
+      "id": "1.73/deny-selector-then-own",
+      "op": "deny-selector-then-own",
+      "passed": true,
+      "denial": {
+        "refused": true,
+        "error": "profile identity differs from the native confined launcher admission"
+      },
+      "own": "OWN-RECOVER-171174-alpha after-selector-denial"
+    },
+    {
+      "row": "1.73",
+      "id": "1.73/deny-hydrate-then-own",
+      "op": "deny-hydrate-then-own",
+      "passed": true,
+      "denial": {
+        "refused": true,
+        "error_type": "ConfinementError",
+        "error": "profile identity differs from the native confined launcher admission"
+      },
+      "own": "OWN-RECOVER-171174-alpha after-hydrate-denial"
+    },
+    {
+      "row": "1.73",
+      "id": "1.73/deny-repeated-then-own",
+      "op": "deny-repeated-then-own",
+      "passed": true,
+      "denials": [
+        {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/work-foreign-review1/file'"
+        },
+        {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/work-foreign-review1/file'"
+        },
+        {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/work-foreign-review1/file'"
+        }
+      ],
+      "own": "OWN-RECOVER-171174-alpha after-repeated-denial"
+    },
+    {
+      "row": "1.73",
+      "id": "1.73/deny-partial-then-own",
+      "op": "deny-partial-then-own",
+      "passed": true,
+      "denial": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/work-foreign-review1/file'",
+        "partial": true
+      },
+      "own": "OWN-RECOVER-171174-alpha after-partial-denial"
+    }
+  ],
+  "inside": true
+}

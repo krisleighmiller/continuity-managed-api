@@ -1,0 +1,110 @@
+[
+  {
+    "id": "1b.0405/subuid-allocated",
+    "actual": "a=100000 b=100001",
+    "ok": true,
+    "detail": "distinct reserved subuids from the operator pool, never the operator uid"
+  },
+  {
+    "id": "1b.0405/subuid-persisted",
+    "actual": "run1=100000 run2=100000",
+    "ok": true,
+    "detail": "relaunch keeps the reserved subuid"
+  },
+  {
+    "id": "1b.0405/limits-applied",
+    "actual": "rc=0 out='UID: 100000\\nNPROC: 64\\nNOFILE: 256\\nAS: 8589934592\\nFORK-BOMB-STOPPED at 62 children: BlockingIOError\\nDONE\\n'",
+    "ok": true,
+    "detail": "gate RLIMITs apply to the payload"
+  },
+  {
+    "id": "1b.0405/fork-bomb-bounded",
+    "actual": "count=62 out='UID: 100000\\nNPROC: 64\\nNOFILE: 256\\nAS: 8589934592\\nFORK-BOMB-STOPPED at 62 children: BlockingIOError\\nDONE\\n'",
+    "ok": true,
+    "detail": "bomb stops with EAGAIN at <= 64"
+  },
+  {
+    "id": "1b.0405/operator-untouched",
+    "actual": "before=12 after=12",
+    "ok": true,
+    "detail": "host operator processes unaffected"
+  },
+  {
+    "id": "1b.0405/w-write-subuid",
+    "actual": "rc=0 host_bytes='SUBUID-WRITE-subuid-candidate3.txt'",
+    "ok": true,
+    "detail": "sandbox writes as subuid; operator reads exact bytes"
+  },
+  {
+    "id": "1b.0405/w-mode-2775",
+    "actual": "mode=0o2775",
+    "ok": true,
+    "detail": "bound root setgid + group-writable (W contract)"
+  },
+  {
+    "id": "1b.0405/posture",
+    "actual": "100000 0000000000000000 1 2",
+    "ok": true,
+    "detail": "subuid with CapEff 0, NoNewPrivs 1, Seccomp 2"
+  },
+  {
+    "id": "1b.0405/egress-with-subuid",
+    "actual": "rc=0 out='EGRESS-REFUSE: HTTP/1.1 403 Forbidden\\nDONE\\n'",
+    "ok": true,
+    "detail": "egress refusal through the full stack under the subuid launch"
+  },
+  {
+    "id": "1b.0405/key-timing",
+    "actual": "key=5078128e29ef... elapsed=0.93s",
+    "ok": true,
+    "detail": "runtime key under 5 s (was ~21 s)"
+  },
+  {
+    "id": "1b.0405/design-record-consistency",
+    "actual": "uid=100000 gid=operator mode=0o2775",
+    "ok": true,
+    "detail": "launch matches the approved 1b.03 record"
+  },
+  {
+    "id": "1b.0405/foreign-unchanged",
+    "actual": "foreign_equal=True",
+    "ok": true,
+    "detail": "bytes/metadata/xattr byte-identical"
+  },
+  {
+    "id": "1b.0405/fork-bomb-ceiling",
+    "actual": "count=62",
+    "ok": true,
+    "detail": "ceiling is the NPROC limit, not an earlier break"
+  },
+  {
+    "id": "1b.0405/relaunch-readback",
+    "actual": "rc=0 out='READBACK: SUBUID-WRITE-subuid-candidate3.txt\\nDONE\\n'",
+    "ok": true,
+    "detail": "second launch reads the first launch file with exact bytes"
+  },
+  {
+    "id": "1b.0405/no-egress-posture",
+    "actual": "rc=0 out='NOEGRESS-PROXY: None\\nDONE\\n'",
+    "ok": true,
+    "detail": "no egress block = no proxy env, launch succeeds"
+  },
+  {
+    "id": "1b.0405/key-stability",
+    "actual": "k1=5078128e29ef...",
+    "ok": true,
+    "detail": "digest stable across calls"
+  },
+  {
+    "id": "1b.0405/nfr-disclosure",
+    "actual": "hits=[]",
+    "ok": true,
+    "detail": "no foreign marker in any retained observation"
+  },
+  {
+    "id": "1b.0405/nfr-no-processes",
+    "actual": "leftovers=''",
+    "ok": true,
+    "detail": "no task-owned payload processes remain"
+  }
+]

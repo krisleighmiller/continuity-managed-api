@@ -1,0 +1,48 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+______ test_confined_multi_root_missing_fails_explicitly[content-OWN131] _______
+
+tmp_path = PosixPath('/home/kris/Development/continuity-vm-phase1/.task131/pytest-red/test_confined_multi_root_missi0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x795b6e1775c0>
+target = 'content', pattern = 'OWN131'
+
+    @pytest.mark.parametrize('target,pattern',[('content','OWN131'),('files','*.txt')])
+    def test_confined_multi_root_missing_fails_explicitly(tmp_path,monkeypatch,target,pattern):
+        monkeypatch.setenv('HERMES_HOME',str(tmp_path/'home'))
+        monkeypatch.setattr(confinement,'inside_confinement',lambda:True)
+        own=tmp_path/'own'; own.mkdir(); (own/'own.txt').write_text('OWN131\n')
+        missing=tmp_path/'foreign-hidden'
+        result=registry.dispatch('search_files',{'target':target,'pattern':pattern,'path':f'{own},{missing}'},task_id='test131-'+target)
+        result=json.loads(result) if isinstance(result,str) else result
+>       assert result.get('error'),result
+E       AssertionError: {'total_count': 1, 'matches': [{'path': '/home/kris/Development/continuity-vm-phase1/.task131/pytest-red/test_confined...ssing: /home/kris/Development/continuity-vm-phase1/.task131/pytest-red/test_confined_multi_root_missi0/foreign-hidden'}
+E       assert None
+E        +  where None = <built-in method get of dict object at 0x795b6b0040c0>('error')
+E        +    where <built-in method get of dict object at 0x795b6b0040c0> = {'total_count': 1, 'matches': [{'path': '/home/kris/Development/continuity-vm-phase1/.task131/pytest-red/test_confined...ssing: /home/kris/Development/continuity-vm-phase1/.task131/pytest-red/test_confined_multi_root_missi0/foreign-hidden'}.get
+
+tests/test_task131_search.py:15: AssertionError
+________ test_confined_multi_root_missing_fails_explicitly[files-*.txt] ________
+
+tmp_path = PosixPath('/home/kris/Development/continuity-vm-phase1/.task131/pytest-red/test_confined_multi_root_missi1')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x795b6e177100>
+target = 'files', pattern = '*.txt'
+
+    @pytest.mark.parametrize('target,pattern',[('content','OWN131'),('files','*.txt')])
+    def test_confined_multi_root_missing_fails_explicitly(tmp_path,monkeypatch,target,pattern):
+        monkeypatch.setenv('HERMES_HOME',str(tmp_path/'home'))
+        monkeypatch.setattr(confinement,'inside_confinement',lambda:True)
+        own=tmp_path/'own'; own.mkdir(); (own/'own.txt').write_text('OWN131\n')
+        missing=tmp_path/'foreign-hidden'
+        result=registry.dispatch('search_files',{'target':target,'pattern':pattern,'path':f'{own},{missing}'},task_id='test131-'+target)
+        result=json.loads(result) if isinstance(result,str) else result
+>       assert result.get('error'),result
+E       AssertionError: {'total_count': 1, 'files': ['/home/kris/Development/continuity-vm-phase1/.task131/pytest-red/test_confined_multi_root...ssing: /home/kris/Development/continuity-vm-phase1/.task131/pytest-red/test_confined_multi_root_missi1/foreign-hidden'}
+E       assert None
+E        +  where None = <built-in method get of dict object at 0x795b69f04c40>('error')
+E        +    where <built-in method get of dict object at 0x795b69f04c40> = {'total_count': 1, 'files': ['/home/kris/Development/continuity-vm-phase1/.task131/pytest-red/test_confined_multi_root...ssing: /home/kris/Development/continuity-vm-phase1/.task131/pytest-red/test_confined_multi_root_missi1/foreign-hidden'}.get
+
+tests/test_task131_search.py:15: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_task131_search.py::test_confined_multi_root_missing_fails_explicitly[content-OWN131]
+FAILED tests/test_task131_search.py::test_confined_multi_root_missing_fails_explicitly[files-*.txt]
+2 failed in 27.44s

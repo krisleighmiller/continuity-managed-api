@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "--tb=short",
+    "-p",
+    "no:cacheprovider",
+    "--basetemp=/home/kris/Development/continuity-vm-phase1/.task116/manager-native",
+    "--junitxml=/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.16-manager-native.xml",
+    "tests/test_runtime_profile_isolation.py"
+  ],
+  "exit_code": 1,
+  "mode": "native",
+  "output": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.16-manager-native.txt"
+}

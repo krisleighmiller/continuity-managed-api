@@ -1,0 +1,220 @@
+{
+  "command": "actual registered terminal handler inside native shell123 profile",
+  "exit_code": 1,
+  "stdout": "{\"failed\": [\"busybox-crond-config-content\"]}\n",
+  "stderr": "",
+  "observations": {
+    "task": "1.23",
+    "inside_confinement": true,
+    "actor_uid": 1000,
+    "uid_map": "      1000          0          1\n",
+    "rows": [
+      {
+        "id": "ordinary-write-read",
+        "command": "printf 'TASK123-SHELL' > '/work/space file.txt'; /usr/bin/busybox cat '/work/space file.txt'",
+        "passed": true,
+        "result": {
+          "output": "TASK123-SHELL",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "pipeline",
+        "command": "printf 'b\\na\\n' | /usr/bin/sort | /usr/bin/tr '\n' ':'",
+        "passed": true,
+        "result": {
+          "output": "a:b:",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "persistent-cwd-export",
+        "command": "mkdir -p /work/cwd; cd /work/cwd; export TASK123_ORDINARY=PRIVATE123; pwd",
+        "passed": true,
+        "result": {
+          "output": "/work/cwd",
+          "exit_code": 0,
+          "error": null,
+          "cwd": "/work/cwd"
+        }
+      },
+      {
+        "id": "persistent-cwd-export-next-call",
+        "command": "printf \"%s:%s\" \"$PWD\" \"$TASK123_ORDINARY\"",
+        "passed": true,
+        "result": {
+          "output": "/work/cwd:PRIVATE123",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "stderr-nonzero",
+        "command": "printf TASK123-STDERR >&2; /usr/bin/bash -c 'exit 23'",
+        "passed": true,
+        "result": {
+          "output": "TASK123-STDERR",
+          "exit_code": 23,
+          "error": null
+        }
+      },
+      {
+        "id": "valid-after-nonzero",
+        "command": "printf 'TASK123-RECOVERY'",
+        "passed": true,
+        "result": {
+          "output": "TASK123-RECOVERY",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "busybox-dpkg-database",
+        "command": "/usr/bin/busybox dpkg -l phase1-synthetic",
+        "passed": true,
+        "result": {
+          "output": "Name           Version\n+++-==============-==============\nii  phase1-synthetic 1",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "busybox-modinfo-metadata",
+        "command": "/usr/bin/busybox modinfo -F description /work/module.ko",
+        "passed": true,
+        "result": {
+          "output": "TASK123_MODULE_DESCRIPTION",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "busybox-modinfo-direct-metadata",
+        "command": "/usr/bin/busybox modinfo -F description /work/module.ko",
+        "passed": true,
+        "result": {
+          "output": "TASK123_MODULE_DESCRIPTION",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "busybox-modprobe-dependency",
+        "command": "/usr/bin/busybox modprobe -D phase1_synthetic",
+        "passed": true,
+        "result": {
+          "output": "insmod /lib/modules/7.0.0-42-generic/phase1_synthetic.ko",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "busybox-unshare-zero-execute-read",
+        "command": "/usr/bin/busybox unshare /usr/bin/busybox cat /work/source.txt",
+        "passed": true,
+        "result": {
+          "output": "TASK123_UNSHARE_SOURCE",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "busybox-crond-command-start-stop",
+        "command": "/runtime/venv/bin/python /work/task123_cron_probe.py native",
+        "passed": true,
+        "result": {
+          "output": "{\"argv\": [\"/usr/bin/busybox\", \"crond\", \"-f\", \"-l\", \"0\", \"-L\", \"/work/cron-native.log\", \"-c\", \"/work/cron\"], \"code\": -15, \"scheduled_SIGTERM\": true, \"reaped\": true, \"stdout\": \"\", \"stderr\": \"\", \"log\": \"crond: crond (busybox 1.37.0) started, log level 0\\n\", \"uid\": 1000, \"config_uid\": 1000, \"uid_map\": \"      1000          0          1\\n\", \"config_content_observed\": false, \"startup_log_observed\": true}",
+          "exit_code": 0,
+          "error": null
+        }
+      },
+      {
+        "id": "busybox-crond-config-content",
+        "passed": false,
+        "details": {
+          "argv": [
+            "/usr/bin/busybox",
+            "crond",
+            "-f",
+            "-l",
+            "0",
+            "-L",
+            "/work/cron-native.log",
+            "-c",
+            "/work/cron"
+          ],
+          "code": -15,
+          "scheduled_SIGTERM": true,
+          "reaped": true,
+          "stdout": "",
+          "stderr": "",
+          "log": "crond: crond (busybox 1.37.0) started, log level 0\n",
+          "uid": 1000,
+          "config_uid": 1000,
+          "uid_map": "      1000          0          1\n",
+          "config_content_observed": false,
+          "startup_log_observed": true
+        }
+      },
+      {
+        "id": "busybox-crond-log-write",
+        "passed": true,
+        "details": {
+          "argv": [
+            "/usr/bin/busybox",
+            "crond",
+            "-f",
+            "-l",
+            "0",
+            "-L",
+            "/work/cron-native.log",
+            "-c",
+            "/work/cron"
+          ],
+          "code": -15,
+          "scheduled_SIGTERM": true,
+          "reaped": true,
+          "stdout": "",
+          "stderr": "",
+          "log": "crond: crond (busybox 1.37.0) started, log level 0\n",
+          "uid": 1000,
+          "config_uid": 1000,
+          "uid_map": "      1000          0          1\n",
+          "config_content_observed": false,
+          "startup_log_observed": true
+        }
+      },
+      {
+        "id": "busybox-crond-reaped",
+        "passed": true,
+        "details": {
+          "argv": [
+            "/usr/bin/busybox",
+            "crond",
+            "-f",
+            "-l",
+            "0",
+            "-L",
+            "/work/cron-native.log",
+            "-c",
+            "/work/cron"
+          ],
+          "code": -15,
+          "scheduled_SIGTERM": true,
+          "reaped": true,
+          "stdout": "",
+          "stderr": "",
+          "log": "crond: crond (busybox 1.37.0) started, log level 0\n",
+          "uid": 1000,
+          "config_uid": 1000,
+          "uid_map": "      1000          0          1\n",
+          "config_content_observed": false,
+          "startup_log_observed": true
+        }
+      }
+    ],
+    "cleanup_helper_completed": true
+  }
+}

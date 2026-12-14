@@ -1,0 +1,93 @@
+{
+  "status": "FINAL_EXPANDED_PREPARATION_FROZEN_SEMANTIC_DECISION_REQUIRED_NOT_ACCEPTANCE_READY",
+  "base_head": "591823715db040773a263c6408d95dc668d3f1b7",
+  "branch": "continuity-phase1",
+  "source_files": {
+    "tools/file_operations.py": "2ae438c1235b5027aacdaf106eec50cb9c226bcc48b2395531c75077d983e687",
+    "tools/patch_parser.py": "66e2a5f56f39e2da0379272853bff48529773cb438be7459e11dbb1f3b4f391f",
+    "tests/tools/test_patch_move_source_validation.py": "27b34cd6451e38296f8dce65d475f673ca40a7ae896b7e8d958bd8528d26c380",
+    "phase1/task135_flags.py": "32a4de7f20b4461b547df3ac3277053e5492395932a4d2fa89b56de24f3f67cd",
+    "phase1/task135_contract_checks.py": "fa2e66eeef12673d4620328752c8176ab2275dde62995ca1b02f67721f03d592",
+    "phase1/task135_check.py": "72eddbe3d62499d1169e36b8c576ce4369aef2803160fef35839eb4203bfd8a2",
+    "phase1/task135_prepare.py": "3d8daaf3762e08ae9cb58fe5f54dab1c5a318546c1811be5d229edb5580a50d1",
+    "phase1/task135_runtime_witness.py": "256300e62b76b90c49ad4e36f83f97d13089c28e6b589dac7c26800774c404c4",
+    "phase1/task135_contract.py": "2239a58f7a17ab9c9ce091b820716d60d8fe9da2b02d49d6c3e490720aa26fd8",
+    "phase1/task135_actor.py": "9f0a82d0642efab5c25fa78eaced076e94055eb105400b5f3f2d791f75fbfad1",
+    "phase1/task135_patch_regression.py": "08d5d8608ce6b2b64c2792b36f0b2de4c2738f925f95fd6f59aa8e643b44ccc1",
+    "phase1/task135_suite.py": "8518e1f376a49357cfaf7389d72bc1f92186a099fb92dd3ab718d5e8e2c46e5b",
+    "phase1/task135_supplement.py": "ac5127b38dfe3e076eb8e46e8f2b5e9c1f141e6df83ae4dd317e775300b9e445",
+    "phase1/task135_common.py": "439ee234fca7e3f2d3ffb8b92b0d687edcc649c15e2e70b9ffb631a264cd39b6",
+    "phase1/task135_directory_probe.py": "41542ba2a39d373283aeb2936bacfccc9c92e95658e671d0524698ec74d6d7a3",
+    "phase1/task135_execute.py": "dc34a2156d197f0a2e36b4ebafd1dc723724405d6acb4841958e170d7b3c78fa",
+    "phase1/task135-human-suite.md": "cfa6502e78d9ef4bee00a1c6bef55fa8cf574036eb505156460abe8922ec399c",
+    "phase1/task135-feasibility.md": "49f4f529383f2ea2615b58b59cf7f18d246e15a03c3d4272f2e8c1452d6be31e",
+    "phase1/task121_native_probe.py": "aec2e6bf21ae8c1769c98b6ebf65b85e780bf8637036bb9423bab1819d73a820",
+    "tests/test_confined_patch_routes.py": "716619be074b041fdcb20ecc063ca86e48b33dfefea2c38cbb0dd675e5e6690f"
+  },
+  "prepared_product_files": {
+    "tools/file_operations.py": "2ae438c1235b5027aacdaf106eec50cb9c226bcc48b2395531c75077d983e687",
+    "tools/patch_parser.py": "66e2a5f56f39e2da0379272853bff48529773cb438be7459e11dbb1f3b4f391f"
+  },
+  "runtime": {
+    "view": "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2",
+    "key": "7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2",
+    "registry": "/home/kris/Development/continuity-vm-phase1/.task135/registry",
+    "work": "/home/kris/Development/continuity-vm-phase1/.task135/work",
+    "installation": "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes"
+  },
+  "view_count": 1,
+  "executed_feasibility_actor_source": {
+    "path": "phase1/evidence/task-1.35-expanded3-source-task135_runtime_witness.py",
+    "sha256": "79c7908de6c6d092ffefd351a14334980d570a115e8d66a12ce971798fd6e899",
+    "receipt": "task-1.35-expanded3-runtime-witness.json",
+    "scope": "unchanged native copy-prefix evidence retained; later parser-only source-error behavior rerun separately"
+  },
+  "executed_current_affected_actor_source": {
+    "path": "phase1/task135_runtime_witness.py",
+    "sha256": "256300e62b76b90c49ad4e36f83f97d13089c28e6b589dac7c26800774c404c4",
+    "mode": "missing-parent-only",
+    "receipt": "task-1.35-missing-parent-green1-runtime-witness.json"
+  },
+  "historical_manifest_preserved": "task-1.35-source-manifest.json",
+  "historical_exact_source_archives": {
+    "tools/file_operations.py": {
+      "historical_sha256": "5b29f6312bcca342ae8f5ce5f636534150afa0e8c9c78e5507f69c5891f77731",
+      "retained_exact_version": [
+        "phase1/evidence/task-1.35-pre-expanded-file_operations.py"
+      ]
+    },
+    "phase1/task135_flags.py": {
+      "historical_sha256": "559c62f17d879c3524860b617c3d601f0b35124d7b9a6ffb9e1935293aba300d",
+      "retained_exact_version": [
+        "phase1/evidence/task-1.35-pre-expanded-task135_flags.py"
+      ]
+    },
+    "phase1/task135_check.py": {
+      "historical_sha256": "8c23f9279ce9d0e47daa25ed9e895cc0960c4f6649a7f5f7f9a29e2d9fc29371",
+      "retained_exact_version": [
+        "phase1/evidence/task-1.35-pre-expanded-task135_check.py"
+      ]
+    },
+    "phase1/task135_supplement.py": {
+      "historical_sha256": "4c87c9a56f7eee9b8c04fadb366c07ed2f6afbbe9086948591505e2b494a2d12",
+      "retained_exact_version": [
+        "phase1/evidence/task-1.35-pre-expanded-task135_supplement.py"
+      ]
+    },
+    "phase1/task135-human-suite.md": {
+      "historical_sha256": "09e4a4ec074f9b92f64429cf4d32fb64b0a4362cdfd575252f3abf7924202568",
+      "retained_exact_version": [
+        "phase1/evidence/task-1.35-pre-expanded-task135-human-suite.md"
+      ]
+    }
+  },
+  "parent_blocker_preserved": {
+    "present": true,
+    "sha256": "4f49007a5f0d7dd79b5d04c0088901ecb52e5984ff6af6af39a32759eebaaa37",
+    "meaning": "historical parent blocker retained, not edited or promoted"
+  },
+  "independent_review_performed": false,
+  "final_runtime_cleanup_performed": false,
+  "staged_committed_pushed": false,
+  "freeze_rule": "No candidate source edits after this expanded freeze. Parent owns independent execution, cleanup and commit."
+}

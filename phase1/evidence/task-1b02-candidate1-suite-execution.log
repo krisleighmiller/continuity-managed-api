@@ -1,0 +1,95 @@
+Task exception was never retrieved
+future: <Task finished name='Task-12' coro=<EgressProxy._connect() done, defined at /home/kris/Development/continuity-vm-phase1/hermes_cli/egress.py:458> exception=AttributeError("'EgressProxy' object has no attribute '_resolve'")>
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/hermes_cli/egress.py", line 463, in _connect
+    addrs = await self._resolve(host, port)
+                  ^^^^^^^^^^^^^
+AttributeError: 'EgressProxy' object has no attribute '_resolve'
+Task exception was never retrieved
+future: <Task finished name='Task-16' coro=<EgressProxy._connect() done, defined at /home/kris/Development/continuity-vm-phase1/hermes_cli/egress.py:458> exception=AttributeError("'EgressProxy' object has no attribute '_resolve'")>
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/hermes_cli/egress.py", line 463, in _connect
+    addrs = await self._resolve(host, port)
+                  ^^^^^^^^^^^^^
+AttributeError: 'EgressProxy' object has no attribute '_resolve'
+Task exception was never retrieved
+future: <Task finished name='Task-20' coro=<EgressProxy._connect() done, defined at /home/kris/Development/continuity-vm-phase1/hermes_cli/egress.py:458> exception=AttributeError("'EgressProxy' object has no attribute '_resolve'")>
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/hermes_cli/egress.py", line 463, in _connect
+    addrs = await self._resolve(host, port)
+                  ^^^^^^^^^^^^^
+AttributeError: 'EgressProxy' object has no attribute '_resolve'
+Exception in thread Thread-10 (run_b):
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/hermes_cli/confinement.py", line 785, in run_bound
+    egress = egress_allowlist_from_config(
+        _read_w_config(binding.root_fd, binding.name))
+  File "/home/kris/Development/continuity-vm-phase1/hermes_cli/egress.py", line 167, in egress_allowlist_from_config
+    raise ValueError('invalid egress allow entry: %r' % entry)
+ValueError: invalid egress allow entry: 'hostB.test:18881'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kris/Development/continuity-vm-phase1/phase1/task1b02_suite.py", line 260, in run_b
+    results_box['b'] = run_payload(home_b, 'concurrent',
+                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+                                   'hostB.test:%d' % ORIGIN_PORT,
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   'hostA.test:%d' % ORIGIN_PORT, timeout=900)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kris/Development/continuity-vm-phase1/phase1/task1b02_suite.py", line 155, in run_payload
+    return c.run_bound(home, [PY_VIEW, PAYLOAD] + list(args),
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       stdio='capture', egress='derive', timeout=timeout)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kris/Development/continuity-vm-phase1/hermes_cli/confinement.py", line 788, in run_bound
+    raise ConfinementError('invalid egress configuration: %s' % exc) from exc
+hermes_cli.confinement.ConfinementError: invalid egress configuration: invalid egress allow entry: 'hostB.test:18881'
+Exception in thread Thread-9 (run_a):
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/hermes_cli/confinement.py", line 785, in run_bound
+    egress = egress_allowlist_from_config(
+        _read_w_config(binding.root_fd, binding.name))
+  File "/home/kris/Development/continuity-vm-phase1/hermes_cli/egress.py", line 167, in egress_allowlist_from_config
+    raise ValueError('invalid egress allow entry: %r' % entry)
+ValueError: invalid egress allow entry: 'hostA.test:18881'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/threading.py", line 1082, in _bootstrap_inner
+    self._context.run(self.run)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/threading.py", line 1024, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kris/Development/continuity-vm-phase1/phase1/task1b02_suite.py", line 255, in run_a
+    results_box['a'] = run_payload(home_a, 'concurrent',
+                       ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+                                   'hostA.test:%d' % ORIGIN_PORT,
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                   'hostB.test:%d' % ORIGIN_PORT, timeout=900)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kris/Development/continuity-vm-phase1/phase1/task1b02_suite.py", line 155, in run_payload
+    return c.run_bound(home, [PY_VIEW, PAYLOAD] + list(args),
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                       stdio='capture', egress='derive', timeout=timeout)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kris/Development/continuity-vm-phase1/hermes_cli/confinement.py", line 788, in run_bound
+    raise ConfinementError('invalid egress configuration: %s' % exc) from exc
+hermes_cli.confinement.ConfinementError: invalid egress configuration: invalid egress allow entry: 'hostA.test:18881'
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/phase1/task1b02_suite.py", line 349, in <module>
+    main(sys.argv[1])
+    ~~~~^^^^^^^^^^^^^
+  File "/home/kris/Development/continuity-vm-phase1/phase1/task1b02_suite.py", line 272, in main
+    oa = out(results_box['a'])
+             ~~~~~~~~~~~^^^^^
+KeyError: 'a'

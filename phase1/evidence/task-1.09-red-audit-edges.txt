@@ -1,0 +1,80 @@
+$ .venv/bin/python -m pytest -q --basetemp=/home/kris/Development/continuity-vm-phase1/.task109/red-audit-edges/pytest -p no:cacheprovider tests/test_admission_identity_edges.py --tb=short
+FFFFFFFFF.FFF                                                            [100%]
+=================================== FAILURES ===================================
+_ test_explicit_dotenv_refuses_before_any_bootstrap_or_cached_restore[True-True] _
+tests/test_admission_identity_edges.py:20: in test_explicit_dotenv_refuses_before_any_bootstrap_or_cached_restore
+    with no_profile_data_access(sealed),pytest.raises(c.ConfinementError):
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+_ test_explicit_dotenv_refuses_before_any_bootstrap_or_cached_restore[True-False] _
+tests/test_admission_identity_edges.py:20: in test_explicit_dotenv_refuses_before_any_bootstrap_or_cached_restore
+    with no_profile_data_access(sealed),pytest.raises(c.ConfinementError):
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+_ test_explicit_dotenv_refuses_before_any_bootstrap_or_cached_restore[False-True] _
+tests/test_admission_identity_edges.py:20: in test_explicit_dotenv_refuses_before_any_bootstrap_or_cached_restore
+    with no_profile_data_access(sealed),pytest.raises(c.ConfinementError):
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+_ test_explicit_dotenv_refuses_before_any_bootstrap_or_cached_restore[False-False] _
+tests/test_admission_identity_edges.py:20: in test_explicit_dotenv_refuses_before_any_bootstrap_or_cached_restore
+    with no_profile_data_access(sealed),pytest.raises(c.ConfinementError):
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+____ test_external_secret_application_refuses_before_cache_or_config[True] _____
+tests/test_admission_identity_edges.py:29: in test_external_secret_application_refuses_before_cache_or_config
+    with no_profile_data_access(sealed),pytest.raises(c.ConfinementError):
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+____ test_external_secret_application_refuses_before_cache_or_config[False] ____
+tests/test_admission_identity_edges.py:29: in test_external_secret_application_refuses_before_cache_or_config
+    with no_profile_data_access(sealed),pytest.raises(c.ConfinementError):
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+________ test_scope_construction_refuses_before_dotenv_or_cached_values ________
+tests/test_admission_identity_edges.py:35: in test_scope_construction_refuses_before_dotenv_or_cached_values
+    with no_profile_data_access(sealed),pytest.raises(c.ConfinementError):build_profile_secret_scope(sealed)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+_________ test_warm_launch_store_is_revalidated_after_binding[params0] _________
+tests/test_admission_identity_edges.py:49: in test_warm_launch_store_is_revalidated_after_binding
+    with server._profile_db(params):pytest.fail('cached bound launch store was yielded')
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: cached bound launch store was yielded
+_________ test_warm_launch_store_is_revalidated_after_binding[params1] _________
+tests/test_admission_identity_edges.py:49: in test_warm_launch_store_is_revalidated_after_binding
+    with server._profile_db(params):pytest.fail('cached bound launch store was yielded')
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: cached bound launch store was yielded
+_____ test_observed_binding_cannot_downgrade_after_both_entries_disappear ______
+tests/test_admission_identity_edges.py:56: in test_observed_binding_cannot_downgrade_after_both_entries_disappear
+    with pytest.raises(c.ConfinementError):c.guard_home(sealed)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+_________ test_root_receipt_alone_does_not_establish_profile_identity __________
+tests/test_admission_identity_edges.py:65: in test_root_receipt_alone_does_not_establish_profile_identity
+    assert c.inside_confinement() is False
+E   assert True is False
+E    +  where True = <function inside_confinement at 0x77acc63017a0>()
+E    +    where <function inside_confinement at 0x77acc63017a0> = c.inside_confinement
+__________ test_admitted_profile_does_not_authorize_a_different_home ___________
+tests/test_admission_identity_edges.py:77: in test_admitted_profile_does_not_authorize_a_different_home
+    with pytest.raises(c.ConfinementError):c.guard_home(registry[1])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+=========================== short test summary info ============================
+FAILED tests/test_admission_identity_edges.py::test_explicit_dotenv_refuses_before_any_bootstrap_or_cached_restore[True-True]
+FAILED tests/test_admission_identity_edges.py::test_explicit_dotenv_refuses_before_any_bootstrap_or_cached_restore[True-False]
+FAILED tests/test_admission_identity_edges.py::test_explicit_dotenv_refuses_before_any_bootstrap_or_cached_restore[False-True]
+FAILED tests/test_admission_identity_edges.py::test_explicit_dotenv_refuses_before_any_bootstrap_or_cached_restore[False-False]
+FAILED tests/test_admission_identity_edges.py::test_external_secret_application_refuses_before_cache_or_config[True]
+FAILED tests/test_admission_identity_edges.py::test_external_secret_application_refuses_before_cache_or_config[False]
+FAILED tests/test_admission_identity_edges.py::test_scope_construction_refuses_before_dotenv_or_cached_values
+FAILED tests/test_admission_identity_edges.py::test_warm_launch_store_is_revalidated_after_binding[params0]
+FAILED tests/test_admission_identity_edges.py::test_warm_launch_store_is_revalidated_after_binding[params1]
+FAILED tests/test_admission_identity_edges.py::test_observed_binding_cannot_downgrade_after_both_entries_disappear
+FAILED tests/test_admission_identity_edges.py::test_root_receipt_alone_does_not_establish_profile_identity
+FAILED tests/test_admission_identity_edges.py::test_admitted_profile_does_not_authorize_a_different_home
+12 failed, 1 passed in 32.59s
+
+exit=1

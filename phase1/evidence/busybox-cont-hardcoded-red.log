@@ -1,0 +1,15 @@
+test_safe_native_alternatives_do_not_claim_package_or_cron_passes (tests.test_busybox_probe.HardcodedPathAlternatives.test_safe_native_alternatives_do_not_claim_package_or_cron_passes) ... FAIL
+
+======================================================================
+FAIL: test_safe_native_alternatives_do_not_claim_package_or_cron_passes (tests.test_busybox_probe.HardcodedPathAlternatives.test_safe_native_alternatives_do_not_claim_package_or_cron_passes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_busybox_probe.py", line 422, in test_safe_native_alternatives_do_not_claim_package_or_cron_passes
+    self.assertFalse(wanted-{(c['applet'],c['operation']) for c in m.cases()})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {('dpkg', 'root-option-applicability'), ('crond', 'directory-lookup-applicability')} is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.024s
+
+FAILED (failures=1)

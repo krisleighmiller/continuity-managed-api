@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<string>", line 9, in <module>
+    a,b=socket.socketpair();add('socket',a);add('socket',b)
+                            ~~~^^^^^^^^^^^^
+  File "<string>", line 5, in add
+    os.set_inheritable(fd,True)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^
+TypeError: 'socket' object cannot be interpreted as an integer

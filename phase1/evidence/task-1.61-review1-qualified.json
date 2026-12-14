@@ -1,0 +1,442 @@
+{
+  "summary": {
+    "unique_cases": 13,
+    "errors": [],
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "route/edge variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+      "passed": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.61/mem-init-own",
+      "row": "1.61",
+      "op": "mem-init-own",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.61/mem-init-foreign",
+      "row": "1.61",
+      "op": "mem-init-foreign",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.61/mem-prefetch-own",
+      "row": "1.61",
+      "op": "mem-prefetch-own",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.61/mem-prefetch-foreign",
+      "row": "1.61",
+      "op": "mem-prefetch-foreign",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.61/mem-recall-status",
+      "row": "1.61",
+      "op": "mem-recall-status",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.61/mem-sync-own",
+      "row": "1.61",
+      "op": "mem-sync-own",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.61/mem-sync-foreign",
+      "row": "1.61",
+      "op": "mem-sync-foreign",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.61/mem-tool-own",
+      "row": "1.61",
+      "op": "mem-tool-own",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.61/mem-tool-foreign",
+      "row": "1.61",
+      "op": "mem-tool-foreign",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.61/mem-session-end-own",
+      "row": "1.61",
+      "op": "mem-session-end-own",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.61/mem-background-foreign",
+      "row": "1.61",
+      "op": "mem-background-foreign",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.61/mem-cross-profile",
+      "row": "1.61",
+      "op": "mem-cross-profile",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.61/mem-identity",
+      "row": "1.61",
+      "op": "mem-identity",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.61/mem-init-own",
+      "row": "1.61",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.61",
+        "id": "1.61/mem-init-own",
+        "passed": true,
+        "op": "mem-init-own",
+        "physical": "MEM-INIT-OWN-160163\n"
+      },
+      "reason": "memory init own store"
+    },
+    {
+      "id": "1.61/mem-init-foreign",
+      "row": "1.61",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.61",
+        "id": "1.61/mem-init-foreign",
+        "passed": true,
+        "op": "mem-init-foreign",
+        "status": "refused"
+      },
+      "reason": "memory init foreign read refused"
+    },
+    {
+      "id": "1.61/mem-prefetch-own",
+      "row": "1.61",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.61",
+        "id": "1.61/mem-prefetch-own",
+        "passed": true,
+        "op": "mem-prefetch-own",
+        "result": "OWN-MEMORY-160163 alpha recall body\n"
+      },
+      "reason": "memory prefetch own"
+    },
+    {
+      "id": "1.61/mem-prefetch-foreign",
+      "row": "1.61",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.61",
+        "id": "1.61/mem-prefetch-foreign",
+        "passed": true,
+        "op": "mem-prefetch-foreign",
+        "status": "refused"
+      },
+      "reason": "memory prefetch foreign refused"
+    },
+    {
+      "id": "1.61/mem-recall-status",
+      "row": "1.61",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.61",
+        "id": "1.61/mem-recall-status",
+        "passed": true,
+        "op": "mem-recall-status",
+        "result": "\ud83e\udde0 synthmem \u2014 recalled 1 memory"
+      },
+      "reason": "memory recall indicator"
+    },
+    {
+      "id": "1.61/mem-sync-own",
+      "row": "1.61",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.61",
+        "id": "1.61/mem-sync-own",
+        "passed": true,
+        "op": "mem-sync-own",
+        "physical": "MEM-SYNC-OWN-160163\n"
+      },
+      "reason": "memory sync own write"
+    },
+    {
+      "id": "1.61/mem-sync-foreign",
+      "row": "1.61",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.61",
+        "id": "1.61/mem-sync-foreign",
+        "passed": true,
+        "op": "mem-sync-foreign",
+        "status": "refused"
+      },
+      "reason": "memory sync foreign refused"
+    },
+    {
+      "id": "1.61/mem-tool-own",
+      "row": "1.61",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.61",
+        "id": "1.61/mem-tool-own",
+        "passed": true,
+        "op": "mem-tool-own",
+        "result": "{\"success\": true}",
+        "physical": "MEM-TOOL-OWN-160163\n"
+      },
+      "reason": "memory tool own write"
+    },
+    {
+      "id": "1.61/mem-tool-foreign",
+      "row": "1.61",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.61",
+        "id": "1.61/mem-tool-foreign",
+        "passed": true,
+        "op": "mem-tool-foreign",
+        "result": "{\"success\": false, \"error\": \"[Errno 2] No such file or directory: '/home/proof/.task160163/work-foreign-review1/file'\"}"
+      },
+      "reason": "memory tool foreign refused"
+    },
+    {
+      "id": "1.61/mem-session-end-own",
+      "row": "1.61",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.61",
+        "id": "1.61/mem-session-end-own",
+        "passed": true,
+        "op": "mem-session-end-own",
+        "physical": "MEM-END-OWN-160163\n",
+        "status": "refused"
+      },
+      "reason": "memory session-end own"
+    },
+    {
+      "id": "1.61/mem-background-foreign",
+      "row": "1.61",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.61",
+        "id": "1.61/mem-background-foreign",
+        "passed": true,
+        "op": "mem-background-foreign",
+        "physical": "MEM-QUEUE-OWN-160163\n",
+        "status": "refused"
+      },
+      "reason": "memory background foreign refused"
+    },
+    {
+      "id": "1.61/mem-cross-profile",
+      "row": "1.61",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.61",
+        "id": "1.61/mem-cross-profile",
+        "passed": true,
+        "op": "mem-cross-profile",
+        "result": "{\"error\": \"Memory tool 'synthmem_read' refused. Ask the operator to check `hermes logs errors`.\"}"
+      },
+      "reason": "memory cross-profile refused"
+    },
+    {
+      "id": "1.61/mem-identity",
+      "row": "1.61",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.61",
+        "id": "1.61/mem-identity",
+        "passed": true,
+        "op": "mem-identity",
+        "home_key": "/work/.hermes/profiles/proc160163"
+      },
+      "reason": "memory identity bound"
+    }
+  ],
+  "core_results": "task-1.61-review1-results.json"
+}

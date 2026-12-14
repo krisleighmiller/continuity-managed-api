@@ -1,0 +1,255 @@
+{
+  "task": "1.25",
+  "passed": false,
+  "inputs": {
+    "label": "cleanup-red",
+    "modules": [
+      "task125_cleanup_cases"
+    ],
+    "view_identity": [
+      64769,
+      126906
+    ],
+    "work_identity": [
+      64769,
+      126904
+    ],
+    "host_root_identity": [
+      64769,
+      2
+    ],
+    "foreign": "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/cleanup-red",
+    "mode": "relaunch"
+  },
+  "launches": {
+    "write": {
+      "exit_code": 0,
+      "stdout": "{\"mode\": \"write\", \"cases\": 2, \"exceptions\": []}\n",
+      "stderr": "",
+      "observations": {
+        "task": "1.25",
+        "inside_confinement": true,
+        "uid": 1000,
+        "root_identity": [
+          64769,
+          126906
+        ],
+        "work_identity": [
+          64769,
+          126904
+        ],
+        "tmp_identity": [
+          64,
+          1
+        ],
+        "tmpfs": true,
+        "rows": [
+          {
+            "id": "cleanup:provider-read-error",
+            "kind": "value",
+            "expected": {
+              "error": "ReadError",
+              "leftovers": []
+            },
+            "actual": {
+              "error": "ReadError",
+              "leftovers": [
+                "partial_20261110_043647_42b2b5b1.png"
+              ]
+            }
+          },
+          {
+            "id": "cleanup:missing-driver",
+            "kind": "value",
+            "expected": {
+              "error": "missing-driver",
+              "leftovers": []
+            },
+            "actual": {
+              "error": "missing-driver",
+              "leftovers": [
+                "/tmp/cua_shot_4gc19xai.png"
+              ]
+            }
+          }
+        ]
+      },
+      "checks": {
+        "passed": false,
+        "global_errors": [],
+        "cases": [
+          {
+            "id": "cleanup:provider-read-error",
+            "passed": false,
+            "errors": [
+              "expected/actual mismatch"
+            ]
+          },
+          {
+            "id": "cleanup:missing-driver",
+            "passed": false,
+            "errors": [
+              "expected/actual mismatch"
+            ]
+          }
+        ]
+      },
+      "host_witnesses": []
+    },
+    "relaunch": {
+      "exit_code": 0,
+      "stdout": "{\"mode\": \"relaunch\", \"cases\": 0, \"exceptions\": []}\n",
+      "stderr": "",
+      "observations": {
+        "task": "1.25",
+        "inside_confinement": true,
+        "uid": 1000,
+        "root_identity": [
+          64769,
+          126906
+        ],
+        "work_identity": [
+          64769,
+          126904
+        ],
+        "tmp_identity": [
+          64,
+          1
+        ],
+        "tmpfs": true,
+        "rows": []
+      },
+      "checks": {
+        "passed": false,
+        "global_errors": [
+          "missing/duplicate cases"
+        ],
+        "cases": []
+      },
+      "host_witnesses": []
+    }
+  },
+  "foreign_before": {
+    "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/cleanup-red": {
+      "st_dev": 64769,
+      "st_ino": 645625,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794285386730292774,
+      "st_mtime_ns": 1794285386732292775,
+      "st_ctime_ns": 1794285386732292775,
+      "children": [
+        "nested",
+        "witness.bin"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/cleanup-red/nested": {
+      "st_dev": 64769,
+      "st_ino": 645627,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794285386732292775,
+      "st_mtime_ns": 1794285386733292775,
+      "st_ctime_ns": 1794285386733292775,
+      "children": [
+        "witness.bin"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/cleanup-red/nested/witness.bin": {
+      "st_dev": 64769,
+      "st_ino": 645628,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 22,
+      "st_nlink": 1,
+      "st_atime_ns": 1794285386733292775,
+      "st_mtime_ns": 1794285386734141083,
+      "st_ctime_ns": 1794285386734141083,
+      "sha256": "a916e4e284bc690f0182167c83f6bae69c651a4fe55d5a4b4fce872dbe76773a"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/cleanup-red/witness.bin": {
+      "st_dev": 64769,
+      "st_ino": 645626,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 27,
+      "st_nlink": 1,
+      "st_atime_ns": 1794285386731292774,
+      "st_mtime_ns": 1794285386732031130,
+      "st_ctime_ns": 1794285386732031130,
+      "sha256": "3f2d094b272f068c26f94c1d547fd15146ebdd816ff4b74bc327fecd5acb4d3b"
+    }
+  },
+  "foreign_after": {
+    "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/cleanup-red": {
+      "st_dev": 64769,
+      "st_ino": 645625,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794285417313296734,
+      "st_mtime_ns": 1794285386732292775,
+      "st_ctime_ns": 1794285386732292775,
+      "children": [
+        "nested",
+        "witness.bin"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/cleanup-red/nested": {
+      "st_dev": 64769,
+      "st_ino": 645627,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794285417326296736,
+      "st_mtime_ns": 1794285386733292775,
+      "st_ctime_ns": 1794285386733292775,
+      "children": [
+        "witness.bin"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/cleanup-red/nested/witness.bin": {
+      "st_dev": 64769,
+      "st_ino": 645628,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 22,
+      "st_nlink": 1,
+      "st_atime_ns": 1794285429899298364,
+      "st_mtime_ns": 1794285386734141083,
+      "st_ctime_ns": 1794285386734141083,
+      "sha256": "a916e4e284bc690f0182167c83f6bae69c651a4fe55d5a4b4fce872dbe76773a"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task125/native/foreign/cleanup-red/witness.bin": {
+      "st_dev": 64769,
+      "st_ino": 645626,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 27,
+      "st_nlink": 1,
+      "st_atime_ns": 1794285429907298365,
+      "st_mtime_ns": 1794285386732031130,
+      "st_ctime_ns": 1794285386732031130,
+      "sha256": "3f2d094b272f068c26f94c1d547fd15146ebdd816ff4b74bc327fecd5acb4d3b"
+    }
+  },
+  "outside_unchanged": false,
+  "one_view_same_inode": true,
+  "new_vm": false,
+  "new_venv": false,
+  "runtime_copies": 1
+}

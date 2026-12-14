@@ -1,0 +1,50 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+___________ test_untracked_named_cron_inputs_are_real_recipe_members ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7864959616e0>
+
+    def test_untracked_named_cron_inputs_are_real_recipe_members(monkeypatch):
+        monkeypatch.setattr(c.subprocess, "check_output", lambda *a, **k: b"tests/not-shipped.py\0vendor/not-shipped\0")
+        sources = dict((rel, source) for source, rel in c._runtime_sources())
+>       assert RUNTIME_INPUTS <= sources.keys()
+E       AssertionError: assert {'hermes_cli/_vendor/LICENSE-supercronic.md', 'hermes_cli/_vendor/supercronic-linux-amd64', 'hermes_cli/_vendor/supercronic.json', 'hermes_cli/rootless_crond', 'hermes_cli/rootless_crond.py'} <= dict_keys(['hermes_cli/_profile_selection.py', 'hermes_cli/confinement.py'])
+E        +  where dict_keys(['hermes_cli/_profile_selection.py', 'hermes_cli/confinement.py']) = <built-in method keys of dict object at 0x7864948a3e80>()
+E        +    where <built-in method keys of dict object at 0x7864948a3e80> = {'hermes_cli/_profile_selection.py': PosixPath('/home/kris/Development/continuity-vm-phase1/hermes_cli/_profile_selection.py'), 'hermes_cli/confinement.py': PosixPath('/home/kris/Development/continuity-vm-phase1/hermes_cli/confinement.py')}.keys
+
+tests/test_rootless_crond.py:164: AssertionError
+______ test_named_cron_utilities_selected_without_runtime_materialization ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x786495961220>
+tmp_path = PosixPath('/home/kris/Development/continuity-vm-phase1/.task123/unit/pytest/test_named_cron_utilities_sele0')
+
+    def test_named_cron_utilities_selected_without_runtime_materialization(monkeypatch, tmp_path):
+        listing = tmp_path / "public.list"
+        listing.write_text("/usr/bin/busybox\n")
+        original_glob, original_dir = Path.glob, Path.is_dir
+        monkeypatch.setattr(Path, "glob", lambda self, pat: [listing] if str(self) == "/var/lib/dpkg/info" else original_glob(self, pat))
+        monkeypatch.setattr(Path, "is_dir", lambda self: False if str(self) in ("/usr/bin", "/usr/sbin", "/usr/local/bin", "/usr/local/sbin") else original_dir(self))
+        monkeypatch.setattr(c.os, "walk", lambda root: [])
+        files = dict((dest, source) for source, dest in c._runtime_files())
+        repo = Path(c.__file__).resolve().parents[1]
+>       assert files["/usr/bin/crond"] == repo / "hermes_cli/rootless_crond"
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: '/usr/bin/crond'
+
+tests/test_rootless_crond.py:178: KeyError
+____________ test_real_wrapper_is_executable_and_imports_main_only _____________
+
+    def test_real_wrapper_is_executable_and_imports_main_only():
+        wrapper = Path(c.__file__).parent / "rootless_crond"
+>       assert wrapper.is_file(), "new named utility wrapper missing"
+E       AssertionError: new named utility wrapper missing
+E       assert False
+E        +  where False = is_file()
+E        +    where is_file = PosixPath('/home/kris/Development/continuity-vm-phase1/hermes_cli/rootless_crond').is_file
+
+tests/test_rootless_crond.py:186: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_rootless_crond.py::test_untracked_named_cron_inputs_are_real_recipe_members
+FAILED tests/test_rootless_crond.py::test_named_cron_utilities_selected_without_runtime_materialization
+FAILED tests/test_rootless_crond.py::test_real_wrapper_is_executable_and_imports_main_only
+3 failed, 27 deselected in 12.56s

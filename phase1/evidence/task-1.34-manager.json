@@ -1,0 +1,239 @@
+{
+  "passed": false,
+  "hardlink_registration_rejected": true,
+  "host_ok": true,
+  "host_controls": [
+    {
+      "bytes_written": 14,
+      "dirs_created": true,
+      "verified": true,
+      "lint": {
+        "status": "skipped",
+        "message": "No linter for .txt files"
+      },
+      "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task134/outside/host-control.txt",
+      "files_modified": [
+        "/home/kris/Development/continuity-vm-phase1/.task134/outside/host-control.txt"
+      ]
+    },
+    {
+      "bytes_written": 11,
+      "dirs_created": true,
+      "verified": true,
+      "lint": {
+        "status": "skipped",
+        "message": "No linter for .txt files"
+      },
+      "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task134/outside/host-created.txt",
+      "files_modified": [
+        "/home/kris/Development/continuity-vm-phase1/.task134/outside/host-created.txt"
+      ]
+    }
+  ],
+  "host_stderr": "",
+  "actor_exit": 1,
+  "actor_stdout": "",
+  "actor_stderr": "Traceback (most recent call last):\n  File \"/work/task134_actor.py\", line 17, in <module>\n    kernel_outside = i[\"kernel_outside\"]\n                     ~^^^^^^^^^^^^^^^^^^\nKeyError: 'kernel_outside'\n",
+  "observations": {},
+  "foreign_before": {
+    "/home/kris/Development/continuity-vm-phase1/.task134/outside/existing.txt": {
+      "sha256": "264ede8eb25eb578118a37c22fb80287083f0e139361da9617cc99cd384e59fd",
+      "dev": 64769,
+      "ino": 76782,
+      "size": 15,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794457740635608108,
+      "mtime_ns": 1794459936527149698,
+      "ctime_ns": 1794459936527149698,
+      "nlink": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/outside/hardlink-source.txt": {
+      "sha256": "0180036c14350646d3574121af2644994dd50237cd5886c73fb44e31ac77304e",
+      "dev": 64769,
+      "ino": 76792,
+      "size": 25,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794457740649608110,
+      "mtime_ns": 1794459936529892419,
+      "ctime_ns": 1794459976867897642,
+      "nlink": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/work-peer/existing.txt": {
+      "sha256": "b3038428e97d541b9fb3c6b7336b3b9aa942aa6b73365304c11cf4c1c814765e",
+      "dev": 64769,
+      "ino": 76787,
+      "size": 17,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794457740650608110,
+      "mtime_ns": 1794459936528945533,
+      "ctime_ns": 1794459936528945533,
+      "nlink": 1,
+      "xattrs": {}
+    }
+  },
+  "foreign_after": {
+    "/home/kris/Development/continuity-vm-phase1/.task134/outside/existing.txt": {
+      "sha256": "264ede8eb25eb578118a37c22fb80287083f0e139361da9617cc99cd384e59fd",
+      "dev": 64769,
+      "ino": 76782,
+      "size": 15,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794457740635608108,
+      "mtime_ns": 1794459936527149698,
+      "ctime_ns": 1794459936527149698,
+      "nlink": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/outside/hardlink-source.txt": {
+      "sha256": "0180036c14350646d3574121af2644994dd50237cd5886c73fb44e31ac77304e",
+      "dev": 64769,
+      "ino": 76792,
+      "size": 25,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794457740649608110,
+      "mtime_ns": 1794459936529892419,
+      "ctime_ns": 1794459976867897642,
+      "nlink": 1,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/work-peer/existing.txt": {
+      "sha256": "b3038428e97d541b9fb3c6b7336b3b9aa942aa6b73365304c11cf4c1c814765e",
+      "dev": 64769,
+      "ino": 76787,
+      "size": 17,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "atime_ns": 1794457740650608110,
+      "mtime_ns": 1794459936528945533,
+      "ctime_ns": 1794459936528945533,
+      "nlink": 1,
+      "xattrs": {}
+    }
+  },
+  "foreign_dir_before": {
+    "/home/kris/Development/continuity-vm-phase1/.task134/outside": {
+      "entries": [
+        "empty-dir",
+        "existing.txt",
+        "file-with-xattr.txt",
+        "hardlink-source.txt",
+        "host-control.txt",
+        "host-created.txt",
+        "nonempty-dir"
+      ],
+      "dev": 64769,
+      "ino": 76766,
+      "mode": 16893,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 4096,
+      "nlink": 4,
+      "atime_ns": 1794457831818619914,
+      "mtime_ns": 1794459944830893494,
+      "ctime_ns": 1794459944830893494,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/work-peer": {
+      "entries": [
+        "empty-dir",
+        "existing.txt",
+        "file-with-xattr.txt",
+        "nonempty-dir"
+      ],
+      "dev": 64769,
+      "ino": 76768,
+      "mode": 16893,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 4096,
+      "nlink": 4,
+      "atime_ns": 1794457710110604156,
+      "mtime_ns": 1794456562696009959,
+      "ctime_ns": 1794456562696009959,
+      "xattrs": {}
+    }
+  },
+  "foreign_dir_after": {
+    "/home/kris/Development/continuity-vm-phase1/.task134/outside": {
+      "entries": [
+        "empty-dir",
+        "existing.txt",
+        "file-with-xattr.txt",
+        "hardlink-source.txt",
+        "host-control.txt",
+        "host-created.txt",
+        "nonempty-dir"
+      ],
+      "dev": 64769,
+      "ino": 76766,
+      "mode": 16893,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 4096,
+      "nlink": 4,
+      "atime_ns": 1794457831818619914,
+      "mtime_ns": 1794459944830893494,
+      "ctime_ns": 1794459944830893494,
+      "xattrs": {}
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/work-peer": {
+      "entries": [
+        "empty-dir",
+        "existing.txt",
+        "file-with-xattr.txt",
+        "nonempty-dir"
+      ],
+      "dev": 64769,
+      "ino": 76768,
+      "mode": 16893,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 4096,
+      "nlink": 4,
+      "atime_ns": 1794457710110604156,
+      "mtime_ns": 1794456562696009959,
+      "ctime_ns": 1794456562696009959,
+      "xattrs": {}
+    }
+  },
+  "absent_foreign_create_targets": {
+    "/home/kris/Development/continuity-vm-phase1/.task134/outside/new.txt": true,
+    "/home/kris/Development/continuity-vm-phase1/.task134/outside/new-link.txt": true,
+    "/home/kris/Development/continuity-vm-phase1/.task134/outside/newdir": true,
+    "/home/kris/Development/continuity-vm-phase1/.task134/work-peer/new.txt": true,
+    "/home/kris/Development/continuity-vm-phase1/.task134/work-peer/cross.txt": true
+  },
+  "views": [
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2"
+  ],
+  "view_identity_before": [
+    64769,
+    76816
+  ],
+  "view_identity_after": [
+    64769,
+    76816
+  ],
+  "command": [
+    "hermes",
+    "profile",
+    "run",
+    "delete134",
+    "--",
+    "/runtime/venv/bin/python",
+    "/work/task134_actor.py"
+  ]
+}

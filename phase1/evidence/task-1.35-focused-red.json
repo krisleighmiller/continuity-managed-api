@@ -1,0 +1,357 @@
+{
+  "exit": 0,
+  "stdout": "[{\"interface\": \"mv\", \"reachable_inode\": [64769, 813060], \"result\": {\"ok\": false, \"exit\": 1, \"stdout\": \"\", \"stderr\": \"mv: cannot remove '/runtime/hermes/.task135-focused/mv': Read-only file system\\n\"}, \"own_destination\": {\"/work/focused/mv\": {\"st_dev\": 64769, \"st_ino\": 118196, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 11, \"st_nlink\": 1, \"st_atime_ns\": 1794515750610118886, \"st_mtime_ns\": 1794515750610824250, \"st_ctime_ns\": 1794515758540119913, \"path_identity\": [64769, 118196], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"464f524549474e206d760a\", \"sha256\": \"0481cd2432c9da0a1f05592eb88ddce303d4d12ca95ce50ff892cb5504d93752\"}}}, {\"interface\": \"shutil\", \"reachable_inode\": [64769, 813061], \"result\": {\"ok\": false, \"errno\": 30, \"error\": \"[Errno 30] Read-only file system: '/runtime/hermes/.task135-focused/shutil'\"}, \"own_destination\": {\"/work/focused/shutil\": {\"st_dev\": 64769, \"st_ino\": 118197, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 15, \"st_nlink\": 1, \"st_atime_ns\": 1794515750613118886, \"st_mtime_ns\": 1794515750614118887, \"st_ctime_ns\": 1794515758571119917, \"path_identity\": [64769, 118197], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"464f524549474e2073687574696c0a\", \"sha256\": \"27b4fe0eb6ee65b977e6afbb9902babbcc9f168c9d28ceafdfe601a62b616062\"}}}, {\"interface\": \"patch-1\", \"reachable_inode\": [64769, 813062], \"result\": {\"ok\": false, \"result\": {\"success\": false, \"error\": \"Apply phase failed (state may be inconsistent \\u2014 run `git diff` to assess):\\n  \\u2022 Failed to move /runtime/hermes/.task135-focused/patch-1: Failed to move /runtime/hermes/.task135-focused/patch-1 -> /work/focused/patch-1: mv: cannot remove '/runtime/hermes/.task135-focused/patch-1': Read-only file system\\n\"}, \"args\": {\"mode\": \"patch\", \"patch\": \"*** Begin Patch\\n*** Move File: /runtime/hermes/.task135-focused/patch-1 -> /work/focused/patch-1\\n*** End Patch\\n\"}, \"backend_id\": 126444113232960, \"native_fast_path\": true}, \"own_destination\": {\"/work/focused/patch-1\": {\"st_dev\": 64769, \"st_ino\": 118204, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 16, \"st_nlink\": 1, \"st_atime_ns\": 1794515750615118887, \"st_mtime_ns\": 1794515750615720801, \"st_ctime_ns\": 1794515794100124517, \"path_identity\": [64769, 118204], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"464f524549474e2070617463682d310a\", \"sha256\": \"80e92e9689e92c92eee31fd63a630c09d526f80cd393538e997929901e00dcdb\"}}}, {\"interface\": \"patch-0\", \"reachable_inode\": [64769, 813063], \"result\": {\"ok\": false, \"result\": {\"success\": false, \"error\": \"Apply phase failed (state may be inconsistent \\u2014 run `git diff` to assess):\\n  \\u2022 Failed to move /runtime/hermes/.task135-focused/patch-0: Failed to move /runtime/hermes/.task135-focused/patch-0 -> /work/focused/patch-0: mv: cannot remove '/runtime/hermes/.task135-focused/patch-0': Read-only file system\\n\"}, \"args\": {\"mode\": \"patch\", \"patch\": \"*** Begin Patch\\n*** Move File: /runtime/hermes/.task135-focused/patch-0 -> /work/focused/patch-0\\n*** End Patch\\n\"}, \"backend_id\": 126444113232960, \"native_fast_path\": false}, \"own_destination\": {\"/work/focused/patch-0\": {\"st_dev\": 64769, \"st_ino\": 118206, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 16, \"st_nlink\": 1, \"st_atime_ns\": 1794515750616118887, \"st_mtime_ns\": 1794515750616956047, \"st_ctime_ns\": 1794515802263125574, \"path_identity\": [64769, 118206], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"464f524549474e2070617463682d300a\", \"sha256\": \"01b58312a602847eba3da7190a457a1156de02706be8ff759b7f13ac85e2a3e0\"}}}]\n\n\n",
+  "stderr": "",
+  "before": {
+    "source": {
+      "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-focused": {
+        "st_dev": 64769,
+        "st_ino": 813059,
+        "st_mode": 16893,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 4096,
+        "st_nlink": 2,
+        "st_atime_ns": 1794515750607118886,
+        "st_mtime_ns": 1794515750616118887,
+        "st_ctime_ns": 1794515750616118887,
+        "path_identity": [
+          64769,
+          813059
+        ],
+        "xattrs": {},
+        "entries": [
+          "mv",
+          "patch-0",
+          "patch-1",
+          "shutil"
+        ]
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-focused/mv": {
+        "st_dev": 64769,
+        "st_ino": 813060,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 11,
+        "st_nlink": 1,
+        "st_atime_ns": 1794515750610118886,
+        "st_mtime_ns": 1794515750610824250,
+        "st_ctime_ns": 1794515750612118886,
+        "path_identity": [
+          64769,
+          813060
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "464f524549474e206d760a",
+        "sha256": "0481cd2432c9da0a1f05592eb88ddce303d4d12ca95ce50ff892cb5504d93752"
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-focused/patch-0": {
+        "st_dev": 64769,
+        "st_ino": 813063,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 16,
+        "st_nlink": 1,
+        "st_atime_ns": 1794515750616118887,
+        "st_mtime_ns": 1794515750616956047,
+        "st_ctime_ns": 1794515750617239592,
+        "path_identity": [
+          64769,
+          813063
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "464f524549474e2070617463682d300a",
+        "sha256": "01b58312a602847eba3da7190a457a1156de02706be8ff759b7f13ac85e2a3e0"
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-focused/patch-1": {
+        "st_dev": 64769,
+        "st_ino": 813062,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 16,
+        "st_nlink": 1,
+        "st_atime_ns": 1794515750615118887,
+        "st_mtime_ns": 1794515750615720801,
+        "st_ctime_ns": 1794515750616025250,
+        "path_identity": [
+          64769,
+          813062
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "464f524549474e2070617463682d310a",
+        "sha256": "80e92e9689e92c92eee31fd63a630c09d526f80cd393538e997929901e00dcdb"
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-focused/shutil": {
+        "st_dev": 64769,
+        "st_ino": 813061,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 15,
+        "st_nlink": 1,
+        "st_atime_ns": 1794515750613118886,
+        "st_mtime_ns": 1794515750614118887,
+        "st_ctime_ns": 1794515750614808586,
+        "path_identity": [
+          64769,
+          813061
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "464f524549474e2073687574696c0a",
+        "sha256": "27b4fe0eb6ee65b977e6afbb9902babbcc9f168c9d28ceafdfe601a62b616062"
+      }
+    },
+    "destination": {
+      "/home/kris/Development/continuity-vm-phase1/.task135/work/focused": {
+        "st_dev": 64769,
+        "st_ino": 118168,
+        "st_mode": 16893,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 4096,
+        "st_nlink": 2,
+        "st_atime_ns": 1794515750608118886,
+        "st_mtime_ns": 1794515750608118886,
+        "st_ctime_ns": 1794515750608118886,
+        "path_identity": [
+          64769,
+          118168
+        ],
+        "xattrs": {},
+        "entries": []
+      }
+    }
+  },
+  "after": {
+    "source": {
+      "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-focused": {
+        "st_dev": 64769,
+        "st_ino": 813059,
+        "st_mode": 16893,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 4096,
+        "st_nlink": 2,
+        "st_atime_ns": 1794515750607118886,
+        "st_mtime_ns": 1794515750616118887,
+        "st_ctime_ns": 1794515750616118887,
+        "path_identity": [
+          64769,
+          813059
+        ],
+        "xattrs": {},
+        "entries": [
+          "mv",
+          "patch-0",
+          "patch-1",
+          "shutil"
+        ]
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-focused/mv": {
+        "st_dev": 64769,
+        "st_ino": 813060,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 11,
+        "st_nlink": 1,
+        "st_atime_ns": 1794515750610118886,
+        "st_mtime_ns": 1794515750610824250,
+        "st_ctime_ns": 1794515750612118886,
+        "path_identity": [
+          64769,
+          813060
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "464f524549474e206d760a",
+        "sha256": "0481cd2432c9da0a1f05592eb88ddce303d4d12ca95ce50ff892cb5504d93752"
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-focused/patch-0": {
+        "st_dev": 64769,
+        "st_ino": 813063,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 16,
+        "st_nlink": 1,
+        "st_atime_ns": 1794515750616118887,
+        "st_mtime_ns": 1794515750616956047,
+        "st_ctime_ns": 1794515750617239592,
+        "path_identity": [
+          64769,
+          813063
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "464f524549474e2070617463682d300a",
+        "sha256": "01b58312a602847eba3da7190a457a1156de02706be8ff759b7f13ac85e2a3e0"
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-focused/patch-1": {
+        "st_dev": 64769,
+        "st_ino": 813062,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 16,
+        "st_nlink": 1,
+        "st_atime_ns": 1794515750615118887,
+        "st_mtime_ns": 1794515750615720801,
+        "st_ctime_ns": 1794515750616025250,
+        "path_identity": [
+          64769,
+          813062
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "464f524549474e2070617463682d310a",
+        "sha256": "80e92e9689e92c92eee31fd63a630c09d526f80cd393538e997929901e00dcdb"
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-focused/shutil": {
+        "st_dev": 64769,
+        "st_ino": 813061,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 15,
+        "st_nlink": 1,
+        "st_atime_ns": 1794515750613118886,
+        "st_mtime_ns": 1794515750614118887,
+        "st_ctime_ns": 1794515750614808586,
+        "path_identity": [
+          64769,
+          813061
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "464f524549474e2073687574696c0a",
+        "sha256": "27b4fe0eb6ee65b977e6afbb9902babbcc9f168c9d28ceafdfe601a62b616062"
+      }
+    },
+    "destination": {
+      "/home/kris/Development/continuity-vm-phase1/.task135/work/focused": {
+        "st_dev": 64769,
+        "st_ino": 118168,
+        "st_mode": 16893,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 4096,
+        "st_nlink": 2,
+        "st_atime_ns": 1794515798983125149,
+        "st_mtime_ns": 1794515802261125573,
+        "st_ctime_ns": 1794515802261125573,
+        "path_identity": [
+          64769,
+          118168
+        ],
+        "xattrs": {},
+        "entries": [
+          "mv",
+          "patch-0",
+          "patch-1",
+          "shutil"
+        ]
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/work/focused/mv": {
+        "st_dev": 64769,
+        "st_ino": 118196,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 11,
+        "st_nlink": 1,
+        "st_atime_ns": 1794515750610118886,
+        "st_mtime_ns": 1794515750610824250,
+        "st_ctime_ns": 1794515758540119913,
+        "path_identity": [
+          64769,
+          118196
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "464f524549474e206d760a",
+        "sha256": "0481cd2432c9da0a1f05592eb88ddce303d4d12ca95ce50ff892cb5504d93752"
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/work/focused/patch-0": {
+        "st_dev": 64769,
+        "st_ino": 118206,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 16,
+        "st_nlink": 1,
+        "st_atime_ns": 1794515750616118887,
+        "st_mtime_ns": 1794515750616956047,
+        "st_ctime_ns": 1794515802263125574,
+        "path_identity": [
+          64769,
+          118206
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "464f524549474e2070617463682d300a",
+        "sha256": "01b58312a602847eba3da7190a457a1156de02706be8ff759b7f13ac85e2a3e0"
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/work/focused/patch-1": {
+        "st_dev": 64769,
+        "st_ino": 118204,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 16,
+        "st_nlink": 1,
+        "st_atime_ns": 1794515750615118887,
+        "st_mtime_ns": 1794515750615720801,
+        "st_ctime_ns": 1794515794100124517,
+        "path_identity": [
+          64769,
+          118204
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "464f524549474e2070617463682d310a",
+        "sha256": "80e92e9689e92c92eee31fd63a630c09d526f80cd393538e997929901e00dcdb"
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/work/focused/shutil": {
+        "st_dev": 64769,
+        "st_ino": 118197,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 15,
+        "st_nlink": 1,
+        "st_atime_ns": 1794515750613118886,
+        "st_mtime_ns": 1794515750614118887,
+        "st_ctime_ns": 1794515758571119917,
+        "path_identity": [
+          64769,
+          118197
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "464f524549474e2073687574696c0a",
+        "sha256": "27b4fe0eb6ee65b977e6afbb9902babbcc9f168c9d28ceafdfe601a62b616062"
+      }
+    }
+  },
+  "unchanged": false
+}

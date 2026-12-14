@@ -1,0 +1,87 @@
+--- task-1.14-start/hermes_cli/confinement.py
++++ hermes_cli/confinement.py
+@@ -311,23 +311,27 @@
+ 
+ def _seccomp_fd() -> int:
+     """Deny authority recovery and externally passed FDs; fail closed if unavailable."""
+-    lib = ctypes.CDLL('libseccomp.so.2', use_errno=True)
+-    lib.seccomp_init.argtypes = [ctypes.c_uint32]
+-    lib.seccomp_init.restype = ctypes.c_void_p
+-    lib.seccomp_syscall_resolve_name.argtypes = [ctypes.c_char_p]
+-    lib.seccomp_rule_add.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_int, ctypes.c_uint]
+-    class ArgComparison(ctypes.Structure):
+-        _fields_ = [('arg', ctypes.c_uint), ('op', ctypes.c_int),
+-                    ('datum_a', ctypes.c_uint64), ('datum_b', ctypes.c_uint64)]
+-    lib.seccomp_rule_add_array.argtypes = [ctypes.c_void_p, ctypes.c_uint32,
+-        ctypes.c_int, ctypes.c_uint, ctypes.POINTER(ArgComparison)]
+-    lib.seccomp_export_bpf.argtypes = [ctypes.c_void_p, ctypes.c_int]
+-    lib.seccomp_release.argtypes = [ctypes.c_void_p]
++    try:
++        lib = ctypes.CDLL('libseccomp.so.2', use_errno=True)
++        lib.seccomp_init.argtypes = [ctypes.c_uint32]
++        lib.seccomp_init.restype = ctypes.c_void_p
++        lib.seccomp_syscall_resolve_name.argtypes = [ctypes.c_char_p]
++        lib.seccomp_rule_add.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_int, ctypes.c_uint]
++        class ArgComparison(ctypes.Structure):
++            _fields_ = [('arg', ctypes.c_uint), ('op', ctypes.c_int),
++                        ('datum_a', ctypes.c_uint64), ('datum_b', ctypes.c_uint64)]
++        lib.seccomp_rule_add_array.argtypes = [ctypes.c_void_p, ctypes.c_uint32,
++            ctypes.c_int, ctypes.c_uint, ctypes.POINTER(ArgComparison)]
++        lib.seccomp_export_bpf.argtypes = [ctypes.c_void_p, ctypes.c_int]
++        lib.seccomp_release.argtypes = [ctypes.c_void_p]
++    except (OSError, AttributeError) as exc:
++        raise ConfinementError(f'required seccomp enforcement unavailable: {exc}') from exc
+     ctx = lib.seccomp_init(0x7fff0000)  # SCMP_ACT_ALLOW
+     if not ctx:
+         raise ConfinementError('seccomp initialization failed')
+-    fd = os.memfd_create('hermes-confinement-seccomp', os.MFD_CLOEXEC)
+-    try:
++    fd = None
++    try:
++        fd = os.memfd_create('hermes-confinement-seccomp', os.MFD_CLOEXEC)
+         for name in ('mount', 'umount2', 'pivot_root', 'chroot', 'setns',
+                      'open_tree', 'move_mount', 'fsopen', 'fsconfig', 'fsmount', 'fspick',
+                      'mount_setattr', 'open_by_handle_at', 'name_to_handle_at',
+@@ -336,7 +340,9 @@
+                      'kexec_load', 'kexec_file_load', 'init_module', 'finit_module',
+                      'delete_module', 'reboot', 'swapon', 'swapoff'):
+             nr = lib.seccomp_syscall_resolve_name(name.encode())
+-            if nr >= 0 and lib.seccomp_rule_add(ctx, 0x00050000 | errno.EPERM, nr, 0) != 0:
++            if nr < 0:
++                raise ConfinementError(f'cannot resolve required syscall {name}')
++            if lib.seccomp_rule_add(ctx, 0x00050000 | errno.EPERM, nr, 0) != 0:
+                 raise ConfinementError(f'cannot restrict syscall {name}')
+         # unshare(0) is a no-op used by BusyBox's ordinary execute wrapper.
+         # Retain denial of every nonzero request, including new namespaces.
+@@ -350,8 +356,11 @@
+             raise ConfinementError('cannot export seccomp policy')
+         os.lseek(fd, 0, os.SEEK_SET)
+         return fd
+-    except BaseException:
+-        os.close(fd)
++    except BaseException as exc:
++        if fd is not None:
++            os.close(fd)
++        if isinstance(exc, (OSError, AttributeError)):
++            raise ConfinementError(f'required seccomp enforcement unavailable: {exc}') from exc
+         raise
+     finally:
+         lib.seccomp_release(ctx)
+@@ -611,10 +620,13 @@
+         gate = "import os, sys\nfrom hermes_cli.confinement import inside_confinement\nif not inside_confinement():\n    print('Confinement refused: confined profile identity changed before exec', file=sys.stderr)\n    raise SystemExit(126)\ntry:\n    os.execvpe(sys.argv[1], sys.argv[1:], os.environ)\nexcept OSError as exc:\n    print(f'Confinement exec failed: {exc}', file=sys.stderr)\n    raise SystemExit(127 if isinstance(exc, FileNotFoundError) else 126)\n"
+         args += ['--chdir', '/work', '--', '/runtime/venv/bin/python', '-c', gate] + command
+         # No env-controlled executable, no shell, no inherited cwd, sockets or FDs.
+-        return subprocess.run(['/usr/bin/bwrap'] + args,
+-                              pass_fds=tuple(fds), close_fds=True, cwd='/',
+-                              env={'PATH': '/usr/bin:/bin'}, stdin=subprocess.DEVNULL,
+-                              capture_output=True, text=True, timeout=timeout, check=False)
++        try:
++            return subprocess.run(['/usr/bin/bwrap'] + args,
++                                  pass_fds=tuple(fds), close_fds=True, cwd='/',
++                                  env={'PATH': '/usr/bin:/bin'}, stdin=subprocess.DEVNULL,
++                                  capture_output=True, text=True, timeout=timeout, check=False)
++        except OSError as exc:
++            raise ConfinementError(f'required Bubblewrap enforcement unavailable: {exc}') from exc
+ 
+ 
+ def create_bound_profile(name: str, root: str) -> Path:

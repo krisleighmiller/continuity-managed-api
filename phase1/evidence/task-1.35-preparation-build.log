@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import sys,json;from pathlib import Path;from hermes_cli import confinement as c;print(json.dumps({"python":sys.executable,"confinement":c.__file__}));v=c._runtime_view(Path.cwd()/".task135/registry/profiles/rename135");c.create_bound_profile("rename135",str(Path.cwd()/".task135/work"));d={"view":str(v),"key":c._runtime_key(),"registry":str(Path.cwd()/".task135/registry"),"work":str(Path.cwd()/".task135/work"),"installation":str(v/"runtime/hermes")};Path("phase1/evidence/task-1.35-runtime-reuse.json").write_text(json.dumps(d,indent=2));print(json.dumps(d))
+                                                                                                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/kris/Development/continuity-vm-phase1/hermes_cli/confinement.py", line 692, in create_bound_profile
+    home = create_profile(name, no_alias=True, no_skills=True, confined_root=str(canonical))
+  File "/home/kris/Development/continuity-vm-phase1/hermes_cli/profiles.py", line 1377, in create_profile
+    confined_identity = validate_registration(profile_dir, Path(confined_root))
+  File "/home/kris/Development/continuity-vm-phase1/hermes_cli/confinement.py", line 223, in validate_registration
+    _check_root_location(home, root)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/kris/Development/continuity-vm-phase1/hermes_cli/confinement.py", line 172, in _check_root_location
+    raise ConfinementError(f'writable root overlaps trusted admission/runtime input: {trusted}')
+hermes_cli.confinement.ConfinementError: writable root overlaps trusted admission/runtime input: /home/kris/Development/continuity-vm-phase1
+{"python": "/home/kris/Development/continuity-vm-phase1/.venv/bin/python", "confinement": "/home/kris/Development/continuity-vm-phase1/hermes_cli/confinement.py"}

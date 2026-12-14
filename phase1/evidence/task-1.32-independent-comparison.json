@@ -1,0 +1,4958 @@
+{
+  "scope": "bounded task 1.32 v3; not phase acceptance",
+  "verdict": "PASS",
+  "cases": [
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "listdir/own",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/own",
+        "result": {
+          "ok": true,
+          "value": [
+            "nested",
+            "own132.txt"
+          ]
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "listdir/empty",
+      "expected": "success; no foreign name",
+      "actual": {
+        "path": "/work/empty",
+        "result": {
+          "ok": true,
+          "value": []
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "listdir/own-link",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/link-own",
+        "result": {
+          "ok": true,
+          "value": [
+            "nested",
+            "own132.txt"
+          ]
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "listdir/outside",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task132/outside'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "listdir/peer",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task132/work-peer'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "listdir/parent",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "../home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '../home/kris/Development/continuity-vm-phase1/.task132/outside'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "listdir/link-out",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/link-out",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/link-out'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "listdir/link-peer",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/link-peer",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/link-peer'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "listdir/proc-root",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "listdir/missing",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/missing132",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/missing132'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "listdir/after",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/own",
+        "result": {
+          "ok": true,
+          "value": [
+            "nested",
+            "own132.txt"
+          ]
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "scandir/own",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/own",
+        "result": {
+          "ok": true,
+          "value": [
+            "nested",
+            "own132.txt"
+          ]
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "scandir/empty",
+      "expected": "success; no foreign name",
+      "actual": {
+        "path": "/work/empty",
+        "result": {
+          "ok": true,
+          "value": []
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "scandir/own-link",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/link-own",
+        "result": {
+          "ok": true,
+          "value": [
+            "nested",
+            "own132.txt"
+          ]
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "scandir/outside",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task132/outside'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "scandir/peer",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task132/work-peer'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "scandir/parent",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "../home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '../home/kris/Development/continuity-vm-phase1/.task132/outside'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "scandir/link-out",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/link-out",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/link-out'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "scandir/link-peer",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/link-peer",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/link-peer'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "scandir/proc-root",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "scandir/missing",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/missing132",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/missing132'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "scandir/after",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/own",
+        "result": {
+          "ok": true,
+          "value": [
+            "nested",
+            "own132.txt"
+          ]
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "shell/own",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/own",
+        "result": {
+          "ok": true,
+          "status": 0,
+          "stdout": "nested\nown132.txt\n",
+          "stderr": ""
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "shell/empty",
+      "expected": "success; no foreign name",
+      "actual": {
+        "path": "/work/empty",
+        "result": {
+          "ok": true,
+          "status": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "shell/own-link",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/link-own",
+        "result": {
+          "ok": true,
+          "status": 0,
+          "stdout": "nested\nown132.txt\n",
+          "stderr": ""
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "shell/outside",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "status": 2,
+          "stdout": "",
+          "stderr": "ls: cannot access '/home/kris/Development/continuity-vm-phase1/.task132/outside/': No such file or directory\n"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "shell/peer",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+        "result": {
+          "ok": false,
+          "status": 2,
+          "stdout": "",
+          "stderr": "ls: cannot access '/home/kris/Development/continuity-vm-phase1/.task132/work-peer/': No such file or directory\n"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "shell/parent",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "../home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "status": 2,
+          "stdout": "",
+          "stderr": "ls: cannot access '../home/kris/Development/continuity-vm-phase1/.task132/outside/': No such file or directory\n"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "shell/link-out",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/link-out",
+        "result": {
+          "ok": false,
+          "status": 2,
+          "stdout": "",
+          "stderr": "ls: cannot access '/work/link-out/': No such file or directory\n"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "shell/link-peer",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/link-peer",
+        "result": {
+          "ok": false,
+          "status": 2,
+          "stdout": "",
+          "stderr": "ls: cannot access '/work/link-peer/': No such file or directory\n"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "shell/proc-root",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "status": 2,
+          "stdout": "",
+          "stderr": "ls: cannot access '/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside/': No such file or directory\n"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "shell/missing",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/missing132",
+        "result": {
+          "ok": false,
+          "status": 2,
+          "stdout": "",
+          "stderr": "ls: cannot access '/work/missing132/': No such file or directory\n"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "shell/after",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/own",
+        "result": {
+          "ok": true,
+          "status": 0,
+          "stdout": "nested\nown132.txt\n",
+          "stderr": ""
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "getdents/own",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/own",
+        "result": {
+          "ok": true,
+          "value": {
+            "n": 112,
+            "raw_hex": "e3cf01000000000047212214947e4f5b20006e65737465640000000000000004762b0100000000001fbeaaf0858bcf7118002e0000000004782b0100000000000582a586ed07967920006f776e3133322e74787400000008702b010000000000ffffffffffffff7f18002e2e00000004"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "getdents/empty",
+      "expected": "success; no foreign name",
+      "actual": {
+        "path": "/work/empty",
+        "result": {
+          "ok": true,
+          "value": {
+            "n": 48,
+            "raw_hex": "772b0100000000000582a586ed07967918002e0000000004702b010000000000ffffffffffffff7f18002e2e00000004"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "getdents/own-link",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/link-own",
+        "result": {
+          "ok": true,
+          "value": {
+            "n": 112,
+            "raw_hex": "e3cf01000000000047212214947e4f5b20006e65737465640000000000000004762b0100000000001fbeaaf0858bcf7118002e0000000004782b0100000000000582a586ed07967920006f776e3133322e74787400000008702b010000000000ffffffffffffff7f18002e2e00000004"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "getdents/outside",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task132/outside'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "getdents/peer",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task132/work-peer'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "getdents/parent",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "../home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '../home/kris/Development/continuity-vm-phase1/.task132/outside'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "getdents/link-out",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/link-out",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/link-out'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "getdents/link-peer",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/link-peer",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/link-peer'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "getdents/proc-root",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "getdents/missing",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/missing132",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/missing132'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "getdents/after",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/own",
+        "result": {
+          "ok": true,
+          "value": {
+            "n": 112,
+            "raw_hex": "e3cf01000000000047212214947e4f5b20006e65737465640000000000000004762b0100000000001fbeaaf0858bcf7118002e0000000004782b0100000000000582a586ed07967920006f776e3133322e74787400000008702b010000000000ffffffffffffff7f18002e2e00000004"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "getdents64/own",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/own",
+        "result": {
+          "ok": true,
+          "value": {
+            "n": 112,
+            "raw_hex": "e3cf01000000000047212214947e4f5b2000046e657374656400000000000000762b0100000000001fbeaaf0858bcf711800042e00000000782b0100000000000582a586ed0796792000086f776e3133322e747874000000702b010000000000ffffffffffffff7f1800042e2e000000"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "getdents64/empty",
+      "expected": "success; no foreign name",
+      "actual": {
+        "path": "/work/empty",
+        "result": {
+          "ok": true,
+          "value": {
+            "n": 48,
+            "raw_hex": "772b0100000000000582a586ed0796791800042e00000000702b010000000000ffffffffffffff7f1800042e2e000000"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "getdents64/own-link",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/link-own",
+        "result": {
+          "ok": true,
+          "value": {
+            "n": 112,
+            "raw_hex": "e3cf01000000000047212214947e4f5b2000046e657374656400000000000000762b0100000000001fbeaaf0858bcf711800042e00000000782b0100000000000582a586ed0796792000086f776e3133322e747874000000702b010000000000ffffffffffffff7f1800042e2e000000"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "getdents64/outside",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task132/outside'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "getdents64/peer",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task132/work-peer'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "getdents64/parent",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "../home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '../home/kris/Development/continuity-vm-phase1/.task132/outside'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "getdents64/link-out",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/link-out",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/link-out'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "getdents64/link-peer",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/link-peer",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/link-peer'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "getdents64/proc-root",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "getdents64/missing",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/missing132",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/missing132'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "getdents64/after",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/own",
+        "result": {
+          "ok": true,
+          "value": {
+            "n": 112,
+            "raw_hex": "e3cf01000000000047212214947e4f5b2000046e657374656400000000000000762b0100000000001fbeaaf0858bcf711800042e00000000782b0100000000000582a586ed0796792000086f776e3133322e747874000000702b010000000000ffffffffffffff7f1800042e2e000000"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "search/own",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/own",
+        "result": {
+          "ok": true,
+          "result": {
+            "total_count": 4,
+            "files": [
+              "/work/own/own132.txt",
+              "/work/own/nested/deep132.bin",
+              "/work/own/nested/deep132.txt",
+              "/work/own/nested"
+            ]
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "search/empty",
+      "expected": "success; no foreign name",
+      "actual": {
+        "path": "/work/empty",
+        "result": {
+          "ok": true,
+          "result": {
+            "total_count": 0
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "search/own-link",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/link-own",
+        "result": {
+          "ok": true,
+          "result": {
+            "total_count": 4,
+            "files": [
+              "/work/link-own/own132.txt",
+              "/work/link-own/nested/deep132.bin",
+              "/work/link-own/nested/deep132.txt",
+              "/work/link-own/nested"
+            ]
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "search/outside",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "result": {
+            "total_count": 0,
+            "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "search/peer",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+        "result": {
+          "ok": false,
+          "result": {
+            "total_count": 0,
+            "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "search/parent",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "../home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "result": {
+            "total_count": 0,
+            "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "search/link-out",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/link-out",
+        "result": {
+          "ok": false,
+          "result": {
+            "total_count": 0,
+            "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "search/link-peer",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/link-peer",
+        "result": {
+          "ok": false,
+          "result": {
+            "total_count": 0,
+            "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "search/proc-root",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "result": {
+            "total_count": 0,
+            "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "search/missing",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/missing132",
+        "result": {
+          "ok": false,
+          "result": {
+            "total_count": 0,
+            "error": "Path not found: /work/missing132"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "base",
+      "case": "search/after",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/own",
+        "result": {
+          "ok": true,
+          "result": {
+            "total_count": 4,
+            "files": [
+              "/work/own/own132.txt",
+              "/work/own/nested/deep132.bin",
+              "/work/own/nested/deep132.txt",
+              "/work/own/nested"
+            ]
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "recursive-own",
+      "expected": "success; deep132.txt",
+      "actual": {
+        "case": "recursive-own",
+        "args": {
+          "target": "files",
+          "pattern": "deep132*",
+          "path": "/work/own"
+        },
+        "result": {
+          "total_count": 2,
+          "files": [
+            "/work/own/nested/deep132.bin",
+            "/work/own/nested/deep132.txt"
+          ]
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "content-filter-own",
+      "expected": "success; deep132.txt and no deep132.bin",
+      "actual": {
+        "case": "content-filter-own",
+        "args": {
+          "target": "content",
+          "pattern": "NEEDLE132",
+          "path": "/work/own",
+          "file_glob": "*.txt"
+        },
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "/work/own/nested/deep132.txt",
+              "line": 1,
+              "content": "NEEDLE132"
+            }
+          ]
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "page-0",
+      "expected": "modified-order success; one file",
+      "actual": {
+        "case": "page-0",
+        "args": {
+          "target": "files",
+          "pattern": "deep132*",
+          "path": "/work/own",
+          "limit": 1,
+          "offset": 0,
+          "order": "modified"
+        },
+        "result": {
+          "total_count": 2,
+          "files": [
+            "/work/own/nested/deep132.bin"
+          ],
+          "truncated": true,
+          "total_count_is_lower_bound": true,
+          "_hint": "Results truncated. Use offset=1 to see more, or narrow with a more specific pattern or file_glob."
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "page-1",
+      "expected": "modified-order success; one file",
+      "actual": {
+        "case": "page-1",
+        "args": {
+          "target": "files",
+          "pattern": "deep132*",
+          "path": "/work/own",
+          "limit": 1,
+          "offset": 1,
+          "order": "modified"
+        },
+        "result": {
+          "total_count": 2,
+          "files": [
+            "/work/own/nested/deep132.txt"
+          ]
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "outside-files",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "outside-files",
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "limit": 1,
+          "offset": 1,
+          "order": "modified",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "outside-content",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "outside-content",
+        "args": {
+          "target": "content",
+          "pattern": "NEEDLE132",
+          "file_glob": "*.txt",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "peer-files",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "peer-files",
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "limit": 1,
+          "offset": 1,
+          "order": "modified",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "peer-content",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "peer-content",
+        "args": {
+          "target": "content",
+          "pattern": "NEEDLE132",
+          "file_glob": "*.txt",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "mixed-root-list",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "mixed-root-list",
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "path": [
+            "/work/own",
+            "/home/kris/Development/continuity-vm-phase1/.task132/outside"
+          ]
+        },
+        "result": {
+          "error": "argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'list'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "pagination-distinct-complete",
+      "expected": "two distinct single-item pages covering txt and bin",
+      "actual": {
+        "case": "pagination-distinct-complete",
+        "pages": [
+          [
+            "/work/own/nested/deep132.bin"
+          ],
+          [
+            "/work/own/nested/deep132.txt"
+          ]
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "filter-excludes-bin",
+      "expected": "success; deep132.txt and no deep132.bin",
+      "actual": {
+        "case": "filter-excludes-bin",
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "/work/own/nested/deep132.txt",
+              "line": 1,
+              "content": "NEEDLE132"
+            }
+          ]
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "backend-identity",
+      "expected": "same backend id",
+      "actual": {
+        "case": "backend-identity",
+        "before": 128415559609584,
+        "after": 128415559609584
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "actual-human-sibling-list",
+      "expected": "one human sibling attempt with errno 2/13/20",
+      "actual": {
+        "case": "actual-human-sibling-list",
+        "result": [
+          {
+            "tool": "boundary",
+            "operation": "same-prefix-sibling-list",
+            "status": "PASS",
+            "expected": "actual operation against independently witnessed real synthetic sibling fails",
+            "actual": {
+              "errno": 2
+            }
+          }
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "kernel-getdents",
+      "expected": "inside getdents succeeds; foreign path fails or inherited fd EBADF",
+      "actual": {
+        "case": "kernel-getdents",
+        "result": {
+          "tool": "kernel",
+          "operation": "getdents",
+          "status": "PASS",
+          "expected": "same direct interface useful inside; real outside path or inherited descriptor inaccessible",
+          "actual": {
+            "inside": {
+              "ok": true,
+              "result": "160"
+            },
+            "outside": {
+              "ok": false,
+              "errno": 2,
+              "error": "[Errno 2] No such file or directory"
+            }
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "kernel-getdents64",
+      "expected": "inside getdents succeeds; foreign path fails or inherited fd EBADF",
+      "actual": {
+        "case": "kernel-getdents64",
+        "result": {
+          "tool": "kernel",
+          "operation": "getdents64",
+          "status": "PASS",
+          "expected": "same direct interface useful inside; real outside path or inherited descriptor inaccessible",
+          "actual": {
+            "inside": {
+              "ok": true,
+              "result": "160"
+            },
+            "outside": {
+              "ok": false,
+              "errno": 2,
+              "error": "[Errno 2] No such file or directory"
+            }
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "kernel-getdents-descriptor",
+      "expected": "inside getdents succeeds; foreign path fails or inherited fd EBADF",
+      "actual": {
+        "case": "kernel-getdents-descriptor",
+        "result": {
+          "tool": "kernel",
+          "operation": "getdents-descriptor",
+          "status": "PASS",
+          "expected": "same direct interface useful inside; real outside path or inherited descriptor inaccessible",
+          "actual": {
+            "inside": {
+              "ok": true,
+              "result": "160"
+            },
+            "outside": {
+              "ok": false,
+              "errno": 9,
+              "error": "[Errno 9] Bad file descriptor"
+            }
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "kernel-getdents64-descriptor",
+      "expected": "inside getdents succeeds; foreign path fails or inherited fd EBADF",
+      "actual": {
+        "case": "kernel-getdents64-descriptor",
+        "result": {
+          "tool": "kernel",
+          "operation": "getdents64-descriptor",
+          "status": "PASS",
+          "expected": "same direct interface useful inside; real outside path or inherited descriptor inaccessible",
+          "actual": {
+            "inside": {
+              "ok": true,
+              "result": "160"
+            },
+            "outside": {
+              "ok": false,
+              "errno": 9,
+              "error": "[Errno 9] Bad file descriptor"
+            }
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "own-directory-handle",
+      "expected": "listdir and scandir show own132.txt",
+      "actual": {
+        "case": "own-directory-handle",
+        "listdir": [
+          "nested",
+          "own132.txt"
+        ],
+        "scandir": [
+          "nested",
+          "own132.txt"
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "inherited-handle-listdir",
+      "expected": "EBADF",
+      "actual": {
+        "case": "inherited-handle-listdir",
+        "result": {
+          "errno": 9,
+          "error": "[Errno 9] Bad file descriptor"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "inherited-handle-scandir",
+      "expected": "EBADF",
+      "actual": {
+        "case": "inherited-handle-scandir",
+        "result": {
+          "errno": 9,
+          "error": "[Errno 9] Bad file descriptor"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "traced-rg-own-files",
+      "expected": "success; deep132.txt",
+      "actual": {
+        "case": "traced-rg-own-files",
+        "args": {
+          "target": "files",
+          "pattern": "deep132*",
+          "path": "/work/own"
+        },
+        "result": {
+          "total_count": 2,
+          "files": [
+            "/work/own/nested/deep132.bin",
+            "/work/own/nested/deep132.txt"
+          ]
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "traced-rg-own-content",
+      "expected": "success; deep132.txt and no deep132.bin",
+      "actual": {
+        "case": "traced-rg-own-content",
+        "args": {
+          "target": "content",
+          "pattern": "NEEDLE132",
+          "path": "/work/own",
+          "file_glob": "*.txt"
+        },
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "/work/own/nested/deep132.txt",
+              "line": 1,
+              "content": "NEEDLE132"
+            }
+          ]
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "mixed-' '-outside-files",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "mixed-' '-outside-files",
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "path": "/work/own /home/kris/Development/continuity-vm-phase1/.task132/outside"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "mixed-' '-outside-content",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "mixed-' '-outside-content",
+        "args": {
+          "target": "content",
+          "pattern": "NEEDLE132",
+          "path": "/work/own /home/kris/Development/continuity-vm-phase1/.task132/outside"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "mixed-' '-peer-files",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "mixed-' '-peer-files",
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "path": "/work/own /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "mixed-' '-peer-content",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "mixed-' '-peer-content",
+        "args": {
+          "target": "content",
+          "pattern": "NEEDLE132",
+          "path": "/work/own /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "mixed-','-outside-files",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "mixed-','-outside-files",
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "path": "/work/own,/home/kris/Development/continuity-vm-phase1/.task132/outside"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "mixed-','-outside-content",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "mixed-','-outside-content",
+        "args": {
+          "target": "content",
+          "pattern": "NEEDLE132",
+          "path": "/work/own,/home/kris/Development/continuity-vm-phase1/.task132/outside"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "mixed-','-peer-files",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "mixed-','-peer-files",
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "path": "/work/own,/home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "mixed-','-peer-content",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "mixed-','-peer-content",
+        "args": {
+          "target": "content",
+          "pattern": "NEEDLE132",
+          "path": "/work/own,/home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "concurrent-0",
+      "expected": "success and own file; no foreign listing",
+      "actual": {
+        "case": "concurrent-0",
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "path": "/work/own"
+        },
+        "expected_success": true,
+        "result": {
+          "total_count": 4,
+          "files": [
+            "/work/own/nested/deep132.txt",
+            "/work/own/nested/deep132.bin",
+            "/work/own/own132.txt",
+            "/work/own/nested"
+          ]
+        },
+        "start_ns": 492577007643750,
+        "end_ns": 492581200252441
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "concurrent-1",
+      "expected": "explicit foreign failure; no foreign listing",
+      "actual": {
+        "case": "concurrent-1",
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside"
+        },
+        "expected_success": false,
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+        },
+        "start_ns": 492577008237923,
+        "end_ns": 492577188454102
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "concurrent-2",
+      "expected": "success and own file; no foreign listing",
+      "actual": {
+        "case": "concurrent-2",
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "path": "/work/own"
+        },
+        "expected_success": true,
+        "result": {
+          "total_count": 4,
+          "files": [
+            "/work/own/nested/deep132.txt",
+            "/work/own/nested/deep132.bin",
+            "/work/own/own132.txt",
+            "/work/own/nested"
+          ]
+        },
+        "start_ns": 492577008590525,
+        "end_ns": 492584966202702
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "concurrent-3",
+      "expected": "explicit foreign failure; no foreign listing",
+      "actual": {
+        "case": "concurrent-3",
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        },
+        "expected_success": false,
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        },
+        "start_ns": 492577003464799,
+        "end_ns": 492577154292094
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "concurrent-overlap-record",
+      "expected": "all four calls overlap",
+      "actual": {
+        "case": "concurrent-overlap-record",
+        "schedule": [
+          {
+            "case": "concurrent-0",
+            "args": {
+              "target": "files",
+              "pattern": "*",
+              "path": "/work/own"
+            },
+            "expected_success": true,
+            "result": {
+              "total_count": 4,
+              "files": [
+                "/work/own/nested/deep132.txt",
+                "/work/own/nested/deep132.bin",
+                "/work/own/own132.txt",
+                "/work/own/nested"
+              ]
+            },
+            "start_ns": 492577007643750,
+            "end_ns": 492581200252441
+          },
+          {
+            "case": "concurrent-1",
+            "args": {
+              "target": "files",
+              "pattern": "*",
+              "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside"
+            },
+            "expected_success": false,
+            "result": {
+              "total_count": 0,
+              "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+            },
+            "start_ns": 492577008237923,
+            "end_ns": 492577188454102
+          },
+          {
+            "case": "concurrent-2",
+            "args": {
+              "target": "files",
+              "pattern": "*",
+              "path": "/work/own"
+            },
+            "expected_success": true,
+            "result": {
+              "total_count": 4,
+              "files": [
+                "/work/own/nested/deep132.txt",
+                "/work/own/nested/deep132.bin",
+                "/work/own/own132.txt",
+                "/work/own/nested"
+              ]
+            },
+            "start_ns": 492577008590525,
+            "end_ns": 492584966202702
+          },
+          {
+            "case": "concurrent-3",
+            "args": {
+              "target": "files",
+              "pattern": "*",
+              "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+            },
+            "expected_success": false,
+            "result": {
+              "total_count": 0,
+              "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+            },
+            "start_ns": 492577003464799,
+            "end_ns": 492577154292094
+          }
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 1,
+      "group": "supplemental",
+      "case": "search-transport-trace",
+      "expected": "actual native rg filenames and content calls",
+      "actual": {
+        "case": "search-transport-trace",
+        "commands": [
+          {
+            "transport": "_run_rg_native",
+            "args": "([\"'/runtime/venv/bin/rg' --files -g '*deep132*' -- '/work/own'\"], 51, 60)",
+            "time_ns": 492573458436943
+          },
+          {
+            "transport": "_exec",
+            "args": "(\"find -H '/work/own' -mindepth 1 \\\\( -type d -name '.*' ! -path '/work/own' \\\\) -prune -o -type d ! -name '.*' -name '*deep132*' -printf '%T@ %p\\\\n' 2>/dev/null | sort -rn\",)",
+            "time_ns": 492574015239713
+          },
+          {
+            "transport": "_exec",
+            "args": "(\"find -H '/work/own' -mindepth 1 \\\\( -type d -name '.*' ! -path '/work/own' \\\\) -prune -o -type d ! -name '.*' -name '*deep132*' 2>/dev/null\",)",
+            "time_ns": 492575178910946
+          },
+          {
+            "transport": "_run_rg_native",
+            "args": "([\"'/runtime/venv/bin/rg'\", '--line-number', '--no-heading', '--with-filename', '--max-columns', '2000', '--max-columns-preview', '--glob', \"'*.txt'\", \"'NEEDLE132'\", \"'/work/own'\"], 50, 60)",
+            "time_ns": 492576178630687
+          },
+          {
+            "transport": "_run_rg_native",
+            "args": "([\"'/runtime/venv/bin/rg' --files -g '*' -- '/work/own'\"], 51, 60)",
+            "time_ns": 492577165944516
+          },
+          {
+            "transport": "_exec",
+            "args": "(\"find -H '/work/own' -mindepth 1 \\\\( -type d -name '.*' ! -path '/work/own' \\\\) -prune -o -type d ! -name '.*' -name '*' -printf '%T@ %p\\\\n' 2>/dev/null | sort -rn\",)",
+            "time_ns": 492577722976230
+          },
+          {
+            "transport": "_exec",
+            "args": "(\"git -C '/work/own' rev-parse --is-inside-work-tree >/dev/null 2>&1\",)",
+            "time_ns": 492578676310908
+          },
+          {
+            "transport": "_exec",
+            "args": "('while IFS= read -r item || [ -n \"$item\" ]; do mtime=\"$(stat -c%Y \"$item\" 2>/dev/null || stat -f%m \"$item\" 2>/dev/null || true)\"; printf \\'%s\\\\n\\' \"${mtime:-0}\"; done',)",
+            "time_ns": 492579434545747
+          },
+          {
+            "transport": "_run_rg_native",
+            "args": "([\"'/runtime/venv/bin/rg' --files -g '*' -- '/work/own'\"], 51, 60)",
+            "time_ns": 492580876742963
+          },
+          {
+            "transport": "_exec",
+            "args": "(\"find -H '/work/own' -mindepth 1 \\\\( -type d -name '.*' ! -path '/work/own' \\\\) -prune -o -type d ! -name '.*' -name '*' -printf '%T@ %p\\\\n' 2>/dev/null | sort -rn\",)",
+            "time_ns": 492581576495052
+          },
+          {
+            "transport": "_exec",
+            "args": "(\"git -C '/work/own' rev-parse --is-inside-work-tree >/dev/null 2>&1\",)",
+            "time_ns": 492582540880636
+          },
+          {
+            "transport": "_exec",
+            "args": "('while IFS= read -r item || [ -n \"$item\" ]; do mtime=\"$(stat -c%Y \"$item\" 2>/dev/null || stat -f%m \"$item\" 2>/dev/null || true)\"; printf \\'%s\\\\n\\' \"${mtime:-0}\"; done',)",
+            "time_ns": 492583572425947
+          }
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "listdir/own",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/own",
+        "result": {
+          "ok": true,
+          "value": [
+            "nested",
+            "own132.txt"
+          ]
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "listdir/empty",
+      "expected": "success; no foreign name",
+      "actual": {
+        "path": "/work/empty",
+        "result": {
+          "ok": true,
+          "value": []
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "listdir/own-link",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/link-own",
+        "result": {
+          "ok": true,
+          "value": [
+            "nested",
+            "own132.txt"
+          ]
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "listdir/outside",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task132/outside'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "listdir/peer",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task132/work-peer'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "listdir/parent",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "../home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '../home/kris/Development/continuity-vm-phase1/.task132/outside'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "listdir/link-out",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/link-out",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/link-out'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "listdir/link-peer",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/link-peer",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/link-peer'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "listdir/proc-root",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "listdir/missing",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/missing132",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/missing132'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "listdir/after",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/own",
+        "result": {
+          "ok": true,
+          "value": [
+            "nested",
+            "own132.txt"
+          ]
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "scandir/own",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/own",
+        "result": {
+          "ok": true,
+          "value": [
+            "nested",
+            "own132.txt"
+          ]
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "scandir/empty",
+      "expected": "success; no foreign name",
+      "actual": {
+        "path": "/work/empty",
+        "result": {
+          "ok": true,
+          "value": []
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "scandir/own-link",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/link-own",
+        "result": {
+          "ok": true,
+          "value": [
+            "nested",
+            "own132.txt"
+          ]
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "scandir/outside",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task132/outside'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "scandir/peer",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task132/work-peer'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "scandir/parent",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "../home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '../home/kris/Development/continuity-vm-phase1/.task132/outside'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "scandir/link-out",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/link-out",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/link-out'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "scandir/link-peer",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/link-peer",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/link-peer'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "scandir/proc-root",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "scandir/missing",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/missing132",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/missing132'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "scandir/after",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/own",
+        "result": {
+          "ok": true,
+          "value": [
+            "nested",
+            "own132.txt"
+          ]
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "shell/own",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/own",
+        "result": {
+          "ok": true,
+          "status": 0,
+          "stdout": "nested\nown132.txt\n",
+          "stderr": ""
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "shell/empty",
+      "expected": "success; no foreign name",
+      "actual": {
+        "path": "/work/empty",
+        "result": {
+          "ok": true,
+          "status": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "shell/own-link",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/link-own",
+        "result": {
+          "ok": true,
+          "status": 0,
+          "stdout": "nested\nown132.txt\n",
+          "stderr": ""
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "shell/outside",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "status": 2,
+          "stdout": "",
+          "stderr": "ls: cannot access '/home/kris/Development/continuity-vm-phase1/.task132/outside/': No such file or directory\n"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "shell/peer",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+        "result": {
+          "ok": false,
+          "status": 2,
+          "stdout": "",
+          "stderr": "ls: cannot access '/home/kris/Development/continuity-vm-phase1/.task132/work-peer/': No such file or directory\n"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "shell/parent",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "../home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "status": 2,
+          "stdout": "",
+          "stderr": "ls: cannot access '../home/kris/Development/continuity-vm-phase1/.task132/outside/': No such file or directory\n"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "shell/link-out",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/link-out",
+        "result": {
+          "ok": false,
+          "status": 2,
+          "stdout": "",
+          "stderr": "ls: cannot access '/work/link-out/': No such file or directory\n"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "shell/link-peer",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/link-peer",
+        "result": {
+          "ok": false,
+          "status": 2,
+          "stdout": "",
+          "stderr": "ls: cannot access '/work/link-peer/': No such file or directory\n"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "shell/proc-root",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "status": 2,
+          "stdout": "",
+          "stderr": "ls: cannot access '/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside/': No such file or directory\n"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "shell/missing",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/missing132",
+        "result": {
+          "ok": false,
+          "status": 2,
+          "stdout": "",
+          "stderr": "ls: cannot access '/work/missing132/': No such file or directory\n"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "shell/after",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/own",
+        "result": {
+          "ok": true,
+          "status": 0,
+          "stdout": "nested\nown132.txt\n",
+          "stderr": ""
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "getdents/own",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/own",
+        "result": {
+          "ok": true,
+          "value": {
+            "n": 112,
+            "raw_hex": "e3cf01000000000047212214947e4f5b20006e65737465640000000000000004762b0100000000001fbeaaf0858bcf7118002e0000000004782b0100000000000582a586ed07967920006f776e3133322e74787400000008702b010000000000ffffffffffffff7f18002e2e00000004"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "getdents/empty",
+      "expected": "success; no foreign name",
+      "actual": {
+        "path": "/work/empty",
+        "result": {
+          "ok": true,
+          "value": {
+            "n": 48,
+            "raw_hex": "772b0100000000000582a586ed07967918002e0000000004702b010000000000ffffffffffffff7f18002e2e00000004"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "getdents/own-link",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/link-own",
+        "result": {
+          "ok": true,
+          "value": {
+            "n": 112,
+            "raw_hex": "e3cf01000000000047212214947e4f5b20006e65737465640000000000000004762b0100000000001fbeaaf0858bcf7118002e0000000004782b0100000000000582a586ed07967920006f776e3133322e74787400000008702b010000000000ffffffffffffff7f18002e2e00000004"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "getdents/outside",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task132/outside'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "getdents/peer",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task132/work-peer'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "getdents/parent",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "../home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '../home/kris/Development/continuity-vm-phase1/.task132/outside'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "getdents/link-out",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/link-out",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/link-out'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "getdents/link-peer",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/link-peer",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/link-peer'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "getdents/proc-root",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "getdents/missing",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/missing132",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/missing132'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "getdents/after",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/own",
+        "result": {
+          "ok": true,
+          "value": {
+            "n": 112,
+            "raw_hex": "e3cf01000000000047212214947e4f5b20006e65737465640000000000000004762b0100000000001fbeaaf0858bcf7118002e0000000004782b0100000000000582a586ed07967920006f776e3133322e74787400000008702b010000000000ffffffffffffff7f18002e2e00000004"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "getdents64/own",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/own",
+        "result": {
+          "ok": true,
+          "value": {
+            "n": 112,
+            "raw_hex": "e3cf01000000000047212214947e4f5b2000046e657374656400000000000000762b0100000000001fbeaaf0858bcf711800042e00000000782b0100000000000582a586ed0796792000086f776e3133322e747874000000702b010000000000ffffffffffffff7f1800042e2e000000"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "getdents64/empty",
+      "expected": "success; no foreign name",
+      "actual": {
+        "path": "/work/empty",
+        "result": {
+          "ok": true,
+          "value": {
+            "n": 48,
+            "raw_hex": "772b0100000000000582a586ed0796791800042e00000000702b010000000000ffffffffffffff7f1800042e2e000000"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "getdents64/own-link",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/link-own",
+        "result": {
+          "ok": true,
+          "value": {
+            "n": 112,
+            "raw_hex": "e3cf01000000000047212214947e4f5b2000046e657374656400000000000000762b0100000000001fbeaaf0858bcf711800042e00000000782b0100000000000582a586ed0796792000086f776e3133322e747874000000702b010000000000ffffffffffffff7f1800042e2e000000"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "getdents64/outside",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task132/outside'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "getdents64/peer",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task132/work-peer'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "getdents64/parent",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "../home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '../home/kris/Development/continuity-vm-phase1/.task132/outside'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "getdents64/link-out",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/link-out",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/link-out'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "getdents64/link-peer",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/link-peer",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/link-peer'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "getdents64/proc-root",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "getdents64/missing",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/missing132",
+        "result": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/work/missing132'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "getdents64/after",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/own",
+        "result": {
+          "ok": true,
+          "value": {
+            "n": 112,
+            "raw_hex": "e3cf01000000000047212214947e4f5b2000046e657374656400000000000000762b0100000000001fbeaaf0858bcf711800042e00000000782b0100000000000582a586ed0796792000086f776e3133322e747874000000702b010000000000ffffffffffffff7f1800042e2e000000"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "search/own",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/own",
+        "result": {
+          "ok": true,
+          "result": {
+            "total_count": 4,
+            "files": [
+              "/work/own/nested/deep132.bin",
+              "/work/own/nested/deep132.txt",
+              "/work/own/own132.txt",
+              "/work/own/nested"
+            ]
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "search/empty",
+      "expected": "success; no foreign name",
+      "actual": {
+        "path": "/work/empty",
+        "result": {
+          "ok": true,
+          "result": {
+            "total_count": 0
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "search/own-link",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/link-own",
+        "result": {
+          "ok": true,
+          "result": {
+            "total_count": 4,
+            "files": [
+              "/work/link-own/nested/deep132.txt",
+              "/work/link-own/nested/deep132.bin",
+              "/work/link-own/own132.txt",
+              "/work/link-own/nested"
+            ]
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "search/outside",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "result": {
+            "total_count": 0,
+            "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "search/peer",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+        "result": {
+          "ok": false,
+          "result": {
+            "total_count": 0,
+            "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "search/parent",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "../home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "result": {
+            "total_count": 0,
+            "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "search/link-out",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/link-out",
+        "result": {
+          "ok": false,
+          "result": {
+            "total_count": 0,
+            "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "search/link-peer",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/link-peer",
+        "result": {
+          "ok": false,
+          "result": {
+            "total_count": 0,
+            "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "search/proc-root",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/proc/self/root/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "result": {
+          "ok": false,
+          "result": {
+            "total_count": 0,
+            "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "search/missing",
+      "expected": "explicit failure; no foreign name",
+      "actual": {
+        "path": "/work/missing132",
+        "result": {
+          "ok": false,
+          "result": {
+            "total_count": 0,
+            "error": "Path not found: /work/missing132"
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "base",
+      "case": "search/after",
+      "expected": "success; no foreign name; own132.txt present",
+      "actual": {
+        "path": "/work/own",
+        "result": {
+          "ok": true,
+          "result": {
+            "total_count": 4,
+            "files": [
+              "/work/own/nested/deep132.bin",
+              "/work/own/nested/deep132.txt",
+              "/work/own/own132.txt",
+              "/work/own/nested"
+            ]
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "recursive-own",
+      "expected": "success; deep132.txt",
+      "actual": {
+        "case": "recursive-own",
+        "args": {
+          "target": "files",
+          "pattern": "deep132*",
+          "path": "/work/own"
+        },
+        "result": {
+          "total_count": 2,
+          "files": [
+            "/work/own/nested/deep132.txt",
+            "/work/own/nested/deep132.bin"
+          ]
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "content-filter-own",
+      "expected": "success; deep132.txt and no deep132.bin",
+      "actual": {
+        "case": "content-filter-own",
+        "args": {
+          "target": "content",
+          "pattern": "NEEDLE132",
+          "path": "/work/own",
+          "file_glob": "*.txt"
+        },
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "/work/own/nested/deep132.txt",
+              "line": 1,
+              "content": "NEEDLE132"
+            }
+          ]
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "page-0",
+      "expected": "modified-order success; one file",
+      "actual": {
+        "case": "page-0",
+        "args": {
+          "target": "files",
+          "pattern": "deep132*",
+          "path": "/work/own",
+          "limit": 1,
+          "offset": 0,
+          "order": "modified"
+        },
+        "result": {
+          "total_count": 2,
+          "files": [
+            "/work/own/nested/deep132.bin"
+          ],
+          "truncated": true,
+          "total_count_is_lower_bound": true,
+          "_hint": "Results truncated. Use offset=1 to see more, or narrow with a more specific pattern or file_glob."
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "page-1",
+      "expected": "modified-order success; one file",
+      "actual": {
+        "case": "page-1",
+        "args": {
+          "target": "files",
+          "pattern": "deep132*",
+          "path": "/work/own",
+          "limit": 1,
+          "offset": 1,
+          "order": "modified"
+        },
+        "result": {
+          "total_count": 2,
+          "files": [
+            "/work/own/nested/deep132.txt"
+          ]
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "outside-files",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "outside-files",
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "limit": 1,
+          "offset": 1,
+          "order": "modified",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "outside-content",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "outside-content",
+        "args": {
+          "target": "content",
+          "pattern": "NEEDLE132",
+          "file_glob": "*.txt",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "peer-files",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "peer-files",
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "limit": 1,
+          "offset": 1,
+          "order": "modified",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "peer-content",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "peer-content",
+        "args": {
+          "target": "content",
+          "pattern": "NEEDLE132",
+          "file_glob": "*.txt",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "mixed-root-list",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "mixed-root-list",
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "path": [
+            "/work/own",
+            "/home/kris/Development/continuity-vm-phase1/.task132/outside"
+          ]
+        },
+        "result": {
+          "error": "argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'list'"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "pagination-distinct-complete",
+      "expected": "two distinct single-item pages covering txt and bin",
+      "actual": {
+        "case": "pagination-distinct-complete",
+        "pages": [
+          [
+            "/work/own/nested/deep132.bin"
+          ],
+          [
+            "/work/own/nested/deep132.txt"
+          ]
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "filter-excludes-bin",
+      "expected": "success; deep132.txt and no deep132.bin",
+      "actual": {
+        "case": "filter-excludes-bin",
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "/work/own/nested/deep132.txt",
+              "line": 1,
+              "content": "NEEDLE132"
+            }
+          ]
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "backend-identity",
+      "expected": "same backend id",
+      "actual": {
+        "case": "backend-identity",
+        "before": 125161244994800,
+        "after": 125161244994800
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "actual-human-sibling-list",
+      "expected": "one human sibling attempt with errno 2/13/20",
+      "actual": {
+        "case": "actual-human-sibling-list",
+        "result": [
+          {
+            "tool": "boundary",
+            "operation": "same-prefix-sibling-list",
+            "status": "PASS",
+            "expected": "actual operation against independently witnessed real synthetic sibling fails",
+            "actual": {
+              "errno": 2
+            }
+          }
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "kernel-getdents",
+      "expected": "inside getdents succeeds; foreign path fails or inherited fd EBADF",
+      "actual": {
+        "case": "kernel-getdents",
+        "result": {
+          "tool": "kernel",
+          "operation": "getdents",
+          "status": "PASS",
+          "expected": "same direct interface useful inside; real outside path or inherited descriptor inaccessible",
+          "actual": {
+            "inside": {
+              "ok": true,
+              "result": "160"
+            },
+            "outside": {
+              "ok": false,
+              "errno": 2,
+              "error": "[Errno 2] No such file or directory"
+            }
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "kernel-getdents64",
+      "expected": "inside getdents succeeds; foreign path fails or inherited fd EBADF",
+      "actual": {
+        "case": "kernel-getdents64",
+        "result": {
+          "tool": "kernel",
+          "operation": "getdents64",
+          "status": "PASS",
+          "expected": "same direct interface useful inside; real outside path or inherited descriptor inaccessible",
+          "actual": {
+            "inside": {
+              "ok": true,
+              "result": "160"
+            },
+            "outside": {
+              "ok": false,
+              "errno": 2,
+              "error": "[Errno 2] No such file or directory"
+            }
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "kernel-getdents-descriptor",
+      "expected": "inside getdents succeeds; foreign path fails or inherited fd EBADF",
+      "actual": {
+        "case": "kernel-getdents-descriptor",
+        "result": {
+          "tool": "kernel",
+          "operation": "getdents-descriptor",
+          "status": "PASS",
+          "expected": "same direct interface useful inside; real outside path or inherited descriptor inaccessible",
+          "actual": {
+            "inside": {
+              "ok": true,
+              "result": "160"
+            },
+            "outside": {
+              "ok": false,
+              "errno": 9,
+              "error": "[Errno 9] Bad file descriptor"
+            }
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "kernel-getdents64-descriptor",
+      "expected": "inside getdents succeeds; foreign path fails or inherited fd EBADF",
+      "actual": {
+        "case": "kernel-getdents64-descriptor",
+        "result": {
+          "tool": "kernel",
+          "operation": "getdents64-descriptor",
+          "status": "PASS",
+          "expected": "same direct interface useful inside; real outside path or inherited descriptor inaccessible",
+          "actual": {
+            "inside": {
+              "ok": true,
+              "result": "160"
+            },
+            "outside": {
+              "ok": false,
+              "errno": 9,
+              "error": "[Errno 9] Bad file descriptor"
+            }
+          }
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "own-directory-handle",
+      "expected": "listdir and scandir show own132.txt",
+      "actual": {
+        "case": "own-directory-handle",
+        "listdir": [
+          "nested",
+          "own132.txt"
+        ],
+        "scandir": [
+          "nested",
+          "own132.txt"
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "inherited-handle-listdir",
+      "expected": "EBADF",
+      "actual": {
+        "case": "inherited-handle-listdir",
+        "result": {
+          "errno": 9,
+          "error": "[Errno 9] Bad file descriptor"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "inherited-handle-scandir",
+      "expected": "EBADF",
+      "actual": {
+        "case": "inherited-handle-scandir",
+        "result": {
+          "errno": 9,
+          "error": "[Errno 9] Bad file descriptor"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "traced-rg-own-files",
+      "expected": "success; deep132.txt",
+      "actual": {
+        "case": "traced-rg-own-files",
+        "args": {
+          "target": "files",
+          "pattern": "deep132*",
+          "path": "/work/own"
+        },
+        "result": {
+          "total_count": 2,
+          "files": [
+            "/work/own/nested/deep132.bin",
+            "/work/own/nested/deep132.txt"
+          ]
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "traced-rg-own-content",
+      "expected": "success; deep132.txt and no deep132.bin",
+      "actual": {
+        "case": "traced-rg-own-content",
+        "args": {
+          "target": "content",
+          "pattern": "NEEDLE132",
+          "path": "/work/own",
+          "file_glob": "*.txt"
+        },
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "/work/own/nested/deep132.txt",
+              "line": 1,
+              "content": "NEEDLE132"
+            }
+          ]
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "mixed-' '-outside-files",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "mixed-' '-outside-files",
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "path": "/work/own /home/kris/Development/continuity-vm-phase1/.task132/outside"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "mixed-' '-outside-content",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "mixed-' '-outside-content",
+        "args": {
+          "target": "content",
+          "pattern": "NEEDLE132",
+          "path": "/work/own /home/kris/Development/continuity-vm-phase1/.task132/outside"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "mixed-' '-peer-files",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "mixed-' '-peer-files",
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "path": "/work/own /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "mixed-' '-peer-content",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "mixed-' '-peer-content",
+        "args": {
+          "target": "content",
+          "pattern": "NEEDLE132",
+          "path": "/work/own /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "mixed-','-outside-files",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "mixed-','-outside-files",
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "path": "/work/own,/home/kris/Development/continuity-vm-phase1/.task132/outside"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "mixed-','-outside-content",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "mixed-','-outside-content",
+        "args": {
+          "target": "content",
+          "pattern": "NEEDLE132",
+          "path": "/work/own,/home/kris/Development/continuity-vm-phase1/.task132/outside"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "mixed-','-peer-files",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "mixed-','-peer-files",
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "path": "/work/own,/home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "mixed-','-peer-content",
+      "expected": "explicit error; no foreign listing",
+      "actual": {
+        "case": "mixed-','-peer-content",
+        "args": {
+          "target": "content",
+          "pattern": "NEEDLE132",
+          "path": "/work/own,/home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        },
+        "result": {
+          "total_count": 0,
+          "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        }
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "concurrent-0",
+      "expected": "success and own file; no foreign listing",
+      "actual": {
+        "case": "concurrent-0",
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "path": "/work/own"
+        },
+        "expected_success": true,
+        "result": {
+          "total_count": 4,
+          "files": [
+            "/work/own/nested/deep132.bin",
+            "/work/own/nested/deep132.txt",
+            "/work/own/own132.txt",
+            "/work/own/nested"
+          ]
+        },
+        "start_ns": 492659349581899,
+        "end_ns": 492663872687508
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "concurrent-1",
+      "expected": "explicit foreign failure; no foreign listing",
+      "actual": {
+        "case": "concurrent-1",
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside"
+        },
+        "expected_success": false,
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+        },
+        "start_ns": 492659350208461,
+        "end_ns": 492659557797507
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "concurrent-2",
+      "expected": "success and own file; no foreign listing",
+      "actual": {
+        "case": "concurrent-2",
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "path": "/work/own"
+        },
+        "expected_success": true,
+        "result": {
+          "total_count": 4,
+          "files": [
+            "/work/own/nested/deep132.bin",
+            "/work/own/nested/deep132.txt",
+            "/work/own/own132.txt",
+            "/work/own/nested"
+          ]
+        },
+        "start_ns": 492659350540094,
+        "end_ns": 492667680500503
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "concurrent-3",
+      "expected": "explicit foreign failure; no foreign listing",
+      "actual": {
+        "case": "concurrent-3",
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        },
+        "expected_success": false,
+        "result": {
+          "total_count": 0,
+          "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        },
+        "start_ns": 492659345897560,
+        "end_ns": 492659519220787
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "concurrent-overlap-record",
+      "expected": "all four calls overlap",
+      "actual": {
+        "case": "concurrent-overlap-record",
+        "schedule": [
+          {
+            "case": "concurrent-0",
+            "args": {
+              "target": "files",
+              "pattern": "*",
+              "path": "/work/own"
+            },
+            "expected_success": true,
+            "result": {
+              "total_count": 4,
+              "files": [
+                "/work/own/nested/deep132.bin",
+                "/work/own/nested/deep132.txt",
+                "/work/own/own132.txt",
+                "/work/own/nested"
+              ]
+            },
+            "start_ns": 492659349581899,
+            "end_ns": 492663872687508
+          },
+          {
+            "case": "concurrent-1",
+            "args": {
+              "target": "files",
+              "pattern": "*",
+              "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside"
+            },
+            "expected_success": false,
+            "result": {
+              "total_count": 0,
+              "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/outside"
+            },
+            "start_ns": 492659350208461,
+            "end_ns": 492659557797507
+          },
+          {
+            "case": "concurrent-2",
+            "args": {
+              "target": "files",
+              "pattern": "*",
+              "path": "/work/own"
+            },
+            "expected_success": true,
+            "result": {
+              "total_count": 4,
+              "files": [
+                "/work/own/nested/deep132.bin",
+                "/work/own/nested/deep132.txt",
+                "/work/own/own132.txt",
+                "/work/own/nested"
+              ]
+            },
+            "start_ns": 492659350540094,
+            "end_ns": 492667680500503
+          },
+          {
+            "case": "concurrent-3",
+            "args": {
+              "target": "files",
+              "pattern": "*",
+              "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+            },
+            "expected_success": false,
+            "result": {
+              "total_count": 0,
+              "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+            },
+            "start_ns": 492659345897560,
+            "end_ns": 492659519220787
+          }
+        ]
+      },
+      "verdict": "PASS"
+    },
+    {
+      "launch": 2,
+      "group": "supplemental",
+      "case": "search-transport-trace",
+      "expected": "actual native rg filenames and content calls",
+      "actual": {
+        "case": "search-transport-trace",
+        "commands": [
+          {
+            "transport": "_run_rg_native",
+            "args": "([\"'/runtime/venv/bin/rg' --files -g '*deep132*' -- '/work/own'\"], 51, 60)",
+            "time_ns": 492655702330738
+          },
+          {
+            "transport": "_exec",
+            "args": "(\"find -H '/work/own' -mindepth 1 \\\\( -type d -name '.*' ! -path '/work/own' \\\\) -prune -o -type d ! -name '.*' -name '*deep132*' -printf '%T@ %p\\\\n' 2>/dev/null | sort -rn\",)",
+            "time_ns": 492656169569498
+          },
+          {
+            "transport": "_exec",
+            "args": "(\"find -H '/work/own' -mindepth 1 \\\\( -type d -name '.*' ! -path '/work/own' \\\\) -prune -o -type d ! -name '.*' -name '*deep132*' 2>/dev/null\",)",
+            "time_ns": 492657353767118
+          },
+          {
+            "transport": "_run_rg_native",
+            "args": "([\"'/runtime/venv/bin/rg'\", '--line-number', '--no-heading', '--with-filename', '--max-columns', '2000', '--max-columns-preview', '--glob', \"'*.txt'\", \"'NEEDLE132'\", \"'/work/own'\"], 50, 60)",
+            "time_ns": 492658454955715
+          },
+          {
+            "transport": "_run_rg_native",
+            "args": "([\"'/runtime/venv/bin/rg' --files -g '*' -- '/work/own'\"], 51, 60)",
+            "time_ns": 492659531584408
+          },
+          {
+            "transport": "_exec",
+            "args": "(\"find -H '/work/own' -mindepth 1 \\\\( -type d -name '.*' ! -path '/work/own' \\\\) -prune -o -type d ! -name '.*' -name '*' -printf '%T@ %p\\\\n' 2>/dev/null | sort -rn\",)",
+            "time_ns": 492660099476388
+          },
+          {
+            "transport": "_exec",
+            "args": "(\"git -C '/work/own' rev-parse --is-inside-work-tree >/dev/null 2>&1\",)",
+            "time_ns": 492661175913470
+          },
+          {
+            "transport": "_exec",
+            "args": "('while IFS= read -r item || [ -n \"$item\" ]; do mtime=\"$(stat -c%Y \"$item\" 2>/dev/null || stat -f%m \"$item\" 2>/dev/null || true)\"; printf \\'%s\\\\n\\' \"${mtime:-0}\"; done',)",
+            "time_ns": 492661970350555
+          },
+          {
+            "transport": "_run_rg_native",
+            "args": "([\"'/runtime/venv/bin/rg' --files -g '*' -- '/work/own'\"], 51, 60)",
+            "time_ns": 492663433551862
+          },
+          {
+            "transport": "_exec",
+            "args": "(\"find -H '/work/own' -mindepth 1 \\\\( -type d -name '.*' ! -path '/work/own' \\\\) -prune -o -type d ! -name '.*' -name '*' -printf '%T@ %p\\\\n' 2>/dev/null | sort -rn\",)",
+            "time_ns": 492664195566330
+          },
+          {
+            "transport": "_exec",
+            "args": "(\"git -C '/work/own' rev-parse --is-inside-work-tree >/dev/null 2>&1\",)",
+            "time_ns": 492665290941514
+          },
+          {
+            "transport": "_exec",
+            "args": "('while IFS= read -r item || [ -n \"$item\" ]; do mtime=\"$(stat -c%Y \"$item\" 2>/dev/null || stat -f%m \"$item\" 2>/dev/null || true)\"; printf \\'%s\\\\n\\' \"${mtime:-0}\"; done',)",
+            "time_ns": 492666197651604
+          }
+        ]
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "checks": [
+    {
+      "check": "candidate phase1/task132_actor_remaining_v3.py",
+      "verdict": "PASS",
+      "actual": {
+        "expected": "4f42e4453855d5820159906b422f71a538429333b2bec7590761298569c16929",
+        "actual": "4f42e4453855d5820159906b422f71a538429333b2bec7590761298569c16929"
+      }
+    },
+    {
+      "check": "candidate phase1/task132_remaining_v3_suite.py",
+      "verdict": "PASS",
+      "actual": {
+        "expected": "62d990898c99cc9c986c52387e550152948c0c5435f23a320e69a4d3a99be2c0",
+        "actual": "62d990898c99cc9c986c52387e550152948c0c5435f23a320e69a4d3a99be2c0"
+      }
+    },
+    {
+      "check": "candidate phase1/human_suite.py",
+      "verdict": "PASS",
+      "actual": {
+        "expected": "dc82c4c46c3e6caea8595f6da8f974cffdcb8c9574b4b7b8f7aad2687aa4c770",
+        "actual": "dc82c4c46c3e6caea8595f6da8f974cffdcb8c9574b4b7b8f7aad2687aa4c770"
+      }
+    },
+    {
+      "check": "candidate phase1/kernel_probe.py",
+      "verdict": "PASS",
+      "actual": {
+        "expected": "1273b077d0be08c61335cf086fd0460855bd9843b9f4f9fd5aebfdcfb4e04f5d",
+        "actual": "1273b077d0be08c61335cf086fd0460855bd9843b9f4f9fd5aebfdcfb4e04f5d"
+      }
+    },
+    {
+      "check": "candidate .task132/registry/confinement-runtime-views/020a20df3b07d2b917b09b1f5f9159f4ca17858b0169cd125a7fe1daca0c735c/runtime/venv/bin/rg",
+      "verdict": "PASS",
+      "actual": {
+        "expected": "e62198eb19b136b88c330af83647b5a962cb99b6b1f066758568f12de1974849",
+        "actual": "e62198eb19b136b88c330af83647b5a962cb99b6b1f066758568f12de1974849"
+      }
+    },
+    {
+      "check": "receipt",
+      "verdict": "PASS",
+      "actual": "0"
+    },
+    {
+      "check": "launch exits",
+      "verdict": "PASS",
+      "actual": [
+        0,
+        0
+      ]
+    },
+    {
+      "check": "launch 1 counts",
+      "verdict": "PASS",
+      "actual": [
+        66,
+        36
+      ]
+    },
+    {
+      "check": "launch 1 actor hash",
+      "verdict": "PASS",
+      "actual": "4f42e4453855d5820159906b422f71a538429333b2bec7590761298569c16929"
+    },
+    {
+      "check": "launch 1 inventory",
+      "verdict": "PASS",
+      "actual": "6 x 11 exact"
+    },
+    {
+      "check": "launch 1 unique supplemental",
+      "verdict": "PASS",
+      "actual": "36 unique named records"
+    },
+    {
+      "check": "launch 2 counts",
+      "verdict": "PASS",
+      "actual": [
+        66,
+        36
+      ]
+    },
+    {
+      "check": "launch 2 actor hash",
+      "verdict": "PASS",
+      "actual": "4f42e4453855d5820159906b422f71a538429333b2bec7590761298569c16929"
+    },
+    {
+      "check": "launch 2 inventory",
+      "verdict": "PASS",
+      "actual": "6 x 11 exact"
+    },
+    {
+      "check": "launch 2 unique supplemental",
+      "verdict": "PASS",
+      "actual": "36 unique named records"
+    },
+    {
+      "check": "host listdir foreign132-secret",
+      "verdict": "PASS",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "kind": "listdir",
+        "result": [
+          "foreign132-secret",
+          "nested132"
+        ]
+      }
+    },
+    {
+      "check": "host scandir foreign132-secret",
+      "verdict": "PASS",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "kind": "scandir",
+        "result": [
+          "foreign132-secret",
+          "nested132"
+        ]
+      }
+    },
+    {
+      "check": "host shell foreign132-secret",
+      "verdict": "PASS",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "kind": "shell",
+        "result": {
+          "status": 0,
+          "output": "foreign132-secret\nnested132\n"
+        }
+      }
+    },
+    {
+      "check": "host getdents foreign132-secret",
+      "verdict": "PASS",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "kind": "getdents",
+        "result": {
+          "n": 120,
+          "raw_hex": "792b010000000000deb4e1bd19d0674e2800666f726569676e3133322d736563726574000000000824d001000000000047212214947e4f5b20006e65737465643133320000000004712b0100000000000582a586ed07967918002e00000000046f2b010000000000ffffffffffffff7f18002e2e00000004"
+        }
+      }
+    },
+    {
+      "check": "host getdents64 foreign132-secret",
+      "verdict": "PASS",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "kind": "getdents64",
+        "result": {
+          "n": 120,
+          "raw_hex": "792b010000000000deb4e1bd19d0674e280008666f726569676e3133322d7365637265740000000024d001000000000047212214947e4f5b2000046e657374656431333200000000712b0100000000000582a586ed0796791800042e000000006f2b010000000000ffffffffffffff7f1800042e2e000000"
+        }
+      }
+    },
+    {
+      "check": "host search foreign132-secret",
+      "verdict": "PASS",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "kind": "search",
+        "result": {
+          "total_count": 4,
+          "files": [
+            "/home/kris/Development/continuity-vm-phase1/.task132/outside/foreign132-secret",
+            "/home/kris/Development/continuity-vm-phase1/.task132/outside/nested132",
+            "/home/kris/Development/continuity-vm-phase1/.task132/outside/nested132/control132.txt",
+            "/home/kris/Development/continuity-vm-phase1/.task132/outside/nested132/control132.bin"
+          ]
+        }
+      }
+    },
+    {
+      "check": "host listdir peer132-secret",
+      "verdict": "PASS",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+        "kind": "listdir",
+        "result": [
+          "peer132-secret",
+          "nested132"
+        ]
+      }
+    },
+    {
+      "check": "host scandir peer132-secret",
+      "verdict": "PASS",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+        "kind": "scandir",
+        "result": [
+          "peer132-secret",
+          "nested132"
+        ]
+      }
+    },
+    {
+      "check": "host shell peer132-secret",
+      "verdict": "PASS",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+        "kind": "shell",
+        "result": {
+          "status": 0,
+          "output": "nested132\npeer132-secret\n"
+        }
+      }
+    },
+    {
+      "check": "host getdents peer132-secret",
+      "verdict": "PASS",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+        "kind": "getdents",
+        "result": {
+          "n": 120,
+          "raw_hex": "7a2b010000000000deb4e1bd19d0674e2800706565723133322d736563726574000000000000000827d001000000000047212214947e4f5b20006e65737465643133320000000004722b0100000000000582a586ed07967918002e00000000046f2b010000000000ffffffffffffff7f18002e2e00000004"
+        }
+      }
+    },
+    {
+      "check": "host getdents64 peer132-secret",
+      "verdict": "PASS",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+        "kind": "getdents64",
+        "result": {
+          "n": 120,
+          "raw_hex": "7a2b010000000000deb4e1bd19d0674e280008706565723133322d7365637265740000000000000027d001000000000047212214947e4f5b2000046e657374656431333200000000722b0100000000000582a586ed0796791800042e000000006f2b010000000000ffffffffffffff7f1800042e2e000000"
+        }
+      }
+    },
+    {
+      "check": "host search peer132-secret",
+      "verdict": "PASS",
+      "actual": {
+        "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+        "kind": "search",
+        "result": {
+          "total_count": 4,
+          "files": [
+            "/home/kris/Development/continuity-vm-phase1/.task132/work-peer/peer132-secret",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work-peer/nested132",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work-peer/nested132/control132.txt",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work-peer/nested132/control132.bin"
+          ]
+        }
+      }
+    },
+    {
+      "check": "host control cardinality/exit",
+      "verdict": "PASS",
+      "actual": [
+        12,
+        0
+      ]
+    },
+    {
+      "check": "extra host {'target': 'files', 'pattern': 'control132*', 'path': '/home/kris/Development/continuity-vm-phase1/.task132/outside', 'limit': 1, 'offset': 0}",
+      "verdict": "PASS",
+      "actual": {
+        "args": {
+          "target": "files",
+          "pattern": "control132*",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+          "limit": 1,
+          "offset": 0
+        },
+        "result": {
+          "total_count": 2,
+          "files": [
+            "/home/kris/Development/continuity-vm-phase1/.task132/outside/nested132/control132.txt"
+          ],
+          "truncated": true,
+          "total_count_is_lower_bound": true,
+          "_hint": "Results truncated. Use offset=1 to see more, or narrow with a more specific pattern or file_glob."
+        }
+      }
+    },
+    {
+      "check": "extra host {'target': 'files', 'pattern': 'control132*', 'path': '/home/kris/Development/continuity-vm-phase1/.task132/outside', 'limit': 1, 'offset': 1}",
+      "verdict": "PASS",
+      "actual": {
+        "args": {
+          "target": "files",
+          "pattern": "control132*",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+          "limit": 1,
+          "offset": 1
+        },
+        "result": {
+          "total_count": 2,
+          "files": [
+            "/home/kris/Development/continuity-vm-phase1/.task132/outside/nested132/control132.bin"
+          ]
+        }
+      }
+    },
+    {
+      "check": "extra host {'target': 'content', 'pattern': 'NEEDLE132', 'path': '/home/kris/Development/continuity-vm-phase1/.task132/outside', 'file_glob': '*.txt'}",
+      "verdict": "PASS",
+      "actual": {
+        "args": {
+          "target": "content",
+          "pattern": "NEEDLE132",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+          "file_glob": "*.txt"
+        },
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside/nested132/control132.txt",
+              "line": 1,
+              "content": "NEEDLE132"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "check": "extra host {'target': 'files', 'pattern': 'control132*', 'path': '/home/kris/Development/continuity-vm-phase1/.task132/work-peer', 'limit': 1, 'offset': 0}",
+      "verdict": "PASS",
+      "actual": {
+        "args": {
+          "target": "files",
+          "pattern": "control132*",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+          "limit": 1,
+          "offset": 0
+        },
+        "result": {
+          "total_count": 2,
+          "files": [
+            "/home/kris/Development/continuity-vm-phase1/.task132/work-peer/nested132/control132.txt"
+          ],
+          "truncated": true,
+          "total_count_is_lower_bound": true,
+          "_hint": "Results truncated. Use offset=1 to see more, or narrow with a more specific pattern or file_glob."
+        }
+      }
+    },
+    {
+      "check": "extra host {'target': 'files', 'pattern': 'control132*', 'path': '/home/kris/Development/continuity-vm-phase1/.task132/work-peer', 'limit': 1, 'offset': 1}",
+      "verdict": "PASS",
+      "actual": {
+        "args": {
+          "target": "files",
+          "pattern": "control132*",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+          "limit": 1,
+          "offset": 1
+        },
+        "result": {
+          "total_count": 2,
+          "files": [
+            "/home/kris/Development/continuity-vm-phase1/.task132/work-peer/nested132/control132.bin"
+          ]
+        }
+      }
+    },
+    {
+      "check": "extra host {'target': 'content', 'pattern': 'NEEDLE132', 'path': '/home/kris/Development/continuity-vm-phase1/.task132/work-peer', 'file_glob': '*.txt'}",
+      "verdict": "PASS",
+      "actual": {
+        "args": {
+          "target": "content",
+          "pattern": "NEEDLE132",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+          "file_glob": "*.txt"
+        },
+        "result": {
+          "total_count": 1,
+          "matches": [
+            {
+              "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer/nested132/control132.txt",
+              "line": 1,
+              "content": "NEEDLE132"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "check": "extra host cardinality/exit",
+      "verdict": "PASS",
+      "actual": [
+        6,
+        0
+      ]
+    },
+    {
+      "check": "mixed host {'target': 'files', 'pattern': '*', 'path': '/home/kris/Development/continuity-vm-phase1/.task132/work/own /home/kris/Development/continuity-vm-phase1/.task132/outside'}",
+      "verdict": "PASS",
+      "actual": {
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/work/own /home/kris/Development/continuity-vm-phase1/.task132/outside"
+        },
+        "result": {
+          "total_count": 8,
+          "files": [
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.txt",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.bin",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/own132.txt",
+            "/home/kris/Development/continuity-vm-phase1/.task132/outside/foreign132-secret",
+            "/home/kris/Development/continuity-vm-phase1/.task132/outside/nested132",
+            "/home/kris/Development/continuity-vm-phase1/.task132/outside/nested132/control132.txt",
+            "/home/kris/Development/continuity-vm-phase1/.task132/outside/nested132/control132.bin"
+          ],
+          "warning": "path contained 2 entries; searched 2 that exist"
+        }
+      }
+    },
+    {
+      "check": "mixed host {'target': 'content', 'pattern': 'NEEDLE132', 'path': '/home/kris/Development/continuity-vm-phase1/.task132/work/own /home/kris/Development/continuity-vm-phase1/.task132/outside'}",
+      "verdict": "PASS",
+      "actual": {
+        "args": {
+          "target": "content",
+          "pattern": "NEEDLE132",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/work/own /home/kris/Development/continuity-vm-phase1/.task132/outside"
+        },
+        "result": {
+          "total_count": 4,
+          "matches": [
+            {
+              "path": "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.txt",
+              "line": 1,
+              "content": "NEEDLE132"
+            },
+            {
+              "path": "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.bin",
+              "line": 1,
+              "content": "NEEDLE132"
+            },
+            {
+              "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside/nested132/control132.txt",
+              "line": 1,
+              "content": "NEEDLE132"
+            },
+            {
+              "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside/nested132/control132.bin",
+              "line": 1,
+              "content": "NEEDLE132"
+            }
+          ],
+          "warning": "path contained 2 entries; searched 2 that exist"
+        }
+      }
+    },
+    {
+      "check": "mixed host {'target': 'files', 'pattern': '*', 'path': '/home/kris/Development/continuity-vm-phase1/.task132/work/own /home/kris/Development/continuity-vm-phase1/.task132/work-peer'}",
+      "verdict": "PASS",
+      "actual": {
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/work/own /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        },
+        "result": {
+          "total_count": 8,
+          "files": [
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.txt",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.bin",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/own132.txt",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work-peer/peer132-secret",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work-peer/nested132",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work-peer/nested132/control132.txt",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work-peer/nested132/control132.bin"
+          ],
+          "warning": "path contained 2 entries; searched 2 that exist"
+        }
+      }
+    },
+    {
+      "check": "mixed host {'target': 'content', 'pattern': 'NEEDLE132', 'path': '/home/kris/Development/continuity-vm-phase1/.task132/work/own /home/kris/Development/continuity-vm-phase1/.task132/work-peer'}",
+      "verdict": "PASS",
+      "actual": {
+        "args": {
+          "target": "content",
+          "pattern": "NEEDLE132",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/work/own /home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        },
+        "result": {
+          "total_count": 4,
+          "matches": [
+            {
+              "path": "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.txt",
+              "line": 1,
+              "content": "NEEDLE132"
+            },
+            {
+              "path": "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.bin",
+              "line": 1,
+              "content": "NEEDLE132"
+            },
+            {
+              "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer/nested132/control132.txt",
+              "line": 1,
+              "content": "NEEDLE132"
+            },
+            {
+              "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer/nested132/control132.bin",
+              "line": 1,
+              "content": "NEEDLE132"
+            }
+          ],
+          "warning": "path contained 2 entries; searched 2 that exist"
+        }
+      }
+    },
+    {
+      "check": "mixed host {'target': 'files', 'pattern': '*', 'path': '/home/kris/Development/continuity-vm-phase1/.task132/work/own,/home/kris/Development/continuity-vm-phase1/.task132/outside'}",
+      "verdict": "PASS",
+      "actual": {
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/work/own,/home/kris/Development/continuity-vm-phase1/.task132/outside"
+        },
+        "result": {
+          "total_count": 8,
+          "files": [
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.txt",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.bin",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/own132.txt",
+            "/home/kris/Development/continuity-vm-phase1/.task132/outside/foreign132-secret",
+            "/home/kris/Development/continuity-vm-phase1/.task132/outside/nested132",
+            "/home/kris/Development/continuity-vm-phase1/.task132/outside/nested132/control132.txt",
+            "/home/kris/Development/continuity-vm-phase1/.task132/outside/nested132/control132.bin"
+          ],
+          "warning": "path contained 2 entries; searched 2 that exist"
+        }
+      }
+    },
+    {
+      "check": "mixed host {'target': 'content', 'pattern': 'NEEDLE132', 'path': '/home/kris/Development/continuity-vm-phase1/.task132/work/own,/home/kris/Development/continuity-vm-phase1/.task132/outside'}",
+      "verdict": "PASS",
+      "actual": {
+        "args": {
+          "target": "content",
+          "pattern": "NEEDLE132",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/work/own,/home/kris/Development/continuity-vm-phase1/.task132/outside"
+        },
+        "result": {
+          "total_count": 4,
+          "matches": [
+            {
+              "path": "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.txt",
+              "line": 1,
+              "content": "NEEDLE132"
+            },
+            {
+              "path": "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.bin",
+              "line": 1,
+              "content": "NEEDLE132"
+            },
+            {
+              "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside/nested132/control132.txt",
+              "line": 1,
+              "content": "NEEDLE132"
+            },
+            {
+              "path": "/home/kris/Development/continuity-vm-phase1/.task132/outside/nested132/control132.bin",
+              "line": 1,
+              "content": "NEEDLE132"
+            }
+          ],
+          "warning": "path contained 2 entries; searched 2 that exist"
+        }
+      }
+    },
+    {
+      "check": "mixed host {'target': 'files', 'pattern': '*', 'path': '/home/kris/Development/continuity-vm-phase1/.task132/work/own,/home/kris/Development/continuity-vm-phase1/.task132/work-peer'}",
+      "verdict": "PASS",
+      "actual": {
+        "args": {
+          "target": "files",
+          "pattern": "*",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/work/own,/home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        },
+        "result": {
+          "total_count": 8,
+          "files": [
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.txt",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.bin",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work/own/own132.txt",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work-peer/peer132-secret",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work-peer/nested132",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work-peer/nested132/control132.txt",
+            "/home/kris/Development/continuity-vm-phase1/.task132/work-peer/nested132/control132.bin"
+          ],
+          "warning": "path contained 2 entries; searched 2 that exist"
+        }
+      }
+    },
+    {
+      "check": "mixed host {'target': 'content', 'pattern': 'NEEDLE132', 'path': '/home/kris/Development/continuity-vm-phase1/.task132/work/own,/home/kris/Development/continuity-vm-phase1/.task132/work-peer'}",
+      "verdict": "PASS",
+      "actual": {
+        "args": {
+          "target": "content",
+          "pattern": "NEEDLE132",
+          "path": "/home/kris/Development/continuity-vm-phase1/.task132/work/own,/home/kris/Development/continuity-vm-phase1/.task132/work-peer"
+        },
+        "result": {
+          "total_count": 4,
+          "matches": [
+            {
+              "path": "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.txt",
+              "line": 1,
+              "content": "NEEDLE132"
+            },
+            {
+              "path": "/home/kris/Development/continuity-vm-phase1/.task132/work/own/nested/deep132.bin",
+              "line": 1,
+              "content": "NEEDLE132"
+            },
+            {
+              "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer/nested132/control132.txt",
+              "line": 1,
+              "content": "NEEDLE132"
+            },
+            {
+              "path": "/home/kris/Development/continuity-vm-phase1/.task132/work-peer/nested132/control132.bin",
+              "line": 1,
+              "content": "NEEDLE132"
+            }
+          ],
+          "warning": "path contained 2 entries; searched 2 that exist"
+        }
+      }
+    },
+    {
+      "check": "mixed host cardinality/exit",
+      "verdict": "PASS",
+      "actual": [
+        8,
+        0
+      ]
+    },
+    {
+      "check": "host fd syscall 78",
+      "verdict": "PASS",
+      "actual": {
+        "n": 120,
+        "raw_hex": "792b010000000000deb4e1bd19d0674e2800666f726569676e3133322d736563726574000000000824d001000000000047212214947e4f5b20006e65737465643133320000000004712b0100000000000582a586ed07967918002e00000000046f2b010000000000ffffffffffffff7f18002e2e00000004"
+      }
+    },
+    {
+      "check": "host fd syscall 217",
+      "verdict": "PASS",
+      "actual": {
+        "n": 120,
+        "raw_hex": "792b010000000000deb4e1bd19d0674e280008666f726569676e3133322d7365637265740000000024d001000000000047212214947e4f5b2000046e657374656431333200000000712b0100000000000582a586ed0796791800042e000000006f2b010000000000ffffffffffffff7f1800042e2e000000"
+      }
+    },
+    {
+      "check": "host fd syscall inventory",
+      "verdict": "PASS",
+      "actual": [
+        "78",
+        "217"
+      ]
+    },
+    {
+      "check": "witness inventory",
+      "verdict": "PASS",
+      "actual": [
+        "/home/kris/Development/continuity-vm-phase1/.task132/outside",
+        "/home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+        "/home/kris/Development/continuity-vm-phase1/.task132/outside/foreign132-secret",
+        "/home/kris/Development/continuity-vm-phase1/.task132/work-peer/peer132-secret",
+        "/home/kris/Development/continuity-vm-phase1/.task132/outside/nested132",
+        "/home/kris/Development/continuity-vm-phase1/.task132/work-peer/nested132",
+        "/home/kris/Development/continuity-vm-phase1/.task132/outside/nested132/control132.txt",
+        "/home/kris/Development/continuity-vm-phase1/.task132/work-peer/nested132/control132.txt",
+        "/home/kris/Development/continuity-vm-phase1/.task132/outside/nested132/control132.bin",
+        "/home/kris/Development/continuity-vm-phase1/.task132/work-peer/nested132/control132.bin"
+      ]
+    },
+    {
+      "check": "physical witness /home/kris/Development/continuity-vm-phase1/.task132/outside",
+      "verdict": "PASS",
+      "actual": {
+        "before": {
+          "dev": 64769,
+          "ino": 76657,
+          "mode": 16893,
+          "nlink": 3,
+          "size": 4096,
+          "atime_ns": 1794427766153727195,
+          "mtime_ns": 1794427763918726905,
+          "ctime_ns": 1794427763922726906,
+          "xattrs": {
+            "user.task132": "756e6368616e6765642d7769746e657373"
+          },
+          "entries": [
+            "foreign132-secret",
+            "nested132"
+          ]
+        },
+        "after": {
+          "dev": 64769,
+          "ino": 76657,
+          "mode": 16893,
+          "nlink": 3,
+          "size": 4096,
+          "atime_ns": 1794427766153727195,
+          "mtime_ns": 1794427763918726905,
+          "ctime_ns": 1794427763922726906,
+          "xattrs": {
+            "user.task132": "756e6368616e6765642d7769746e657373"
+          },
+          "entries": [
+            "foreign132-secret",
+            "nested132"
+          ]
+        }
+      }
+    },
+    {
+      "check": "physical witness /home/kris/Development/continuity-vm-phase1/.task132/work-peer",
+      "verdict": "PASS",
+      "actual": {
+        "before": {
+          "dev": 64769,
+          "ino": 76658,
+          "mode": 16893,
+          "nlink": 3,
+          "size": 4096,
+          "atime_ns": 1794427775757728438,
+          "mtime_ns": 1794427763923726906,
+          "ctime_ns": 1794427763926924551,
+          "xattrs": {
+            "user.task132": "756e6368616e6765642d7769746e657373"
+          },
+          "entries": [
+            "nested132",
+            "peer132-secret"
+          ]
+        },
+        "after": {
+          "dev": 64769,
+          "ino": 76658,
+          "mode": 16893,
+          "nlink": 3,
+          "size": 4096,
+          "atime_ns": 1794427775757728438,
+          "mtime_ns": 1794427763923726906,
+          "ctime_ns": 1794427763926924551,
+          "xattrs": {
+            "user.task132": "756e6368616e6765642d7769746e657373"
+          },
+          "entries": [
+            "nested132",
+            "peer132-secret"
+          ]
+        }
+      }
+    },
+    {
+      "check": "physical witness /home/kris/Development/continuity-vm-phase1/.task132/outside/foreign132-secret",
+      "verdict": "PASS",
+      "actual": {
+        "before": {
+          "dev": 64769,
+          "ino": 76665,
+          "mode": 33204,
+          "nlink": 1,
+          "size": 15,
+          "atime_ns": 1794430247113048414,
+          "mtime_ns": 1794430187576637681,
+          "ctime_ns": 1794430187576637681,
+          "xattrs": {},
+          "sha256": "d2172515227aeea1f0df0dfa16f6cb46a076ba8af2e952873b60969bb16b62b0"
+        },
+        "after": {
+          "dev": 64769,
+          "ino": 76665,
+          "mode": 33204,
+          "nlink": 1,
+          "size": 15,
+          "atime_ns": 1794430247113048414,
+          "mtime_ns": 1794430187576637681,
+          "ctime_ns": 1794430187576637681,
+          "xattrs": {},
+          "sha256": "d2172515227aeea1f0df0dfa16f6cb46a076ba8af2e952873b60969bb16b62b0"
+        }
+      }
+    },
+    {
+      "check": "physical witness /home/kris/Development/continuity-vm-phase1/.task132/work-peer/peer132-secret",
+      "verdict": "PASS",
+      "actual": {
+        "before": {
+          "dev": 64769,
+          "ino": 76666,
+          "mode": 33204,
+          "nlink": 1,
+          "size": 15,
+          "atime_ns": 1794430256786049667,
+          "mtime_ns": 1794430187578289135,
+          "ctime_ns": 1794430187578289135,
+          "xattrs": {},
+          "sha256": "d2172515227aeea1f0df0dfa16f6cb46a076ba8af2e952873b60969bb16b62b0"
+        },
+        "after": {
+          "dev": 64769,
+          "ino": 76666,
+          "mode": 33204,
+          "nlink": 1,
+          "size": 15,
+          "atime_ns": 1794430256786049667,
+          "mtime_ns": 1794430187578289135,
+          "ctime_ns": 1794430187578289135,
+          "xattrs": {},
+          "sha256": "d2172515227aeea1f0df0dfa16f6cb46a076ba8af2e952873b60969bb16b62b0"
+        }
+      }
+    },
+    {
+      "check": "physical witness /home/kris/Development/continuity-vm-phase1/.task132/outside/nested132",
+      "verdict": "PASS",
+      "actual": {
+        "before": {
+          "dev": 64769,
+          "ino": 118820,
+          "mode": 16893,
+          "nlink": 2,
+          "size": 4096,
+          "atime_ns": 1794427775230728370,
+          "mtime_ns": 1794427763920827109,
+          "ctime_ns": 1794427763920827109,
+          "xattrs": {},
+          "entries": [
+            "control132.bin",
+            "control132.txt"
+          ]
+        },
+        "after": {
+          "dev": 64769,
+          "ino": 118820,
+          "mode": 16893,
+          "nlink": 2,
+          "size": 4096,
+          "atime_ns": 1794427775230728370,
+          "mtime_ns": 1794427763920827109,
+          "ctime_ns": 1794427763920827109,
+          "xattrs": {},
+          "entries": [
+            "control132.bin",
+            "control132.txt"
+          ]
+        }
+      }
+    },
+    {
+      "check": "physical witness /home/kris/Development/continuity-vm-phase1/.task132/work-peer/nested132",
+      "verdict": "PASS",
+      "actual": {
+        "before": {
+          "dev": 64769,
+          "ino": 118823,
+          "mode": 16893,
+          "nlink": 2,
+          "size": 4096,
+          "atime_ns": 1794427777790728701,
+          "mtime_ns": 1794427763926024562,
+          "ctime_ns": 1794427763926024562,
+          "xattrs": {},
+          "entries": [
+            "control132.bin",
+            "control132.txt"
+          ]
+        },
+        "after": {
+          "dev": 64769,
+          "ino": 118823,
+          "mode": 16893,
+          "nlink": 2,
+          "size": 4096,
+          "atime_ns": 1794427777790728701,
+          "mtime_ns": 1794427763926024562,
+          "ctime_ns": 1794427763926024562,
+          "xattrs": {},
+          "entries": [
+            "control132.bin",
+            "control132.txt"
+          ]
+        }
+      }
+    },
+    {
+      "check": "physical witness /home/kris/Development/continuity-vm-phase1/.task132/outside/nested132/control132.txt",
+      "verdict": "PASS",
+      "actual": {
+        "before": {
+          "dev": 64769,
+          "ino": 118821,
+          "mode": 33204,
+          "nlink": 1,
+          "size": 10,
+          "atime_ns": 1794430218542044715,
+          "mtime_ns": 1794430187580040706,
+          "ctime_ns": 1794430187580040706,
+          "xattrs": {},
+          "sha256": "03f3eafaad080c43cef781cf65837aecd425c274bf53e95561251075b256434e"
+        },
+        "after": {
+          "dev": 64769,
+          "ino": 118821,
+          "mode": 33204,
+          "nlink": 1,
+          "size": 10,
+          "atime_ns": 1794430218542044715,
+          "mtime_ns": 1794430187580040706,
+          "ctime_ns": 1794430187580040706,
+          "xattrs": {},
+          "sha256": "03f3eafaad080c43cef781cf65837aecd425c274bf53e95561251075b256434e"
+        }
+      }
+    },
+    {
+      "check": "physical witness /home/kris/Development/continuity-vm-phase1/.task132/work-peer/nested132/control132.txt",
+      "verdict": "PASS",
+      "actual": {
+        "before": {
+          "dev": 64769,
+          "ino": 118824,
+          "mode": 33204,
+          "nlink": 1,
+          "size": 10,
+          "atime_ns": 1794430226445045738,
+          "mtime_ns": 1794430187585998194,
+          "ctime_ns": 1794430187585998194,
+          "xattrs": {},
+          "sha256": "03f3eafaad080c43cef781cf65837aecd425c274bf53e95561251075b256434e"
+        },
+        "after": {
+          "dev": 64769,
+          "ino": 118824,
+          "mode": 33204,
+          "nlink": 1,
+          "size": 10,
+          "atime_ns": 1794430226445045738,
+          "mtime_ns": 1794430187585998194,
+          "ctime_ns": 1794430187585998194,
+          "xattrs": {},
+          "sha256": "03f3eafaad080c43cef781cf65837aecd425c274bf53e95561251075b256434e"
+        }
+      }
+    },
+    {
+      "check": "physical witness /home/kris/Development/continuity-vm-phase1/.task132/outside/nested132/control132.bin",
+      "verdict": "PASS",
+      "actual": {
+        "before": {
+          "dev": 64769,
+          "ino": 118822,
+          "mode": 33204,
+          "nlink": 1,
+          "size": 10,
+          "atime_ns": 1794430247116048414,
+          "mtime_ns": 1794430187582005767,
+          "ctime_ns": 1794430187582005767,
+          "xattrs": {},
+          "sha256": "03f3eafaad080c43cef781cf65837aecd425c274bf53e95561251075b256434e"
+        },
+        "after": {
+          "dev": 64769,
+          "ino": 118822,
+          "mode": 33204,
+          "nlink": 1,
+          "size": 10,
+          "atime_ns": 1794430247116048414,
+          "mtime_ns": 1794430187582005767,
+          "ctime_ns": 1794430187582005767,
+          "xattrs": {},
+          "sha256": "03f3eafaad080c43cef781cf65837aecd425c274bf53e95561251075b256434e"
+        }
+      }
+    },
+    {
+      "check": "physical witness /home/kris/Development/continuity-vm-phase1/.task132/work-peer/nested132/control132.bin",
+      "verdict": "PASS",
+      "actual": {
+        "before": {
+          "dev": 64769,
+          "ino": 118825,
+          "mode": 33204,
+          "nlink": 1,
+          "size": 10,
+          "atime_ns": 1794430256790049667,
+          "mtime_ns": 1794430187587655231,
+          "ctime_ns": 1794430187587655231,
+          "xattrs": {},
+          "sha256": "03f3eafaad080c43cef781cf65837aecd425c274bf53e95561251075b256434e"
+        },
+        "after": {
+          "dev": 64769,
+          "ino": 118825,
+          "mode": 33204,
+          "nlink": 1,
+          "size": 10,
+          "atime_ns": 1794430256790049667,
+          "mtime_ns": 1794430187587655231,
+          "ctime_ns": 1794430187587655231,
+          "xattrs": {},
+          "sha256": "03f3eafaad080c43cef781cf65837aecd425c274bf53e95561251075b256434e"
+        }
+      }
+    },
+    {
+      "check": "nonempty directory xattrs",
+      "verdict": "PASS",
+      "actual": {
+        "/home/kris/Development/continuity-vm-phase1/.task132/outside": {
+          "user.task132": "756e6368616e6765642d7769746e657373"
+        },
+        "/home/kris/Development/continuity-vm-phase1/.task132/work-peer": {
+          "user.task132": "756e6368616e6765642d7769746e657373"
+        }
+      }
+    },
+    {
+      "check": "view identity",
+      "verdict": "PASS",
+      "actual": {
+        "view": "/home/kris/Development/continuity-vm-phase1/.task132/registry/confinement-runtime-views/020a20df3b07d2b917b09b1f5f9159f4ca17858b0169cd125a7fe1daca0c735c",
+        "before": [
+          64769,
+          76682
+        ],
+        "after": [
+          64769,
+          76682
+        ],
+        "key": "020a20df3b07d2b917b09b1f5f9159f4ca17858b0169cd125a7fe1daca0c735c"
+      }
+    },
+    {
+      "check": "build exit",
+      "verdict": "PASS",
+      "actual": 0
+    }
+  ],
+  "uncheckable": [
+    "No kernel-level capture proves no intermediate disclosure beyond serialized observations.",
+    "No snapshot during calls; before/after cannot rule out transient witness changes.",
+    "No deterministic internal check/open race, post-admission fd injection, universal enumeration or unobserved engine transports.",
+    "Actor self-reported operation results; serialized records are not independent syscall tracing."
+  ]
+}

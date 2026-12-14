@@ -1,0 +1,216 @@
+{
+  "contract": "OPTION1",
+  "independent_execution": false,
+  "meaning": "implementer uses this command; parent executes it independently under a fresh label",
+  "requested_stages": [
+    "prepare",
+    "main",
+    "check",
+    "patch",
+    "supplement",
+    "flags",
+    "directory",
+    "runtime",
+    "probe",
+    "parser",
+    "aliases",
+    "atomic",
+    "oracle",
+    "overlay"
+  ],
+  "results": [
+    {
+      "stage": "prepare",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task135_prepare.py"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-prepare.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-prepare.exit"
+    },
+    {
+      "stage": "main",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task135_suite.py",
+        "opt1final3"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-main.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-main.exit"
+    },
+    {
+      "stage": "check",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task135_check.py",
+        "opt1final3"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-check.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-check.exit"
+    },
+    {
+      "stage": "patch",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.task135/run-tests.sh",
+        "phase1/task135_patch_regression.py",
+        "-j",
+        "1",
+        "--file-retries",
+        "0",
+        "--file-timeout",
+        "1800",
+        "--basetemp=/home/kris/Development/continuity-vm-phase1/.task135/pytest-opt1final3-patch",
+        "-p",
+        "no:cacheprovider",
+        "-q"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-patch.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-patch.exit"
+    },
+    {
+      "stage": "supplement",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task135_supplement.py",
+        "opt1final3"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-supplement.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-supplement.exit"
+    },
+    {
+      "stage": "flags",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task135_flags.py",
+        "opt1final3"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-flags.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-flags.exit"
+    },
+    {
+      "stage": "directory",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task135_directory_probe.py",
+        "opt1final3"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-directory.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-directory.exit"
+    },
+    {
+      "stage": "runtime",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task135_runtime_witness.py",
+        "opt1final3"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-runtime.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-runtime.exit"
+    },
+    {
+      "stage": "probe",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task135_option1_probe.py",
+        "opt1final3"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-probe.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-probe.exit"
+    },
+    {
+      "stage": "parser",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.task135/run-tests.sh",
+        "tests/tools/test_patch_move_source_validation.py",
+        "tests/tools/test_patch_parser.py",
+        "-j",
+        "1",
+        "--file-retries",
+        "0",
+        "--file-timeout",
+        "1800",
+        "--basetemp=/home/kris/Development/continuity-vm-phase1/.task135/pytest-opt1final3-parser",
+        "-p",
+        "no:cacheprovider",
+        "-q",
+        "-k",
+        "move"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-parser.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-parser.exit"
+    },
+    {
+      "stage": "aliases",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.task135/run-tests.sh",
+        "tests/tools/test_patch_parser_path_aliases.py",
+        "-j",
+        "1",
+        "--file-retries",
+        "0",
+        "--file-timeout",
+        "1800",
+        "--basetemp=/home/kris/Development/continuity-vm-phase1/.task135/pytest-opt1final3-aliases",
+        "-p",
+        "no:cacheprovider",
+        "-q"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-aliases.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-aliases.exit"
+    },
+    {
+      "stage": "atomic",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.task135/run-tests.sh",
+        "tests/test_atomic_replace_symlinks.py",
+        "-j",
+        "1",
+        "--file-retries",
+        "0",
+        "--file-timeout",
+        "1800",
+        "--basetemp=/home/kris/Development/continuity-vm-phase1/.task135/pytest-opt1final3-atomic",
+        "-p",
+        "no:cacheprovider",
+        "-q"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-atomic.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-atomic.exit"
+    },
+    {
+      "stage": "oracle",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task135_option1_oracle_checks.py",
+        "opt1final3"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-oracle.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-oracle.exit"
+    },
+    {
+      "stage": "overlay",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task135_overlay_probe.py",
+        "opt1final3"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-overlay.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-opt1final3-final-overlay.exit"
+    }
+  ],
+  "passed": true
+}

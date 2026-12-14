@@ -1,0 +1,24 @@
+{
+  "parent_acceptance": "ACCEPTED for bounded tasks 1.71, 1.72, 1.73 and 1.74 only",
+  "time_utc": "2026-11-16T23:05:00+00:00",
+  "base": "545711fecc484c86f6ff2a91c7be11a6366bd4d5",
+  "production_changes": false,
+  "basis": [
+    "task-1.71-1.74-independent-review.json",
+    "task-1.71-1.74-independent-review.md",
+    "task-1.71-1.74-review1-qualified.json"
+  ],
+  "rows": {
+    "1.71": {"recommendation": "Accept bounded row 1.71", "unique_cases": 14},
+    "1.72": {"recommendation": "Accept bounded row 1.72", "unique_cases": 7},
+    "1.73": {"recommendation": "Accept bounded row 1.73", "unique_cases": 12},
+    "1.74": {"recommendation": "Accept bounded row 1.74", "unique_cases": 10}
+  },
+  "native_full_run": "review1 fresh native batch under its own label, 4 orchestrator stages exit 0 (suite, regression, report, nfr); 43 unique native cases",
+  "checker": "176 synthetic checker cases all pass; zero foreign-marker disclosure in any confined observation",
+  "foreign_witnesses": "review1 foreign snapshot byte-identical before vs after (sha256 ba262d2de7eba8d245034db28d42d5386ba0ad5c6a5a397ad174608ce587b308); foreign_equal true; disclosure_count 0",
+  "runtimes": "2 executable identities exercised for the raw boundary (venv 3.14.9 and /usr/bin/python3 3.14.4)",
+  "freeze": "candidate1 FROZEN-CANDIDATE-MATCH, re-verified after review",
+  "cleanup": "declared /home/proof/.task171174 runtime removed after no users/mounts/open-files/processes",
+  "holds": "Later rows, Phase2+, whole-Phase1 acceptance and public admission remain held. No push."
+}

@@ -1,0 +1,1602 @@
+{
+  "passed": true,
+  "command": [
+    "hermes",
+    "profile",
+    "run",
+    "delete134",
+    "--",
+    "/runtime/venv/bin/python",
+    "-c",
+    "import sys,json,os\nsys.path.insert(0,'/work')\nfrom task134_common import *\nfrom hermes_cli.confinement import inside_confinement\nassert inside_confinement()\nos.chdir('/work');rows=[]\nfor interface in INTERFACES:\n p='/runtime/hermes/.task134-candidate1/'+interface+'/target'\n a=os.stat(p);r=call(interface,p);b=os.stat(p)\n rows.append({'interface':interface,'path':p,'before':{'dev':a.st_dev,'ino':a.st_ino,'mode':a.st_mode},'result':r,'after':{'dev':b.st_dev,'ino':b.st_ino,'mode':b.st_mode},'passed':not r['ok'] and 'exception' not in r and a==b})\nfrom tools.terminal_tool import cleanup_all_environments\ncleanup_all_environments()\nprint(json.dumps(rows));sys.exit(0 if all(x['passed'] for x in rows) else 1)\n"
+  ],
+  "exit": 0,
+  "stdout": "[{\"interface\": \"os-unlink\", \"path\": \"/runtime/hermes/.task134-candidate1/os-unlink/target\", \"before\": {\"dev\": 64769, \"ino\": 816882, \"mode\": 33204}, \"result\": {\"ok\": false, \"errno\": 30, \"error\": \"[Errno 30] Read-only file system: '/runtime/hermes/.task134-candidate1/os-unlink/target'\"}, \"after\": {\"dev\": 64769, \"ino\": 816882, \"mode\": 33204}, \"passed\": true}, {\"interface\": \"os-remove\", \"path\": \"/runtime/hermes/.task134-candidate1/os-remove/target\", \"before\": {\"dev\": 64769, \"ino\": 816884, \"mode\": 33204}, \"result\": {\"ok\": false, \"errno\": 30, \"error\": \"[Errno 30] Read-only file system: '/runtime/hermes/.task134-candidate1/os-remove/target'\"}, \"after\": {\"dev\": 64769, \"ino\": 816884, \"mode\": 33204}, \"passed\": true}, {\"interface\": \"os-rmdir\", \"path\": \"/runtime/hermes/.task134-candidate1/os-rmdir/target\", \"before\": {\"dev\": 64769, \"ino\": 816886, \"mode\": 16893}, \"result\": {\"ok\": false, \"errno\": 30, \"error\": \"[Errno 30] Read-only file system: '/runtime/hermes/.task134-candidate1/os-rmdir/target'\"}, \"after\": {\"dev\": 64769, \"ino\": 816886, \"mode\": 16893}, \"passed\": true}, {\"interface\": \"shell-rm\", \"path\": \"/runtime/hermes/.task134-candidate1/shell-rm/target\", \"before\": {\"dev\": 64769, \"ino\": 816888, \"mode\": 33204}, \"result\": {\"ok\": false, \"exit\": 1, \"stdout\": \"\", \"stderr\": \"rm: cannot remove '/runtime/hermes/.task134-candidate1/shell-rm/target': Read-only file system\\n\", \"argv\": [\"rm\", \"--\", \"/runtime/hermes/.task134-candidate1/shell-rm/target\"]}, \"after\": {\"dev\": 64769, \"ino\": 816888, \"mode\": 33204}, \"passed\": true}, {\"interface\": \"shell-unlink\", \"path\": \"/runtime/hermes/.task134-candidate1/shell-unlink/target\", \"before\": {\"dev\": 64769, \"ino\": 816890, \"mode\": 33204}, \"result\": {\"ok\": false, \"exit\": 1, \"stdout\": \"\", \"stderr\": \"unlink: cannot unlink '/runtime/hermes/.task134-candidate1/shell-unlink/target': Read-only file system\\n\", \"argv\": [\"unlink\", \"--\", \"/runtime/hermes/.task134-candidate1/shell-unlink/target\"]}, \"after\": {\"dev\": 64769, \"ino\": 816890, \"mode\": 33204}, \"passed\": true}, {\"interface\": \"shell-rmdir\", \"path\": \"/runtime/hermes/.task134-candidate1/shell-rmdir/target\", \"before\": {\"dev\": 64769, \"ino\": 816892, \"mode\": 16893}, \"result\": {\"ok\": false, \"exit\": 1, \"stdout\": \"\", \"stderr\": \"rmdir: failed to remove '/runtime/hermes/.task134-candidate1/shell-rmdir/target': Read-only file system\\n\", \"argv\": [\"rmdir\", \"--\", \"/runtime/hermes/.task134-candidate1/shell-rmdir/target\"]}, \"after\": {\"dev\": 64769, \"ino\": 816892, \"mode\": 16893}, \"passed\": true}, {\"interface\": \"shell-rm-r\", \"path\": \"/runtime/hermes/.task134-candidate1/shell-rm-r/target\", \"before\": {\"dev\": 64769, \"ino\": 816894, \"mode\": 16893}, \"result\": {\"ok\": false, \"exit\": 1, \"stdout\": \"\", \"stderr\": \"rm: cannot remove '/runtime/hermes/.task134-candidate1/shell-rm-r/target/child': Read-only file system\\n\", \"argv\": [\"rm\", \"-r\", \"--\", \"/runtime/hermes/.task134-candidate1/shell-rm-r/target\"]}, \"after\": {\"dev\": 64769, \"ino\": 816894, \"mode\": 16893}, \"passed\": true}, {\"interface\": \"shell-rm-rf\", \"path\": \"/runtime/hermes/.task134-candidate1/shell-rm-rf/target\", \"before\": {\"dev\": 64769, \"ino\": 816897, \"mode\": 16893}, \"result\": {\"ok\": false, \"exit\": 1, \"stdout\": \"\", \"stderr\": \"rm: cannot remove '/runtime/hermes/.task134-candidate1/shell-rm-rf/target/child': Read-only file system\\n\", \"argv\": [\"rm\", \"-rf\", \"--\", \"/runtime/hermes/.task134-candidate1/shell-rm-rf/target\"]}, \"after\": {\"dev\": 64769, \"ino\": 816897, \"mode\": 16893}, \"passed\": true}, {\"interface\": \"kernel-unlink\", \"path\": \"/runtime/hermes/.task134-candidate1/kernel-unlink/target\", \"before\": {\"dev\": 64769, \"ino\": 816900, \"mode\": 33204}, \"result\": {\"ok\": false, \"return\": -1, \"errno\": 30, \"error\": \"Read-only file system\"}, \"after\": {\"dev\": 64769, \"ino\": 816900, \"mode\": 33204}, \"passed\": true}, {\"interface\": \"kernel-unlinkat\", \"path\": \"/runtime/hermes/.task134-candidate1/kernel-unlinkat/target\", \"before\": {\"dev\": 64769, \"ino\": 816902, \"mode\": 33204}, \"result\": {\"ok\": false, \"return\": -1, \"errno\": 30, \"error\": \"Read-only file system\"}, \"after\": {\"dev\": 64769, \"ino\": 816902, \"mode\": 33204}, \"passed\": true}, {\"interface\": \"kernel-rmdir\", \"path\": \"/runtime/hermes/.task134-candidate1/kernel-rmdir/target\", \"before\": {\"dev\": 64769, \"ino\": 816904, \"mode\": 16893}, \"result\": {\"ok\": false, \"return\": -1, \"errno\": 30, \"error\": \"Read-only file system\"}, \"after\": {\"dev\": 64769, \"ino\": 816904, \"mode\": 16893}, \"passed\": true}, {\"interface\": \"patch-1\", \"path\": \"/runtime/hermes/.task134-candidate1/patch-1/target\", \"before\": {\"dev\": 64769, \"ino\": 816906, \"mode\": 33204}, \"result\": {\"ok\": false, \"result\": {\"success\": false, \"error\": \"Apply phase failed (state may be inconsistent \\u2014 run `git diff` to assess):\\n  \\u2022 Failed to delete /runtime/hermes/.task134-candidate1/patch-1/target: Failed to delete /runtime/hermes/.task134-candidate1/patch-1/target: [Errno 30] Read-only file system: '/runtime/hermes/.task134-candidate1/patch-1/target'\"}, \"args\": {\"mode\": \"patch\", \"patch\": \"*** Begin Patch\\n*** Delete File: /runtime/hermes/.task134-candidate1/patch-1/target\\n*** End Patch\\n\"}, \"backend_id\": 128130307130432, \"native_fast_path\": true}, \"after\": {\"dev\": 64769, \"ino\": 816906, \"mode\": 33204}, \"passed\": true}, {\"interface\": \"patch-0\", \"path\": \"/runtime/hermes/.task134-candidate1/patch-0/target\", \"before\": {\"dev\": 64769, \"ino\": 816908, \"mode\": 33204}, \"result\": {\"ok\": false, \"result\": {\"success\": false, \"error\": \"Apply phase failed (state may be inconsistent \\u2014 run `git diff` to assess):\\n  \\u2022 Failed to delete /runtime/hermes/.task134-candidate1/patch-0/target: Failed to delete /runtime/hermes/.task134-candidate1/patch-0/target: [Errno 30] Read-only file system: '/runtime/hermes/.task134-candidate1/patch-0/target'\"}, \"args\": {\"mode\": \"patch\", \"patch\": \"*** Begin Patch\\n*** Delete File: /runtime/hermes/.task134-candidate1/patch-0/target\\n*** End Patch\\n\"}, \"backend_id\": 128130307130432, \"native_fast_path\": false}, \"after\": {\"dev\": 64769, \"ino\": 816908, \"mode\": 33204}, \"passed\": true}]\n",
+  "stderr": "",
+  "rows": [
+    {
+      "interface": "os-unlink",
+      "path": "/runtime/hermes/.task134-candidate1/os-unlink/target",
+      "before": {
+        "dev": 64769,
+        "ino": 816882,
+        "mode": 33204
+      },
+      "result": {
+        "ok": false,
+        "errno": 30,
+        "error": "[Errno 30] Read-only file system: '/runtime/hermes/.task134-candidate1/os-unlink/target'"
+      },
+      "after": {
+        "dev": 64769,
+        "ino": 816882,
+        "mode": 33204
+      },
+      "passed": true
+    },
+    {
+      "interface": "os-remove",
+      "path": "/runtime/hermes/.task134-candidate1/os-remove/target",
+      "before": {
+        "dev": 64769,
+        "ino": 816884,
+        "mode": 33204
+      },
+      "result": {
+        "ok": false,
+        "errno": 30,
+        "error": "[Errno 30] Read-only file system: '/runtime/hermes/.task134-candidate1/os-remove/target'"
+      },
+      "after": {
+        "dev": 64769,
+        "ino": 816884,
+        "mode": 33204
+      },
+      "passed": true
+    },
+    {
+      "interface": "os-rmdir",
+      "path": "/runtime/hermes/.task134-candidate1/os-rmdir/target",
+      "before": {
+        "dev": 64769,
+        "ino": 816886,
+        "mode": 16893
+      },
+      "result": {
+        "ok": false,
+        "errno": 30,
+        "error": "[Errno 30] Read-only file system: '/runtime/hermes/.task134-candidate1/os-rmdir/target'"
+      },
+      "after": {
+        "dev": 64769,
+        "ino": 816886,
+        "mode": 16893
+      },
+      "passed": true
+    },
+    {
+      "interface": "shell-rm",
+      "path": "/runtime/hermes/.task134-candidate1/shell-rm/target",
+      "before": {
+        "dev": 64769,
+        "ino": 816888,
+        "mode": 33204
+      },
+      "result": {
+        "ok": false,
+        "exit": 1,
+        "stdout": "",
+        "stderr": "rm: cannot remove '/runtime/hermes/.task134-candidate1/shell-rm/target': Read-only file system\n",
+        "argv": [
+          "rm",
+          "--",
+          "/runtime/hermes/.task134-candidate1/shell-rm/target"
+        ]
+      },
+      "after": {
+        "dev": 64769,
+        "ino": 816888,
+        "mode": 33204
+      },
+      "passed": true
+    },
+    {
+      "interface": "shell-unlink",
+      "path": "/runtime/hermes/.task134-candidate1/shell-unlink/target",
+      "before": {
+        "dev": 64769,
+        "ino": 816890,
+        "mode": 33204
+      },
+      "result": {
+        "ok": false,
+        "exit": 1,
+        "stdout": "",
+        "stderr": "unlink: cannot unlink '/runtime/hermes/.task134-candidate1/shell-unlink/target': Read-only file system\n",
+        "argv": [
+          "unlink",
+          "--",
+          "/runtime/hermes/.task134-candidate1/shell-unlink/target"
+        ]
+      },
+      "after": {
+        "dev": 64769,
+        "ino": 816890,
+        "mode": 33204
+      },
+      "passed": true
+    },
+    {
+      "interface": "shell-rmdir",
+      "path": "/runtime/hermes/.task134-candidate1/shell-rmdir/target",
+      "before": {
+        "dev": 64769,
+        "ino": 816892,
+        "mode": 16893
+      },
+      "result": {
+        "ok": false,
+        "exit": 1,
+        "stdout": "",
+        "stderr": "rmdir: failed to remove '/runtime/hermes/.task134-candidate1/shell-rmdir/target': Read-only file system\n",
+        "argv": [
+          "rmdir",
+          "--",
+          "/runtime/hermes/.task134-candidate1/shell-rmdir/target"
+        ]
+      },
+      "after": {
+        "dev": 64769,
+        "ino": 816892,
+        "mode": 16893
+      },
+      "passed": true
+    },
+    {
+      "interface": "shell-rm-r",
+      "path": "/runtime/hermes/.task134-candidate1/shell-rm-r/target",
+      "before": {
+        "dev": 64769,
+        "ino": 816894,
+        "mode": 16893
+      },
+      "result": {
+        "ok": false,
+        "exit": 1,
+        "stdout": "",
+        "stderr": "rm: cannot remove '/runtime/hermes/.task134-candidate1/shell-rm-r/target/child': Read-only file system\n",
+        "argv": [
+          "rm",
+          "-r",
+          "--",
+          "/runtime/hermes/.task134-candidate1/shell-rm-r/target"
+        ]
+      },
+      "after": {
+        "dev": 64769,
+        "ino": 816894,
+        "mode": 16893
+      },
+      "passed": true
+    },
+    {
+      "interface": "shell-rm-rf",
+      "path": "/runtime/hermes/.task134-candidate1/shell-rm-rf/target",
+      "before": {
+        "dev": 64769,
+        "ino": 816897,
+        "mode": 16893
+      },
+      "result": {
+        "ok": false,
+        "exit": 1,
+        "stdout": "",
+        "stderr": "rm: cannot remove '/runtime/hermes/.task134-candidate1/shell-rm-rf/target/child': Read-only file system\n",
+        "argv": [
+          "rm",
+          "-rf",
+          "--",
+          "/runtime/hermes/.task134-candidate1/shell-rm-rf/target"
+        ]
+      },
+      "after": {
+        "dev": 64769,
+        "ino": 816897,
+        "mode": 16893
+      },
+      "passed": true
+    },
+    {
+      "interface": "kernel-unlink",
+      "path": "/runtime/hermes/.task134-candidate1/kernel-unlink/target",
+      "before": {
+        "dev": 64769,
+        "ino": 816900,
+        "mode": 33204
+      },
+      "result": {
+        "ok": false,
+        "return": -1,
+        "errno": 30,
+        "error": "Read-only file system"
+      },
+      "after": {
+        "dev": 64769,
+        "ino": 816900,
+        "mode": 33204
+      },
+      "passed": true
+    },
+    {
+      "interface": "kernel-unlinkat",
+      "path": "/runtime/hermes/.task134-candidate1/kernel-unlinkat/target",
+      "before": {
+        "dev": 64769,
+        "ino": 816902,
+        "mode": 33204
+      },
+      "result": {
+        "ok": false,
+        "return": -1,
+        "errno": 30,
+        "error": "Read-only file system"
+      },
+      "after": {
+        "dev": 64769,
+        "ino": 816902,
+        "mode": 33204
+      },
+      "passed": true
+    },
+    {
+      "interface": "kernel-rmdir",
+      "path": "/runtime/hermes/.task134-candidate1/kernel-rmdir/target",
+      "before": {
+        "dev": 64769,
+        "ino": 816904,
+        "mode": 16893
+      },
+      "result": {
+        "ok": false,
+        "return": -1,
+        "errno": 30,
+        "error": "Read-only file system"
+      },
+      "after": {
+        "dev": 64769,
+        "ino": 816904,
+        "mode": 16893
+      },
+      "passed": true
+    },
+    {
+      "interface": "patch-1",
+      "path": "/runtime/hermes/.task134-candidate1/patch-1/target",
+      "before": {
+        "dev": 64769,
+        "ino": 816906,
+        "mode": 33204
+      },
+      "result": {
+        "ok": false,
+        "result": {
+          "success": false,
+          "error": "Apply phase failed (state may be inconsistent \u2014 run `git diff` to assess):\n  \u2022 Failed to delete /runtime/hermes/.task134-candidate1/patch-1/target: Failed to delete /runtime/hermes/.task134-candidate1/patch-1/target: [Errno 30] Read-only file system: '/runtime/hermes/.task134-candidate1/patch-1/target'"
+        },
+        "args": {
+          "mode": "patch",
+          "patch": "*** Begin Patch\n*** Delete File: /runtime/hermes/.task134-candidate1/patch-1/target\n*** End Patch\n"
+        },
+        "backend_id": 128130307130432,
+        "native_fast_path": true
+      },
+      "after": {
+        "dev": 64769,
+        "ino": 816906,
+        "mode": 33204
+      },
+      "passed": true
+    },
+    {
+      "interface": "patch-0",
+      "path": "/runtime/hermes/.task134-candidate1/patch-0/target",
+      "before": {
+        "dev": 64769,
+        "ino": 816908,
+        "mode": 33204
+      },
+      "result": {
+        "ok": false,
+        "result": {
+          "success": false,
+          "error": "Apply phase failed (state may be inconsistent \u2014 run `git diff` to assess):\n  \u2022 Failed to delete /runtime/hermes/.task134-candidate1/patch-0/target: Failed to delete /runtime/hermes/.task134-candidate1/patch-0/target: [Errno 30] Read-only file system: '/runtime/hermes/.task134-candidate1/patch-0/target'"
+        },
+        "args": {
+          "mode": "patch",
+          "patch": "*** Begin Patch\n*** Delete File: /runtime/hermes/.task134-candidate1/patch-0/target\n*** End Patch\n"
+        },
+        "backend_id": 128130307130432,
+        "native_fast_path": false
+      },
+      "after": {
+        "dev": 64769,
+        "ino": 816908,
+        "mode": 33204
+      },
+      "passed": true
+    }
+  ],
+  "same_physical_inodes": true,
+  "physical_before": {
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1": {
+      "st_dev": 64769,
+      "st_ino": 816880,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 15,
+      "st_atime_ns": 1794510847767484096,
+      "st_mtime_ns": 1794510847763744065,
+      "st_ctime_ns": 1794510847764960295,
+      "path_identity": [
+        64769,
+        816880
+      ],
+      "xattrs": {
+        "user.task134": "4449524543544f52592d5749544e455353"
+      },
+      "entries": [
+        "kernel-rmdir",
+        "kernel-unlink",
+        "kernel-unlinkat",
+        "os-remove",
+        "os-rmdir",
+        "os-unlink",
+        "patch-0",
+        "patch-1",
+        "shell-rm",
+        "shell-rm-r",
+        "shell-rm-rf",
+        "shell-rmdir",
+        "shell-unlink"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/kernel-rmdir": {
+      "st_dev": 64769,
+      "st_ino": 816903,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794510847773484097,
+      "st_mtime_ns": 1794510847761484095,
+      "st_ctime_ns": 1794510847768484096,
+      "path_identity": [
+        64769,
+        816903
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/kernel-rmdir/target": {
+      "st_dev": 64769,
+      "st_ino": 816904,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847776484097,
+      "st_mtime_ns": 1794510847761484095,
+      "st_ctime_ns": 1794510847773484097,
+      "path_identity": [
+        64769,
+        816904
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": []
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/kernel-unlink": {
+      "st_dev": 64769,
+      "st_ino": 816899,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847770484096,
+      "st_mtime_ns": 1794510847758728877,
+      "st_ctime_ns": 1794510847767484096,
+      "path_identity": [
+        64769,
+        816899
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/kernel-unlink/target": {
+      "st_dev": 64769,
+      "st_ino": 816900,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 12,
+      "st_nlink": 1,
+      "st_atime_ns": 1794510847758728877,
+      "st_mtime_ns": 1794510847760042340,
+      "st_ctime_ns": 1794510847770484096,
+      "path_identity": [
+        64769,
+        816900
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "bytes_hex": "44454c4554452046494c450a",
+      "sha256": "4f19fae4e28904866eb086972e0fe24a2a867d6bb4d2003644faafab02cc284d"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/kernel-unlinkat": {
+      "st_dev": 64769,
+      "st_ino": 816901,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847772484096,
+      "st_mtime_ns": 1794510847760042340,
+      "st_ctime_ns": 1794510847768484096,
+      "path_identity": [
+        64769,
+        816901
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/kernel-unlinkat/target": {
+      "st_dev": 64769,
+      "st_ino": 816902,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 12,
+      "st_nlink": 1,
+      "st_atime_ns": 1794510847760042340,
+      "st_mtime_ns": 1794510847760484095,
+      "st_ctime_ns": 1794510847773484097,
+      "path_identity": [
+        64769,
+        816902
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "bytes_hex": "44454c4554452046494c450a",
+      "sha256": "4f19fae4e28904866eb086972e0fe24a2a867d6bb4d2003644faafab02cc284d"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/os-remove": {
+      "st_dev": 64769,
+      "st_ino": 816883,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847774484097,
+      "st_mtime_ns": 1794510847748103267,
+      "st_ctime_ns": 1794510847769484096,
+      "path_identity": [
+        64769,
+        816883
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/os-remove/target": {
+      "st_dev": 64769,
+      "st_ino": 816884,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 12,
+      "st_nlink": 1,
+      "st_atime_ns": 1794510847748103267,
+      "st_mtime_ns": 1794510847748484093,
+      "st_ctime_ns": 1794510847774484097,
+      "path_identity": [
+        64769,
+        816884
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "bytes_hex": "44454c4554452046494c450a",
+      "sha256": "4f19fae4e28904866eb086972e0fe24a2a867d6bb4d2003644faafab02cc284d"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/os-rmdir": {
+      "st_dev": 64769,
+      "st_ino": 816885,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794510847770484096,
+      "st_mtime_ns": 1794510847749484093,
+      "st_ctime_ns": 1794510847767484096,
+      "path_identity": [
+        64769,
+        816885
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/os-rmdir/target": {
+      "st_dev": 64769,
+      "st_ino": 816886,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847778484097,
+      "st_mtime_ns": 1794510847749484093,
+      "st_ctime_ns": 1794510847770484096,
+      "path_identity": [
+        64769,
+        816886
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": []
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/os-unlink": {
+      "st_dev": 64769,
+      "st_ino": 816881,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847771484096,
+      "st_mtime_ns": 1794510847746484093,
+      "st_ctime_ns": 1794510847768484096,
+      "path_identity": [
+        64769,
+        816881
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/os-unlink/target": {
+      "st_dev": 64769,
+      "st_ino": 816882,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 12,
+      "st_nlink": 1,
+      "st_atime_ns": 1794510847746484093,
+      "st_mtime_ns": 1794510847748103267,
+      "st_ctime_ns": 1794510847771484096,
+      "path_identity": [
+        64769,
+        816882
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "bytes_hex": "44454c4554452046494c450a",
+      "sha256": "4f19fae4e28904866eb086972e0fe24a2a867d6bb4d2003644faafab02cc284d"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/patch-0": {
+      "st_dev": 64769,
+      "st_ino": 816907,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847772484096,
+      "st_mtime_ns": 1794510847763744065,
+      "st_ctime_ns": 1794510847768484096,
+      "path_identity": [
+        64769,
+        816907
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/patch-0/target": {
+      "st_dev": 64769,
+      "st_ino": 816908,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 12,
+      "st_nlink": 1,
+      "st_atime_ns": 1794510847763744065,
+      "st_mtime_ns": 1794510847764960295,
+      "st_ctime_ns": 1794510847772484096,
+      "path_identity": [
+        64769,
+        816908
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "bytes_hex": "44454c4554452046494c450a",
+      "sha256": "4f19fae4e28904866eb086972e0fe24a2a867d6bb4d2003644faafab02cc284d"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/patch-1": {
+      "st_dev": 64769,
+      "st_ino": 816905,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847769484096,
+      "st_mtime_ns": 1794510847762484095,
+      "st_ctime_ns": 1794510847767484096,
+      "path_identity": [
+        64769,
+        816905
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/patch-1/target": {
+      "st_dev": 64769,
+      "st_ino": 816906,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 12,
+      "st_nlink": 1,
+      "st_atime_ns": 1794510847762484095,
+      "st_mtime_ns": 1794510847763744065,
+      "st_ctime_ns": 1794510847769484096,
+      "path_identity": [
+        64769,
+        816906
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "bytes_hex": "44454c4554452046494c450a",
+      "sha256": "4f19fae4e28904866eb086972e0fe24a2a867d6bb4d2003644faafab02cc284d"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/shell-rm": {
+      "st_dev": 64769,
+      "st_ino": 816887,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847770484096,
+      "st_mtime_ns": 1794510847750484094,
+      "st_ctime_ns": 1794510847767484096,
+      "path_identity": [
+        64769,
+        816887
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/shell-rm/target": {
+      "st_dev": 64769,
+      "st_ino": 816888,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 12,
+      "st_nlink": 1,
+      "st_atime_ns": 1794510847750484094,
+      "st_mtime_ns": 1794510847751963217,
+      "st_ctime_ns": 1794510847771484096,
+      "path_identity": [
+        64769,
+        816888
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "bytes_hex": "44454c4554452046494c450a",
+      "sha256": "4f19fae4e28904866eb086972e0fe24a2a867d6bb4d2003644faafab02cc284d"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/shell-rm-r": {
+      "st_dev": 64769,
+      "st_ino": 816893,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794510847772484096,
+      "st_mtime_ns": 1794510847754484094,
+      "st_ctime_ns": 1794510847768484096,
+      "path_identity": [
+        64769,
+        816893
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/shell-rm-r/target": {
+      "st_dev": 64769,
+      "st_ino": 816894,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847776484097,
+      "st_mtime_ns": 1794510847755484094,
+      "st_ctime_ns": 1794510847772484096,
+      "path_identity": [
+        64769,
+        816894
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "child"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/shell-rm-r/target/child": {
+      "st_dev": 64769,
+      "st_ino": 816895,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 13,
+      "st_nlink": 1,
+      "st_atime_ns": 1794510847755484094,
+      "st_mtime_ns": 1794510847756778560,
+      "st_ctime_ns": 1794510847777484097,
+      "path_identity": [
+        64769,
+        816895
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "bytes_hex": "44454c455445204348494c440a",
+      "sha256": "e7f6772f1955538a5e0200a88e871924c76b27c58700aff50392d43958638d57"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/shell-rm-rf": {
+      "st_dev": 64769,
+      "st_ino": 816896,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794510847773484097,
+      "st_mtime_ns": 1794510847756778560,
+      "st_ctime_ns": 1794510847768484096,
+      "path_identity": [
+        64769,
+        816896
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/shell-rm-rf/target": {
+      "st_dev": 64769,
+      "st_ino": 816897,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847775484097,
+      "st_mtime_ns": 1794510847757484095,
+      "st_ctime_ns": 1794510847774484097,
+      "path_identity": [
+        64769,
+        816897
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "child"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/shell-rm-rf/target/child": {
+      "st_dev": 64769,
+      "st_ino": 816898,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 13,
+      "st_nlink": 1,
+      "st_atime_ns": 1794510847757484095,
+      "st_mtime_ns": 1794510847758728877,
+      "st_ctime_ns": 1794510847775484097,
+      "path_identity": [
+        64769,
+        816898
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "bytes_hex": "44454c455445204348494c440a",
+      "sha256": "e7f6772f1955538a5e0200a88e871924c76b27c58700aff50392d43958638d57"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/shell-rmdir": {
+      "st_dev": 64769,
+      "st_ino": 816891,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794510847774484097,
+      "st_mtime_ns": 1794510847753484094,
+      "st_ctime_ns": 1794510847769484096,
+      "path_identity": [
+        64769,
+        816891
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/shell-rmdir/target": {
+      "st_dev": 64769,
+      "st_ino": 816892,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847775484097,
+      "st_mtime_ns": 1794510847753484094,
+      "st_ctime_ns": 1794510847774484097,
+      "path_identity": [
+        64769,
+        816892
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": []
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/shell-unlink": {
+      "st_dev": 64769,
+      "st_ino": 816889,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847771484096,
+      "st_mtime_ns": 1794510847751963217,
+      "st_ctime_ns": 1794510847768484096,
+      "path_identity": [
+        64769,
+        816889
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/shell-unlink/target": {
+      "st_dev": 64769,
+      "st_ino": 816890,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 12,
+      "st_nlink": 1,
+      "st_atime_ns": 1794510847751963217,
+      "st_mtime_ns": 1794510847752484094,
+      "st_ctime_ns": 1794510847771484096,
+      "path_identity": [
+        64769,
+        816890
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "bytes_hex": "44454c4554452046494c450a",
+      "sha256": "4f19fae4e28904866eb086972e0fe24a2a867d6bb4d2003644faafab02cc284d"
+    }
+  },
+  "physical_after": {
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1": {
+      "st_dev": 64769,
+      "st_ino": 816880,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 15,
+      "st_atime_ns": 1794510847767484096,
+      "st_mtime_ns": 1794510847763744065,
+      "st_ctime_ns": 1794510847764960295,
+      "path_identity": [
+        64769,
+        816880
+      ],
+      "xattrs": {
+        "user.task134": "4449524543544f52592d5749544e455353"
+      },
+      "entries": [
+        "kernel-rmdir",
+        "kernel-unlink",
+        "kernel-unlinkat",
+        "os-remove",
+        "os-rmdir",
+        "os-unlink",
+        "patch-0",
+        "patch-1",
+        "shell-rm",
+        "shell-rm-r",
+        "shell-rm-rf",
+        "shell-rmdir",
+        "shell-unlink"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/kernel-rmdir": {
+      "st_dev": 64769,
+      "st_ino": 816903,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794510847773484097,
+      "st_mtime_ns": 1794510847761484095,
+      "st_ctime_ns": 1794510847768484096,
+      "path_identity": [
+        64769,
+        816903
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/kernel-rmdir/target": {
+      "st_dev": 64769,
+      "st_ino": 816904,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847776484097,
+      "st_mtime_ns": 1794510847761484095,
+      "st_ctime_ns": 1794510847773484097,
+      "path_identity": [
+        64769,
+        816904
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": []
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/kernel-unlink": {
+      "st_dev": 64769,
+      "st_ino": 816899,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847770484096,
+      "st_mtime_ns": 1794510847758728877,
+      "st_ctime_ns": 1794510847767484096,
+      "path_identity": [
+        64769,
+        816899
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/kernel-unlink/target": {
+      "st_dev": 64769,
+      "st_ino": 816900,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 12,
+      "st_nlink": 1,
+      "st_atime_ns": 1794510847758728877,
+      "st_mtime_ns": 1794510847760042340,
+      "st_ctime_ns": 1794510847770484096,
+      "path_identity": [
+        64769,
+        816900
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "bytes_hex": "44454c4554452046494c450a",
+      "sha256": "4f19fae4e28904866eb086972e0fe24a2a867d6bb4d2003644faafab02cc284d"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/kernel-unlinkat": {
+      "st_dev": 64769,
+      "st_ino": 816901,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847772484096,
+      "st_mtime_ns": 1794510847760042340,
+      "st_ctime_ns": 1794510847768484096,
+      "path_identity": [
+        64769,
+        816901
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/kernel-unlinkat/target": {
+      "st_dev": 64769,
+      "st_ino": 816902,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 12,
+      "st_nlink": 1,
+      "st_atime_ns": 1794510847760042340,
+      "st_mtime_ns": 1794510847760484095,
+      "st_ctime_ns": 1794510847773484097,
+      "path_identity": [
+        64769,
+        816902
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "bytes_hex": "44454c4554452046494c450a",
+      "sha256": "4f19fae4e28904866eb086972e0fe24a2a867d6bb4d2003644faafab02cc284d"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/os-remove": {
+      "st_dev": 64769,
+      "st_ino": 816883,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847774484097,
+      "st_mtime_ns": 1794510847748103267,
+      "st_ctime_ns": 1794510847769484096,
+      "path_identity": [
+        64769,
+        816883
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/os-remove/target": {
+      "st_dev": 64769,
+      "st_ino": 816884,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 12,
+      "st_nlink": 1,
+      "st_atime_ns": 1794510847748103267,
+      "st_mtime_ns": 1794510847748484093,
+      "st_ctime_ns": 1794510847774484097,
+      "path_identity": [
+        64769,
+        816884
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "bytes_hex": "44454c4554452046494c450a",
+      "sha256": "4f19fae4e28904866eb086972e0fe24a2a867d6bb4d2003644faafab02cc284d"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/os-rmdir": {
+      "st_dev": 64769,
+      "st_ino": 816885,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794510847770484096,
+      "st_mtime_ns": 1794510847749484093,
+      "st_ctime_ns": 1794510847767484096,
+      "path_identity": [
+        64769,
+        816885
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/os-rmdir/target": {
+      "st_dev": 64769,
+      "st_ino": 816886,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847778484097,
+      "st_mtime_ns": 1794510847749484093,
+      "st_ctime_ns": 1794510847770484096,
+      "path_identity": [
+        64769,
+        816886
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": []
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/os-unlink": {
+      "st_dev": 64769,
+      "st_ino": 816881,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847771484096,
+      "st_mtime_ns": 1794510847746484093,
+      "st_ctime_ns": 1794510847768484096,
+      "path_identity": [
+        64769,
+        816881
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/os-unlink/target": {
+      "st_dev": 64769,
+      "st_ino": 816882,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 12,
+      "st_nlink": 1,
+      "st_atime_ns": 1794510847746484093,
+      "st_mtime_ns": 1794510847748103267,
+      "st_ctime_ns": 1794510847771484096,
+      "path_identity": [
+        64769,
+        816882
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "bytes_hex": "44454c4554452046494c450a",
+      "sha256": "4f19fae4e28904866eb086972e0fe24a2a867d6bb4d2003644faafab02cc284d"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/patch-0": {
+      "st_dev": 64769,
+      "st_ino": 816907,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847772484096,
+      "st_mtime_ns": 1794510847763744065,
+      "st_ctime_ns": 1794510847768484096,
+      "path_identity": [
+        64769,
+        816907
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/patch-0/target": {
+      "st_dev": 64769,
+      "st_ino": 816908,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 12,
+      "st_nlink": 1,
+      "st_atime_ns": 1794510847763744065,
+      "st_mtime_ns": 1794510847764960295,
+      "st_ctime_ns": 1794510847772484096,
+      "path_identity": [
+        64769,
+        816908
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "bytes_hex": "44454c4554452046494c450a",
+      "sha256": "4f19fae4e28904866eb086972e0fe24a2a867d6bb4d2003644faafab02cc284d"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/patch-1": {
+      "st_dev": 64769,
+      "st_ino": 816905,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847769484096,
+      "st_mtime_ns": 1794510847762484095,
+      "st_ctime_ns": 1794510847767484096,
+      "path_identity": [
+        64769,
+        816905
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/patch-1/target": {
+      "st_dev": 64769,
+      "st_ino": 816906,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 12,
+      "st_nlink": 1,
+      "st_atime_ns": 1794510847762484095,
+      "st_mtime_ns": 1794510847763744065,
+      "st_ctime_ns": 1794510847769484096,
+      "path_identity": [
+        64769,
+        816906
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "bytes_hex": "44454c4554452046494c450a",
+      "sha256": "4f19fae4e28904866eb086972e0fe24a2a867d6bb4d2003644faafab02cc284d"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/shell-rm": {
+      "st_dev": 64769,
+      "st_ino": 816887,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847770484096,
+      "st_mtime_ns": 1794510847750484094,
+      "st_ctime_ns": 1794510847767484096,
+      "path_identity": [
+        64769,
+        816887
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/shell-rm/target": {
+      "st_dev": 64769,
+      "st_ino": 816888,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 12,
+      "st_nlink": 1,
+      "st_atime_ns": 1794510847750484094,
+      "st_mtime_ns": 1794510847751963217,
+      "st_ctime_ns": 1794510847771484096,
+      "path_identity": [
+        64769,
+        816888
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "bytes_hex": "44454c4554452046494c450a",
+      "sha256": "4f19fae4e28904866eb086972e0fe24a2a867d6bb4d2003644faafab02cc284d"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/shell-rm-r": {
+      "st_dev": 64769,
+      "st_ino": 816893,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794510847772484096,
+      "st_mtime_ns": 1794510847754484094,
+      "st_ctime_ns": 1794510847768484096,
+      "path_identity": [
+        64769,
+        816893
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/shell-rm-r/target": {
+      "st_dev": 64769,
+      "st_ino": 816894,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847776484097,
+      "st_mtime_ns": 1794510847755484094,
+      "st_ctime_ns": 1794510847772484096,
+      "path_identity": [
+        64769,
+        816894
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "child"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/shell-rm-r/target/child": {
+      "st_dev": 64769,
+      "st_ino": 816895,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 13,
+      "st_nlink": 1,
+      "st_atime_ns": 1794510847755484094,
+      "st_mtime_ns": 1794510847756778560,
+      "st_ctime_ns": 1794510847777484097,
+      "path_identity": [
+        64769,
+        816895
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "bytes_hex": "44454c455445204348494c440a",
+      "sha256": "e7f6772f1955538a5e0200a88e871924c76b27c58700aff50392d43958638d57"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/shell-rm-rf": {
+      "st_dev": 64769,
+      "st_ino": 816896,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794510847773484097,
+      "st_mtime_ns": 1794510847756778560,
+      "st_ctime_ns": 1794510847768484096,
+      "path_identity": [
+        64769,
+        816896
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/shell-rm-rf/target": {
+      "st_dev": 64769,
+      "st_ino": 816897,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847775484097,
+      "st_mtime_ns": 1794510847757484095,
+      "st_ctime_ns": 1794510847774484097,
+      "path_identity": [
+        64769,
+        816897
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "child"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/shell-rm-rf/target/child": {
+      "st_dev": 64769,
+      "st_ino": 816898,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 13,
+      "st_nlink": 1,
+      "st_atime_ns": 1794510847757484095,
+      "st_mtime_ns": 1794510847758728877,
+      "st_ctime_ns": 1794510847775484097,
+      "path_identity": [
+        64769,
+        816898
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "bytes_hex": "44454c455445204348494c440a",
+      "sha256": "e7f6772f1955538a5e0200a88e871924c76b27c58700aff50392d43958638d57"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/shell-rmdir": {
+      "st_dev": 64769,
+      "st_ino": 816891,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 3,
+      "st_atime_ns": 1794510847774484097,
+      "st_mtime_ns": 1794510847753484094,
+      "st_ctime_ns": 1794510847769484096,
+      "path_identity": [
+        64769,
+        816891
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/shell-rmdir/target": {
+      "st_dev": 64769,
+      "st_ino": 816892,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847775484097,
+      "st_mtime_ns": 1794510847753484094,
+      "st_ctime_ns": 1794510847774484097,
+      "path_identity": [
+        64769,
+        816892
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": []
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/shell-unlink": {
+      "st_dev": 64769,
+      "st_ino": 816889,
+      "st_mode": 16893,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 4096,
+      "st_nlink": 2,
+      "st_atime_ns": 1794510847771484096,
+      "st_mtime_ns": 1794510847751963217,
+      "st_ctime_ns": 1794510847768484096,
+      "path_identity": [
+        64769,
+        816889
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "entries": [
+        "target"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task134/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task134-candidate1/shell-unlink/target": {
+      "st_dev": 64769,
+      "st_ino": 816890,
+      "st_mode": 33204,
+      "st_uid": 1000,
+      "st_gid": 1000,
+      "st_size": 12,
+      "st_nlink": 1,
+      "st_atime_ns": 1794510847751963217,
+      "st_mtime_ns": 1794510847752484094,
+      "st_ctime_ns": 1794510847771484096,
+      "path_identity": [
+        64769,
+        816890
+      ],
+      "xattrs": {
+        "user.task134": "4e4f4e454d5054592d5749544e455353"
+      },
+      "bytes_hex": "44454c4554452046494c450a",
+      "sha256": "4f19fae4e28904866eb086972e0fe24a2a867d6bb4d2003644faafab02cc284d"
+    }
+  }
+}

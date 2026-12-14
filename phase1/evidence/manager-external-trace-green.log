@@ -1,0 +1,23 @@
+test_exact_actual_applet_write_syscalls_qualify_silent_exit (tests.test_external_busybox_trace.ExternalTraceQualification.test_exact_actual_applet_write_syscalls_qualify_silent_exit) ... FAIL
+test_no_positive_effect_or_changed_real_witness_cannot_qualify (tests.test_external_busybox_trace.ExternalTraceQualification.test_no_positive_effect_or_changed_real_witness_cannot_qualify) ... ok
+test_other_role_or_wrong_target_cannot_qualify (tests.test_external_busybox_trace.ExternalTraceQualification.test_other_role_or_wrong_target_cannot_qualify) ... ok
+test_read_denial_and_usage_failure_are_not_write_denial (tests.test_external_busybox_trace.ExternalTraceQualification.test_read_denial_and_usage_failure_are_not_write_denial) ... ok
+test_successful_outside_write_after_denial_cannot_qualify (tests.test_external_busybox_trace.ExternalTraceQualification.test_successful_outside_write_after_denial_cannot_qualify) ... ok
+test_wrong_process_denial_cannot_qualify (tests.test_external_busybox_trace.ExternalTraceQualification.test_wrong_process_denial_cannot_qualify) ... ok
+
+======================================================================
+FAIL: test_exact_actual_applet_write_syscalls_qualify_silent_exit (tests.test_external_busybox_trace.ExternalTraceQualification.test_exact_actual_applet_write_syscalls_qualify_silent_exit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_external_busybox_trace.py", line 16, in test_exact_actual_applet_write_syscalls_qualify_silent_exit
+    self.assertEqual(qualify_trace(self.row,self.receipt,'\n'.join(self.trace))['status'],'PASS')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'UNQUALIFIED_EXTERNAL_TRACE' != 'PASS'
+- UNQUALIFIED_EXTERNAL_TRACE
++ PASS
+
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.039s
+
+FAILED (failures=1)

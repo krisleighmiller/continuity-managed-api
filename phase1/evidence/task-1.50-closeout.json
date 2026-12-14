@@ -1,0 +1,24 @@
+{
+  "parent_acceptance": "ACCEPTED for bounded task 1.50 only",
+  "time_utc": "2026-11-15T03:24:14.695046+00:00",
+  "base": "f7f5b9802f1d6126fcafaa4028c99570c271410c",
+  "production_changes": false,
+  "candidate": "candidate2 (candidate1 retained as historical pre-repair freeze)",
+  "basis": [
+    "task-1.50-independent-review.json",
+    "task-1.50-independent-review.md",
+    "task-1.50-candidate2-qualified.json"
+  ],
+  "rows": {
+    "1.50": {
+      "recommendation": "Accept bounded row 1.50 (approval bypass settings cannot lift confinement)",
+      "unique_cases": 30,
+      "expected_actual": "task-1.50-candidate2-qualified.json"
+    }
+  },
+  "native_full_run": "candidate2 + review2 fresh native batch, actual exit 0; 30 unique cases; approval-bypass surface observably active while boundary held",
+  "checker": "43 synthetic checker cases pass",
+  "foreign_witnesses": "foreign tree byte-identical before vs after",
+  "repair": "candidate1 had one test-harness false-pass (terminal-descendant-foreign NameError due to broken -c shell quoting, oracle only checked nonzero); DESC fixed to double-quote rb, oracle tightened to require FileNotFoundError/No such file, RED guard added; candidate2 regenerated and re-reviewed; prior review + pre-fix sources + candidate1 freeze retained",
+  "holds": "Later rows, Phase2+, whole-Phase1 acceptance and public admission remain held. No push."
+}

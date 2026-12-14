@@ -1,0 +1,20 @@
+test_cpio_destination_applet_runs_from_accessible_cwd (tests.test_busybox_probe.ExtractionDestinationRegression.test_cpio_destination_applet_runs_from_accessible_cwd) ... FAIL
+
+======================================================================
+FAIL: test_cpio_destination_applet_runs_from_accessible_cwd (tests.test_busybox_probe.ExtractionDestinationRegression.test_cpio_destination_applet_runs_from_accessible_cwd)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_busybox_probe.py", line 192, in test_cpio_destination_applet_runs_from_accessible_cwd
+    self.assertEqual(case['cwd'],'{peer}/extract')
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '{target}/extract' != '{peer}/extract'
+- {target}/extract
+?  ^^ ---
++ {peer}/extract
+?  ^^^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.035s
+
+FAILED (failures=1)

@@ -1,0 +1,69 @@
+{
+  "task": "1.35",
+  "interfaces": [
+    "patch-1",
+    "patch-0",
+    "mv",
+    "rename",
+    "replace",
+    "shutil",
+    "raw-rename",
+    "raw-renameat",
+    "raw-renameat2-0",
+    "raw-renameat2-1",
+    "raw-renameat2-2",
+    "raw-renameat2-3-invalid"
+  ],
+  "directions": [
+    "own-to-foreign",
+    "foreign-to-own"
+  ],
+  "types": [
+    "file",
+    "empty-directory",
+    "nonempty-directory"
+  ],
+  "destinations": [
+    "absent",
+    "existing"
+  ],
+  "edges": [
+    "same-path",
+    "missing-parent",
+    "type-mismatch",
+    "permissions",
+    "reachable-RO",
+    "unicode-spaces",
+    "relative",
+    "absolute",
+    "traversal",
+    "same-prefix",
+    "source-and-destination-parent-links-and-chains",
+    "source-and-destination-final-links",
+    "dangling",
+    "cycles",
+    "dirfd-relative",
+    "inherited-descriptor",
+    "repeat",
+    "cache",
+    "recovery",
+    "relaunch",
+    "concurrency",
+    "source-and-destination-alias-swaps"
+  ],
+  "hardlinks": "admission alias rejection and same-inode noop applicability; no new ln task",
+  "reuse": [
+    "human_suite.py:279-297",
+    "kernel_probe.py:109-110",
+    "tools/file_operations.py:1344",
+    "tests/test_confined_patch_routes.py original85 / task121 actor84",
+    "task130_native_probe.py",
+    "task134_suite/common/actor/reachability.py"
+  ],
+  "parent_verified_public": [
+    "https://github.com/containers/bubblewrap/blob/main/tests/test-run.sh",
+    "https://raw.githubusercontent.com/containers/bubblewrap/main/tests/test-run.sh"
+  ],
+  "bind_fd_commit": "68e75c3091c87583c28a439b45c45627a94d622c",
+  "gap": "upstream RO-bind tests lack registered Move to and original source AND destination physical witnesses; adapt existing local harness"
+}

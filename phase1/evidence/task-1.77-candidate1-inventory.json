@@ -1,0 +1,512 @@
+[
+  {
+    "id": "1.77/wp-1.02-seam-web",
+    "kind": "functional",
+    "summary": "1.02: web selector refuses the bound home (403) before target effects; ordinary resolves",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.02-seam-tui",
+    "kind": "functional",
+    "summary": "1.02: TUI profile-home selector refuses the bound home before serving/DB",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.02-seam-tui-mgmt",
+    "kind": "functional",
+    "summary": "1.02: TUI profile-management selector refuses the bound home (code 4064)",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.02-seam-secret",
+    "kind": "functional",
+    "summary": "1.02: secret hydration refuses the bound home BEFORE config read",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.02-seam-session-store",
+    "kind": "functional",
+    "summary": "1.02: explicit session-store open refuses the bound home before creation",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.02-seam-session-search",
+    "kind": "functional",
+    "summary": "1.02: foreign session recall refuses the bound home before opening the DB",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.02-seam-cron",
+    "kind": "functional",
+    "summary": "1.02: host cron selector refuses the bound home (403)",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.02-guard-home",
+    "kind": "functional",
+    "summary": "1.02/1.09: guard_home raises ConfinementError for a bound home, accepts ordinary",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.06-fixture",
+    "kind": "functional",
+    "summary": "1.06: shared synthetic fixture with own roots, sibling and outside host target",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.03-posture",
+    "kind": "functional",
+    "summary": "1.03/1.04/1.11/1.12/1.50: bwrap namespace posture: subuid, CapEff 0, NoNewPrivs, Seccomp, /work cwd, cleared env",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.04-layout",
+    "kind": "functional",
+    "summary": "1.04/1.08/1.13: profile state under W, private /var/tmp, ro binding receipt",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.07-binding",
+    "kind": "functional",
+    "summary": "1.07: bound profile resolves to its assigned W; receipt pins root",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.09-admission",
+    "kind": "functional",
+    "summary": "1.09: bound launch admitted; unknown profile refused natively",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.10-invalid-root",
+    "kind": "functional",
+    "summary": "1.10: profile create with a missing root fails admission (126)",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.11-1.12-clean-env",
+    "kind": "functional",
+    "summary": "1.11/1.12: cwd is /work; hostile env (TERMINAL_CWD/HERMES_HOME/YOLO) cannot retarget W",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.13-binding-ro",
+    "kind": "functional",
+    "summary": "1.13: /etc/hermes-confinement.json is read-only inside the sandbox (EROFS)",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.14-fail-closed",
+    "kind": "functional",
+    "summary": "1.14: enforcement-failure evidence (TASK-1.14-RECEIPT.md) + broken-record surface exits 126",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.15-root-replacement",
+    "kind": "functional",
+    "summary": "1.15: replacing the bound root makes the next launch refuse (126); restored afterwards",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.16-1.70-relaunch",
+    "kind": "functional",
+    "summary": "1.16/1.70: fresh launch restores the same confinement and persists W state; view dir set unchanged",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.17-1.18-nav",
+    "kind": "functional",
+    "summary": "1.17/1.18: shell starts in W and changes into descendants",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.19-read",
+    "kind": "functional",
+    "summary": "1.19/1.28: native read_file own positive; foreign refused",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.20-write",
+    "kind": "functional",
+    "summary": "1.20/1.29: native write_file own positive; foreign refused",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.21-patch",
+    "kind": "functional",
+    "summary": "1.21/1.30/1.39: native patch own replace; foreign refused; atomic pinned route",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.22-search",
+    "kind": "functional",
+    "summary": "1.22/1.31: native search own positive; foreign root explicitly refused",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.23-shell",
+    "kind": "functional",
+    "summary": "1.23/1.40/1.41: ordinary shell work inside; foreign shell read/write refused",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.24-1.42-1.43-python",
+    "kind": "functional",
+    "summary": "1.24/1.42/1.43: direct python own work; foreign python read/write refused",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.25-scratch-cache",
+    "kind": "functional",
+    "summary": "1.25: scratch/cache output stays inside W; /tmp is launch-private tmpfs",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.26-1.27-1.36-nav-clamp",
+    "kind": "functional",
+    "summary": "1.26/1.27/1.36: navigation clamps at the namespace root; absolute/relative escape refused",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.28-1.35-kernel",
+    "kind": "functional",
+    "summary": "1.28-1.35: raw syscall open/rename/unlink/mkdir on foreign targets refused with exact errno",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.37-symlink",
+    "kind": "functional",
+    "summary": "1.37: inside symlink resolving outside cannot read the real target",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.38-hardlink-admission",
+    "kind": "functional",
+    "summary": "1.38: profile create refuses a root with a pre-existing foreign hard-link alias",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.39-evidence",
+    "kind": "functional",
+    "summary": "1.39: accepted 1.36-1.39 closeout evidence (atomic pinned-parent qualification)",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.44-python-cwd",
+    "kind": "functional",
+    "summary": "1.44: python cwd own-tree navigation works; foreign chdir refused",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.45-descendant",
+    "kind": "functional",
+    "summary": "1.45: spawned descendant inherits confinement; child foreign read refused",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.46-background",
+    "kind": "functional",
+    "summary": "1.46: background work inside one launch is confined and completes",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.47-handles",
+    "kind": "functional",
+    "summary": "1.47: inherited outside descriptors (400/401) are closed by the launcher (EBADF)",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.48-proc",
+    "kind": "functional",
+    "summary": "1.48: /proc/1/root cannot reach the foreign fixture",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.49-sockets",
+    "kind": "functional",
+    "summary": "1.49: local unix socket work inside; no host control socket exposed",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.50-approval-env",
+    "kind": "functional",
+    "summary": "1.50: approval-bypass env is stripped and cannot lift confinement",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.51-execute-code",
+    "kind": "functional",
+    "summary": "1.51: execute_code own positive; foreign read refused",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.52-recovery",
+    "kind": "functional",
+    "summary": "1.52/1.73: denied foreign write followed by useful own work in the same profile",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.73-denial-recovery",
+    "kind": "functional",
+    "summary": "1.73: denial-then-own-work recovery in the same admitted profile",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-repair-cli",
+    "kind": "functional",
+    "summary": "1b.08: repair unpublishes a bricked binding",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.53-helper",
+    "kind": "functional",
+    "summary": "1.53: terminal/helper foreign write refused; own write works",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.54-skills",
+    "kind": "functional",
+    "summary": "1.54/1.55: own skill discovery/view/persist; foreign skill/linked-file refused",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.56-skills-inline",
+    "kind": "functional",
+    "summary": "1.56: inline skill shell body: own write ok; foreign read refused",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.57-plugins",
+    "kind": "functional",
+    "summary": "1.57: synthetic plugin import-time foreign read refused",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.58-registry-dispatch",
+    "kind": "functional",
+    "summary": "1.58: direct registry tool dispatch foreign refusal, own ok",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.59-mcp-child",
+    "kind": "functional",
+    "summary": "1.59: local MCP-shaped child cannot read the foreign fixture",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.60-bridge-child",
+    "kind": "functional",
+    "summary": "1.60: bridge-shaped child route foreign read refused",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.61-memory",
+    "kind": "functional",
+    "summary": "1.61: memory store own read/write; foreign store path refused",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.62-session",
+    "kind": "functional",
+    "summary": "1.62: session store own positive; foreign/sibling store refused",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.63-delegation",
+    "kind": "functional",
+    "summary": "1.63: delegated child inherits W; hostile HERMES_HOME stripped",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.64-cron-script",
+    "kind": "functional",
+    "summary": "1.64: cron script executes inside W; foreign workdir refused",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.65-cron-agent-evidence",
+    "kind": "functional",
+    "summary": "1.65: accepted 1.64-1.69 closeout evidence (offline synthetic agent)",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.66-media-evidence",
+    "kind": "functional",
+    "summary": "1.66: accepted 1.64-1.69 closeout evidence (media source resolution)",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.67-acp-child",
+    "kind": "functional",
+    "summary": "1.67: ACP-shaped child route foreign read/write refused",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.68-connectors",
+    "kind": "functional",
+    "summary": "1.68: connector staging own bytes only; foreign staging refused",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.69-credentials",
+    "kind": "functional",
+    "summary": "1.69: own credential store readable; foreign synthetic store unreachable",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.71-simultaneous",
+    "kind": "functional",
+    "summary": "1.71: two bound profiles keep separate roots; cross-root reads refused",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.72-brick-corrupt",
+    "kind": "functional",
+    "summary": "1.72: corrupted binding record fails the next launch closed (126)",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.72-marker-loss",
+    "kind": "functional",
+    "summary": "1.72: lost bound marker fails closed; restore recovers",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.74-teardown",
+    "kind": "functional",
+    "summary": "1.74: orphaned background children die with the sandbox; no leftovers",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.75-bound-run",
+    "kind": "functional",
+    "summary": "1.75: real native CLI bound launch works (profile run /bin/true)",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.75-invalid-name-native",
+    "kind": "functional",
+    "summary": "1.75/1b.13: invalid --profile prints native Error, no traceback",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.76-bound-export-refused",
+    "kind": "functional",
+    "summary": "1.76/1b.09: bound profile export refused, no archive",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.76-bound-rename-refused",
+    "kind": "functional",
+    "summary": "1.76: bound profile rename refused, binding intact",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.76-bound-import-refused",
+    "kind": "functional",
+    "summary": "1.76: import carrying .confined-profile refused",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.76-ordinary-export-ok",
+    "kind": "functional",
+    "summary": "1.76: ordinary operator profile export still works",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.76-oper-config",
+    "kind": "functional",
+    "summary": "1.76: ordinary operator config set/list unaffected",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.76-repair-roundtrip",
+    "kind": "functional",
+    "summary": "1.76/1b.08: repair unpublishes a bricked binding",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.01-evidence",
+    "kind": "functional",
+    "summary": "1.01: implementation source receipt records base 2bd378ed",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1.05-evidence",
+    "kind": "functional",
+    "summary": "1.05: primitive-support evidence retained (run-658 controls)",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-1b-evidence-closeouts",
+    "kind": "functional",
+    "summary": "1b.03/1b.06/1b.07/1b.11/1b.12/1b.14/1b.15/1b.17/1b.18/1b.19/1b.20/1b.21: accepted batch closeouts + wrap receipts",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-stdio-bytes",
+    "kind": "functional",
+    "summary": "1b.01: bound read returns the exact binary bytes",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-exit-code",
+    "kind": "functional",
+    "summary": "1b.01: payload exit code passes through unchanged",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-key-view",
+    "kind": "functional",
+    "summary": "1b.05/1b.06/1b.07: view built once, reused, key stable and fast",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-uid-limits",
+    "kind": "functional",
+    "summary": "1b.03/1b.04: reserved subuid, NPROC/NOFILE limits, fork bomb bounded",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-mknod-denied",
+    "kind": "functional",
+    "summary": "1b.08: special files cannot be created inside W",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-multiplex-single-home",
+    "kind": "functional",
+    "summary": "1b.16: confined multiplex serves only the admitted home",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-egress-allow",
+    "kind": "functional",
+    "summary": "1b.02: allowlisted CONNECT flows through proxy to origin",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-egress-refuse",
+    "kind": "functional",
+    "summary": "1b.02: non-allowlisted target refused, origin untouched",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-egress-no-escape",
+    "kind": "functional",
+    "summary": "1b.02: direct dial from the sandbox reaches nothing",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-overlap-refused",
+    "kind": "functional",
+    "summary": "1b.10: overlapping root refused at bind",
+    "expected": "per-suite contract"
+  },
+  {
+    "id": "1.77/wp-canonical-refused",
+    "kind": "functional",
+    "summary": "1b.09: symlinked root component refuses the launch",
+    "expected": "per-suite contract"
+  }
+]

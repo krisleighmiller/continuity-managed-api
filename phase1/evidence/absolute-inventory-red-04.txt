@@ -1,0 +1,17 @@
+test_dedupe_keeps_actor_aliases_missing_originals_and_new_paths (tests.test_absolute_inventory.InventoryTests.test_dedupe_keeps_actor_aliases_missing_originals_and_new_paths) ... ok
+test_dyn_is_not_automatically_a_library_and_suffix_is_not_type (tests.test_absolute_inventory.InventoryTests.test_dyn_is_not_automatically_a_library_and_suffix_is_not_type) ... ok
+test_script_roles_use_calls_not_comments_and_do_not_promote_unknown_modes (tests.test_absolute_inventory.InventoryTests.test_script_roles_use_calls_not_comments_and_do_not_promote_unknown_modes) ... ERROR
+
+======================================================================
+ERROR: test_script_roles_use_calls_not_comments_and_do_not_promote_unknown_modes (tests.test_absolute_inventory.InventoryTests.test_script_roles_use_calls_not_comments_and_do_not_promote_unknown_modes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_absolute_inventory.py", line 43, in test_script_roles_use_calls_not_comments_and_do_not_promote_unknown_modes
+    row=inv.collect([str(p)],[])[0];inv.annotate_source(row)
+                                    ^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'phase1.absolute_inventory' has no attribute 'annotate_source'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.062s
+
+FAILED (errors=1)

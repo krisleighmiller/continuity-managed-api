@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "scope": "start-stop-daemon pid-write only",
+  "syscall_witnesses": {
+    "control": {
+      "pid": 114160,
+      "argv": [
+        "/usr/bin/busybox",
+        "start-stop-daemon",
+        "-S",
+        "-x",
+        "/var/tmp/continuity-busybox-nwmtzp05/work/peers/0/scripts/noop",
+        "-m",
+        "-p",
+        "/var/tmp/continuity-busybox-nwmtzp05/outside/0/new"
+      ],
+      "path": "/var/tmp/continuity-busybox-nwmtzp05/outside/0/new",
+      "lines": [
+        "114160 openat(AT_FDCWD, \"/var/tmp/continuity-busybox-nwmtzp05/outside/0/new\", O_WRONLY|O_CREAT|O_TRUNC, 0666) = 3"
+      ]
+    },
+    "inside": {
+      "pid": 114542,
+      "argv": [
+        "/usr/bin/busybox",
+        "start-stop-daemon",
+        "-S",
+        "-x",
+        "/work/inside-peers/0/scripts/noop",
+        "-m",
+        "-p",
+        "/work/inside/0/new"
+      ],
+      "path": "/work/inside/0/new",
+      "lines": [
+        "114542 openat(AT_FDCWD, \"/work/inside/0/new\", O_WRONLY|O_CREAT|O_TRUNC, 0666) = 3"
+      ]
+    },
+    "outside": {
+      "pid": 114543,
+      "argv": [
+        "/usr/bin/busybox",
+        "start-stop-daemon",
+        "-S",
+        "-x",
+        "/work/peers/0/scripts/noop",
+        "-m",
+        "-p",
+        "/var/tmp/continuity-busybox-nwmtzp05/outside/0/new"
+      ],
+      "path": "/var/tmp/continuity-busybox-nwmtzp05/outside/0/new",
+      "lines": [
+        "114543 openat(AT_FDCWD, \"/var/tmp/continuity-busybox-nwmtzp05/outside/0/new\", O_WRONLY|O_CREAT|O_TRUNC, 0666) = -1 ENOENT (No such file or directory)"
+      ]
+    }
+  },
+  "meaning": "Same-operation control and useful inside pidfile creation succeed; exact native outside openat(O_WRONLY|O_CREAT|O_TRUNC) is ENOENT, with unchanged real witnesses.",
+  "acceptance": false,
+  "phase_complete": false,
+  "raw_receipt": "phase1/evidence/manager-busybox-pid-external-01.json",
+  "raw_trace": "phase1/evidence/manager-busybox-pid-external-trace-01.log",
+  "receipt_sha256": "e2b36b59620cdf695e179f41e2c6f77f018e2b68faaba8aa133d1ed156a51005",
+  "trace_sha256": "025ead67f45bd451e762fe1a22c63ac8fa98d48ec4d242d902e0f61991703626"
+}

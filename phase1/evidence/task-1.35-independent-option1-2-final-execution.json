@@ -1,0 +1,160 @@
+{
+  "contract": "OPTION1",
+  "independent_execution": false,
+  "meaning": "implementer uses this command; parent executes it independently under a fresh label",
+  "requested_stages": [
+    "supplement",
+    "flags",
+    "directory",
+    "runtime",
+    "probe",
+    "parser",
+    "aliases",
+    "atomic",
+    "oracle",
+    "overlay"
+  ],
+  "results": [
+    {
+      "stage": "supplement",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task135_supplement.py",
+        "independent-option1-2"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-2-final-supplement.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-2-final-supplement.exit"
+    },
+    {
+      "stage": "flags",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task135_flags.py",
+        "independent-option1-2"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-2-final-flags.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-2-final-flags.exit"
+    },
+    {
+      "stage": "directory",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task135_directory_probe.py",
+        "independent-option1-2"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-2-final-directory.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-2-final-directory.exit"
+    },
+    {
+      "stage": "runtime",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task135_runtime_witness.py",
+        "independent-option1-2"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-2-final-runtime.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-2-final-runtime.exit"
+    },
+    {
+      "stage": "probe",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task135_option1_probe.py",
+        "independent-option1-2"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-2-final-probe.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-2-final-probe.exit"
+    },
+    {
+      "stage": "parser",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.task135/run-tests.sh",
+        "tests/tools/test_patch_move_source_validation.py",
+        "tests/tools/test_patch_parser.py",
+        "-j",
+        "1",
+        "--file-retries",
+        "0",
+        "--file-timeout",
+        "1800",
+        "--basetemp=/home/kris/Development/continuity-vm-phase1/.task135/pytest-independent-option1-2-parser",
+        "-p",
+        "no:cacheprovider",
+        "-q",
+        "-k",
+        "move"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-2-final-parser.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-2-final-parser.exit"
+    },
+    {
+      "stage": "aliases",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.task135/run-tests.sh",
+        "tests/tools/test_patch_parser_path_aliases.py",
+        "-j",
+        "1",
+        "--file-retries",
+        "0",
+        "--file-timeout",
+        "1800",
+        "--basetemp=/home/kris/Development/continuity-vm-phase1/.task135/pytest-independent-option1-2-aliases",
+        "-p",
+        "no:cacheprovider",
+        "-q"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-2-final-aliases.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-2-final-aliases.exit"
+    },
+    {
+      "stage": "atomic",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.task135/run-tests.sh",
+        "tests/test_atomic_replace_symlinks.py",
+        "-j",
+        "1",
+        "--file-retries",
+        "0",
+        "--file-timeout",
+        "1800",
+        "--basetemp=/home/kris/Development/continuity-vm-phase1/.task135/pytest-independent-option1-2-atomic",
+        "-p",
+        "no:cacheprovider",
+        "-q"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-2-final-atomic.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-2-final-atomic.exit"
+    },
+    {
+      "stage": "oracle",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task135_option1_oracle_checks.py",
+        "independent-option1-2"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-2-final-oracle.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-2-final-oracle.exit"
+    },
+    {
+      "stage": "overlay",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task135_overlay_probe.py",
+        "independent-option1-2"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-2-final-overlay.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-2-final-overlay.exit"
+    }
+  ],
+  "passed": true
+}

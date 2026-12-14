@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/phase1/task135_suite.py", line 136, in <module>
+    after={cid:{side:snapshot(paths[side]) for side in ('own','foreign')} for cid,paths in physical.items()}
+                     ~~~~~~~~^^^^^^^^^^^^^
+  File "/home/kris/Development/continuity-vm-phase1/phase1/task135_common.py", line 32, in snapshot
+    visit(Path(root));return result
+    ~~~~~^^^^^^^^^^^^
+  File "/home/kris/Development/continuity-vm-phase1/phase1/task135_common.py", line 23, in visit
+    for n in d['entries']:visit(p/n)
+                          ~~~~~^^^^^
+  File "/home/kris/Development/continuity-vm-phase1/phase1/task135_common.py", line 17, in visit
+    fd=os.open(p,os.O_RDONLY|os.O_NOATIME|(os.O_DIRECTORY if stat.S_ISDIR(s.st_mode) else 0))
+PermissionError: [Errno 13] Permission denied: '/home/kris/Development/continuity-vm-phase1/.task135/work/candidate1/597/source λ space'

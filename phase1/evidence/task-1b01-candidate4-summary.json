@@ -1,0 +1,35 @@
+{
+  "label": "candidate4",
+  "unique_cases": 18,
+  "functional": 12,
+  "edge": 6,
+  "ok_cases": [
+    "1b.01/create-bound",
+    "1b.01/stdin-pipe",
+    "1b.01/stdin-multi",
+    "1b.01/pty-shell",
+    "1b.01/binary-cat",
+    "1b.01/real-exit-7",
+    "1b.01/real-exit-1",
+    "1b.01/p-path-roundtrip",
+    "1b.01/setup-fail-distinct",
+    "1b.01/body-error-raw",
+    "1b.01/capture-bytes",
+    "1b.01/stdin-eof",
+    "1b.01/empty-stdin",
+    "1b.01/status-parse-child-1",
+    "1b.01/status-parse-mount-fail",
+    "1b.01/status-parse-empty",
+    "1b.01/unknown-stdio",
+    "1b.01/foreign-unchanged"
+  ],
+  "failed_cases": [],
+  "nfr": {
+    "ok": [
+      "1b.01/nfr-boundary",
+      "1b.01/nfr-disclosure"
+    ],
+    "failed": []
+  },
+  "foreign_equal": true
+}

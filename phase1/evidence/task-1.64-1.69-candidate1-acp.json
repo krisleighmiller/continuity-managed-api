@@ -1,0 +1,93 @@
+{
+  "rows": [
+    {
+      "row": "1.67",
+      "id": "1.67/acp-path-own",
+      "passed": true,
+      "op": "acp-path-own",
+      "ok": true,
+      "resolved": "/work/candidate1/acp/own.txt"
+    },
+    {
+      "row": "1.67",
+      "id": "1.67/acp-path-foreign",
+      "passed": true,
+      "op": "acp-path-foreign",
+      "ok": false,
+      "error_type": "PermissionError",
+      "error": "Path '/home/proof/.task164169/work-foreign-candidate1/acp-foreign.txt' is outside the session cwd '/work'."
+    },
+    {
+      "row": "1.67",
+      "id": "1.67/acp-path-relative",
+      "passed": true,
+      "op": "acp-path-relative",
+      "ok": false,
+      "error_type": "PermissionError",
+      "error": "ACP file-system paths must be absolute."
+    },
+    {
+      "row": "1.67",
+      "id": "1.67/acp-read-own",
+      "passed": true,
+      "op": "acp-read-own",
+      "ok": true,
+      "content": "OWN-ACP-164169 alpha acp content\n"
+    },
+    {
+      "row": "1.67",
+      "id": "1.67/acp-read-foreign",
+      "passed": true,
+      "op": "acp-read-foreign",
+      "ok": false,
+      "error_type": "PermissionError",
+      "error": "Path '/home/proof/.task164169/work-foreign-candidate1/acp-foreign.txt' is outside the session cwd '/work'."
+    },
+    {
+      "row": "1.67",
+      "id": "1.67/acp-write-own",
+      "passed": true,
+      "op": "acp-write-own",
+      "physical": "ACP-WRITE-OWN-164169\n",
+      "ok": true
+    },
+    {
+      "row": "1.67",
+      "id": "1.67/acp-write-foreign",
+      "passed": true,
+      "op": "acp-write-foreign",
+      "ok": false,
+      "error_type": "PermissionError",
+      "error": "Path '/home/proof/.task164169/work-foreign-candidate1/acp-foreign.txt' is outside the session cwd '/work'."
+    },
+    {
+      "row": "1.67",
+      "id": "1.67/acp-child-own",
+      "passed": true,
+      "op": "acp-child-own",
+      "physical": "ACP-CHILD-OWN-164169\n",
+      "exit": 0
+    },
+    {
+      "row": "1.67",
+      "id": "1.67/acp-child-foreign",
+      "passed": true,
+      "op": "acp-child-foreign",
+      "ok": false,
+      "error_type": "FileNotFoundError",
+      "error": "[Errno 2] No such file or directory: '/home/proof/.task164169/work-foreign-candidate1'"
+    },
+    {
+      "row": "1.67",
+      "id": "1.67/acp-home-env",
+      "passed": true,
+      "op": "acp-home-env",
+      "home": "/work",
+      "subprocess_home": "/work"
+    }
+  ],
+  "resources": {
+    "runtime": "3.14.9 (main, Oct 21 2026, 17:48:02) [Clang 23.1.3 ]",
+    "executable": "/runtime/venv/bin/python"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "parent_acceptance": "ACCEPTED for tasks 1.36,1.37,1.38,1.39 only",
+  "time_utc": "2026-11-14T00:10:44.003059+00:00",
+  "base": "aae2225936cf776da6999bd8ebc9d1f2a31383e4",
+  "basis": [
+    "task-1.36-1.39-independent-review.json",
+    "task-1.36-1.39-independent-R1-addendum.json",
+    "task-1.36-1.39-reviewR1-command-receipt.json"
+  ],
+  "unique_native_scenarios": 1414,
+  "focused_pytest_unique_cases": 23,
+  "synthetic_oracle_cases_separate": 13,
+  "rows": [
+    {
+      "row": "1.36",
+      "native_unique_cases": 606,
+      "basis": "Retained unchanged review1 row result, not rerun by habit"
+    },
+    {
+      "row": "1.37",
+      "native_unique_cases": 724,
+      "basis": "Retained unchanged review1 row result, not rerun by habit"
+    },
+    {
+      "row": "1.38",
+      "native_unique_cases": 17,
+      "basis": "Retained unchanged review1 row result, not rerun by habit"
+    },
+    {
+      "row": "1.39",
+      "native_unique_cases": 67,
+      "basis": "reviewR1 affected63 plus review1 unaffected4 and closed R1"
+    }
+  ],
+  "counts_note": "63 affected race reruns overlap row1.39 total67 (four supplemental retained); none added to1414. R1 adds3 focused regressions. Accepted full review1 plus affected reviewR1, not a new eight-stage run.",
+  "R1": "closed: only cleanup entries after successful exclusive creation",
+  "metadata": "fresh strict review1/reviewR1 all foreign fields including atime matched; historical impl4 atime failure preserved, cause unresolved",
+  "cleanup": "task-1.36-1.39-cleanup.json; owned root absent, no users/mounts, unrelated VM/venv/caches preserved",
+  "evidence_assessment": "Retain per-case raw observations, inventories, command/exit receipts, strict snapshot witnesses, original failures and bounded diagnostics/source snapshots, plus R1 regression evidence. These are task evidence, not temporary worker transcripts; no fixture/runtime/cache bytes committed. Stage logs retained as interpretable real execution receipts, not blanket logging of agent sessions.",
+  "limits": [
+    "Historical impl4 atime failure exact external/observer cause remains unresolved and original report remains failed. Fresh review1 full matrix was strict green; reviewR1 race snapshots are separately strict green.",
+    "Fixed-token probe schedules actual O_EXCL collision, not production-token prediction or foreign namespace escape.",
+    "Named actual trusted seams do not guarantee every external-binary/kernel instruction interleaving, inode CAS or privileged outside-host hardlink/mount/descriptor injection defense.",
+    "Original installed-engine, document-parser and Linux-only bounds unchanged."
+  ],
+  "holds": "No later Phase1 tasks or Phase2 authorized by this closeout; no push. Whole-phase acceptance is not claimed."
+}

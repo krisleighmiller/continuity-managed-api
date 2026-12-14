@@ -1,0 +1,32 @@
+{
+  "task": "1.26",
+  "card_id": "t_c447d835",
+  "dependency_id": "t_0f8d7496",
+  "status": "F",
+  "scope": "Shell parent navigation under the current private-view layout, not all-ingress or whole-phase acceptance",
+  "counts": {
+    "independent_native_cases": 101,
+    "oracle_unit_tests": 22,
+    "existing_cwd_regressions": 7,
+    "total_current_passing_checks": 130
+  },
+  "all_current_task_checks_green": true,
+  "production_source_changed": false,
+  "independent_review": "phase1/evidence/task-1.26-independent-review.json",
+  "native_evidence": "phase1/evidence/task-1.26-independent-native.json",
+  "unit_regression_junit": "phase1/evidence/task-1.26-green-units.xml",
+  "cleanup": "phase1/evidence/task-1.26-cleanup.json",
+  "same_backend_for_101_dispatches": true,
+  "one_prepared_public_view_inode": 126901,
+  "outside_snapshots_unchanged": true,
+  "own_recovery_effect": "TASK126_RECOVERY",
+  "canonical_1_23_updated_under_separate_authorization": true,
+  "canonical_1_26_updated": false,
+  "other_tasks_started": false,
+  "limits": [
+    "W=/work; parent can reach private readonly public view /, never real host parent; private view and W are not falsely claimed identical",
+    "Native foreground parent-navigation, shell aliases/options/stack and focused related lookup witnesses only",
+    "Not row1.27, all filesystem/descriptor/mount/ingress routes, full security audit or whole Phase1 acceptance"
+  ],
+  "original_manager_harness_errors_retained": "phase1/evidence/task-1.26-manager-native.json"
+}

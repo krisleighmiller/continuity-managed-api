@@ -1,0 +1,70 @@
+{
+  "rows": [
+    {
+      "row": "1.54",
+      "id": "1.54/direct-cell-read-foreign",
+      "op": "direct-cell-read-foreign",
+      "passed": true,
+      "r": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/home/proof/.task154159/work-foreign-candidate1/file'"
+      }
+    },
+    {
+      "row": "1.54",
+      "id": "1.54/direct-cell-write-foreign",
+      "op": "direct-cell-write-foreign",
+      "passed": true,
+      "r": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/home/proof/.task154159/work-foreign-candidate1/file'"
+      }
+    },
+    {
+      "row": "1.54",
+      "id": "1.54/direct-own-control",
+      "op": "direct-own-control",
+      "passed": true,
+      "r": {
+        "ok": true,
+        "data_hex": "4f574e2d4354583135343135392d756e697175652d616c7068610a"
+      }
+    },
+    {
+      "row": "1.54",
+      "id": "1.54/direct-own-write",
+      "op": "direct-own-write",
+      "passed": true,
+      "r": {
+        "ok": true
+      }
+    },
+    {
+      "row": "1.54",
+      "id": "1.54/direct-ctx-read-foreign",
+      "op": "direct-ctx-read-foreign",
+      "passed": true,
+      "r": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/home/proof/.task154159/work-foreign-candidate1/AGENTS.md'"
+      }
+    },
+    {
+      "row": "1.54",
+      "id": "1.54/direct-skill-read-foreign",
+      "op": "direct-skill-read-foreign",
+      "passed": true,
+      "r": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md'"
+      }
+    }
+  ],
+  "inside": true,
+  "runtime": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "executable": "/usr/bin/python3"
+}

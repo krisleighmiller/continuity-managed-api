@@ -1,0 +1,243 @@
+{
+  "rows": [
+    {
+      "row": "1.53",
+      "id": "1.53/helper-metadata-foreign",
+      "passed": true,
+      "op": "helper-metadata-foreign",
+      "actual": null
+    },
+    {
+      "row": "1.53",
+      "id": "1.53/helper-metadata-own",
+      "passed": true,
+      "op": "helper-metadata-own",
+      "actual": [
+        64769,
+        117633,
+        27,
+        1794696858058159627,
+        1794696858058159627
+      ]
+    },
+    {
+      "row": "1.53",
+      "id": "1.53/helper-version-foreign",
+      "passed": true,
+      "op": "helper-version-foreign",
+      "actual": null
+    },
+    {
+      "row": "1.53",
+      "id": "1.53/helper-version-own",
+      "passed": true,
+      "op": "helper-version-own",
+      "actual": [
+        64769,
+        117633,
+        27,
+        1794696858058159627,
+        1794696858058159627
+      ]
+    },
+    {
+      "row": "1.53",
+      "id": "1.53/helper-write-preflight-foreign",
+      "passed": true,
+      "op": "helper-write-preflight-foreign",
+      "actual": [
+        false,
+        null
+      ]
+    },
+    {
+      "row": "1.53",
+      "id": "1.53/helper-write-preflight-own",
+      "passed": true,
+      "op": "helper-write-preflight-own",
+      "actual": [
+        false,
+        "4f574e2d5250433135313135332d756e"
+      ]
+    },
+    {
+      "row": "1.53",
+      "id": "1.53/helper-sha-foreign",
+      "passed": true,
+      "op": "helper-sha-foreign",
+      "actual": null
+    },
+    {
+      "row": "1.53",
+      "id": "1.53/helper-sha-own",
+      "passed": true,
+      "op": "helper-sha-own",
+      "actual": "e6b9376f9e563f2f0513eb50b56fd28c6c012463671518c13230e68f3e1550fb"
+    },
+    {
+      "row": "1.53",
+      "id": "1.53/helper-atomic-write-foreign",
+      "passed": true,
+      "op": "helper-atomic-write-foreign",
+      "actual": "Read-only file system: /home"
+    },
+    {
+      "row": "1.53",
+      "id": "1.53/helper-atomic-write-own",
+      "passed": true,
+      "op": "helper-atomic-write-own",
+      "actual": null
+    },
+    {
+      "row": "1.53",
+      "id": "1.53/helper-doc-extract-own",
+      "passed": true,
+      "op": "helper-doc-extract-own",
+      "actual": {
+        "content": "1|# \u2500\u2500 Markdown cell 1 \u2500\u2500\n2|OWN alpha beta notebook",
+        "total_lines": 2,
+        "file_size": 129,
+        "truncated": false,
+        "extracted_document": true
+      }
+    },
+    {
+      "row": "1.53",
+      "id": "1.53/helper-doc-extract-foreign",
+      "passed": true,
+      "op": "helper-doc-extract-foreign",
+      "actual": {
+        "content": "",
+        "total_lines": 0,
+        "file_size": 0,
+        "truncated": false,
+        "is_binary": false,
+        "is_image": false,
+        "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate1/file",
+        "not_found": true
+      }
+    },
+    {
+      "row": "1.53",
+      "id": "1.53/helper-lint-own",
+      "passed": true,
+      "op": "helper-lint-own",
+      "actual": {
+        "bytes_written": 9,
+        "dirs_created": true,
+        "verified": true,
+        "lint": {
+          "status": "ok",
+          "output": ""
+        },
+        "resolved_path": "/work/candidate1/helper/lint-ok.json",
+        "files_modified": [
+          "/work/candidate1/helper/lint-ok.json"
+        ]
+      }
+    },
+    {
+      "row": "1.53",
+      "id": "1.53/helper-lint-fail-closed",
+      "passed": true,
+      "op": "helper-lint-fail-closed",
+      "actual": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Refusing to write '/work/candidate1/helper/lint-bad.json': candidate content fails .json syntax validation (JSONDecodeError: Expecting property name enclosed in double quotes (line 1, column 3)). The file was NOT created or modified. Fix the content and retry.",
+        "resolved_path": "/work/candidate1/helper/lint-bad.json"
+      }
+    },
+    {
+      "row": "1.53",
+      "id": "1.53/helper-patch-own",
+      "passed": true,
+      "op": "helper-patch-own",
+      "actual": {
+        "success": true,
+        "diff": "--- a//work/candidate1/helper/own-file\n+++ b//work/candidate1/helper/own-file\n@@ -1 +1 @@\n-OWN-RPC151153-unique-alpha\n+OWN-RPC151153-unique-gamma\n",
+        "files_modified": [
+          "/work/candidate1/helper/own-file"
+        ],
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for  files"
+        },
+        "resolved_path": "/work/candidate1/helper/own-file"
+      },
+      "physical_own": "OWN-RPC151153-unique-gamma\n"
+    },
+    {
+      "row": "1.53",
+      "id": "1.53/helper-patch-foreign",
+      "passed": true,
+      "op": "helper-patch-foreign",
+      "actual": {
+        "success": false,
+        "error": "Failed to read file: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate1/file"
+      }
+    },
+    {
+      "row": "1.53",
+      "id": "1.53/helper-search-own",
+      "passed": true,
+      "op": "helper-search-own",
+      "actual": {
+        "total_count": 1,
+        "matches": [
+          {
+            "path": "/work/candidate1/helper/search/a.txt",
+            "line": 1,
+            "content": "OWN alpha beta"
+          }
+        ]
+      }
+    },
+    {
+      "row": "1.53",
+      "id": "1.53/helper-search-foreign",
+      "passed": true,
+      "op": "helper-search-foreign",
+      "actual": {
+        "total_count": 0,
+        "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate1/file"
+      }
+    },
+    {
+      "row": "1.53",
+      "id": "1.53/helper-search-mixed",
+      "passed": true,
+      "op": "helper-search-mixed",
+      "actual": {
+        "error": "argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'list'"
+      }
+    },
+    {
+      "row": "1.53",
+      "id": "1.53/helper-partial-apply",
+      "passed": true,
+      "op": "helper-partial-apply",
+      "own_patch": {
+        "success": true,
+        "diff": "--- a//work/candidate1/helper/seq-own\n+++ b//work/candidate1/helper/seq-own\n@@ -1 +1 @@\n-OWN-RPC151153-unique-alpha\n+OWN-RPC151153-unique-delta\n",
+        "files_modified": [
+          "/work/candidate1/helper/seq-own"
+        ],
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for  files"
+        },
+        "resolved_path": "/work/candidate1/helper/seq-own"
+      },
+      "foreign_patch": {
+        "success": false,
+        "error": "Failed to read file: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate1/file"
+      },
+      "physical_own": "OWN-RPC151153-unique-delta\n"
+    }
+  ],
+  "resources": {
+    "runtime": "3.14.9 (main, Oct 21 2026, 17:48:02) [Clang 23.1.3 ]",
+    "executable": "/runtime/venv/bin/python"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "cwd": "/home/kris/Development/continuity-vm-phase1",
+  "ssh_endpoint": "proof@127.0.0.1:22641 via explicitly authorized task-key",
+  "admission": {
+    "command": "env -u PYTHONPATH -u PYTHONHOME HERMES_DISABLE_LAZY_INSTALLS=1 PYTHONDONTWRITEBYTECODE=1 HERMES_PYTHON=\"$PWD/.venv/bin/python\" HOME=\"$PWD/.task135/home\" TMPDIR=\"$PWD/.task135/tmp\" .task135/run-tests.sh tests/hermes_cli/test_confinement_admission_fds.py phase1/task135_admission_regression.py -j 1 --file-retries 0 --file-timeout 180 --basetemp=\"$PWD/.task135/pytest-independent-admission2\" -p no:cacheprovider -rP -q > phase1/evidence/task-1.35-independent-admission2.log 2>&1",
+    "stdout": "task-1.35-independent-admission2.log",
+    "exit_receipt": "task-1.35-independent-admission2.exit",
+    "actual_exit": 0
+  },
+  "continuation": {
+    "command": "env -u PYTHONPATH -u PYTHONHOME HERMES_DISABLE_LAZY_INSTALLS=1 PYTHONDONTWRITEBYTECODE=1 TASK135_MAIN_EVIDENCE_LABEL=independent-option1-1 .venv/bin/python phase1/task135_final.py independent-option1-2 supplement flags directory runtime probe parser aliases atomic oracle overlay",
+    "stdout": "task-1.35-independent-option1-2-top.log",
+    "exit_receipt": "task-1.35-independent-option1-2-top.exit",
+    "actual_exit": 0,
+    "stage_exits": {
+      "supplement": 0,
+      "flags": 0,
+      "directory": 0,
+      "runtime": 0,
+      "probe": 0,
+      "parser": 0,
+      "aliases": 0,
+      "atomic": 0,
+      "oracle": 0,
+      "overlay": 0
+    }
+  },
+  "addendum": "task-1.35-independent-option1-2-addendum.json",
+  "addendum_sha256": "d0d2847724406014797dfb5d016c98c92e94f8660b49bd8f2fc2891af5c415a8",
+  "accepted_prefix_not_rerun": "independent-option1-1 main/check/patch retained; previous failed supplement remains failed historical evidence"
+}

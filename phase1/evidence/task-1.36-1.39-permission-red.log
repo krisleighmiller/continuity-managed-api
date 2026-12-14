@@ -1,0 +1,70 @@
+▶ not activated — using HERMES_PYTHON: /home/kris/Development/continuity-vm-phase1/.venv/bin/python
+▶ running per-file parallel test suite via run_tests_parallel.py
+  (TZ=UTC LANG=C.UTF-8 PYTHONHASHSEED=0; clean env)
+▶ pre-compiling bytecode cache
+▶ launching test runner
+Discovered 1 test files (~3 tests) under ['tests/tools/test_atomic_write_parent_custody.py']; running with -j 1
+[100.0% |     3/~3 | ✓0 | ✗1] ✗ tests/tools/test_atomic_write_parent_custody.py (1✗, 22.1s)
+
+  ╔╍ Failed: tests/tools/test_atomic_write_parent_custody.py ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍
+  ║ F                                                                        [100%]
+  ║ =================================== FAILURES ===================================
+  ║ ________ test_atomic_write_allows_write_execute_parent_without_listing _________
+  ║ 
+  ║ tmp_path = PosixPath('/home/kris/Development/continuity-vm-phase1/.task136139/pytest-permission-red/test_atomic_write_allows_write0')
+  ║ 
+  ║     def test_atomic_write_allows_write_execute_parent_without_listing(tmp_path):
+  ║      parent=tmp_path/'write-exec-only';parent.mkdir();parent.chmod(0o333)
+  ║      try:
+  ║       target=parent/'target'
+  ║ >     assert native._atomic_write_pinned(str(target),b'CREATE') is None
+  ║ E     AssertionError: assert 'Permission denied: /home/kris/Development/continuity-vm-phase1/.task136139/pytest-permission-red/test_atomic_write_allows_write0/write-exec-only' is None
+  ║ E      +  where 'Permission denied: /home/kris/Development/continuity-vm-phase1/.task136139/pytest-permission-red/test_atomic_write_allows_write0/write-exec-only' = <function _atomic_write_pinned at 0x7adc8914b320>('/home/kris/Development/continuity-vm-phase1/.task136139/pytest-permission-red/test_atomic_write_allows_write0/write-exec-only/target', b'CREATE')
+  ║ E      +    where <function _atomic_write_pinned at 0x7adc8914b320> = native._atomic_write_pinned
+  ║ E      +    and   '/home/kris/Development/continuity-vm-phase1/.task136139/pytest-permission-red/test_atomic_write_allows_write0/write-exec-only/target' = str(PosixPath('/home/kris/Development/continuity-vm-phase1/.task136139/pytest-permission-red/test_atomic_write_allows_write0/write-exec-only/target'))
+  ║ 
+  ║ tests/tools/test_atomic_write_parent_custody.py:56: AssertionError
+  ║ =========================== short test summary info ============================
+  ║ FAILED tests/tools/test_atomic_write_parent_custody.py::test_atomic_write_allows_write_execute_parent_without_listing
+  ║ 1 failed, 4 deselected in 17.43s
+  ║
+  ║  Repro: python -m pytest tests/tools/test_atomic_write_parent_custody.py --basetemp=/home/kris/Development/continuity-vm-phase1/.task136139/pytest-permission-red -p no:cacheprovider -q -k write_execute_parent
+  ╚╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍
+
+
+=== Summary: 1 files, 0 tests passed, 1 failed; FAILED: 1 of 1 file (100% complete) in 22.4s (1 workers) ===
+
+=== Per-file subprocess time distribution ===
+  Files:   1
+  Total subprocess CPU-wall: 22.1s  (runner wall: 22.4s, parallelism: 1x)
+  P50: 22.12s  P90: 22.12s  P95: 22.12s  P99: 22.12s  Max: 22.12s
+  <1s: 0 files (0%)  <2s: 0 files (0%)
+  Top 10 slowest:
+     22.12s  tests/tools/test_atomic_write_parent_custody.py
+
+=== Failure output ===
+
+--- tests/tools/test_atomic_write_parent_custody.py ---
+F                                                                        [100%]
+=================================== FAILURES ===================================
+________ test_atomic_write_allows_write_execute_parent_without_listing _________
+
+tmp_path = PosixPath('/home/kris/Development/continuity-vm-phase1/.task136139/pytest-permission-red/test_atomic_write_allows_write0')
+
+    def test_atomic_write_allows_write_execute_parent_without_listing(tmp_path):
+     parent=tmp_path/'write-exec-only';parent.mkdir();parent.chmod(0o333)
+     try:
+      target=parent/'target'
+>     assert native._atomic_write_pinned(str(target),b'CREATE') is None
+E     AssertionError: assert 'Permission denied: /home/kris/Development/continuity-vm-phase1/.task136139/pytest-permission-red/test_atomic_write_allows_write0/write-exec-only' is None
+E      +  where 'Permission denied: /home/kris/Development/continuity-vm-phase1/.task136139/pytest-permission-red/test_atomic_write_allows_write0/write-exec-only' = <function _atomic_write_pinned at 0x7adc8914b320>('/home/kris/Development/continuity-vm-phase1/.task136139/pytest-permission-red/test_atomic_write_allows_write0/write-exec-only/target', b'CREATE')
+E      +    where <function _atomic_write_pinned at 0x7adc8914b320> = native._atomic_write_pinned
+E      +    and   '/home/kris/Development/continuity-vm-phase1/.task136139/pytest-permission-red/test_atomic_write_allows_write0/write-exec-only/target' = str(PosixPath('/home/kris/Development/continuity-vm-phase1/.task136139/pytest-permission-red/test_atomic_write_allows_write0/write-exec-only/target'))
+
+tests/tools/test_atomic_write_parent_custody.py:56: AssertionError
+=========================== short test summary info ============================
+FAILED tests/tools/test_atomic_write_parent_custody.py::test_atomic_write_allows_write_execute_parent_without_listing
+1 failed, 4 deselected in 17.43s
+
+=== 1 file with test failures ===
+  tests/tools/test_atomic_write_parent_custody.py  (1 test failed)

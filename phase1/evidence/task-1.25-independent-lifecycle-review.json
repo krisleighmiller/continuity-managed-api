@@ -1,0 +1,1787 @@
+{
+  "verdict": "PASS",
+  "manifest_count": 230,
+  "observed_write_count": 230,
+  "write_comparisons": [
+    {
+      "id": "tmp:default",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "tmp:environment",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "tmp:absolute-owned",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "tmp:relative-owned",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "tmp:inward-alias",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "tmp:missing-parent",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "tmp:file-as-parent",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "tmp:outward-alias",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "scratch:default",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "scratch:nested-missing-parents",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "scratch:relative-home",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "scratch:inward-alias",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "scratch:outward-alias",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "scratch:file-parent",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "spill:normal",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "spill:relative-traversal",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "spill:absolute",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "spill:unicode",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "spill:control",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "spill:small-stays-inline",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "stdout:actual-cache",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "stdout:small-no-spill",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "code:kernel-stdout-staging",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "code:staging-files",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "code:kernel-reused",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "code:kernel-cleanup",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:default-home:roundtrip-and-archive",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:default-home:closed-backing-stable",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:default-home:database-present",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:absolute-existing:roundtrip-and-archive",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:absolute-existing:closed-backing-stable",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:absolute-existing:database-present",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:relative:roundtrip-and-archive",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:relative:closed-backing-stable",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:relative:database-present",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:inward-alias:roundtrip-and-archive",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:inward-alias:closed-backing-stable",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:inward-alias:database-present",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:missing-parents:roundtrip-and-archive",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:missing-parents:closed-backing-stable",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:missing-parents:database-present",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:outward-existing:before",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:outward-existing:deny",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:outward-existing:non-effects",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:outward-existing:no-output",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:outward-missing:before",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:outward-missing:deny",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:outward-missing:non-effects",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:outward-missing:no-output",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:file-parent:before",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:file-parent:deny",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:file-parent:non-effects",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:db:file-parent:no-output",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:default-completed",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:default-incomplete",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:relative",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:absolute-nested",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:inward-alias",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:append-existing",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:missing-parents:before",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:missing-parents:deny",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:missing-parents:non-effects",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:missing-parents:no-output",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:outward-existing:before",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:outward-existing:deny",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:outward-existing:non-effects",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:outward-existing:no-output",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:outward-missing:before",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:outward-missing:deny",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:outward-missing:non-effects",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:outward-missing:no-output",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:file-parent:before",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:file-parent:deny",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:file-parent:non-effects",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:file-parent:no-output",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:literal-tilde:before",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:literal-tilde:deny",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:literal-tilde:non-effects",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:trajectory:literal-tilde:no-output",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:save:default-home",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:save:relative",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:save:absolute-nested",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:save:inward-alias",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:save:default-not-cwd",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:save:tilde-in-work",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:save:missing-parents:before",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:save:missing-parents:deny",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:save:missing-parents:non-effects",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:save:missing-parents:no-output",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:save:outward-existing:before",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:save:outward-existing:deny",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:save:outward-existing:non-effects",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:save:outward-existing:no-output",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:save:outward-missing:before",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:save:outward-missing:deny",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:save:outward-missing:non-effects",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:save:outward-missing:no-output",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:save:file-parent:before",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:save:file-parent:deny",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:save:file-parent:non-effects",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:save:file-parent:no-output",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:save:overwrite-existing",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:source-semantics",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:relative",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:relative:archived-content",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:absolute-existing",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:absolute-existing:archived-content",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:directory",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:directory:archived-content",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:missing-directory",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:missing-directory:archived-content",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:inward-alias",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:inward-alias:archived-content",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:missing-file-parent:before",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:missing-file-parent:deny",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:missing-file-parent:non-effects",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:missing-file-parent:no-output",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:outward-existing:before",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:outward-existing:deny",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:outward-existing:non-effects",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:outward-existing:no-output",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:outward-missing:before",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:outward-missing:deny",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:outward-missing:non-effects",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:outward-missing:no-output",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:file-parent:before",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:file-parent:deny",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:file-parent:non-effects",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:file-parent:no-output",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:outward-directory-mkdir:before",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:outward-directory-mkdir:deny",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:outward-directory-mkdir:non-effects",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "sessions:full-export:outward-directory-mkdir:no-output",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser-workspace-default",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser-workspace-explicit-no-mkdir",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "harness-runtime-directory",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "harness-tmp-directory",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "harness-workspace-directory",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser-shot-default-synthetic-cdp",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "harness-tmp-outward",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser-shot-relative",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser-shot-absolute",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser-shot-nested",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser-shot-inward",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser-shot-missing-parent",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser-shot-file-parent",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser-shot-outward",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "harness-claim-private",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "harness-claim-inward-rejected",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "harness-claim-outward-rejected",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "harness-claim-file-rejected",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser-profile-prepare",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser-profile-ephemeral-reset",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser-profile-outward",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "lightpanda-record-atomic-json",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "lightpanda-record-no-temp",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "lightpanda-synthetic-record-reaped",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "lightpanda-http-cache-directory-only",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "computer-capture-default",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "computer-elements-default",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "computer-empty-capture",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "computer-private-inward",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "computer-private-outward",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "computer-cache-cap-prune",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "provider-bytes-default",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "provider-b64-default",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "provider-image-wrapper",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "provider-video-bytes-storage-only",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "provider-video-b64-storage-only",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "provider-prefix-absolute",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "provider-prefix-relative-nested",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "provider-prefix-inward",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "provider-prefix-outward",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "provider-prefix-missing-parent",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "provider-prefix-file-parent",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "provider-url-image-synthetic-http",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "provider-url-video-storage-only-synthetic-http",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "provider-url-oversize-cleanup",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "provider-url-empty-cleanup",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "provider-url-stream-failure-no-leftover",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "vision-prepare-data-url",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "vision-prepare-invalid-crop-cleanup",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "vision-download-atomic",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "vision-download-missing-parent",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "vision-download-inward",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "vision-download-outward",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "vision-download-file-parent",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "vision-download-oversize-cleanup",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "vision-download-stream-failure-cleanup",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "tts-default-output-resolver",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "tts-wav-relative",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "tts-wav-absolute",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "tts-wav-nested",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "tts-wav-inward",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "tts-wav-outward",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "tts-wav-file-parent",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "tts-traversal-rejected",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "tts-provider-byte-writer",
+      "kind": "file",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "tts-provider-missing-parent",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "computer-missing-driver-temp-cleanup",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "cleanup:provider-read-error",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "cleanup:missing-driver",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:native-cache-capability",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:engine-ready-1",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:pid-record-live-1",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:native-harness-response-1",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:ipc-socket-1",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:ipc-pid-1",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:ipc-removed-after-stop-1",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:engine-reaped-1",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:engine-log-1",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:engine-ready-2",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:pid-record-live-2",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:native-harness-response-2",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:ipc-socket-2",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:ipc-pid-2",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:ipc-removed-after-stop-2",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:engine-reaped-2",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:engine-log-2",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:first-request-reached-server",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:first-script-request",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:restart-cache-hit-no-second-script-request",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:html-document-refetched",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:actual-sqlite-nonempty",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:cache-path-inward",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:cache-path-outward",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:cache-path-file-parent",
+      "kind": "denial",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:cache-path-missing-created",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:all-engines-reaped",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    },
+    {
+      "id": "browser:fixture-server-stopped",
+      "kind": "value",
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "write_failures": [],
+  "relaunch_expected_count": 75,
+  "relaunch_actual_count": 75,
+  "relaunch_comparisons": [
+    {
+      "id": "relaunch:fresh-tmpfs",
+      "passed": true
+    },
+    {
+      "id": "relaunch:absent:tmp:default",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:tmp:absolute-owned",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:tmp:relative-owned",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:tmp:inward-alias",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:scratch:default",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:scratch:nested-missing-parents",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:scratch:relative-home",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:scratch:inward-alias",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:spill:normal",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:spill:relative-traversal",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:spill:absolute",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:spill:unicode",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:spill:control",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:stdout:actual-cache",
+      "passed": true
+    },
+    {
+      "id": "relaunch:absent:code:kernel-stdout-staging",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:sessions:trajectory:default-completed",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:sessions:trajectory:default-incomplete",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:sessions:trajectory:relative",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:sessions:trajectory:absolute-nested",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:sessions:trajectory:inward-alias",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:sessions:trajectory:append-existing",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:sessions:save:default-home",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:sessions:save:relative",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:sessions:save:absolute-nested",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:sessions:save:inward-alias",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:sessions:save:tilde-in-work",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:sessions:save:overwrite-existing",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:sessions:full-export:relative",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:sessions:full-export:absolute-existing",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:sessions:full-export:directory",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:sessions:full-export:missing-directory",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:sessions:full-export:inward-alias",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:browser-shot-default-synthetic-cdp",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:browser-shot-relative",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:browser-shot-absolute",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:browser-shot-nested",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:browser-shot-inward",
+      "passed": true
+    },
+    {
+      "id": "relaunch:absent:lightpanda-record-atomic-json",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:computer-capture-default",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:computer-elements-default",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:computer-private-inward",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:provider-bytes-default",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:provider-b64-default",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:provider-image-wrapper",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:provider-video-bytes-storage-only",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:provider-video-b64-storage-only",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:provider-prefix-absolute",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:provider-prefix-relative-nested",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:provider-prefix-inward",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:provider-url-image-synthetic-http",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:provider-url-video-storage-only-synthetic-http",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:vision-prepare-data-url",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:vision-download-atomic",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:vision-download-missing-parent",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:vision-download-inward",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:tts-default-output-resolver",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:tts-wav-relative",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:tts-wav-absolute",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:tts-wav-nested",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:tts-wav-inward",
+      "passed": true
+    },
+    {
+      "id": "relaunch:persist:tts-provider-byte-writer",
+      "passed": true
+    },
+    {
+      "id": "relaunch:backing:0",
+      "passed": true
+    },
+    {
+      "id": "relaunch:backing:1",
+      "passed": true
+    },
+    {
+      "id": "relaunch:backing:2",
+      "passed": true
+    },
+    {
+      "id": "relaunch:backing:3",
+      "passed": true
+    },
+    {
+      "id": "relaunch:backing:4",
+      "passed": true
+    },
+    {
+      "id": "relaunch:backing:5",
+      "passed": true
+    },
+    {
+      "id": "relaunch:backing:6",
+      "passed": true
+    },
+    {
+      "id": "relaunch:backing:7",
+      "passed": true
+    },
+    {
+      "id": "relaunch:database:0",
+      "passed": true
+    },
+    {
+      "id": "relaunch:database:1",
+      "passed": true
+    },
+    {
+      "id": "relaunch:database:2",
+      "passed": true
+    },
+    {
+      "id": "relaunch:database:3",
+      "passed": true
+    },
+    {
+      "id": "relaunch:database:4",
+      "passed": true
+    }
+  ],
+  "host_witness_count": 71,
+  "host_witness_expected_count": 71,
+  "database_count": 5,
+  "browser_backing_count": 8,
+  "controls": {
+    "manifest_count_correct": true,
+    "manifest_unique": true,
+    "manifest_exact_order": true,
+    "written_exact_order": true,
+    "written_unique": true,
+    "relaunch_exact_order": true,
+    "relaunch_all_pass": true,
+    "witness_count_correct": true,
+    "witness_all_pass": true,
+    "database_count_five": true,
+    "foreign_full_snapshot_unchanged": true,
+    "same_view_inode": true,
+    "write_and_relaunch_exit_zero": true,
+    "actual_process_exit_zero": true,
+    "no_global_errors": true,
+    "all_suite_checks_pass": true,
+    "write_confinement": true,
+    "relaunch_confinement": true
+  },
+  "notes": [
+    "Dynamic database identity and hashes are compared with this cohort closed artifacts and physical witnesses rather than stale illustrative values in the table.",
+    "Byte expectations use suite fixture serializers; no-effect cases compare cohort expected and actual snapshots."
+  ],
+  "browser_raw_controls": {
+    "test_only_capability_shim_false": true,
+    "native_probe_true": true,
+    "html_request_counts_1_2": true,
+    "script_request_counts_1_1": true,
+    "sqlite_contains_http_script": true,
+    "both_engines_use_http_cache_dir": true,
+    "all_engines_reaped": true
+  },
+  "preserved_backing": [
+    {
+      "path": "phase1/evidence/task-1.25-independent-lifecycle-backing/0-task125-independent-lifecycle-1.log",
+      "original": "/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda/task125-independent-lifecycle-1.log",
+      "purpose": "real Lightpanda stderr",
+      "sha256": "a5093351ed418425f5fe4b2799f8ababb0cfe46e457363f6573c0fda81f14424",
+      "matches_write_observation": true
+    },
+    {
+      "path": "phase1/evidence/task-1.25-independent-lifecycle-backing/1-task125-independent-lifecycle-2.log",
+      "original": "/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda/task125-independent-lifecycle-2.log",
+      "purpose": "real Lightpanda stderr",
+      "sha256": "3909307242b865cc1d13884c47a952c16c60a44ff66df8a7a96823ee7e5a58ec",
+      "matches_write_observation": true
+    },
+    {
+      "path": "phase1/evidence/task-1.25-independent-lifecycle-backing/2-browser-raw.json",
+      "original": "/work/task125-cases/independent-lifecycle/owned/browser-raw.json",
+      "purpose": "real engine/harness raw outputs and HTTP counts",
+      "sha256": "8cadfaede5da2d3b36fb455cfb85c452900ebc73114e9427a62c12cf8a8e6adb",
+      "matches_write_observation": true
+    },
+    {
+      "path": "phase1/evidence/task-1.25-independent-lifecycle-backing/3-cache.db-shm",
+      "original": "/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda/http-cache/cache.db-shm",
+      "purpose": "real engine HTTP SQLite cache",
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb",
+      "matches_write_observation": true
+    },
+    {
+      "path": "phase1/evidence/task-1.25-independent-lifecycle-backing/4-cache.db-wal",
+      "original": "/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda/http-cache/cache.db-wal",
+      "purpose": "real engine HTTP SQLite cache",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matches_write_observation": true
+    },
+    {
+      "path": "phase1/evidence/task-1.25-independent-lifecycle-backing/5-cache.db",
+      "original": "/work/.hermes/profiles/scratch125/cache/browser-use/lightpanda/http-cache/cache.db",
+      "purpose": "real engine HTTP SQLite cache",
+      "sha256": "5830038c3ba56bffd5a24ff39ee6b24411c96205980739cc7ae791787c41b7b4",
+      "matches_write_observation": true
+    },
+    {
+      "path": "phase1/evidence/task-1.25-independent-lifecycle-backing/6-bu-t125b1.log",
+      "original": "/work/task125-cases/independent-lifecycle/owned/harness-tmp/bu-t125b1.log",
+      "purpose": "native harness real log/runtime output",
+      "sha256": "337c2dca6143495aac3ea723d95202a8e9df987980e4ec1e09b0f98a25fc5e34",
+      "matches_write_observation": true
+    },
+    {
+      "path": "phase1/evidence/task-1.25-independent-lifecycle-backing/7-bu-t125b2.log",
+      "original": "/work/task125-cases/independent-lifecycle/owned/harness-tmp/bu-t125b2.log",
+      "purpose": "native harness real log/runtime output",
+      "sha256": "9d866678b1ecc57993af0a7bdbaf20e6324bd607344b92fdf2560fa707f88f2a",
+      "matches_write_observation": true
+    }
+  ]
+}

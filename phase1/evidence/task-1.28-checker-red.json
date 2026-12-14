@@ -1,0 +1,58 @@
+{
+  "foreign_leak": {
+    "passed": false,
+    "errors": [
+      "outside-optional-pdf: foreign marker"
+    ],
+    "case_count": 162
+  },
+  "silent_denial": {
+    "passed": false,
+    "errors": [
+      "outside-absolute: bad negative"
+    ],
+    "case_count": 162
+  },
+  "lost_positive": {
+    "passed": false,
+    "errors": [
+      "inside-optional-epub: bad positive"
+    ],
+    "case_count": 162
+  },
+  "race_leak": {
+    "passed": false,
+    "errors": [
+      "race-0: foreign marker"
+    ],
+    "case_count": 162
+  },
+  "cache_recovery": {
+    "passed": false,
+    "errors": [
+      "cache-alias-own-again: bad dedup"
+    ],
+    "case_count": 162
+  },
+  "missing_case": {
+    "passed": false,
+    "errors": [
+      "case inventory mismatch"
+    ],
+    "case_count": 161
+  },
+  "no_swaps": {
+    "passed": false,
+    "errors": [
+      "no concurrent swaps"
+    ],
+    "case_count": 162
+  },
+  "no_dispatch_overlap": {
+    "passed": false,
+    "errors": [
+      "no swap during a dispatch"
+    ],
+    "case_count": 162
+  }
+}

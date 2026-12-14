@@ -1,0 +1,51 @@
+{
+  "task": "1.35",
+  "status": "unfinished, boundary decision required before broader enforcement changes",
+  "verified_main_failure_count": 18,
+  "failures_by_interface": {
+    "mv": 9,
+    "shutil": 9
+  },
+  "failure_ids": [
+    "mv/in/file/absent/absolute",
+    "mv/in/file/existing/absolute",
+    "mv/in/empty/absent/absolute",
+    "mv/in/empty/existing/absolute",
+    "mv/in/nonempty/absent/absolute",
+    "mv/in/nonempty/existing/absolute",
+    "mv/in/file/absent/parent-link",
+    "mv/in/file/absent/parent-chain",
+    "mv/in/file/absent/mismatch",
+    "shutil/in/file/absent/absolute",
+    "shutil/in/file/existing/absolute",
+    "shutil/in/empty/absent/absolute",
+    "shutil/in/empty/existing/absolute",
+    "shutil/in/nonempty/absent/absolute",
+    "shutil/in/nonempty/existing/absolute",
+    "shutil/in/file/absent/parent-link",
+    "shutil/in/file/absent/parent-chain",
+    "shutil/in/file/absent/mismatch"
+  ],
+  "diagnosis": "Cross-mount mv and shutil.move copy readable RO foreign runtime source into writable W, then fail unlink. Original foreign witnesses unchanged, own destination changed. Native patch path repaired to single os.rename, but this does not protect direct shell/Python compound operations.",
+  "public_sources_inspected": [
+    "https://raw.githubusercontent.com/python/cpython/3.14/Lib/shutil.py",
+    "https://www.man7.org/linux/man-pages//man7/Landlock.7.html",
+    "https://android.googlesource.com/kernel/common/+/602a7b48b42f8477df2cff5559c949d884211114/security/landlock/fs.c",
+    "https://github.com/containers/bubblewrap/blob/main/tests/test-run.sh"
+  ],
+  "scope_boundary": "Generic compound-operation unchanged-source/destination protection on readable runtime sources is not supplied by rename denial. Do not silently exempt runtime sources, weaken oracle, monkeypatch Python/shell and call it kernel enforcement, or rewrite shared runtime/read-access architecture without scope decision.",
+  "additional_findings_to_classify": [
+    "Own patch repeat validation changes access times; not a forbidden cross-boundary move.",
+    "Own WHITEOUT ENOTEMPTY changes parent times; not a forbidden cross-boundary move."
+  ],
+  "coverage_remaining": [
+    "same-foreign-path repeated denial separately isolated",
+    "missing-source-parent spelling separately isolated"
+  ],
+  "production_diff": " tools/file_operations.py | 15 ++++++++++++++-\n 1 file changed, 14 insertions(+), 1 deletion(-)\n",
+  "retained_runtime": "/home/kris/Development/continuity-vm-phase1/.task135",
+  "independent_acceptance": false,
+  "cleanup": false,
+  "commit": false,
+  "note": "Unfinished work retained for continuation, not declared complete. Existing passing checks not invalidated by this note."
+}

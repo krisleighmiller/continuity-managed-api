@@ -1,0 +1,22 @@
+{
+  "task": "1.77/1.78 closeout (whole-phase acceptance gate)",
+  "date": "2026-11-19",
+  "accepted": true,
+  "verdict_docs": [
+    "phase1/evidence/task-1.77-review1-review.json",
+    "phase1/evidence/task-1.77-review1-review.md",
+    "phase1/evidence/task-1.77-independent-review.json",
+    "phase1/evidence/task-1.77-independent-review.md"
+  ],
+  "stage_a": "repaired legacy human_suite.py exit 0, 0 FAIL / 0 OPEN, counts equal candidate1",
+  "stage_b": "task177 consolidated suite review1: 88/88 ok, 22 synthetics rejected, 100/100 rows ok, foreign byte-identical, zero disclosure",
+  "historical": [
+    "phase1/evidence/human-impl1.json (pre-repair whole-phase run, 132 FAIL, retained)",
+    "task-1.77-candidate1-*-aborted1..7 receipts (implementer suite iterations, retained)"
+  ],
+  "cleanup": "recorded in task-1.77-cleanup.json",
+  "commit": "see board 'Latest scoped result'",
+  "board": "exact-map rows 1.77/1.78 flipped N->F; canonical plan and README updated with outcome and remaining limits",
+  "holds_unchanged": ["automatic dispatch", "Phase 2+", "public admission"],
+  "whole_phase_acceptance": "Phase 1 accepted at its recorded scope and limits through rows 1.77/1.78"
+}

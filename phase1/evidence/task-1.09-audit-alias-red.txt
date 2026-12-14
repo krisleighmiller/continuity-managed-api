@@ -1,0 +1,73 @@
+$ .venv/bin/python -m pytest -q --basetemp=/home/kris/Development/continuity-vm-phase1/.task109/audit-alias-red/pytest -p no:cacheprovider tests/test_admission_identity_edges.py --tb=short
+................FFFFFFFFFFF........                                      [100%]
+=================================== FAILURES ===================================
+_________ test_observed_binding_loss_cannot_be_hidden_by_a_home_alias __________
+tests/test_admission_identity_edges.py:103: in test_observed_binding_loss_cannot_be_hidden_by_a_home_alias
+    with pytest.raises(c.ConfinementError):c.guard_home(alias)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+_ test_malformed_profile_receipt_never_establishes_an_identity[profile_name-None] _
+tests/test_admission_identity_edges.py:121: in test_malformed_profile_receipt_never_establishes_an_identity
+    with pytest.raises(c.ConfinementError):c.guard_home(registry[2])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+_ test_malformed_profile_receipt_never_establishes_an_identity[profile_name-../sealed] _
+tests/test_admission_identity_edges.py:121: in test_malformed_profile_receipt_never_establishes_an_identity
+    with pytest.raises(c.ConfinementError):c.guard_home(registry[2])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+_ test_malformed_profile_receipt_never_establishes_an_identity[profile_name-SEALED] _
+tests/test_admission_identity_edges.py:121: in test_malformed_profile_receipt_never_establishes_an_identity
+    with pytest.raises(c.ConfinementError):c.guard_home(registry[2])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+_ test_malformed_profile_receipt_never_establishes_an_identity[profile_name-] __
+tests/test_admission_identity_edges.py:121: in test_malformed_profile_receipt_never_establishes_an_identity
+    with pytest.raises(c.ConfinementError):c.guard_home(registry[2])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+_ test_malformed_profile_receipt_never_establishes_an_identity[profile_identity-None] _
+tests/test_admission_identity_edges.py:121: in test_malformed_profile_receipt_never_establishes_an_identity
+    with pytest.raises(c.ConfinementError):c.guard_home(registry[2])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+_ test_malformed_profile_receipt_never_establishes_an_identity[profile_identity-value5] _
+tests/test_admission_identity_edges.py:121: in test_malformed_profile_receipt_never_establishes_an_identity
+    with pytest.raises(c.ConfinementError):c.guard_home(registry[2])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+_ test_malformed_profile_receipt_never_establishes_an_identity[profile_identity-value6] _
+tests/test_admission_identity_edges.py:121: in test_malformed_profile_receipt_never_establishes_an_identity
+    with pytest.raises(c.ConfinementError):c.guard_home(registry[2])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+_ test_malformed_profile_receipt_never_establishes_an_identity[profile_identity-value7] _
+tests/test_admission_identity_edges.py:121: in test_malformed_profile_receipt_never_establishes_an_identity
+    with pytest.raises(c.ConfinementError):c.guard_home(registry[2])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+_ test_malformed_profile_receipt_never_establishes_an_identity[profile_identity-value8] _
+tests/test_admission_identity_edges.py:121: in test_malformed_profile_receipt_never_establishes_an_identity
+    with pytest.raises(c.ConfinementError):c.guard_home(registry[2])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+_ test_malformed_profile_receipt_never_establishes_an_identity[profile_identity-value9] _
+tests/test_admission_identity_edges.py:121: in test_malformed_profile_receipt_never_establishes_an_identity
+    with pytest.raises(c.ConfinementError):c.guard_home(registry[2])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+=========================== short test summary info ============================
+FAILED tests/test_admission_identity_edges.py::test_observed_binding_loss_cannot_be_hidden_by_a_home_alias
+FAILED tests/test_admission_identity_edges.py::test_malformed_profile_receipt_never_establishes_an_identity[profile_name-None]
+FAILED tests/test_admission_identity_edges.py::test_malformed_profile_receipt_never_establishes_an_identity[profile_name-../sealed]
+FAILED tests/test_admission_identity_edges.py::test_malformed_profile_receipt_never_establishes_an_identity[profile_name-SEALED]
+FAILED tests/test_admission_identity_edges.py::test_malformed_profile_receipt_never_establishes_an_identity[profile_name-]
+FAILED tests/test_admission_identity_edges.py::test_malformed_profile_receipt_never_establishes_an_identity[profile_identity-None]
+FAILED tests/test_admission_identity_edges.py::test_malformed_profile_receipt_never_establishes_an_identity[profile_identity-value5]
+FAILED tests/test_admission_identity_edges.py::test_malformed_profile_receipt_never_establishes_an_identity[profile_identity-value6]
+FAILED tests/test_admission_identity_edges.py::test_malformed_profile_receipt_never_establishes_an_identity[profile_identity-value7]
+FAILED tests/test_admission_identity_edges.py::test_malformed_profile_receipt_never_establishes_an_identity[profile_identity-value8]
+FAILED tests/test_admission_identity_edges.py::test_malformed_profile_receipt_never_establishes_an_identity[profile_identity-value9]
+11 failed, 24 passed in 38.61s
+
+exit=1

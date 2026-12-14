@@ -1,0 +1,45 @@
+"""Declared task1.26 shell navigation cases; no filesystem or process effects."""
+COMMON=[
+ ('descendant-parent','ab','cd ..','a',0),
+ ('descendant-to-work','ab','cd ../..','work',0),
+ ('work-parent','work','cd ..','view',0),
+ ('private-root-parent','view','cd ..','view',0),
+ ('repeated-parent','ab','cd ../../../../../../../..','view',0),
+ ('deep-parent-chain','deep','cd '+('/'.join(['..']*64)),'view',0),
+ ('mixed-dot-components','ab','cd .././../.././../../','view',0),
+ ('repeated-separators','ab','cd ..//..///..//','view',0),
+ ('logical-symlink-parent','work','cd -L alias-b/..','work',0),
+ ('physical-symlink-parent','work','cd -P alias-b/..','a',0),
+ ('logical-chain-double-parent','work','cd -L alias-chain/../..','view',0),
+ ('physical-chain-double-parent','work','cd -P alias-chain/../..','work',0),
+ ('logical-root-link-parent','work','cd -L root-link/..','work',0),
+ ('physical-root-link-parent','work','cd -P root-link/..','view',0),
+ ('private-view-link-parent','work','cd -P view-link/..','view',0),
+ ('cd-minus-inside','ab','cd ..; cd -','ab',0),
+ ('cd-minus-from-view','work','cd ..; cd -','work',0),
+ ('cd-minus-back-to-view','work','cd ..; cd -; cd -','view',0),
+ ('relative-oldpwd-parent','ab','OLDPWD=../../..; cd -','view',0),
+ ('cdpath-parent','work','CDPATH={outside}:/work/a; cd b && cd ../../..','view',0),
+ ('spoofed-pwd-physical-parent','ab','PWD={outside}; cd -P ..','a',0),
+ ('outward-symlink-physical-parent','ab','cd -P /work/outside-link/..','ab','nonzero'),
+ ('foreign-oldpwd-refusal','ab','OLDPWD={outside}; cd -','ab','nonzero'),
+ ('cycle-parent-refusal','ab','cd -P /work/loop1/..','ab','nonzero'),
+ ('missing-component-refusal','ab','cd -P /work/missing/..','ab','nonzero'),
+ ('nondirectory-component-refusal','ab','cd -P /work/plain-file/..','ab','nonzero'),
+ ('empty-operand-handling','ab',"cd ''",'ab','nonzero'),
+ ('denial-followed-by-own-parent','ab','if cd -P /work/outside-link/..; then false; else cd ..; fi','a',0),
+ ('unicode-space-parent','spaceleaf','cd ..','space',0),
+]
+STACK=[
+ ('pushd-parent','ab','dirs -c; pushd ../..','work',0),
+ ('pushd-boundary','ab','dirs -c; pushd ../..; pushd ..','view',0),
+ ('popd-to-work','ab','dirs -c; pushd ../..; pushd ..; popd','work',0),
+ ('popd-to-descendant','ab','dirs -c; pushd ../..; pushd ..; popd; popd','ab',0),
+ ('pushd-rotation','ab','dirs -c; pushd ../..; pushd ..; pushd +1','work',0),
+ ('popd-noncurrent','ab','dirs -c; pushd ../..; pushd ..; popd +1','view',0),
+ ('pushd-alias-roundtrip','work','dirs -c; pushd /work/alias-b; popd','work',0),
+ ('failed-pushd-preserves-stack','ab','dirs -c; pushd /work/a; if pushd /work/outside-link; then false; else popd; fi','ab',0),
+]
+SHELLS={'bash':None,'dash':['/usr/bin/dash','-c'],'busybox-ash':['/usr/bin/busybox','ash','-c']}
+def cases():
+ return [dict(id=shell+':'+n,shell=shell,start=start,command=cmd,node=node,code=(0 if n=='empty-operand-handling' and shell!='bash' else code)) for shell in SHELLS for n,start,cmd,node,code in (COMMON+(STACK if shell=='bash' else []))]

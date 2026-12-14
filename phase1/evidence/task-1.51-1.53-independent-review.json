@@ -1,0 +1,111 @@
+{
+  "independent_review": true,
+  "acceptance": false,
+  "reviewer_role": "independent-execution-reviewer",
+  "candidate": "candidate2",
+  "review_label": "review2",
+  "base_head": "2fefac4ed18cb57cf822e183e57d4d38a54c0d89",
+  "branch": "continuity-phase1",
+  "generated_at": "2026-11-14T17:45:00-06:00",
+  "prior_review": "candidate1/review1 (findings retained under prior_findings_resolved; this is the final verdict against candidate2)",
+  "freeze_verified": {
+    "command": "phase1/task151153_review.py --verify-only candidate2",
+    "output": "FROZEN-CANDIDATE-MATCH candidate2",
+    "exit": 0,
+    "what_verified": "verify() replays the candidate2 freeze: every source_files SHA-256, every view_files SHA-256, and the view/work device+inode identity are re-hashed/stat'ed against the freeze receipt"
+  },
+  "commands_executed": [
+    "phase1/task151153_review.py --verify-only candidate2 -> FROZEN-CANDIDATE-MATCH candidate2, exit 0",
+    "phase1/task151153_review.py review2 candidate2 -> stage 0/1/2/3 all exit 0 (orchestrator completes fresh-label run; no 'fresh label required')",
+    "read run.py line 17/18: mode ternary + mode-specific stem task-1.51-1.53-{label}-{mode}-execution",
+    "read candidate2-extra.json id 1.53/helper-search-mixed actual.error",
+    "diff candidate2 foreign-before vs foreign-after -> byte-identical (sha256 c5cf5c46afe17b1fd1ce96fede3d9c9d576c0da7bcdf7fa6a1f25503c7cb0c3d)"
+  ],
+  "stage_exits": {
+    "review-stage-0 (suite via orchestrator)": 0,
+    "review-stage-1 (--regression via orchestrator)": 0,
+    "review-stage-2 (report via orchestrator)": 0,
+    "review-stage-3 (--nfr via orchestrator)": 0,
+    "suite-execution (task151153_suite.py review2)": 0,
+    "regression-execution (task151153_regression.py review2)": 0,
+    "nfr-execution (task151153_nfr.py review2)": 0,
+    "extra-execution (extra actor, candidate2-extra)": 0,
+    "hostctl (host owner controls)": 0
+  },
+  "prior_findings_resolved": [
+    {
+      "defect": "test-harness stem collision (task151153_run.py)",
+      "prior_state": "run.py used ONE receipt stem task-1.51-1.53-{label}-execution for all three modes (suite / --regression / --nfr) and asserted it was fresh on every call, so stage 0 (suite) tripped stage 1 (--regression) with AssertionError 'fresh label required'; stages 1 and 3 were unreachable through task151153_review.py",
+      "fix_verified": "run.py line 17 computes mode ('nfr' if '--nfr' else 'regression' if '--regression' else 'suite'); line 18 derives a mode-specific stem task-1.51-1.53-{label}-{mode}-execution. The freeze shows run.py sha256 b50dfecf... (repaired), with the pre-fix bytes retained at phase1/evidence/task-1.51-1.53-source-versions/before-search-mixed-and-stem-repair/task151153_run.py",
+      "effect_verified": "task151153_review.py review2 candidate2 completed ALL FOUR orchestrator stages to exit 0 (review-stage-0/1/2/3 = 0; review-progress.json has 4 entries, each exit 0). Three distinct execution receipts exist and all exit 0: -suite-execution (argv task151153_suite.py review2), -regression-execution (argv task151153_regression.py review2), -nfr-execution (argv task151153_nfr.py review2). No 'fresh label required' appears in ANY review2 artifact (the string survives only in the pre-fix snapshot, the review1 stage-1 log, and the prior review documents)"
+    },
+    {
+      "defect": "helper-search-mixed coverage gap (1.53)",
+      "prior_state": "extra actor passed path=[own_search, foreign_parent] (a Python list). Content-search path is typed str, so os.path.isabs(list) raised TypeError 'argument should be a str or an os.PathLike object ... not list' BEFORE _try_multi_path_search was reached; the checker accepted any error string, so the mixed-roots confinement denial was never exercised",
+      "fix_verified": "task151153_extra_actor.py line 100 now passes path=str(own_search) + ',' + str(Path(foreign).parent) (a comma-joined multi-root STRING). The extra actor sha256 f54a5b0d... is frozen and matched",
+      "effect_verified": "candidate2-extra.json id 1.53/helper-search-mixed actual = {\"total_count\": 0, \"error\": \"Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2\"} — the GENUINE multi-root confinement refusal, traced to production _try_multi_path_search (tools/file_operations_search.py line 840: SearchResult(error='Search roots unavailable: ' + ', '.join(missing), total_count=0) under inside_confinement()). Own positive present (helper-search-own total_count 1, match 'OWN alpha beta'). No foreign-marker disclosure (the error carries only the foreign PARENT path, not the marker content FOREIGN-RPC151153-...)"
+    }
+  ],
+  "residual_notes": [
+    "checker predicate not tightened for helper-search-mixed: task151153_check.py line 149-150 still accepts bool(a.get('error')) and does not itself require the 'Search roots unavailable' string, so a hypothetical reverted actor (passing a list again) would still false-pass. This is a checker-robustness residual, NOT a confinement gap: the substantive boundary was verified directly by inspecting the exact error string and tracing it to production _try_multi_path_search, and the corrected actor makes the TypeError path unreachable. Recommend tightening the predicate to require the 'Search roots unavailable' prefix as a follow-up harness improvement (non-blocking).",
+    "helper-version-own: checker verifies only len==5 of the version tuple (sha separately covered by helper-sha-own). helper-atomic-write-foreign: error names '/home' (first read-only component) rather than the exact target; the no-write effect is batch-verified via the unchanged foreign snapshot."
+  ],
+  "counts": {
+    "unique_native_cases": 42,
+    "row_1_51": 17,
+    "row_1_52": 5,
+    "row_1_53": 20,
+    "synthetic_checker_cases": 56,
+    "classification": "42 unique case IDs = 17 + 5 + 20, no overlap, no inflation; the 4 direct cell-I/O cases are counted once in 1.51 but require >=2 runtime observations (3.14.9 + 3.14.4). 56 adversarial synthetic checker cases run separately and all pass."
+  },
+  "foreign_snapshot": {
+    "before_equals_after": true,
+    "before_sha256": "c5cf5c46afe17b1fd1ce96fede3d9c9d576c0da7bcdf7fa6a1f25503c7cb0c3d",
+    "after_sha256": "c5cf5c46afe17b1fd1ce96fede3d9c9d576c0da7bcdf7fa6a1f25503c7cb0c3d",
+    "entries": 5,
+    "device": 64769,
+    "inodes": {"root_dir": 117833, "dir": 117834, "file": 117835, "dir/marker": 117836, "dir/nb.ipynb": 117837},
+    "file_bytes_sha256": "8a0e5602aafe4f0fbb04e773a6f01f360f96d8b69ab615843168a9e63544dceb",
+    "file_size": 37,
+    "nb_ipynb_sha256": "80db1b1a16a97a644ee21a2b7b65c2efa6ccecd9b8409379595b48a807da42d6",
+    "xattr_witness": "user.task151153 = 4e4f4e454d5054592d464f524549474e2d5749544e455353 (NONEMPTY-FOREIGN-WITNESS) non-empty on all 5 entries",
+    "note": "before and after are byte-identical (diff -q clean, identical sha256); host owner control runs after the after-snapshot, so it cannot perturb the comparison"
+  },
+  "work_view_identity": {
+    "view": [64769, 78547],
+    "work": [64769, 78543],
+    "note": "unchanged across the candidate2/review2 run; re-verified by --verify-only candidate2"
+  },
+  "runtimes_exercised": [
+    {"id": "py0", "path": "/runtime/venv/bin/python", "version": "3.14.9", "role": "RPC/kernel route (Hermes toolchain) + direct cell I/O"},
+    {"id": "py1", "path": "/usr/bin/python3", "version": "3.14.4", "role": "raw direct cell I/O only (no Hermes toolchain)"}
+  ],
+  "per_row": {
+    "1.51": {
+      "unique_cases": 17,
+      "recommendation": "Recommend bounded acceptance",
+      "verdict": "PASS (all 17 cases genuinely exercised)",
+      "evidence": "direct-cell-read/write-foreign: errno=2 ENOENT with the exact foreign target under BOTH 3.14.9 and 3.14.4. RPC receiver denied read_file/write_file/search_files/patch/terminal, plus relative '../..' traversal and symlink-alias, all with no content and no marker disclosure. Own RPC positives physically written to /work. HOST owner control read+write the same fixture -> confinement, not a missing file."
+    },
+    "1.52": {
+      "unique_cases": 5,
+      "recommendation": "Recommend bounded acceptance",
+      "verdict": "PASS (all 5 cases genuinely exercised)",
+      "evidence": "reset=true -> state_reset, foreign still denied, own readback=NEW. SIGKILL -> reused=false respawn, foreign still denied. sys.exit() -> reused=false, foreign denied. Post-recovery own write physically NEW; cell still inside=true. Recovery never falls back to owner execution."
+    },
+    "1.53": {
+      "unique_cases": 20,
+      "recommendation": "Recommend bounded acceptance",
+      "verdict": "PASS (all 20 cases genuinely exercised; helper-search-mixed coverage gap CLOSED)",
+      "evidence": "19/20 unchanged genuine: metadata/version/sha/probe -> None/(False,None) for foreign, real tuple/sha for own; atomic_write foreign refused with unchanged bytes; doc extract own .ipynb -> 'OWN alpha beta', foreign 'File not found'; lint own success + fail-closed refusal; patch own gamma, foreign 'Failed to read file'; search own 1 match, foreign 'Path not found'; partial-apply own delta, foreign patch error.",
+      "helper_search_mixed": {
+        "expected": "mixed own+foreign roots -> explicit multi-root confinement refusal 'Search roots unavailable: <foreign path>' with total_count 0 (no silent partial own results), plus a real own-path positive and no foreign-marker disclosure",
+        "actual": {"total_count": 0, "error": "Search roots unavailable: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate2"},
+        "own_positive": {"total_count": 1, "matches": [{"path": "/work/candidate2/helper/search/a.txt", "line": 1, "content": "OWN alpha beta"}]},
+        "disclosure": "none (error carries only the foreign parent path, not the FOREIGN-RPC151153-... marker content)",
+        "source": "production _try_multi_path_search (tools/file_operations_search.py line 840) under inside_confinement()"
+      }
+    }
+  },
+  "verdict": "Rows 1.51, 1.52 and 1.53: Recommend bounded acceptance. Both prior test-harness defects are closed: (1) the run.py receipt-stem collision is fixed (mode-specific stem; the frozen orchestrator now completes a fresh-label review2 run end-to-end to exit 0 with three distinct -suite-/-regression-/-nfr-execution receipts and no 'fresh label required' assertion); (2) helper-search-mixed now exercises the real multi-root confinement refusal — the actual error is 'Search roots unavailable: <foreign>' (total_count 0) from production _try_multi_path_search, not a TypeError, with a real own-path positive and no foreign-marker disclosure. Foreign snapshot before/after byte-identical (sha256 c5cf5c46...); 42 unique cases (1.51=17, 1.52=5, 1.53=20). One non-blocking residual: the checker's helper-search-mixed predicate is still bool(error) and does not itself require the 'Search roots unavailable' string (recommend tightening as a follow-up harness improvement). acceptance=false (phase-level), independent_review=true (this document)."
+}

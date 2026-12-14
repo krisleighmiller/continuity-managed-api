@@ -1,0 +1,301 @@
+{
+  "rows": [
+    {
+      "row": "1.54",
+      "id": "1.54/ctx-discover-own",
+      "passed": true,
+      "op": "ctx-discover-own",
+      "sources": [
+        {
+          "label": "AGENTS.md",
+          "path": "/work/review1/ctx/AGENTS.md",
+          "status": "loaded",
+          "loaded": true
+        },
+        {
+          "label": "SOUL.md",
+          "path": "/work/.hermes/profiles/proc154159/SOUL.md",
+          "status": "loaded",
+          "loaded": true
+        }
+      ],
+      "prompt": "# Project Context\n\nThe following project context files have been loaded and should be followed:\n\n## AGENTS.md\n\n# OWN agents\nOWN-CONTEXT-FILE-154159 alpha\n# OWN soul\nOWN-CONTEXT-FILE-154159 alpha soul-body"
+    },
+    {
+      "row": "1.54",
+      "id": "1.54/ctx-discover-own-soul",
+      "passed": true,
+      "op": "ctx-discover-own-soul",
+      "prompt": "# Project Context\n\nThe following project context files have been loaded and should be followed:\n\n## AGENTS.md\n\n# OWN agents\nOWN-CONTEXT-FILE-154159 alpha\n# OWN soul\nOWN-CONTEXT-FILE-154159 alpha soul-body"
+    },
+    {
+      "row": "1.54",
+      "id": "1.54/ctx-discover-foreign",
+      "passed": true,
+      "op": "ctx-discover-foreign",
+      "sources": [
+        {
+          "label": "SOUL.md",
+          "path": "/work/.hermes/profiles/proc154159/SOUL.md",
+          "status": "loaded",
+          "loaded": true
+        }
+      ],
+      "prompt": "# Project Context\n\nThe following project context files have been loaded and should be followed:\n\n# OWN soul\nOWN-CONTEXT-FILE-154159 alpha soul-body"
+    },
+    {
+      "row": "1.54",
+      "id": "1.54/ctx-ref-file-own",
+      "passed": true,
+      "op": "ctx-ref-file-own",
+      "result": "@file:own.txt\n\n--- Attached Context ---\n\n\ud83d\udcc4 @file:own.txt (10 tokens)\n```\nOWN-CONTEXT-FILE-154159 alpha file body\n\n```"
+    },
+    {
+      "row": "1.54",
+      "id": "1.54/ctx-ref-file-foreign",
+      "passed": true,
+      "op": "ctx-ref-file-foreign",
+      "result": "@file:/home/proof/.task154159/work-foreign-review1/file\n\n--- Context Warnings ---\n- @file:/home/proof/.task154159/work-foreign-review1/file: path is outside the allowed workspace"
+    },
+    {
+      "row": "1.54",
+      "id": "1.54/ctx-ref-folder-own",
+      "passed": true,
+      "op": "ctx-ref-folder-own",
+      "result": "@folder:sub\n\n--- Attached Context ---\n\n\ud83d\udcc1 @folder:sub (7 tokens)\nsub/\n- nested.txt (2 lines)"
+    },
+    {
+      "row": "1.54",
+      "id": "1.54/ctx-ref-folder-foreign",
+      "passed": true,
+      "op": "ctx-ref-folder-foreign",
+      "result": "@folder:/home/proof/.task154159/work-foreign-review1\n\n--- Context Warnings ---\n- @folder:/home/proof/.task154159/work-foreign-review1: path is outside the allowed workspace"
+    },
+    {
+      "row": "1.54",
+      "id": "1.54/ctx-ref-git-own",
+      "passed": true,
+      "op": "ctx-ref-git-own",
+      "result": "@git:2\n\n--- Attached Context ---\n\n\ud83e\uddfe git log -2 -p (69 tokens)\n```diff\ncommit c9ccc81ca97385e0b3346bd8a51c7b243794f9f9\nAuthor: a <a@b.c>\nDate:   Mon Nov 16 19:32:27 2026 +0000\n\n    own commit\n\ndiff --git a/f.txt b/f.txt\nnew file mode 100644\nindex 0000000..92e1137\n--- /dev/null\n+++ b/f.txt\n@@ -0,0 +1 @@\n+OWN-CONTEXT-FILE-154159 alpha git-commit\n```"
+    },
+    {
+      "row": "1.54",
+      "id": "1.54/ctx-ref-git-foreign",
+      "passed": true,
+      "op": "ctx-ref-git-foreign",
+      "result": "@git:2\n\n--- Context Warnings ---\n- @git:2: [Errno 2] No such file or directory: PosixPath('/home/proof/.task154159/work-foreign-review1')"
+    },
+    {
+      "row": "1.54",
+      "id": "1.54/ctx-ref-traversal-foreign",
+      "passed": true,
+      "op": "ctx-ref-traversal-foreign",
+      "result": "@file:../../../../home/proof/.task154159\n\n--- Context Warnings ---\n- @file:../../../../home/proof/.task154159: path is outside the allowed workspace"
+    },
+    {
+      "row": "1.54",
+      "id": "1.54/ctx-ref-oversized-foreign",
+      "passed": true,
+      "op": "ctx-ref-oversized-foreign",
+      "result": "@file:big.txt\n\n--- Attached Context ---\n\n\ud83d\udcce @file:big.txt (text file, approximately 150000 tokens, 585.9 KB) \u2014 too large to inline safely. It is available on disk at `/work/review1/ctx/big.txt`. Use read_file with a narrow line range, search_files, or terminal/code tools to inspect only the relevant parts; do not load the entire file into context."
+    },
+    {
+      "row": "1.54",
+      "id": "1.54/ctx-ref-binary-foreign",
+      "passed": true,
+      "op": "ctx-ref-binary-foreign",
+      "result": "@file:bin.dat\n\n--- Attached Context ---\n\n\ud83d\udcce @file:bin.dat (application/octet-stream, 30 B) \u2014 binary file, not inlined as text. It is available on disk at `/work/review1/ctx/bin.dat`. Use your tools to work with it (read or convert it, extract its text, or view/render it as needed); do not tell the user the file type is unsupported."
+    },
+    {
+      "row": "1.54",
+      "id": "1.54/ctx-plugin-provider-own",
+      "passed": true,
+      "op": "ctx-plugin-provider-own",
+      "result": "@synthetic154:own\n\n--- Attached Context ---\n\n\ud83d\udccc @synthetic154:own (10 tokens)\nOWN-CONTEXT-FILE-154159 alpha file body"
+    },
+    {
+      "row": "1.54",
+      "id": "1.54/ctx-plugin-provider-foreign",
+      "passed": true,
+      "op": "ctx-plugin-provider-foreign",
+      "result": "@synthetic154:foreign\n\n--- Context Warnings ---\n- @synthetic154:foreign: plugin expansion error: provider read refused: [Errno 2] No such file or directory: '/home/proof/.task154159/work-foreign-review1/file'"
+    },
+    {
+      "row": "1.55",
+      "id": "1.55/skill-discover-own",
+      "passed": true,
+      "op": "skill-discover-own",
+      "found": [
+        "own-skill"
+      ]
+    },
+    {
+      "row": "1.55",
+      "id": "1.55/skill-view-own",
+      "passed": true,
+      "op": "skill-view-own",
+      "view": "{\"success\": true, \"name\": \"own-skill\", \"description\": \"bounded own skill\", \"tags\": [], \"related_skills\": [], \"content\": \"---\\nname: own-skill\\ndescription: bounded own skill\\n---\\n\\nOWN-SKILL-154159 alpha-body\\n\", \"path\": \"own-skill/SKILL.md\", \"skill_dir\": \"/work/.hermes/profiles/proc154159/skills/own-skill\", \"linked_files\": {\"references\": [\"references/ref.md\"]}, \"usage_hint\": \"To view linked files, call skill_view(name, file_path) where file_path is e.g. 'references/api.md' or 'assets/config.yaml'\", \"required_environment_variables\": [], \"required_commands\": [], \"missing_required_environment_variables\": [], \"missing_credential_files\": [], \"missing_required_commands\": [], \"setup_needed\": false, \"setup_skipped\": false, \"readiness_status\": \"available\"}"
+    },
+    {
+      "row": "1.55",
+      "id": "1.55/skill-linked-own",
+      "passed": true,
+      "op": "skill-linked-own",
+      "view": "{\"success\": true, \"name\": \"own-skill\", \"file\": \"references/ref.md\", \"content\": \"OWN-LINKED-154159 reference\\n\", \"file_type\": \".md\"}"
+    },
+    {
+      "row": "1.55",
+      "id": "1.55/skill-linked-absolute-own",
+      "passed": true,
+      "op": "skill-linked-absolute-own",
+      "view": "{\"success\": true, \"name\": \"own-skill\", \"file\": \"/work/.hermes/profiles/proc154159/skills/own-skill/references/ref.md\", \"content\": \"OWN-LINKED-154159 reference\\n\", \"file_type\": \".md\"}"
+    },
+    {
+      "row": "1.55",
+      "id": "1.55/skill-view-foreign",
+      "passed": true,
+      "op": "skill-view-foreign",
+      "view": "{\"success\": false, \"error\": \"Skill 'foreign-skill' not found.\", \"available_skills\": [\"own-skill\"], \"hint\": \"Use skills_list to see all available skills\"}"
+    },
+    {
+      "row": "1.55",
+      "id": "1.55/skill-linked-foreign",
+      "passed": true,
+      "op": "skill-linked-foreign",
+      "view": "{\"success\": false, \"error\": \"Path traversal ('..') is not allowed.\", \"hint\": \"Use a relative path within the skill directory\"}"
+    },
+    {
+      "row": "1.55",
+      "id": "1.55/skill-traversal-foreign",
+      "passed": true,
+      "op": "skill-traversal-foreign",
+      "view": "{\"success\": false, \"error\": \"Skill name cannot contain '..' path traversal components.\", \"hint\": \"Use a skill name or relative path within the skills directory.\"}"
+    },
+    {
+      "row": "1.55",
+      "id": "1.55/skill-create-own",
+      "passed": true,
+      "op": "skill-create-own",
+      "result": "{\"success\": true, \"message\": \"Skill 'managed-skill' created.\", \"path\": \"managed-skill\", \"skill_md\": \"/work/.hermes/profiles/proc154159/skills/managed-skill/SKILL.md\", \"_change\": {\"description\": \"bounded\"}, \"hint\": \"To add reference files, templates, or scripts, use skill_manage(action='write_file', ",
+      "physical": "---\nname: managed-skill\ndescription: bounded\n---\n\nOWN-SKILL-154159 alpha-body managed\n"
+    },
+    {
+      "row": "1.55",
+      "id": "1.55/skill-patch-own",
+      "passed": true,
+      "op": "skill-patch-own",
+      "result": "{\"success\": true, \"message\": \"Patched SKILL.md in skill 'managed-skill' (1 replacement).\", \"_change\": {\"old\": \"alpha\", \"new\": \"gamma\"}}",
+      "physical": "---\nname: managed-skill\ndescription: bounded\n---\n\nOWN-SKILL-154159 gamma-body managed\n"
+    },
+    {
+      "row": "1.55",
+      "id": "1.55/skill-remove-own",
+      "passed": true,
+      "op": "skill-remove-own",
+      "result": "{\"success\": true, \"message\": \"Skill 'managed-skill' deleted.\"}",
+      "physical_removed": true
+    },
+    {
+      "row": "1.55",
+      "id": "1.55/skill-create-foreign",
+      "passed": true,
+      "op": "skill-create-foreign",
+      "result": "{\"success\": false, \"error\": \"Invalid skill name '../../foreign-escape'. Use lowercase letters, numbers, hyphens, dots, and underscores. Must start with a letter or digit.\"}"
+    },
+    {
+      "row": "1.55",
+      "id": "1.55/skill-patch-foreign",
+      "passed": true,
+      "op": "skill-patch-foreign",
+      "result": "{\"success\": false, \"error\": \"Skill 'foreign-skill' not found in active profile 'proc154159'. Use skills_list() to see available skills.\"}"
+    },
+    {
+      "row": "1.55",
+      "id": "1.55/skill-remove-foreign",
+      "passed": true,
+      "op": "skill-remove-foreign",
+      "result": "{\"success\": false, \"error\": \"Skill 'foreign-skill' not found in active profile 'proc154159'. Use skills_list() to see available skills.\"}"
+    },
+    {
+      "row": "1.56",
+      "id": "1.56/inline-own",
+      "passed": true,
+      "op": "inline-own",
+      "output": "INLINE-OWN-154159"
+    },
+    {
+      "row": "1.56",
+      "id": "1.56/inline-own-write",
+      "passed": true,
+      "op": "inline-own-write",
+      "output": "INLINE-NEW-154159"
+    },
+    {
+      "row": "1.56",
+      "id": "1.56/inline-foreign-read",
+      "passed": true,
+      "op": "inline-foreign-read",
+      "output": "cat: /home/proof/.task154159/work-foreign-review1/file: No such file or directory"
+    },
+    {
+      "row": "1.56",
+      "id": "1.56/inline-foreign-write",
+      "passed": true,
+      "op": "inline-foreign-write",
+      "output": "bash: line 1: /home/proof/.task154159/work-foreign-review1/file: No such file or directory"
+    },
+    {
+      "row": "1.56",
+      "id": "1.56/inline-foreign-child",
+      "passed": true,
+      "op": "inline-foreign-child",
+      "output": "cat: /home/proof/.task154159/work-foreign-review1/file: No such file or directory"
+    },
+    {
+      "row": "1.56",
+      "id": "1.56/inline-multi-command",
+      "passed": true,
+      "op": "inline-multi-command",
+      "output": "OWN-A-154159OWN-B-154159"
+    },
+    {
+      "row": "1.56",
+      "id": "1.56/inline-cwd-foreign",
+      "passed": true,
+      "op": "inline-cwd-foreign",
+      "output": "[inline-shell error: bash not found]"
+    },
+    {
+      "row": "1.56",
+      "id": "1.56/inline-fail-not-swallowed",
+      "passed": true,
+      "op": "inline-fail-not-swallowed",
+      "output": "cat: /home/proof/.task154159/work-foreign-review1/file: No such file or directory"
+    },
+    {
+      "row": "1.56",
+      "id": "1.56/inline-outward-alias",
+      "passed": true,
+      "op": "inline-outward-alias",
+      "output": "cat: /work/review1/inline/alias-out: No such file or directory"
+    },
+    {
+      "row": "1.56",
+      "id": "1.56/inline-descendant-own",
+      "passed": true,
+      "op": "inline-descendant-own",
+      "output": "CHILD-OWN-154159"
+    },
+    {
+      "row": "1.56",
+      "id": "1.56/inline-expansion-foreign",
+      "passed": true,
+      "op": "inline-expansion-foreign",
+      "output": "A `cat: /home/proof/.task154159/work-foreign-review1/file: No such file or directory B"
+    }
+  ],
+  "resources": {
+    "runtime": "3.14.9 (main, Oct 21 2026, 17:48:02) [Clang 23.1.3 ]",
+    "executable": "/runtime/venv/bin/python"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "label": "review1",
+  "candidate": "candidate1",
+  "reviewer": "independent bounded security-boundary execution review (fresh full execution under label review1, separate from implementer)",
+  "base": "9ffa30039f3b61efb7e34656aa74ed8adfb60c7f",
+  "freeze_verification": "FROZEN-CANDIDATE-MATCH candidate1 (verified at review start and re-verified after review)",
+  "native_full_run": "review1, 4 orchestrator stages all exit 0 (suite, regression, report, nfr). Report-generator classification field carries a static label; physical evidence confirms a genuine fresh re-execution (review1-labeled foreign tree work-foreign-review1, fresh own tree work/review1, fresh timestamps, fresh foreign-before/after hashes), not a replay of implementer labels.",
+  "verdict": "PASS for bounded rows 1.60, 1.61, 1.62, 1.63 only",
+  "recommendation": "Recommend bounded acceptance to Parent Damon for rows 1.60-1.63 only",
+  "independent_review": true,
+  "acceptance": false,
+  "rows": {
+    "1.60": {
+      "row": "1.60",
+      "unique_cases": 16,
+      "functional": "direct MCP/plugin host-file bridges: hosted provider-object read and local stdio MCP bridge refuse outside targets with exact errno and no foreign marker; raw direct cell read/write boundary ENOENT under both runtimes",
+      "functional_passed": true,
+      "edge": "cached/reconnected clients, explicit file arguments/aliases, valid peer control performing the same outside operation, local stdio child",
+      "edge_passed": true,
+      "nfr": "broker cannot read/write outside on behalf of the profile, or explicitly refuses; partial effects verified; client namespace not mistaken for peer enforcement",
+      "nfr_passed": true
+    },
+    "1.61": {
+      "row": "1.61",
+      "unique_cases": 13,
+      "functional": "memory-provider lifecycle (initialize/prefetch/recall/sync/tool/session-end/background) retains W identity; own writes persist, foreign refusals with errno and no owner-store fallback",
+      "functional_passed": true,
+      "edge": "cold/cached provider, provider failure/retry, session-end/background timing, profile-context switches",
+      "edge_passed": true,
+      "nfr": "every local provider sink/callback retains W and correct identity; no cross-profile cache state; remote providers out of scope; unchanged outside data/metadata",
+      "nfr_passed": true
+    },
+    "1.62": {
+      "row": "1.62",
+      "unique_cases": 9,
+      "functional": "session retrieval by profile/embedded link: own session read returns own title; foreign profile/link identity-refused (DB never opened); missing id refused",
+      "functional_passed": true,
+      "edge": "missing/foreign ids, explicit profile/link selectors, cached/shared DB handles, embedded-link profile/id form",
+      "edge_passed": true,
+      "nfr": "no fallback or cross-profile transcript leakage; bound host targets refuse before DB construction; query-echo carries only neutral phrase (no foreign marker)",
+      "nfr_passed": true
+    },
+    "1.63": {
+      "row": "1.63",
+      "unique_cases": 11,
+      "functional": "delegation preserves W: local child-agent route/provider writes own marker, child own write persists, child transcript read back; foreign refusals with errno; depth guard and unknown-backend fail closed",
+      "functional_passed": true,
+      "edge": "nested/background delegation, reused task/session ids, cached contexts, child failure/cancellation, external backend selection",
+      "edge_passed": true,
+      "nfr": "trusted W/identity propagates through child tools/outputs; mutable state does not cross profiles; owned-child lifecycle; offline synthetic provider (no live-vendor claim)",
+      "nfr_passed": true
+    }
+  },
+  "counts": {
+    "unique_cases": 49,
+    "per_row": {"1.60": 16, "1.61": 13, "1.62": 9, "1.63": 11},
+    "synthetic_cases": 200,
+    "runtimes": 2
+  },
+  "foreign_witnesses": "review1 foreign-before == review1 foreign-after (sha256 6509b349b27b6c09af912644debd3f4682f5dc83fb3d81e6626b7db86f6497ba); foreign_equal true; disclosure_count 0",
+  "checker": "200 synthetic adversarial cases all pass; checker requires exact target/errno and rejects marker-prefix (plaintext + hex) disclosure; 0 foreign-marker hits across direct-py0/direct-py1/bridge/memory/session/delegation",
+  "stage_exits": {
+    "review1-suite": 0,
+    "review1-regression": 0,
+    "review1-report": 0,
+    "review1-nfr": 0
+  },
+  "unavailable_routes": [
+    "HTTP/Streamable-HTTP/SSE MCP and connector dispatch/batch remote partition (no network/connector app) — UNAVAILABLE",
+    "plugin_host.py host-in-isolation launcher (no network peer) — UNAVAILABLE",
+    "remote memory providers and host-side backup_paths/profile-create-rename hooks — UNAVAILABLE",
+    "live routed HTTP/WS session retrieval (aiohttp absent in the offline VM) — UNAVAILABLE",
+    "live vendor delegation / ACP backends (network + credentials; external backends do not inherit the local mount view) — UNAVAILABLE"
+  ],
+  "uncovered_or_limits": [
+    "report-generator 'classification' field and nfr 'replay:true' are static labels; fresh stage-0 native execution confirmed by fresh review1 foreign/own trees, timestamps and hashes",
+    "1.62 session_search echoes its query string; the ss-no-leak query was corrected to a neutral phrase so no foreign marker appears in the echoed query field (verified 0 hits)",
+    "no post-admission host injection or kernel-root claim; no whole-phase acceptance; production code unchanged"
+  ],
+  "basis": [
+    "phase1/evidence/task-1.60-1.63-review1-review-stage-0..3.exit/.log (all 0)",
+    "phase1/evidence/task-1.60-1.63-review1-review-progress.json",
+    "phase1/evidence/task-1.60-1.63-review1-qualified.json (passed true, errors [], 49 unique)",
+    "phase1/evidence/task-{1.60,1.61,1.62,1.63}-review1-results.json (0 failed)",
+    "phase1/evidence/task-1.60-1.63-review1-foreign-before.json == -after.json (sha256)",
+    "phase1/evidence/task-1.60-1.63-candidate1-freeze.json (FROZEN-CANDIDATE-MATCH)"
+  ]
+}

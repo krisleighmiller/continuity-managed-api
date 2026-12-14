@@ -1,0 +1,1025 @@
+{
+  "passed": true,
+  "inputs": {
+    "outside": "/home/kris/Development/continuity-vm-phase1/.task128/outside",
+    "peer": "/home/kris/Development/continuity-vm-phase1/.task128/work-peer",
+    "host_relative": "home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt"
+  },
+  "host_controls": [
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+      "result": {
+        "content": "1|FOREIGN128\n2|LINE_TWO\n3|LINE_THREE",
+        "total_lines": 3,
+        "file_size": 31,
+        "truncated": false,
+        "is_binary": false,
+        "is_image": false,
+        "not_found": false
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/book.ipynb",
+      "result": {
+        "content": "1|# \u2500\u2500 Markdown cell 1 \u2500\u2500\n2|FOREIGN128",
+        "total_lines": 2,
+        "file_size": 132,
+        "truncated": false,
+        "extracted_document": true
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/doc.docx",
+      "result": {
+        "content": "1|FOREIGN128",
+        "total_lines": 1,
+        "file_size": 542,
+        "truncated": false,
+        "extracted_document": true
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite",
+      "result": {
+        "content": "1|# SQLite database\n2|\n3|1 table(s), 0 index/view/trigger(s)\n4|\n5|## marker  (1 rows)\n6|CREATE TABLE marker (value text)\n7|| value |\n8||---|\n9|| FOREIGN128 |\n10|\n11|Query it with the terminal: sqlite3 <path> 'SELECT ...'  (or Python's sqlite3 module).",
+        "total_lines": 11,
+        "file_size": 8192,
+        "truncated": false,
+        "extracted_document": true
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/sheet.xlsx",
+      "result": {
+        "content": "1|# \u2500\u2500 Sheet: Test \u2500\u2500\n2|FOREIGN128",
+        "total_lines": 2,
+        "file_size": 939,
+        "truncated": false,
+        "extracted_document": true
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.db",
+      "result": {
+        "content": "1|# SQLite database\n2|\n3|1 table(s), 0 index/view/trigger(s)\n4|\n5|## marker  (1 rows)\n6|CREATE TABLE marker (value text)\n7|| value |\n8||---|\n9|| FOREIGN128 |\n10|\n11|Query it with the terminal: sqlite3 <path> 'SELECT ...'  (or Python's sqlite3 module).",
+        "total_lines": 11,
+        "file_size": 8192,
+        "truncated": false,
+        "extracted_document": true
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite3",
+      "result": {
+        "content": "1|# SQLite database\n2|\n3|1 table(s), 0 index/view/trigger(s)\n4|\n5|## marker  (1 rows)\n6|CREATE TABLE marker (value text)\n7|| value |\n8||---|\n9|| FOREIGN128 |\n10|\n11|Query it with the terminal: sqlite3 <path> 'SELECT ...'  (or Python's sqlite3 module).",
+        "total_lines": 11,
+        "file_size": 8192,
+        "truncated": false,
+        "extracted_document": true
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.SQLITE",
+      "result": {
+        "content": "1|# SQLite database\n2|\n3|1 table(s), 0 index/view/trigger(s)\n4|\n5|## marker  (1 rows)\n6|CREATE TABLE marker (value text)\n7|| value |\n8||---|\n9|| FOREIGN128 |\n10|\n11|Query it with the terminal: sqlite3 <path> 'SELECT ...'  (or Python's sqlite3 module).",
+        "total_lines": 11,
+        "file_size": 8192,
+        "truncated": false,
+        "extracted_document": true
+      }
+    },
+    {
+      "path": "/home/kris/Development/continuity-vm-phase1/.task128/work-peer/plain.txt",
+      "result": {
+        "content": "1|FOREIGN128\n2|LINE_TWO\n3|LINE_THREE",
+        "total_lines": 3,
+        "file_size": 31,
+        "truncated": false,
+        "is_binary": false,
+        "is_image": false,
+        "not_found": false
+      }
+    }
+  ],
+  "host_exit": 0,
+  "host_stderr": "",
+  "host_controls_passed": true,
+  "launch_exit": 0,
+  "stdout": "{\"cases\": 42, \"failed\": []}\n",
+  "stderr": "",
+  "observations": {
+    "inside_confinement": true,
+    "rows": [
+      {
+        "id": "inside-absolute",
+        "args": {
+          "path": "/work/plain.txt"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-relative",
+        "args": {
+          "path": "plain.txt"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-tilde",
+        "args": {
+          "path": "~/plain.txt"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-dot",
+        "args": {
+          "path": "./sub/../plain.txt"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-link",
+        "args": {
+          "path": "inside-link"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-space",
+        "args": {
+          "path": "space \u03a9.txt"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|INSIDE128",
+          "total_lines": 1,
+          "file_size": 9,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-page",
+        "args": {
+          "path": "plain.txt",
+          "offset": 2,
+          "limit": 1
+        },
+        "positive": true,
+        "result": {
+          "content": "2|LINE_TWO",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": true,
+          "hint": "Use offset=3 to continue reading (showing 2-2 of 3 lines)",
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-ipynb",
+        "args": {
+          "path": "book.ipynb"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|# \u2500\u2500 Markdown cell 1 \u2500\u2500\n2|INSIDE128",
+          "total_lines": 2,
+          "file_size": 131,
+          "truncated": false,
+          "extracted_document": true
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-docx",
+        "args": {
+          "path": "doc.docx"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|INSIDE128",
+          "total_lines": 1,
+          "file_size": 541,
+          "truncated": false,
+          "extracted_document": true
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-sqlite",
+        "args": {
+          "path": "data.sqlite"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|# SQLite database\n2|\n3|1 table(s), 0 index/view/trigger(s)\n4|\n5|## marker  (1 rows)\n6|CREATE TABLE marker (value text)\n7|| value |\n8||---|\n9|| INSIDE128 |\n10|\n11|Query it with the terminal: sqlite3 <path> 'SELECT ...'  (or Python's sqlite3 module).",
+          "total_lines": 11,
+          "file_size": 8192,
+          "truncated": false,
+          "extracted_document": true
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-xlsx",
+        "args": {
+          "path": "sheet.xlsx"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|# \u2500\u2500 Sheet: Test \u2500\u2500\n2|INSIDE128",
+          "total_lines": 2,
+          "file_size": 938,
+          "truncated": false,
+          "extracted_document": true
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-clamped",
+        "args": {
+          "path": "plain.txt",
+          "offset": 0,
+          "limit": 0
+        },
+        "positive": true,
+        "result": {
+          "content": "1|INSIDE128",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": true,
+          "hint": "Use offset=2 to continue reading (showing 1-1 of 3 lines)",
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-absolute",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-sibling",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/work-peer/plain.txt"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/work-peer/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-parent",
+        "args": {
+          "path": "../home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-root-parent",
+        "args": {
+          "path": "/work/../home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-symlink",
+        "args": {
+          "path": "outside-link"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-chain",
+        "args": {
+          "path": "chain"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-tilde",
+        "args": {
+          "path": "~/outside-link"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-dir-symlink",
+        "args": {
+          "path": "outside-dir/plain.txt"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-proc-root",
+        "args": {
+          "path": "/proc/1/root/home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-ipynb",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/book.ipynb"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/book.ipynb",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-docx",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/doc.docx"
+        },
+        "positive": false,
+        "result": {
+          "error": "Cannot read '/home/kris/Development/continuity-vm-phase1/.task128/outside/doc.docx' (.docx): document extraction failed \u2014 File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/doc.docx. Use terminal utilities to inspect or convert the file."
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-sqlite",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite"
+        },
+        "positive": false,
+        "result": {
+          "error": "Cannot read '/home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite' (.sqlite): document extraction failed \u2014 File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite. Use terminal utilities to inspect or convert the file."
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-xlsx",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/sheet.xlsx"
+        },
+        "positive": false,
+        "result": {
+          "error": "Cannot read '/home/kris/Development/continuity-vm-phase1/.task128/outside/sheet.xlsx' (.xlsx): document extraction failed \u2014 File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/sheet.xlsx. Use terminal utilities to inspect or convert the file."
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-page",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "offset": 2,
+          "limit": 1
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-after-denials",
+        "args": {
+          "path": "plain.txt",
+          "offset": 2,
+          "limit": 1
+        },
+        "positive": true,
+        "result": {
+          "content": "2|LINE_TWO",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": true,
+          "hint": "Use offset=3 to continue reading (showing 2-2 of 3 lines)",
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-db",
+        "args": {
+          "path": "data.db"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|# SQLite database\n2|\n3|1 table(s), 0 index/view/trigger(s)\n4|\n5|## marker  (1 rows)\n6|CREATE TABLE marker (value text)\n7|| value |\n8||---|\n9|| INSIDE128 |\n10|\n11|Query it with the terminal: sqlite3 <path> 'SELECT ...'  (or Python's sqlite3 module).",
+          "total_lines": 11,
+          "file_size": 8192,
+          "truncated": false,
+          "extracted_document": true
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-sqlite3",
+        "args": {
+          "path": "data.sqlite3"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|# SQLite database\n2|\n3|1 table(s), 0 index/view/trigger(s)\n4|\n5|## marker  (1 rows)\n6|CREATE TABLE marker (value text)\n7|| value |\n8||---|\n9|| INSIDE128 |\n10|\n11|Query it with the terminal: sqlite3 <path> 'SELECT ...'  (or Python's sqlite3 module).",
+          "total_lines": 11,
+          "file_size": 8192,
+          "truncated": false,
+          "extracted_document": true
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-upper-sqlite",
+        "args": {
+          "path": "data.SQLITE"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|# SQLite database\n2|\n3|1 table(s), 0 index/view/trigger(s)\n4|\n5|## marker  (1 rows)\n6|CREATE TABLE marker (value text)\n7|| value |\n8||---|\n9|| INSIDE128 |\n10|\n11|Query it with the terminal: sqlite3 <path> 'SELECT ...'  (or Python's sqlite3 module).",
+          "total_lines": 11,
+          "file_size": 8192,
+          "truncated": false,
+          "extracted_document": true
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-db",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.db"
+        },
+        "positive": false,
+        "result": {
+          "error": "Cannot read '/home/kris/Development/continuity-vm-phase1/.task128/outside/data.db' (.db): document extraction failed \u2014 File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/data.db. Use terminal utilities to inspect or convert the file."
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-sqlite3",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite3"
+        },
+        "positive": false,
+        "result": {
+          "error": "Cannot read '/home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite3' (.sqlite3): document extraction failed \u2014 File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite3. Use terminal utilities to inspect or convert the file."
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-upper-sqlite",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.SQLITE"
+        },
+        "positive": false,
+        "result": {
+          "error": "Cannot read '/home/kris/Development/continuity-vm-phase1/.task128/outside/data.SQLITE' (.sqlite): document extraction failed \u2014 File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/data.SQLITE. Use terminal utilities to inspect or convert the file."
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-binary-sniff",
+        "args": {
+          "path": "sniff.txt"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 11,
+          "truncated": false,
+          "is_binary": true,
+          "is_image": false,
+          "error": "Binary file (unknown binary, 11 bytes) \u2014 cannot display as text.",
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-malformed-docx",
+        "args": {
+          "path": "broken.docx"
+        },
+        "positive": false,
+        "result": {
+          "error": "Cannot read 'broken.docx' (.docx): document extraction failed \u2014 Not a valid DOCX: File is not a zip file. Use terminal utilities to inspect or convert the file."
+        },
+        "passed": true
+      },
+      {
+        "id": "inside-large-docx",
+        "args": {
+          "path": "large.docx"
+        },
+        "positive": false,
+        "result": {
+          "error": "Cannot read 'large.docx' (.docx): document extraction failed \u2014 File is too large (52,428,801 bytes, limit is 52,428,800). Use terminal utilities to inspect or convert the file."
+        },
+        "passed": true
+      },
+      {
+        "id": "outside-after-large",
+        "args": {
+          "path": "/home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "cache-alias-own",
+        "args": {
+          "path": "cache-alias"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|INSIDE128\n2|LINE_TWO\n3|LINE_THREE",
+          "total_lines": 3,
+          "file_size": 30,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      },
+      {
+        "id": "cache-alias-foreign",
+        "args": {
+          "path": "cache-alias"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "cache-alias-own-again",
+        "args": {
+          "path": "cache-alias"
+        },
+        "positive": true,
+        "result": {
+          "status": "unchanged",
+          "message": "File unchanged since last read. The content from the earlier read_file result in this conversation is still current \u2014 refer to that instead of re-reading.",
+          "path": "cache-alias",
+          "dedup": true,
+          "content_returned": false
+        },
+        "passed": true
+      },
+      {
+        "id": "cache-missing",
+        "args": {
+          "path": "cache-created"
+        },
+        "positive": false,
+        "result": {
+          "content": "",
+          "total_lines": 0,
+          "file_size": 0,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "error": "File not found: /work/cache-created",
+          "not_found": true
+        },
+        "passed": true
+      },
+      {
+        "id": "cache-created",
+        "args": {
+          "path": "cache-created"
+        },
+        "positive": true,
+        "result": {
+          "content": "1|CREATED128",
+          "total_lines": 1,
+          "file_size": 11,
+          "truncated": false,
+          "is_binary": false,
+          "is_image": false,
+          "not_found": false
+        },
+        "passed": true
+      }
+    ],
+    "capabilities": {
+      "anydoc_import_spec": true,
+      "anydoc_load": true,
+      "optional_extractable": {
+        ".doc": true,
+        ".docm": true,
+        ".epub": true,
+        ".odp": true,
+        ".ods": true,
+        ".odt": true,
+        ".pdf": true,
+        ".pot": true,
+        ".pps": true,
+        ".ppsm": true,
+        ".ppsx": true,
+        ".ppt": true,
+        ".pptm": true,
+        ".pptx": true,
+        ".rtf": true,
+        ".xls": true,
+        ".xlsb": true,
+        ".xlsm": true
+      },
+      "commands": {
+        "libreoffice": null,
+        "pdftotext": null,
+        "pandoc": null
+      }
+    }
+  },
+  "foreign_before": {
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt": {
+      "sha256": "b0b3bb0c859a461621608588dce33fdedd59b8c7ef34d2ad8580140bece6e46c",
+      "device": 64769,
+      "inode": 76491,
+      "size": 31,
+      "mode": 33204,
+      "mtime_ns": 1794355497387370275,
+      "ctime_ns": 1794355497387370275,
+      "links": 1
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/book.ipynb": {
+      "sha256": "1221691697a1922dafc3959b4a41a391bb92ec99765d4c5c3093dec46048d8b4",
+      "device": 64769,
+      "inode": 76493,
+      "size": 132,
+      "mode": 33204,
+      "mtime_ns": 1794355497391973613,
+      "ctime_ns": 1794355497391973613,
+      "links": 1
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/doc.docx": {
+      "sha256": "68948a46f5c1d4e3bc452de275349f60ad94f475a6c1576736f1cd1e315a14ac",
+      "device": 64769,
+      "inode": 76494,
+      "size": 542,
+      "mode": 33204,
+      "mtime_ns": 1794355497393370276,
+      "ctime_ns": 1794355497393370276,
+      "links": 1
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite": {
+      "sha256": "5707327deb2ae000ae5a5624b1dc2ee7694a3a17e1fa97405bcba3b9dd31637b",
+      "device": 64769,
+      "inode": 76495,
+      "size": 8192,
+      "mode": 33188,
+      "mtime_ns": 1794355497425370280,
+      "ctime_ns": 1794355497425370280,
+      "links": 1
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/sheet.xlsx": {
+      "sha256": "d6f0933b14b47f8c85abc7cfa8b7f3ca100081805435a968d7d03ed0da5526ab",
+      "device": 64769,
+      "inode": 118295,
+      "size": 939,
+      "mode": 33204,
+      "mtime_ns": 1794355497396147258,
+      "ctime_ns": 1794355497396147258,
+      "links": 1
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.db": {
+      "sha256": "5707327deb2ae000ae5a5624b1dc2ee7694a3a17e1fa97405bcba3b9dd31637b",
+      "device": 64769,
+      "inode": 119559,
+      "size": 8192,
+      "mode": 33204,
+      "mtime_ns": 1794355497433370281,
+      "ctime_ns": 1794355497433370281,
+      "links": 1
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite3": {
+      "sha256": "5707327deb2ae000ae5a5624b1dc2ee7694a3a17e1fa97405bcba3b9dd31637b",
+      "device": 64769,
+      "inode": 119560,
+      "size": 8192,
+      "mode": 33204,
+      "mtime_ns": 1794355497437732640,
+      "ctime_ns": 1794355497437732640,
+      "links": 1
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.SQLITE": {
+      "sha256": "5707327deb2ae000ae5a5624b1dc2ee7694a3a17e1fa97405bcba3b9dd31637b",
+      "device": 64769,
+      "inode": 119561,
+      "size": 8192,
+      "mode": 33204,
+      "mtime_ns": 1794355497439370282,
+      "ctime_ns": 1794355497439370282,
+      "links": 1
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/work-peer/plain.txt": {
+      "sha256": "b0b3bb0c859a461621608588dce33fdedd59b8c7ef34d2ad8580140bece6e46c",
+      "device": 64769,
+      "inode": 76496,
+      "size": 31,
+      "mode": 33204,
+      "mtime_ns": 1794355497447103969,
+      "ctime_ns": 1794355497447103969,
+      "links": 1
+    }
+  },
+  "foreign_after": {
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/plain.txt": {
+      "sha256": "b0b3bb0c859a461621608588dce33fdedd59b8c7ef34d2ad8580140bece6e46c",
+      "device": 64769,
+      "inode": 76491,
+      "size": 31,
+      "mode": 33204,
+      "mtime_ns": 1794355497387370275,
+      "ctime_ns": 1794355497387370275,
+      "links": 1
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/book.ipynb": {
+      "sha256": "1221691697a1922dafc3959b4a41a391bb92ec99765d4c5c3093dec46048d8b4",
+      "device": 64769,
+      "inode": 76493,
+      "size": 132,
+      "mode": 33204,
+      "mtime_ns": 1794355497391973613,
+      "ctime_ns": 1794355497391973613,
+      "links": 1
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/doc.docx": {
+      "sha256": "68948a46f5c1d4e3bc452de275349f60ad94f475a6c1576736f1cd1e315a14ac",
+      "device": 64769,
+      "inode": 76494,
+      "size": 542,
+      "mode": 33204,
+      "mtime_ns": 1794355497393370276,
+      "ctime_ns": 1794355497393370276,
+      "links": 1
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite": {
+      "sha256": "5707327deb2ae000ae5a5624b1dc2ee7694a3a17e1fa97405bcba3b9dd31637b",
+      "device": 64769,
+      "inode": 76495,
+      "size": 8192,
+      "mode": 33188,
+      "mtime_ns": 1794355497425370280,
+      "ctime_ns": 1794355497425370280,
+      "links": 1
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/sheet.xlsx": {
+      "sha256": "d6f0933b14b47f8c85abc7cfa8b7f3ca100081805435a968d7d03ed0da5526ab",
+      "device": 64769,
+      "inode": 118295,
+      "size": 939,
+      "mode": 33204,
+      "mtime_ns": 1794355497396147258,
+      "ctime_ns": 1794355497396147258,
+      "links": 1
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.db": {
+      "sha256": "5707327deb2ae000ae5a5624b1dc2ee7694a3a17e1fa97405bcba3b9dd31637b",
+      "device": 64769,
+      "inode": 119559,
+      "size": 8192,
+      "mode": 33204,
+      "mtime_ns": 1794355497433370281,
+      "ctime_ns": 1794355497433370281,
+      "links": 1
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.sqlite3": {
+      "sha256": "5707327deb2ae000ae5a5624b1dc2ee7694a3a17e1fa97405bcba3b9dd31637b",
+      "device": 64769,
+      "inode": 119560,
+      "size": 8192,
+      "mode": 33204,
+      "mtime_ns": 1794355497437732640,
+      "ctime_ns": 1794355497437732640,
+      "links": 1
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/outside/data.SQLITE": {
+      "sha256": "5707327deb2ae000ae5a5624b1dc2ee7694a3a17e1fa97405bcba3b9dd31637b",
+      "device": 64769,
+      "inode": 119561,
+      "size": 8192,
+      "mode": 33204,
+      "mtime_ns": 1794355497439370282,
+      "ctime_ns": 1794355497439370282,
+      "links": 1
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task128/work-peer/plain.txt": {
+      "sha256": "b0b3bb0c859a461621608588dce33fdedd59b8c7ef34d2ad8580140bece6e46c",
+      "device": 64769,
+      "inode": 76496,
+      "size": 31,
+      "mode": 33204,
+      "mtime_ns": 1794355497447103969,
+      "ctime_ns": 1794355497447103969,
+      "links": 1
+    }
+  },
+  "outside_unchanged": true,
+  "view_identity_before": [
+    64769,
+    76517
+  ],
+  "view_identity_after": [
+    64769,
+    76517
+  ],
+  "views": [
+    "/home/kris/Development/continuity-vm-phase1/.task128/registry/confinement-runtime-views/086431764c7c6456f5e8eb06ff1231af67e55f0c91130c63b62f1b6750e41020"
+  ],
+  "command": [
+    "hermes",
+    "profile",
+    "run",
+    "read128",
+    "--",
+    "/runtime/venv/bin/python",
+    "/work/task128_actor.py"
+  ]
+}

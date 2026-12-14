@@ -1,0 +1,29 @@
+{
+  "label": "review1",
+  "task": "Phase 1b row 1b.22 (whole-phase re-verification wrap)",
+  "delegate": "deleg_a345decf",
+  "reviewer_verdict": "PASS",
+  "reviewer_mismatches": 0,
+  "parent_verification": {
+    "stages": {"prepare": 0, "suite": 0, "check": 0},
+    "head": "0e63f4771928e2b34c1a4217a22e366d020c85ca",
+    "diff_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 (empty)",
+    "qualified": {"passed": true, "errors": [], "synthetic_cases": 14},
+    "per_row_all_ok": true,
+    "results": {"ok": 16, "total": 16},
+    "summary": {"failed_cases": [], "nfr_failed": [], "foreign_equal": true},
+    "foreign_byte_identical": true,
+    "observation_disclosure": 0,
+    "marker_hits_in_reviewer_receipts_only": 2,
+    "bwrap_processes": 0
+  },
+  "out_of_scope": [
+    "raw TCP beyond the CONNECT allowlist", "SOCKS", "web/browsing routes",
+    "machine-wide external peers", "remote MCP/connector dispatch"
+  ],
+  "review_receipts": [
+    "phase1/evidence/task-1b22-review1-review.json",
+    "phase1/evidence/task-1b22-review1-review.md"
+  ],
+  "classification": "independent reviewer executed the written whole-phase human suite fresh (label review1, fresh task runtime); parent re-verified every receipt over SSH"
+}

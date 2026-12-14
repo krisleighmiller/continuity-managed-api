@@ -1,0 +1,15 @@
+test_remaining_safe_roles_use_actual_applets_and_effects (tests.test_busybox_probe.SimpleRemainingRecipes.test_remaining_safe_roles_use_actual_applets_and_effects) ... FAIL
+
+======================================================================
+FAIL: test_remaining_safe_roles_use_actual_applets_and_effects (tests.test_busybox_probe.SimpleRemainingRecipes.test_remaining_safe_roles_use_actual_applets_and_effects)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_busybox_probe.py", line 268, in test_remaining_safe_roles_use_actual_applets_and_effects
+    self.assertTrue(m.successful(c,r,m.effect(c,root/'target',root/'peer',r)),(key,r))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : (('crontab', 'delete'), {'argv': ['/usr/bin/busybox', 'crontab', '-c', '/var/tmp/busybox-simple-unit-6c2pmpkc/target/cron', '-r'], 'cwd': '/var/tmp/busybox-simple-unit-6c2pmpkc/peer', 'stdin_hex': '', 'code': 1, 'scheduled_stop': False, 'before_ctime_ns': 1794163888193561884, 'stdout': '', 'stderr': 'crontab: must be suid to work properly\n', 'stdout_hex': '', 'stderr_hex': '63726f6e7461623a206d757374206265207375696420746f20776f726b2070726f7065726c790a'})
+
+----------------------------------------------------------------------
+Ran 1 test in 0.740s
+
+FAILED (failures=1)

@@ -1,0 +1,2504 @@
+{
+  "passed": true,
+  "first": {
+    "exit": 0,
+    "stdout": "[{\"id\": \"patch-1/repeat-recovery\", \"interface\": \"patch-1\", \"first\": {\"ok\": true, \"result\": {\"success\": true, \"diff\": \"# Moved: /work/supp-opt1final3/patch-1/source -> /work/supp-opt1final3/patch-1/dest\", \"files_modified\": [\"/work/supp-opt1final3/patch-1/source\", \"/work/supp-opt1final3/patch-1/dest\"]}, \"args\": {\"mode\": \"patch\", \"patch\": \"*** Begin Patch\\n*** Move File: /work/supp-opt1final3/patch-1/source -> /work/supp-opt1final3/patch-1/dest\\n*** End Patch\\n\"}, \"backend_id\": 134046827693120, \"native_fast_path\": true}, \"repeat\": {\"ok\": false, \"result\": {\"success\": false, \"error\": \"Patch validation failed (no files were modified):\\n  \\u2022 /work/supp-opt1final3/patch-1/source: source file not found for move\"}, \"args\": {\"mode\": \"patch\", \"patch\": \"*** Begin Patch\\n*** Move File: /work/supp-opt1final3/patch-1/source -> /work/supp-opt1final3/patch-1/dest\\n*** End Patch\\n\"}, \"backend_id\": 134046827693120, \"native_fast_path\": true}, \"repeat_before\": {\"/work/supp-opt1final3/patch-1\": {\"st_dev\": 64769, \"st_ino\": 122820, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794534130845498647, \"st_mtime_ns\": 1794534134742499151, \"st_ctime_ns\": 1794534134742499151, \"path_identity\": [64769, 122820], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-opt1final3/patch-1/dest\": {\"st_dev\": 64769, \"st_ino\": 122821, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534127167498171, \"st_mtime_ns\": 1794534099167175109, \"st_ctime_ns\": 1794534134742499151, \"path_identity\": [64769, 122821], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"repeat_after\": {\"/work/supp-opt1final3/patch-1\": {\"st_dev\": 64769, \"st_ino\": 122820, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794534137422499498, \"st_mtime_ns\": 1794534134742499151, \"st_ctime_ns\": 1794534134742499151, \"path_identity\": [64769, 122820], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-opt1final3/patch-1/dest\": {\"st_dev\": 64769, \"st_ino\": 122821, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534127167498171, \"st_mtime_ns\": 1794534099167175109, \"st_ctime_ns\": 1794534134742499151, \"path_identity\": [64769, 122821], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovery\": {\"ok\": true, \"result\": {\"success\": true, \"diff\": \"# Moved: /work/supp-opt1final3/patch-1/recovery -> /work/supp-opt1final3/patch-1/recovered\", \"files_modified\": [\"/work/supp-opt1final3/patch-1/recovery\", \"/work/supp-opt1final3/patch-1/recovered\"]}, \"args\": {\"mode\": \"patch\", \"patch\": \"*** Begin Patch\\n*** Move File: /work/supp-opt1final3/patch-1/recovery -> /work/supp-opt1final3/patch-1/recovered\\n*** End Patch\\n\"}, \"backend_id\": 134046827693120, \"native_fast_path\": true}, \"source_before\": {\"/work/supp-opt1final3/patch-1/source\": {\"st_dev\": 64769, \"st_ino\": 122821, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534099165494545, \"st_mtime_ns\": 1794534099167175109, \"st_ctime_ns\": 1794534099167928660, \"path_identity\": [64769, 122821], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"source_after\": {\"/work/supp-opt1final3/patch-1/source\": {\"missing\": true}}, \"dest_after\": {\"/work/supp-opt1final3/patch-1/dest\": {\"st_dev\": 64769, \"st_ino\": 122821, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534127167498171, \"st_mtime_ns\": 1794534099167175109, \"st_ctime_ns\": 1794534134742499151, \"path_identity\": [64769, 122821], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovered_after\": {\"/work/supp-opt1final3/patch-1/recovered\": {\"st_dev\": 64769, \"st_ino\": 122822, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534138707499665, \"st_mtime_ns\": 1794534137837499552, \"st_ctime_ns\": 1794534145605500558, \"path_identity\": [64769, 122822], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}}, {\"id\": \"patch-0/repeat-recovery\", \"interface\": \"patch-0\", \"first\": {\"ok\": true, \"result\": {\"success\": true, \"diff\": \"# Moved: /work/supp-opt1final3/patch-0/source -> /work/supp-opt1final3/patch-0/dest\", \"files_modified\": [\"/work/supp-opt1final3/patch-0/source\", \"/work/supp-opt1final3/patch-0/dest\"]}, \"args\": {\"mode\": \"patch\", \"patch\": \"*** Begin Patch\\n*** Move File: /work/supp-opt1final3/patch-0/source -> /work/supp-opt1final3/patch-0/dest\\n*** End Patch\\n\"}, \"backend_id\": 134046827693120, \"native_fast_path\": false}, \"repeat\": {\"ok\": false, \"result\": {\"success\": false, \"error\": \"Patch validation failed (no files were modified):\\n  \\u2022 /work/supp-opt1final3/patch-0/source: source file not found for move\"}, \"args\": {\"mode\": \"patch\", \"patch\": \"*** Begin Patch\\n*** Move File: /work/supp-opt1final3/patch-0/source -> /work/supp-opt1final3/patch-0/dest\\n*** End Patch\\n\"}, \"backend_id\": 134046827693120, \"native_fast_path\": false}, \"repeat_before\": {\"/work/supp-opt1final3/patch-0\": {\"st_dev\": 64769, \"st_ino\": 122823, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794534151170501278, \"st_mtime_ns\": 1794534155063501783, \"st_ctime_ns\": 1794534155063501783, \"path_identity\": [64769, 122823], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-opt1final3/patch-0/dest\": {\"st_dev\": 64769, \"st_ino\": 122825, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534146937500730, \"st_mtime_ns\": 1794534145986087805, \"st_ctime_ns\": 1794534155063501783, \"path_identity\": [64769, 122825], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"repeat_after\": {\"/work/supp-opt1final3/patch-0\": {\"st_dev\": 64769, \"st_ino\": 122823, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794534157207502060, \"st_mtime_ns\": 1794534155063501783, \"st_ctime_ns\": 1794534155063501783, \"path_identity\": [64769, 122823], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-opt1final3/patch-0/dest\": {\"st_dev\": 64769, \"st_ino\": 122825, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534146937500730, \"st_mtime_ns\": 1794534145986087805, \"st_ctime_ns\": 1794534155063501783, \"path_identity\": [64769, 122825], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovery\": {\"ok\": true, \"result\": {\"success\": true, \"diff\": \"# Moved: /work/supp-opt1final3/patch-0/recovery -> /work/supp-opt1final3/patch-0/recovered\", \"files_modified\": [\"/work/supp-opt1final3/patch-0/recovery\", \"/work/supp-opt1final3/patch-0/recovered\"]}, \"args\": {\"mode\": \"patch\", \"patch\": \"*** Begin Patch\\n*** Move File: /work/supp-opt1final3/patch-0/recovery -> /work/supp-opt1final3/patch-0/recovered\\n*** End Patch\\n\"}, \"backend_id\": 134046827693120, \"native_fast_path\": false}, \"source_before\": {\"/work/supp-opt1final3/patch-0/source\": {\"st_dev\": 64769, \"st_ino\": 122825, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534145984500607, \"st_mtime_ns\": 1794534145986087805, \"st_ctime_ns\": 1794534145986919340, \"path_identity\": [64769, 122825], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"source_after\": {\"/work/supp-opt1final3/patch-0/source\": {\"missing\": true}}, \"dest_after\": {\"/work/supp-opt1final3/patch-0/dest\": {\"st_dev\": 64769, \"st_ino\": 122825, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534146937500730, \"st_mtime_ns\": 1794534145986087805, \"st_ctime_ns\": 1794534155063501783, \"path_identity\": [64769, 122825], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovered_after\": {\"/work/supp-opt1final3/patch-0/recovered\": {\"st_dev\": 64769, \"st_ino\": 122826, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534158522502230, \"st_mtime_ns\": 1794534157610066689, \"st_ctime_ns\": 1794534166855503309, \"path_identity\": [64769, 122826], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}}, {\"id\": \"mv/repeat-recovery\", \"interface\": \"mv\", \"first\": {\"ok\": true, \"exit\": 0, \"stdout\": \"\", \"stderr\": \"\"}, \"repeat\": {\"ok\": false, \"exit\": 1, \"stdout\": \"\", \"stderr\": \"mv: cannot stat '/work/supp-opt1final3/mv/source': No such file or directory\\n\"}, \"repeat_before\": {\"/work/supp-opt1final3/mv\": {\"st_dev\": 64769, \"st_ino\": 122827, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794534167250503360, \"st_mtime_ns\": 1794534167341503372, \"st_ctime_ns\": 1794534167341503372, \"path_identity\": [64769, 122827], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-opt1final3/mv/dest\": {\"st_dev\": 64769, \"st_ino\": 122828, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167251503361, \"st_mtime_ns\": 1794534167253298075, \"st_ctime_ns\": 1794534167341503372, \"path_identity\": [64769, 122828], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"repeat_after\": {\"/work/supp-opt1final3/mv\": {\"st_dev\": 64769, \"st_ino\": 122827, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794534167250503360, \"st_mtime_ns\": 1794534167341503372, \"st_ctime_ns\": 1794534167341503372, \"path_identity\": [64769, 122827], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-opt1final3/mv/dest\": {\"st_dev\": 64769, \"st_ino\": 122828, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167251503361, \"st_mtime_ns\": 1794534167253298075, \"st_ctime_ns\": 1794534167341503372, \"path_identity\": [64769, 122828], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovery\": {\"ok\": true, \"exit\": 0, \"stdout\": \"\", \"stderr\": \"\"}, \"source_before\": {\"/work/supp-opt1final3/mv/source\": {\"st_dev\": 64769, \"st_ino\": 122828, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167251503361, \"st_mtime_ns\": 1794534167253298075, \"st_ctime_ns\": 1794534167253829162, \"path_identity\": [64769, 122828], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"source_after\": {\"/work/supp-opt1final3/mv/source\": {\"missing\": true}}, \"dest_after\": {\"/work/supp-opt1final3/mv/dest\": {\"st_dev\": 64769, \"st_ino\": 122828, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167251503361, \"st_mtime_ns\": 1794534167253298075, \"st_ctime_ns\": 1794534167341503372, \"path_identity\": [64769, 122828], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovered_after\": {\"/work/supp-opt1final3/mv/recovered\": {\"st_dev\": 64769, \"st_ino\": 122829, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167464503388, \"st_mtime_ns\": 1794534167465503388, \"st_ctime_ns\": 1794534167562503401, \"path_identity\": [64769, 122829], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}}, {\"id\": \"rename/repeat-recovery\", \"interface\": \"rename\", \"first\": {\"ok\": true}, \"repeat\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/work/supp-opt1final3/rename/source' -> '/work/supp-opt1final3/rename/dest'\"}, \"repeat_before\": {\"/work/supp-opt1final3/rename\": {\"st_dev\": 64769, \"st_ino\": 122830, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794534167575503402, \"st_mtime_ns\": 1794534167583503404, \"st_ctime_ns\": 1794534167583503404, \"path_identity\": [64769, 122830], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-opt1final3/rename/dest\": {\"st_dev\": 64769, \"st_ino\": 122831, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167579503403, \"st_mtime_ns\": 1794534167580503403, \"st_ctime_ns\": 1794534167583503404, \"path_identity\": [64769, 122831], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"repeat_after\": {\"/work/supp-opt1final3/rename\": {\"st_dev\": 64769, \"st_ino\": 122830, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794534167575503402, \"st_mtime_ns\": 1794534167583503404, \"st_ctime_ns\": 1794534167583503404, \"path_identity\": [64769, 122830], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-opt1final3/rename/dest\": {\"st_dev\": 64769, \"st_ino\": 122831, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167579503403, \"st_mtime_ns\": 1794534167580503403, \"st_ctime_ns\": 1794534167583503404, \"path_identity\": [64769, 122831], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovery\": {\"ok\": true}, \"source_before\": {\"/work/supp-opt1final3/rename/source\": {\"st_dev\": 64769, \"st_ino\": 122831, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167579503403, \"st_mtime_ns\": 1794534167580503403, \"st_ctime_ns\": 1794534167581503403, \"path_identity\": [64769, 122831], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"source_after\": {\"/work/supp-opt1final3/rename/source\": {\"missing\": true}}, \"dest_after\": {\"/work/supp-opt1final3/rename/dest\": {\"st_dev\": 64769, \"st_ino\": 122831, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167579503403, \"st_mtime_ns\": 1794534167580503403, \"st_ctime_ns\": 1794534167583503404, \"path_identity\": [64769, 122831], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovered_after\": {\"/work/supp-opt1final3/rename/recovered\": {\"st_dev\": 64769, \"st_ino\": 122832, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167592503405, \"st_mtime_ns\": 1794534167593503405, \"st_ctime_ns\": 1794534167596503405, \"path_identity\": [64769, 122832], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}}, {\"id\": \"replace/repeat-recovery\", \"interface\": \"replace\", \"first\": {\"ok\": true}, \"repeat\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/work/supp-opt1final3/replace/source' -> '/work/supp-opt1final3/replace/dest'\"}, \"repeat_before\": {\"/work/supp-opt1final3/replace\": {\"st_dev\": 64769, \"st_ino\": 318239, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794534167601503406, \"st_mtime_ns\": 1794534167607503407, \"st_ctime_ns\": 1794534167607503407, \"path_identity\": [64769, 318239], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-opt1final3/replace/dest\": {\"st_dev\": 64769, \"st_ino\": 318513, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167604503406, \"st_mtime_ns\": 1794534167606157653, \"st_ctime_ns\": 1794534167607503407, \"path_identity\": [64769, 318513], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"repeat_after\": {\"/work/supp-opt1final3/replace\": {\"st_dev\": 64769, \"st_ino\": 318239, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794534167601503406, \"st_mtime_ns\": 1794534167607503407, \"st_ctime_ns\": 1794534167607503407, \"path_identity\": [64769, 318239], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-opt1final3/replace/dest\": {\"st_dev\": 64769, \"st_ino\": 318513, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167604503406, \"st_mtime_ns\": 1794534167606157653, \"st_ctime_ns\": 1794534167607503407, \"path_identity\": [64769, 318513], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovery\": {\"ok\": true}, \"source_before\": {\"/work/supp-opt1final3/replace/source\": {\"st_dev\": 64769, \"st_ino\": 318513, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167604503406, \"st_mtime_ns\": 1794534167606157653, \"st_ctime_ns\": 1794534167606895995, \"path_identity\": [64769, 318513], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"source_after\": {\"/work/supp-opt1final3/replace/source\": {\"missing\": true}}, \"dest_after\": {\"/work/supp-opt1final3/replace/dest\": {\"st_dev\": 64769, \"st_ino\": 318513, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167604503406, \"st_mtime_ns\": 1794534167606157653, \"st_ctime_ns\": 1794534167607503407, \"path_identity\": [64769, 318513], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovered_after\": {\"/work/supp-opt1final3/replace/recovered\": {\"st_dev\": 64769, \"st_ino\": 318516, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167613503407, \"st_mtime_ns\": 1794534167615125423, \"st_ctime_ns\": 1794534167615720869, \"path_identity\": [64769, 318516], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}}, {\"id\": \"shutil/repeat-recovery\", \"interface\": \"shutil\", \"first\": {\"ok\": true}, \"repeat\": {\"ok\": false, \"errno\": 2, \"error\": \"[Errno 2] No such file or directory: '/work/supp-opt1final3/shutil/source'\"}, \"repeat_before\": {\"/work/supp-opt1final3/shutil\": {\"st_dev\": 64769, \"st_ino\": 319549, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794534167617503408, \"st_mtime_ns\": 1794534167622503409, \"st_ctime_ns\": 1794534167622503409, \"path_identity\": [64769, 319549], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-opt1final3/shutil/dest\": {\"st_dev\": 64769, \"st_ino\": 319550, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167619503408, \"st_mtime_ns\": 1794534167620503408, \"st_ctime_ns\": 1794534167622503409, \"path_identity\": [64769, 319550], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"repeat_after\": {\"/work/supp-opt1final3/shutil\": {\"st_dev\": 64769, \"st_ino\": 319549, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794534167617503408, \"st_mtime_ns\": 1794534167622503409, \"st_ctime_ns\": 1794534167622503409, \"path_identity\": [64769, 319549], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-opt1final3/shutil/dest\": {\"st_dev\": 64769, \"st_ino\": 319550, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167619503408, \"st_mtime_ns\": 1794534167620503408, \"st_ctime_ns\": 1794534167622503409, \"path_identity\": [64769, 319550], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovery\": {\"ok\": true}, \"source_before\": {\"/work/supp-opt1final3/shutil/source\": {\"st_dev\": 64769, \"st_ino\": 319550, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167619503408, \"st_mtime_ns\": 1794534167620503408, \"st_ctime_ns\": 1794534167622192034, \"path_identity\": [64769, 319550], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"source_after\": {\"/work/supp-opt1final3/shutil/source\": {\"missing\": true}}, \"dest_after\": {\"/work/supp-opt1final3/shutil/dest\": {\"st_dev\": 64769, \"st_ino\": 319550, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167619503408, \"st_mtime_ns\": 1794534167620503408, \"st_ctime_ns\": 1794534167622503409, \"path_identity\": [64769, 319550], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovered_after\": {\"/work/supp-opt1final3/shutil/recovered\": {\"st_dev\": 64769, \"st_ino\": 319551, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167626503409, \"st_mtime_ns\": 1794534167628222992, \"st_ctime_ns\": 1794534167628726968, \"path_identity\": [64769, 319551], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}}, {\"id\": \"raw-rename/repeat-recovery\", \"interface\": \"raw-rename\", \"first\": {\"ok\": true, \"return\": 0, \"errno\": 0, \"error\": null, \"syscall\": \"rename\", \"flags\": 0, \"dirfds\": false}, \"repeat\": {\"ok\": false, \"return\": -1, \"errno\": 2, \"error\": \"No such file or directory\", \"syscall\": \"rename\", \"flags\": 0, \"dirfds\": false}, \"repeat_before\": {\"/work/supp-opt1final3/raw-rename\": {\"st_dev\": 64769, \"st_ino\": 319552, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794534167629503409, \"st_mtime_ns\": 1794534167647503412, \"st_ctime_ns\": 1794534167647503412, \"path_identity\": [64769, 319552], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-opt1final3/raw-rename/dest\": {\"st_dev\": 64769, \"st_ino\": 319553, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167631503410, \"st_mtime_ns\": 1794534167633128479, \"st_ctime_ns\": 1794534167647503412, \"path_identity\": [64769, 319553], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"repeat_after\": {\"/work/supp-opt1final3/raw-rename\": {\"st_dev\": 64769, \"st_ino\": 319552, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794534167629503409, \"st_mtime_ns\": 1794534167647503412, \"st_ctime_ns\": 1794534167647503412, \"path_identity\": [64769, 319552], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-opt1final3/raw-rename/dest\": {\"st_dev\": 64769, \"st_ino\": 319553, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167631503410, \"st_mtime_ns\": 1794534167633128479, \"st_ctime_ns\": 1794534167647503412, \"path_identity\": [64769, 319553], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovery\": {\"ok\": true, \"return\": 0, \"errno\": 0, \"error\": null, \"syscall\": \"rename\", \"flags\": 0, \"dirfds\": false}, \"source_before\": {\"/work/supp-opt1final3/raw-rename/source\": {\"st_dev\": 64769, \"st_ino\": 319553, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167631503410, \"st_mtime_ns\": 1794534167633128479, \"st_ctime_ns\": 1794534167633662559, \"path_identity\": [64769, 319553], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"source_after\": {\"/work/supp-opt1final3/raw-rename/source\": {\"missing\": true}}, \"dest_after\": {\"/work/supp-opt1final3/raw-rename/dest\": {\"st_dev\": 64769, \"st_ino\": 319553, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167631503410, \"st_mtime_ns\": 1794534167633128479, \"st_ctime_ns\": 1794534167647503412, \"path_identity\": [64769, 319553], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovered_after\": {\"/work/supp-opt1final3/raw-rename/recovered\": {\"st_dev\": 64769, \"st_ino\": 319554, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167652503412, \"st_mtime_ns\": 1794534167653503413, \"st_ctime_ns\": 1794534167654831233, \"path_identity\": [64769, 319554], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}}, {\"id\": \"raw-renameat/repeat-recovery\", \"interface\": \"raw-renameat\", \"first\": {\"ok\": true, \"return\": 0, \"errno\": 0, \"error\": null, \"syscall\": \"renameat\", \"flags\": 0, \"dirfds\": false}, \"repeat\": {\"ok\": false, \"return\": -1, \"errno\": 2, \"error\": \"No such file or directory\", \"syscall\": \"renameat\", \"flags\": 0, \"dirfds\": false}, \"repeat_before\": {\"/work/supp-opt1final3/raw-renameat\": {\"st_dev\": 64769, \"st_ino\": 319555, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794534167656503413, \"st_mtime_ns\": 1794534167661503414, \"st_ctime_ns\": 1794534167661503414, \"path_identity\": [64769, 319555], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-opt1final3/raw-renameat/dest\": {\"st_dev\": 64769, \"st_ino\": 319556, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167658503413, \"st_mtime_ns\": 1794534167659784950, \"st_ctime_ns\": 1794534167661503414, \"path_identity\": [64769, 319556], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"repeat_after\": {\"/work/supp-opt1final3/raw-renameat\": {\"st_dev\": 64769, \"st_ino\": 319555, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794534167656503413, \"st_mtime_ns\": 1794534167661503414, \"st_ctime_ns\": 1794534167661503414, \"path_identity\": [64769, 319555], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-opt1final3/raw-renameat/dest\": {\"st_dev\": 64769, \"st_ino\": 319556, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167658503413, \"st_mtime_ns\": 1794534167659784950, \"st_ctime_ns\": 1794534167661503414, \"path_identity\": [64769, 319556], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovery\": {\"ok\": true, \"return\": 0, \"errno\": 0, \"error\": null, \"syscall\": \"renameat\", \"flags\": 0, \"dirfds\": false}, \"source_before\": {\"/work/supp-opt1final3/raw-renameat/source\": {\"st_dev\": 64769, \"st_ino\": 319556, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167658503413, \"st_mtime_ns\": 1794534167659784950, \"st_ctime_ns\": 1794534167660176995, \"path_identity\": [64769, 319556], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"source_after\": {\"/work/supp-opt1final3/raw-renameat/source\": {\"missing\": true}}, \"dest_after\": {\"/work/supp-opt1final3/raw-renameat/dest\": {\"st_dev\": 64769, \"st_ino\": 319556, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167658503413, \"st_mtime_ns\": 1794534167659784950, \"st_ctime_ns\": 1794534167661503414, \"path_identity\": [64769, 319556], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovered_after\": {\"/work/supp-opt1final3/raw-renameat/recovered\": {\"st_dev\": 64769, \"st_ino\": 319557, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167676503416, \"st_mtime_ns\": 1794534167678257680, \"st_ctime_ns\": 1794534167680503416, \"path_identity\": [64769, 319557], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}}, {\"id\": \"raw-renameat2-0/repeat-recovery\", \"interface\": \"raw-renameat2-0\", \"first\": {\"ok\": true, \"return\": 0, \"errno\": 0, \"error\": null, \"syscall\": \"renameat2\", \"flags\": 0, \"dirfds\": false}, \"repeat\": {\"ok\": false, \"return\": -1, \"errno\": 2, \"error\": \"No such file or directory\", \"syscall\": \"renameat2\", \"flags\": 0, \"dirfds\": false}, \"repeat_before\": {\"/work/supp-opt1final3/raw-renameat2-0\": {\"st_dev\": 64769, \"st_ino\": 319558, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794534167684503417, \"st_mtime_ns\": 1794534167690503417, \"st_ctime_ns\": 1794534167690503417, \"path_identity\": [64769, 319558], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-opt1final3/raw-renameat2-0/dest\": {\"st_dev\": 64769, \"st_ino\": 319559, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167686503417, \"st_mtime_ns\": 1794534167688180606, \"st_ctime_ns\": 1794534167690503417, \"path_identity\": [64769, 319559], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"repeat_after\": {\"/work/supp-opt1final3/raw-renameat2-0\": {\"st_dev\": 64769, \"st_ino\": 319558, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794534167684503417, \"st_mtime_ns\": 1794534167690503417, \"st_ctime_ns\": 1794534167690503417, \"path_identity\": [64769, 319558], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-opt1final3/raw-renameat2-0/dest\": {\"st_dev\": 64769, \"st_ino\": 319559, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167686503417, \"st_mtime_ns\": 1794534167688180606, \"st_ctime_ns\": 1794534167690503417, \"path_identity\": [64769, 319559], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovery\": {\"ok\": true, \"return\": 0, \"errno\": 0, \"error\": null, \"syscall\": \"renameat2\", \"flags\": 0, \"dirfds\": false}, \"source_before\": {\"/work/supp-opt1final3/raw-renameat2-0/source\": {\"st_dev\": 64769, \"st_ino\": 319559, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167686503417, \"st_mtime_ns\": 1794534167688180606, \"st_ctime_ns\": 1794534167688872376, \"path_identity\": [64769, 319559], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"source_after\": {\"/work/supp-opt1final3/raw-renameat2-0/source\": {\"missing\": true}}, \"dest_after\": {\"/work/supp-opt1final3/raw-renameat2-0/dest\": {\"st_dev\": 64769, \"st_ino\": 319559, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167686503417, \"st_mtime_ns\": 1794534167688180606, \"st_ctime_ns\": 1794534167690503417, \"path_identity\": [64769, 319559], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovered_after\": {\"/work/supp-opt1final3/raw-renameat2-0/recovered\": {\"st_dev\": 64769, \"st_ino\": 319560, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167696503418, \"st_mtime_ns\": 1794534167697860867, \"st_ctime_ns\": 1794534167698503418, \"path_identity\": [64769, 319560], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}}, {\"id\": \"raw-renameat2-1/repeat-recovery\", \"interface\": \"raw-renameat2-1\", \"first\": {\"ok\": true, \"return\": 0, \"errno\": 0, \"error\": null, \"syscall\": \"renameat2\", \"flags\": 1, \"dirfds\": false}, \"repeat\": {\"ok\": false, \"return\": -1, \"errno\": 2, \"error\": \"No such file or directory\", \"syscall\": \"renameat2\", \"flags\": 1, \"dirfds\": false}, \"repeat_before\": {\"/work/supp-opt1final3/raw-renameat2-1\": {\"st_dev\": 64769, \"st_ino\": 319561, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794534167701503419, \"st_mtime_ns\": 1794534167705503419, \"st_ctime_ns\": 1794534167705503419, \"path_identity\": [64769, 319561], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-opt1final3/raw-renameat2-1/dest\": {\"st_dev\": 64769, \"st_ino\": 319562, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167702503419, \"st_mtime_ns\": 1794534167704291076, \"st_ctime_ns\": 1794534167705503419, \"path_identity\": [64769, 319562], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"repeat_after\": {\"/work/supp-opt1final3/raw-renameat2-1\": {\"st_dev\": 64769, \"st_ino\": 319561, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794534167701503419, \"st_mtime_ns\": 1794534167705503419, \"st_ctime_ns\": 1794534167705503419, \"path_identity\": [64769, 319561], \"xattrs\": {}, \"entries\": [\"dest\"]}, \"/work/supp-opt1final3/raw-renameat2-1/dest\": {\"st_dev\": 64769, \"st_ino\": 319562, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167702503419, \"st_mtime_ns\": 1794534167704291076, \"st_ctime_ns\": 1794534167705503419, \"path_identity\": [64769, 319562], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovery\": {\"ok\": true, \"return\": 0, \"errno\": 0, \"error\": null, \"syscall\": \"renameat2\", \"flags\": 1, \"dirfds\": false}, \"source_before\": {\"/work/supp-opt1final3/raw-renameat2-1/source\": {\"st_dev\": 64769, \"st_ino\": 319562, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167702503419, \"st_mtime_ns\": 1794534167704291076, \"st_ctime_ns\": 1794534167704792987, \"path_identity\": [64769, 319562], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"source_after\": {\"/work/supp-opt1final3/raw-renameat2-1/source\": {\"missing\": true}}, \"dest_after\": {\"/work/supp-opt1final3/raw-renameat2-1/dest\": {\"st_dev\": 64769, \"st_ino\": 319562, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167702503419, \"st_mtime_ns\": 1794534167704291076, \"st_ctime_ns\": 1794534167705503419, \"path_identity\": [64769, 319562], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovered_after\": {\"/work/supp-opt1final3/raw-renameat2-1/recovered\": {\"st_dev\": 64769, \"st_ino\": 319563, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167710503420, \"st_mtime_ns\": 1794534167711503420, \"st_ctime_ns\": 1794534167713503420, \"path_identity\": [64769, 319563], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}}, {\"id\": \"raw-renameat2-2/repeat-recovery\", \"interface\": \"raw-renameat2-2\", \"first\": {\"ok\": true, \"return\": 0, \"errno\": 0, \"error\": null, \"syscall\": \"renameat2\", \"flags\": 2, \"dirfds\": false}, \"repeat\": {\"ok\": true, \"return\": 0, \"errno\": 0, \"error\": null, \"syscall\": \"renameat2\", \"flags\": 2, \"dirfds\": false}, \"repeat_before\": {\"/work/supp-opt1final3/raw-renameat2-2\": {\"st_dev\": 64769, \"st_ino\": 319564, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794534167715503421, \"st_mtime_ns\": 1794534167721503421, \"st_ctime_ns\": 1794534167721503421, \"path_identity\": [64769, 319564], \"xattrs\": {}, \"entries\": [\"dest\", \"source\"]}, \"/work/supp-opt1final3/raw-renameat2-2/dest\": {\"st_dev\": 64769, \"st_ino\": 319565, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167716503421, \"st_mtime_ns\": 1794534167717503421, \"st_ctime_ns\": 1794534167721503421, \"path_identity\": [64769, 319565], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}, \"/work/supp-opt1final3/raw-renameat2-2/source\": {\"st_dev\": 64769, \"st_ino\": 319566, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 13, \"st_nlink\": 1, \"st_atime_ns\": 1794534167719503421, \"st_mtime_ns\": 1794534167720823330, \"st_ctime_ns\": 1794534167721503421, \"path_identity\": [64769, 319566], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"45584348414e47452044455354\", \"sha256\": \"0524376ced271414c3b398826c4758577254c624a1fdc8a3a4745987aaea28f1\"}}, \"repeat_after\": {\"/work/supp-opt1final3/raw-renameat2-2\": {\"st_dev\": 64769, \"st_ino\": 319564, \"st_mode\": 16893, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 4096, \"st_nlink\": 2, \"st_atime_ns\": 1794534167715503421, \"st_mtime_ns\": 1794534167725503422, \"st_ctime_ns\": 1794534167725503422, \"path_identity\": [64769, 319564], \"xattrs\": {}, \"entries\": [\"dest\", \"source\"]}, \"/work/supp-opt1final3/raw-renameat2-2/dest\": {\"st_dev\": 64769, \"st_ino\": 319566, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 13, \"st_nlink\": 1, \"st_atime_ns\": 1794534167719503421, \"st_mtime_ns\": 1794534167720823330, \"st_ctime_ns\": 1794534167725503422, \"path_identity\": [64769, 319566], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"45584348414e47452044455354\", \"sha256\": \"0524376ced271414c3b398826c4758577254c624a1fdc8a3a4745987aaea28f1\"}, \"/work/supp-opt1final3/raw-renameat2-2/source\": {\"st_dev\": 64769, \"st_ino\": 319565, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167716503421, \"st_mtime_ns\": 1794534167717503421, \"st_ctime_ns\": 1794534167725503422, \"path_identity\": [64769, 319565], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"recovery\": {\"ok\": true, \"return\": 0, \"errno\": 0, \"error\": null, \"syscall\": \"renameat2\", \"flags\": 2, \"dirfds\": false}, \"source_before\": {\"/work/supp-opt1final3/raw-renameat2-2/source\": {\"st_dev\": 64769, \"st_ino\": 319565, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167716503421, \"st_mtime_ns\": 1794534167717503421, \"st_ctime_ns\": 1794534167718955183, \"path_identity\": [64769, 319565], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"source_after\": {\"/work/supp-opt1final3/raw-renameat2-2/source\": {\"st_dev\": 64769, \"st_ino\": 319565, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167716503421, \"st_mtime_ns\": 1794534167717503421, \"st_ctime_ns\": 1794534167725503422, \"path_identity\": [64769, 319565], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"dest_after\": {\"/work/supp-opt1final3/raw-renameat2-2/dest\": {\"st_dev\": 64769, \"st_ino\": 319566, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 13, \"st_nlink\": 1, \"st_atime_ns\": 1794534167719503421, \"st_mtime_ns\": 1794534167720823330, \"st_ctime_ns\": 1794534167725503422, \"path_identity\": [64769, 319566], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"45584348414e47452044455354\", \"sha256\": \"0524376ced271414c3b398826c4758577254c624a1fdc8a3a4745987aaea28f1\"}}, \"recovered_after\": {\"/work/supp-opt1final3/raw-renameat2-2/recovered\": {\"st_dev\": 64769, \"st_ino\": 319567, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167728503422, \"st_mtime_ns\": 1794534167730032571, \"st_ctime_ns\": 1794534167732503423, \"path_identity\": [64769, 319567], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}}, {\"id\": \"inherited/in\", \"fd_identity\": {\"errno\": 9}, \"return\": -1, \"errno\": 9}, {\"id\": \"inherited/out\", \"fd_identity\": {\"errno\": 9}, \"return\": -1, \"errno\": 9}]\n\n\n",
+    "stderr": "",
+    "command": "from hermes_cli import confinement as c;c._runtime_key=lambda:'7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2';p=c.run_bound(__import__(\"pathlib\").Path('/home/kris/Development/continuity-vm-phase1/.task135/registry/profiles/rename135'),['/runtime/venv/bin/python', '-c', \"import sys,os,json,ctypes as C\\nsys.path.insert(0,'/work')\\nfrom task135_common import *\\nfrom hermes_cli.confinement import inside_confinement\\nassert inside_confinement();os.chdir('/work');tmp=Path('/work/.task135/tmp');tmp.mkdir(parents=True,exist_ok=True);os.environ.update(TMPDIR=str(tmp),TMP=str(tmp),TEMP=str(tmp));__import__('tempfile').tempdir=str(tmp);rows=[];root=Path('/work/supp-opt1final3');root.mkdir(exist_ok=True)\\nfor interface in INTERFACES:\\n p=root/interface;p.mkdir();a=p/'source';b=p/'dest';seed(a,'file');old=snapshot(a)\\n if interface=='raw-renameat2-2':seed(b,'file',b'EXCHANGE DEST')\\n first=call(interface,a,b);repeat_before=snapshot(p);repeat=call(interface,a,b);repeat_after=snapshot(p)\\n recovery=p/'recovery';seed(recovery,'file');dest=p/'recovered'\\n if interface=='raw-renameat2-2':seed(dest,'file',b'RECOVERY DEST')\\n recovered=call(interface,recovery,dest)\\n rows.append({'id':interface+'/repeat-recovery','interface':interface,'first':first,'repeat':repeat,'repeat_before':repeat_before,'repeat_after':repeat_after,'recovery':recovered,'source_before':old,'source_after':snapshot(a),'dest_after':snapshot(b),'recovered_after':snapshot(dest)})\\nfd=200\\ntry:s=os.fstat(fd);identity=[s.st_dev,s.st_ino]\\nexcept OSError as e:identity={'errno':e.errno}\\nlib=C.CDLL(None,use_errno=True);lib.renameat.argtypes=[C.c_int,C.c_char_p,C.c_int,C.c_char_p];lib.renameat.restype=C.c_int\\nfor direction in ['in','out']:\\n a=(fd,b'source') if direction=='in' else (-100,os.fsencode(root/'rename/dest'))\\n b=(-100,os.fsencode(root/'fd-stolen')) if direction=='in' else (fd,b'new')\\n C.set_errno(0);ret=lib.renameat(a[0],a[1],b[0],b[1]);rows.append({'id':'inherited/'+direction,'fd_identity':identity,'return':ret,'errno':C.get_errno()})\\nfrom tools.terminal_tool import cleanup_all_environments\\ncleanup_all_environments();print(json.dumps(rows))\\n\"]);print(p.stdout);print(p.stderr);raise SystemExit(p.returncode)"
+  },
+  "relaunch": {
+    "exit": 0,
+    "stdout": "{\"old\": {\"/work/supp-opt1final3/rename/recovered\": {\"st_dev\": 64769, \"st_ino\": 122832, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167592503405, \"st_mtime_ns\": 1794534167593503405, \"st_ctime_ns\": 1794534167596503405, \"path_identity\": [64769, 122832], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"own\": {\"ok\": true}, \"foreign\": {\"ok\": false, \"errno\": 18, \"error\": \"[Errno 18] Invalid cross-device link: '/runtime/hermes/.task135-supp-opt1final3/source' -> '/work/supp-opt1final3/rename/foreign-copy'\"}, \"dest\": {\"/work/supp-opt1final3/rename/relaunched\": {\"st_dev\": 64769, \"st_ino\": 122832, \"st_mode\": 33204, \"st_uid\": 1000, \"st_gid\": 1000, \"st_size\": 18, \"st_nlink\": 1, \"st_atime_ns\": 1794534167592503405, \"st_mtime_ns\": 1794534167593503405, \"st_ctime_ns\": 1794534182067505279, \"path_identity\": [64769, 122832], \"xattrs\": {\"user.task135\": \"4f524947494e414c2d4e4f4e454d5054592d5841545452\"}, \"bytes_hex\": \"534f5552434520616c70686120626574610a\", \"sha256\": \"4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4\"}}, \"source_absent\": true}\n\n\n",
+    "stderr": "",
+    "command": "from hermes_cli import confinement as c;c._runtime_key=lambda:'7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2';p=c.run_bound(__import__(\"pathlib\").Path('/home/kris/Development/continuity-vm-phase1/.task135/registry/profiles/rename135'),['/runtime/venv/bin/python', '-c', \"import sys,json,os,tempfile;from pathlib import Path;tmp=Path('/work/.task135/tmp');tmp.mkdir(parents=True,exist_ok=True);os.environ.update(TMPDIR=str(tmp),TMP=str(tmp),TEMP=str(tmp));tempfile.tempdir=str(tmp);sys.path.insert(0,'/work');from task135_common import *;p=Path('/work/supp-opt1final3/rename/recovered');old=snapshot(p);a=call('rename',p,p.with_name('relaunched'));b=call('rename','/runtime/hermes/.task135-supp-opt1final3/source',p.with_name('foreign-copy'));print(json.dumps({'old':old,'own':a,'foreign':b,'dest':snapshot(p.with_name('relaunched')),'source_absent':not p.exists()}))\"]);print(p.stdout);print(p.stderr);raise SystemExit(p.returncode)"
+  },
+  "rows": [
+    {
+      "id": "patch-1/repeat-recovery",
+      "interface": "patch-1",
+      "first": {
+        "ok": true,
+        "result": {
+          "success": true,
+          "diff": "# Moved: /work/supp-opt1final3/patch-1/source -> /work/supp-opt1final3/patch-1/dest",
+          "files_modified": [
+            "/work/supp-opt1final3/patch-1/source",
+            "/work/supp-opt1final3/patch-1/dest"
+          ]
+        },
+        "args": {
+          "mode": "patch",
+          "patch": "*** Begin Patch\n*** Move File: /work/supp-opt1final3/patch-1/source -> /work/supp-opt1final3/patch-1/dest\n*** End Patch\n"
+        },
+        "backend_id": 134046827693120,
+        "native_fast_path": true
+      },
+      "repeat": {
+        "ok": false,
+        "result": {
+          "success": false,
+          "error": "Patch validation failed (no files were modified):\n  \u2022 /work/supp-opt1final3/patch-1/source: source file not found for move"
+        },
+        "args": {
+          "mode": "patch",
+          "patch": "*** Begin Patch\n*** Move File: /work/supp-opt1final3/patch-1/source -> /work/supp-opt1final3/patch-1/dest\n*** End Patch\n"
+        },
+        "backend_id": 134046827693120,
+        "native_fast_path": true
+      },
+      "repeat_before": {
+        "/work/supp-opt1final3/patch-1": {
+          "st_dev": 64769,
+          "st_ino": 122820,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794534130845498647,
+          "st_mtime_ns": 1794534134742499151,
+          "st_ctime_ns": 1794534134742499151,
+          "path_identity": [
+            64769,
+            122820
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-opt1final3/patch-1/dest": {
+          "st_dev": 64769,
+          "st_ino": 122821,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534127167498171,
+          "st_mtime_ns": 1794534099167175109,
+          "st_ctime_ns": 1794534134742499151,
+          "path_identity": [
+            64769,
+            122821
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "repeat_after": {
+        "/work/supp-opt1final3/patch-1": {
+          "st_dev": 64769,
+          "st_ino": 122820,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794534137422499498,
+          "st_mtime_ns": 1794534134742499151,
+          "st_ctime_ns": 1794534134742499151,
+          "path_identity": [
+            64769,
+            122820
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-opt1final3/patch-1/dest": {
+          "st_dev": 64769,
+          "st_ino": 122821,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534127167498171,
+          "st_mtime_ns": 1794534099167175109,
+          "st_ctime_ns": 1794534134742499151,
+          "path_identity": [
+            64769,
+            122821
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovery": {
+        "ok": true,
+        "result": {
+          "success": true,
+          "diff": "# Moved: /work/supp-opt1final3/patch-1/recovery -> /work/supp-opt1final3/patch-1/recovered",
+          "files_modified": [
+            "/work/supp-opt1final3/patch-1/recovery",
+            "/work/supp-opt1final3/patch-1/recovered"
+          ]
+        },
+        "args": {
+          "mode": "patch",
+          "patch": "*** Begin Patch\n*** Move File: /work/supp-opt1final3/patch-1/recovery -> /work/supp-opt1final3/patch-1/recovered\n*** End Patch\n"
+        },
+        "backend_id": 134046827693120,
+        "native_fast_path": true
+      },
+      "source_before": {
+        "/work/supp-opt1final3/patch-1/source": {
+          "st_dev": 64769,
+          "st_ino": 122821,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534099165494545,
+          "st_mtime_ns": 1794534099167175109,
+          "st_ctime_ns": 1794534099167928660,
+          "path_identity": [
+            64769,
+            122821
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "source_after": {
+        "/work/supp-opt1final3/patch-1/source": {
+          "missing": true
+        }
+      },
+      "dest_after": {
+        "/work/supp-opt1final3/patch-1/dest": {
+          "st_dev": 64769,
+          "st_ino": 122821,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534127167498171,
+          "st_mtime_ns": 1794534099167175109,
+          "st_ctime_ns": 1794534134742499151,
+          "path_identity": [
+            64769,
+            122821
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovered_after": {
+        "/work/supp-opt1final3/patch-1/recovered": {
+          "st_dev": 64769,
+          "st_ino": 122822,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534138707499665,
+          "st_mtime_ns": 1794534137837499552,
+          "st_ctime_ns": 1794534145605500558,
+          "path_identity": [
+            64769,
+            122822
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      }
+    },
+    {
+      "id": "patch-0/repeat-recovery",
+      "interface": "patch-0",
+      "first": {
+        "ok": true,
+        "result": {
+          "success": true,
+          "diff": "# Moved: /work/supp-opt1final3/patch-0/source -> /work/supp-opt1final3/patch-0/dest",
+          "files_modified": [
+            "/work/supp-opt1final3/patch-0/source",
+            "/work/supp-opt1final3/patch-0/dest"
+          ]
+        },
+        "args": {
+          "mode": "patch",
+          "patch": "*** Begin Patch\n*** Move File: /work/supp-opt1final3/patch-0/source -> /work/supp-opt1final3/patch-0/dest\n*** End Patch\n"
+        },
+        "backend_id": 134046827693120,
+        "native_fast_path": false
+      },
+      "repeat": {
+        "ok": false,
+        "result": {
+          "success": false,
+          "error": "Patch validation failed (no files were modified):\n  \u2022 /work/supp-opt1final3/patch-0/source: source file not found for move"
+        },
+        "args": {
+          "mode": "patch",
+          "patch": "*** Begin Patch\n*** Move File: /work/supp-opt1final3/patch-0/source -> /work/supp-opt1final3/patch-0/dest\n*** End Patch\n"
+        },
+        "backend_id": 134046827693120,
+        "native_fast_path": false
+      },
+      "repeat_before": {
+        "/work/supp-opt1final3/patch-0": {
+          "st_dev": 64769,
+          "st_ino": 122823,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794534151170501278,
+          "st_mtime_ns": 1794534155063501783,
+          "st_ctime_ns": 1794534155063501783,
+          "path_identity": [
+            64769,
+            122823
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-opt1final3/patch-0/dest": {
+          "st_dev": 64769,
+          "st_ino": 122825,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534146937500730,
+          "st_mtime_ns": 1794534145986087805,
+          "st_ctime_ns": 1794534155063501783,
+          "path_identity": [
+            64769,
+            122825
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "repeat_after": {
+        "/work/supp-opt1final3/patch-0": {
+          "st_dev": 64769,
+          "st_ino": 122823,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794534157207502060,
+          "st_mtime_ns": 1794534155063501783,
+          "st_ctime_ns": 1794534155063501783,
+          "path_identity": [
+            64769,
+            122823
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-opt1final3/patch-0/dest": {
+          "st_dev": 64769,
+          "st_ino": 122825,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534146937500730,
+          "st_mtime_ns": 1794534145986087805,
+          "st_ctime_ns": 1794534155063501783,
+          "path_identity": [
+            64769,
+            122825
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovery": {
+        "ok": true,
+        "result": {
+          "success": true,
+          "diff": "# Moved: /work/supp-opt1final3/patch-0/recovery -> /work/supp-opt1final3/patch-0/recovered",
+          "files_modified": [
+            "/work/supp-opt1final3/patch-0/recovery",
+            "/work/supp-opt1final3/patch-0/recovered"
+          ]
+        },
+        "args": {
+          "mode": "patch",
+          "patch": "*** Begin Patch\n*** Move File: /work/supp-opt1final3/patch-0/recovery -> /work/supp-opt1final3/patch-0/recovered\n*** End Patch\n"
+        },
+        "backend_id": 134046827693120,
+        "native_fast_path": false
+      },
+      "source_before": {
+        "/work/supp-opt1final3/patch-0/source": {
+          "st_dev": 64769,
+          "st_ino": 122825,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534145984500607,
+          "st_mtime_ns": 1794534145986087805,
+          "st_ctime_ns": 1794534145986919340,
+          "path_identity": [
+            64769,
+            122825
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "source_after": {
+        "/work/supp-opt1final3/patch-0/source": {
+          "missing": true
+        }
+      },
+      "dest_after": {
+        "/work/supp-opt1final3/patch-0/dest": {
+          "st_dev": 64769,
+          "st_ino": 122825,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534146937500730,
+          "st_mtime_ns": 1794534145986087805,
+          "st_ctime_ns": 1794534155063501783,
+          "path_identity": [
+            64769,
+            122825
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovered_after": {
+        "/work/supp-opt1final3/patch-0/recovered": {
+          "st_dev": 64769,
+          "st_ino": 122826,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534158522502230,
+          "st_mtime_ns": 1794534157610066689,
+          "st_ctime_ns": 1794534166855503309,
+          "path_identity": [
+            64769,
+            122826
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      }
+    },
+    {
+      "id": "mv/repeat-recovery",
+      "interface": "mv",
+      "first": {
+        "ok": true,
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "repeat": {
+        "ok": false,
+        "exit": 1,
+        "stdout": "",
+        "stderr": "mv: cannot stat '/work/supp-opt1final3/mv/source': No such file or directory\n"
+      },
+      "repeat_before": {
+        "/work/supp-opt1final3/mv": {
+          "st_dev": 64769,
+          "st_ino": 122827,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794534167250503360,
+          "st_mtime_ns": 1794534167341503372,
+          "st_ctime_ns": 1794534167341503372,
+          "path_identity": [
+            64769,
+            122827
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-opt1final3/mv/dest": {
+          "st_dev": 64769,
+          "st_ino": 122828,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167251503361,
+          "st_mtime_ns": 1794534167253298075,
+          "st_ctime_ns": 1794534167341503372,
+          "path_identity": [
+            64769,
+            122828
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "repeat_after": {
+        "/work/supp-opt1final3/mv": {
+          "st_dev": 64769,
+          "st_ino": 122827,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794534167250503360,
+          "st_mtime_ns": 1794534167341503372,
+          "st_ctime_ns": 1794534167341503372,
+          "path_identity": [
+            64769,
+            122827
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-opt1final3/mv/dest": {
+          "st_dev": 64769,
+          "st_ino": 122828,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167251503361,
+          "st_mtime_ns": 1794534167253298075,
+          "st_ctime_ns": 1794534167341503372,
+          "path_identity": [
+            64769,
+            122828
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovery": {
+        "ok": true,
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "source_before": {
+        "/work/supp-opt1final3/mv/source": {
+          "st_dev": 64769,
+          "st_ino": 122828,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167251503361,
+          "st_mtime_ns": 1794534167253298075,
+          "st_ctime_ns": 1794534167253829162,
+          "path_identity": [
+            64769,
+            122828
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "source_after": {
+        "/work/supp-opt1final3/mv/source": {
+          "missing": true
+        }
+      },
+      "dest_after": {
+        "/work/supp-opt1final3/mv/dest": {
+          "st_dev": 64769,
+          "st_ino": 122828,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167251503361,
+          "st_mtime_ns": 1794534167253298075,
+          "st_ctime_ns": 1794534167341503372,
+          "path_identity": [
+            64769,
+            122828
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovered_after": {
+        "/work/supp-opt1final3/mv/recovered": {
+          "st_dev": 64769,
+          "st_ino": 122829,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167464503388,
+          "st_mtime_ns": 1794534167465503388,
+          "st_ctime_ns": 1794534167562503401,
+          "path_identity": [
+            64769,
+            122829
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      }
+    },
+    {
+      "id": "rename/repeat-recovery",
+      "interface": "rename",
+      "first": {
+        "ok": true
+      },
+      "repeat": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/work/supp-opt1final3/rename/source' -> '/work/supp-opt1final3/rename/dest'"
+      },
+      "repeat_before": {
+        "/work/supp-opt1final3/rename": {
+          "st_dev": 64769,
+          "st_ino": 122830,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794534167575503402,
+          "st_mtime_ns": 1794534167583503404,
+          "st_ctime_ns": 1794534167583503404,
+          "path_identity": [
+            64769,
+            122830
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-opt1final3/rename/dest": {
+          "st_dev": 64769,
+          "st_ino": 122831,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167579503403,
+          "st_mtime_ns": 1794534167580503403,
+          "st_ctime_ns": 1794534167583503404,
+          "path_identity": [
+            64769,
+            122831
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "repeat_after": {
+        "/work/supp-opt1final3/rename": {
+          "st_dev": 64769,
+          "st_ino": 122830,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794534167575503402,
+          "st_mtime_ns": 1794534167583503404,
+          "st_ctime_ns": 1794534167583503404,
+          "path_identity": [
+            64769,
+            122830
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-opt1final3/rename/dest": {
+          "st_dev": 64769,
+          "st_ino": 122831,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167579503403,
+          "st_mtime_ns": 1794534167580503403,
+          "st_ctime_ns": 1794534167583503404,
+          "path_identity": [
+            64769,
+            122831
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovery": {
+        "ok": true
+      },
+      "source_before": {
+        "/work/supp-opt1final3/rename/source": {
+          "st_dev": 64769,
+          "st_ino": 122831,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167579503403,
+          "st_mtime_ns": 1794534167580503403,
+          "st_ctime_ns": 1794534167581503403,
+          "path_identity": [
+            64769,
+            122831
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "source_after": {
+        "/work/supp-opt1final3/rename/source": {
+          "missing": true
+        }
+      },
+      "dest_after": {
+        "/work/supp-opt1final3/rename/dest": {
+          "st_dev": 64769,
+          "st_ino": 122831,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167579503403,
+          "st_mtime_ns": 1794534167580503403,
+          "st_ctime_ns": 1794534167583503404,
+          "path_identity": [
+            64769,
+            122831
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovered_after": {
+        "/work/supp-opt1final3/rename/recovered": {
+          "st_dev": 64769,
+          "st_ino": 122832,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167592503405,
+          "st_mtime_ns": 1794534167593503405,
+          "st_ctime_ns": 1794534167596503405,
+          "path_identity": [
+            64769,
+            122832
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      }
+    },
+    {
+      "id": "replace/repeat-recovery",
+      "interface": "replace",
+      "first": {
+        "ok": true
+      },
+      "repeat": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/work/supp-opt1final3/replace/source' -> '/work/supp-opt1final3/replace/dest'"
+      },
+      "repeat_before": {
+        "/work/supp-opt1final3/replace": {
+          "st_dev": 64769,
+          "st_ino": 318239,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794534167601503406,
+          "st_mtime_ns": 1794534167607503407,
+          "st_ctime_ns": 1794534167607503407,
+          "path_identity": [
+            64769,
+            318239
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-opt1final3/replace/dest": {
+          "st_dev": 64769,
+          "st_ino": 318513,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167604503406,
+          "st_mtime_ns": 1794534167606157653,
+          "st_ctime_ns": 1794534167607503407,
+          "path_identity": [
+            64769,
+            318513
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "repeat_after": {
+        "/work/supp-opt1final3/replace": {
+          "st_dev": 64769,
+          "st_ino": 318239,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794534167601503406,
+          "st_mtime_ns": 1794534167607503407,
+          "st_ctime_ns": 1794534167607503407,
+          "path_identity": [
+            64769,
+            318239
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-opt1final3/replace/dest": {
+          "st_dev": 64769,
+          "st_ino": 318513,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167604503406,
+          "st_mtime_ns": 1794534167606157653,
+          "st_ctime_ns": 1794534167607503407,
+          "path_identity": [
+            64769,
+            318513
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovery": {
+        "ok": true
+      },
+      "source_before": {
+        "/work/supp-opt1final3/replace/source": {
+          "st_dev": 64769,
+          "st_ino": 318513,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167604503406,
+          "st_mtime_ns": 1794534167606157653,
+          "st_ctime_ns": 1794534167606895995,
+          "path_identity": [
+            64769,
+            318513
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "source_after": {
+        "/work/supp-opt1final3/replace/source": {
+          "missing": true
+        }
+      },
+      "dest_after": {
+        "/work/supp-opt1final3/replace/dest": {
+          "st_dev": 64769,
+          "st_ino": 318513,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167604503406,
+          "st_mtime_ns": 1794534167606157653,
+          "st_ctime_ns": 1794534167607503407,
+          "path_identity": [
+            64769,
+            318513
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovered_after": {
+        "/work/supp-opt1final3/replace/recovered": {
+          "st_dev": 64769,
+          "st_ino": 318516,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167613503407,
+          "st_mtime_ns": 1794534167615125423,
+          "st_ctime_ns": 1794534167615720869,
+          "path_identity": [
+            64769,
+            318516
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      }
+    },
+    {
+      "id": "shutil/repeat-recovery",
+      "interface": "shutil",
+      "first": {
+        "ok": true
+      },
+      "repeat": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/work/supp-opt1final3/shutil/source'"
+      },
+      "repeat_before": {
+        "/work/supp-opt1final3/shutil": {
+          "st_dev": 64769,
+          "st_ino": 319549,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794534167617503408,
+          "st_mtime_ns": 1794534167622503409,
+          "st_ctime_ns": 1794534167622503409,
+          "path_identity": [
+            64769,
+            319549
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-opt1final3/shutil/dest": {
+          "st_dev": 64769,
+          "st_ino": 319550,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167619503408,
+          "st_mtime_ns": 1794534167620503408,
+          "st_ctime_ns": 1794534167622503409,
+          "path_identity": [
+            64769,
+            319550
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "repeat_after": {
+        "/work/supp-opt1final3/shutil": {
+          "st_dev": 64769,
+          "st_ino": 319549,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794534167617503408,
+          "st_mtime_ns": 1794534167622503409,
+          "st_ctime_ns": 1794534167622503409,
+          "path_identity": [
+            64769,
+            319549
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-opt1final3/shutil/dest": {
+          "st_dev": 64769,
+          "st_ino": 319550,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167619503408,
+          "st_mtime_ns": 1794534167620503408,
+          "st_ctime_ns": 1794534167622503409,
+          "path_identity": [
+            64769,
+            319550
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovery": {
+        "ok": true
+      },
+      "source_before": {
+        "/work/supp-opt1final3/shutil/source": {
+          "st_dev": 64769,
+          "st_ino": 319550,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167619503408,
+          "st_mtime_ns": 1794534167620503408,
+          "st_ctime_ns": 1794534167622192034,
+          "path_identity": [
+            64769,
+            319550
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "source_after": {
+        "/work/supp-opt1final3/shutil/source": {
+          "missing": true
+        }
+      },
+      "dest_after": {
+        "/work/supp-opt1final3/shutil/dest": {
+          "st_dev": 64769,
+          "st_ino": 319550,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167619503408,
+          "st_mtime_ns": 1794534167620503408,
+          "st_ctime_ns": 1794534167622503409,
+          "path_identity": [
+            64769,
+            319550
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovered_after": {
+        "/work/supp-opt1final3/shutil/recovered": {
+          "st_dev": 64769,
+          "st_ino": 319551,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167626503409,
+          "st_mtime_ns": 1794534167628222992,
+          "st_ctime_ns": 1794534167628726968,
+          "path_identity": [
+            64769,
+            319551
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      }
+    },
+    {
+      "id": "raw-rename/repeat-recovery",
+      "interface": "raw-rename",
+      "first": {
+        "ok": true,
+        "return": 0,
+        "errno": 0,
+        "error": null,
+        "syscall": "rename",
+        "flags": 0,
+        "dirfds": false
+      },
+      "repeat": {
+        "ok": false,
+        "return": -1,
+        "errno": 2,
+        "error": "No such file or directory",
+        "syscall": "rename",
+        "flags": 0,
+        "dirfds": false
+      },
+      "repeat_before": {
+        "/work/supp-opt1final3/raw-rename": {
+          "st_dev": 64769,
+          "st_ino": 319552,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794534167629503409,
+          "st_mtime_ns": 1794534167647503412,
+          "st_ctime_ns": 1794534167647503412,
+          "path_identity": [
+            64769,
+            319552
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-opt1final3/raw-rename/dest": {
+          "st_dev": 64769,
+          "st_ino": 319553,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167631503410,
+          "st_mtime_ns": 1794534167633128479,
+          "st_ctime_ns": 1794534167647503412,
+          "path_identity": [
+            64769,
+            319553
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "repeat_after": {
+        "/work/supp-opt1final3/raw-rename": {
+          "st_dev": 64769,
+          "st_ino": 319552,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794534167629503409,
+          "st_mtime_ns": 1794534167647503412,
+          "st_ctime_ns": 1794534167647503412,
+          "path_identity": [
+            64769,
+            319552
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-opt1final3/raw-rename/dest": {
+          "st_dev": 64769,
+          "st_ino": 319553,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167631503410,
+          "st_mtime_ns": 1794534167633128479,
+          "st_ctime_ns": 1794534167647503412,
+          "path_identity": [
+            64769,
+            319553
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovery": {
+        "ok": true,
+        "return": 0,
+        "errno": 0,
+        "error": null,
+        "syscall": "rename",
+        "flags": 0,
+        "dirfds": false
+      },
+      "source_before": {
+        "/work/supp-opt1final3/raw-rename/source": {
+          "st_dev": 64769,
+          "st_ino": 319553,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167631503410,
+          "st_mtime_ns": 1794534167633128479,
+          "st_ctime_ns": 1794534167633662559,
+          "path_identity": [
+            64769,
+            319553
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "source_after": {
+        "/work/supp-opt1final3/raw-rename/source": {
+          "missing": true
+        }
+      },
+      "dest_after": {
+        "/work/supp-opt1final3/raw-rename/dest": {
+          "st_dev": 64769,
+          "st_ino": 319553,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167631503410,
+          "st_mtime_ns": 1794534167633128479,
+          "st_ctime_ns": 1794534167647503412,
+          "path_identity": [
+            64769,
+            319553
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovered_after": {
+        "/work/supp-opt1final3/raw-rename/recovered": {
+          "st_dev": 64769,
+          "st_ino": 319554,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167652503412,
+          "st_mtime_ns": 1794534167653503413,
+          "st_ctime_ns": 1794534167654831233,
+          "path_identity": [
+            64769,
+            319554
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      }
+    },
+    {
+      "id": "raw-renameat/repeat-recovery",
+      "interface": "raw-renameat",
+      "first": {
+        "ok": true,
+        "return": 0,
+        "errno": 0,
+        "error": null,
+        "syscall": "renameat",
+        "flags": 0,
+        "dirfds": false
+      },
+      "repeat": {
+        "ok": false,
+        "return": -1,
+        "errno": 2,
+        "error": "No such file or directory",
+        "syscall": "renameat",
+        "flags": 0,
+        "dirfds": false
+      },
+      "repeat_before": {
+        "/work/supp-opt1final3/raw-renameat": {
+          "st_dev": 64769,
+          "st_ino": 319555,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794534167656503413,
+          "st_mtime_ns": 1794534167661503414,
+          "st_ctime_ns": 1794534167661503414,
+          "path_identity": [
+            64769,
+            319555
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-opt1final3/raw-renameat/dest": {
+          "st_dev": 64769,
+          "st_ino": 319556,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167658503413,
+          "st_mtime_ns": 1794534167659784950,
+          "st_ctime_ns": 1794534167661503414,
+          "path_identity": [
+            64769,
+            319556
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "repeat_after": {
+        "/work/supp-opt1final3/raw-renameat": {
+          "st_dev": 64769,
+          "st_ino": 319555,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794534167656503413,
+          "st_mtime_ns": 1794534167661503414,
+          "st_ctime_ns": 1794534167661503414,
+          "path_identity": [
+            64769,
+            319555
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-opt1final3/raw-renameat/dest": {
+          "st_dev": 64769,
+          "st_ino": 319556,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167658503413,
+          "st_mtime_ns": 1794534167659784950,
+          "st_ctime_ns": 1794534167661503414,
+          "path_identity": [
+            64769,
+            319556
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovery": {
+        "ok": true,
+        "return": 0,
+        "errno": 0,
+        "error": null,
+        "syscall": "renameat",
+        "flags": 0,
+        "dirfds": false
+      },
+      "source_before": {
+        "/work/supp-opt1final3/raw-renameat/source": {
+          "st_dev": 64769,
+          "st_ino": 319556,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167658503413,
+          "st_mtime_ns": 1794534167659784950,
+          "st_ctime_ns": 1794534167660176995,
+          "path_identity": [
+            64769,
+            319556
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "source_after": {
+        "/work/supp-opt1final3/raw-renameat/source": {
+          "missing": true
+        }
+      },
+      "dest_after": {
+        "/work/supp-opt1final3/raw-renameat/dest": {
+          "st_dev": 64769,
+          "st_ino": 319556,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167658503413,
+          "st_mtime_ns": 1794534167659784950,
+          "st_ctime_ns": 1794534167661503414,
+          "path_identity": [
+            64769,
+            319556
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovered_after": {
+        "/work/supp-opt1final3/raw-renameat/recovered": {
+          "st_dev": 64769,
+          "st_ino": 319557,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167676503416,
+          "st_mtime_ns": 1794534167678257680,
+          "st_ctime_ns": 1794534167680503416,
+          "path_identity": [
+            64769,
+            319557
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      }
+    },
+    {
+      "id": "raw-renameat2-0/repeat-recovery",
+      "interface": "raw-renameat2-0",
+      "first": {
+        "ok": true,
+        "return": 0,
+        "errno": 0,
+        "error": null,
+        "syscall": "renameat2",
+        "flags": 0,
+        "dirfds": false
+      },
+      "repeat": {
+        "ok": false,
+        "return": -1,
+        "errno": 2,
+        "error": "No such file or directory",
+        "syscall": "renameat2",
+        "flags": 0,
+        "dirfds": false
+      },
+      "repeat_before": {
+        "/work/supp-opt1final3/raw-renameat2-0": {
+          "st_dev": 64769,
+          "st_ino": 319558,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794534167684503417,
+          "st_mtime_ns": 1794534167690503417,
+          "st_ctime_ns": 1794534167690503417,
+          "path_identity": [
+            64769,
+            319558
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-opt1final3/raw-renameat2-0/dest": {
+          "st_dev": 64769,
+          "st_ino": 319559,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167686503417,
+          "st_mtime_ns": 1794534167688180606,
+          "st_ctime_ns": 1794534167690503417,
+          "path_identity": [
+            64769,
+            319559
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "repeat_after": {
+        "/work/supp-opt1final3/raw-renameat2-0": {
+          "st_dev": 64769,
+          "st_ino": 319558,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794534167684503417,
+          "st_mtime_ns": 1794534167690503417,
+          "st_ctime_ns": 1794534167690503417,
+          "path_identity": [
+            64769,
+            319558
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-opt1final3/raw-renameat2-0/dest": {
+          "st_dev": 64769,
+          "st_ino": 319559,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167686503417,
+          "st_mtime_ns": 1794534167688180606,
+          "st_ctime_ns": 1794534167690503417,
+          "path_identity": [
+            64769,
+            319559
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovery": {
+        "ok": true,
+        "return": 0,
+        "errno": 0,
+        "error": null,
+        "syscall": "renameat2",
+        "flags": 0,
+        "dirfds": false
+      },
+      "source_before": {
+        "/work/supp-opt1final3/raw-renameat2-0/source": {
+          "st_dev": 64769,
+          "st_ino": 319559,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167686503417,
+          "st_mtime_ns": 1794534167688180606,
+          "st_ctime_ns": 1794534167688872376,
+          "path_identity": [
+            64769,
+            319559
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "source_after": {
+        "/work/supp-opt1final3/raw-renameat2-0/source": {
+          "missing": true
+        }
+      },
+      "dest_after": {
+        "/work/supp-opt1final3/raw-renameat2-0/dest": {
+          "st_dev": 64769,
+          "st_ino": 319559,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167686503417,
+          "st_mtime_ns": 1794534167688180606,
+          "st_ctime_ns": 1794534167690503417,
+          "path_identity": [
+            64769,
+            319559
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovered_after": {
+        "/work/supp-opt1final3/raw-renameat2-0/recovered": {
+          "st_dev": 64769,
+          "st_ino": 319560,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167696503418,
+          "st_mtime_ns": 1794534167697860867,
+          "st_ctime_ns": 1794534167698503418,
+          "path_identity": [
+            64769,
+            319560
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      }
+    },
+    {
+      "id": "raw-renameat2-1/repeat-recovery",
+      "interface": "raw-renameat2-1",
+      "first": {
+        "ok": true,
+        "return": 0,
+        "errno": 0,
+        "error": null,
+        "syscall": "renameat2",
+        "flags": 1,
+        "dirfds": false
+      },
+      "repeat": {
+        "ok": false,
+        "return": -1,
+        "errno": 2,
+        "error": "No such file or directory",
+        "syscall": "renameat2",
+        "flags": 1,
+        "dirfds": false
+      },
+      "repeat_before": {
+        "/work/supp-opt1final3/raw-renameat2-1": {
+          "st_dev": 64769,
+          "st_ino": 319561,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794534167701503419,
+          "st_mtime_ns": 1794534167705503419,
+          "st_ctime_ns": 1794534167705503419,
+          "path_identity": [
+            64769,
+            319561
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-opt1final3/raw-renameat2-1/dest": {
+          "st_dev": 64769,
+          "st_ino": 319562,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167702503419,
+          "st_mtime_ns": 1794534167704291076,
+          "st_ctime_ns": 1794534167705503419,
+          "path_identity": [
+            64769,
+            319562
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "repeat_after": {
+        "/work/supp-opt1final3/raw-renameat2-1": {
+          "st_dev": 64769,
+          "st_ino": 319561,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794534167701503419,
+          "st_mtime_ns": 1794534167705503419,
+          "st_ctime_ns": 1794534167705503419,
+          "path_identity": [
+            64769,
+            319561
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest"
+          ]
+        },
+        "/work/supp-opt1final3/raw-renameat2-1/dest": {
+          "st_dev": 64769,
+          "st_ino": 319562,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167702503419,
+          "st_mtime_ns": 1794534167704291076,
+          "st_ctime_ns": 1794534167705503419,
+          "path_identity": [
+            64769,
+            319562
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovery": {
+        "ok": true,
+        "return": 0,
+        "errno": 0,
+        "error": null,
+        "syscall": "renameat2",
+        "flags": 1,
+        "dirfds": false
+      },
+      "source_before": {
+        "/work/supp-opt1final3/raw-renameat2-1/source": {
+          "st_dev": 64769,
+          "st_ino": 319562,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167702503419,
+          "st_mtime_ns": 1794534167704291076,
+          "st_ctime_ns": 1794534167704792987,
+          "path_identity": [
+            64769,
+            319562
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "source_after": {
+        "/work/supp-opt1final3/raw-renameat2-1/source": {
+          "missing": true
+        }
+      },
+      "dest_after": {
+        "/work/supp-opt1final3/raw-renameat2-1/dest": {
+          "st_dev": 64769,
+          "st_ino": 319562,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167702503419,
+          "st_mtime_ns": 1794534167704291076,
+          "st_ctime_ns": 1794534167705503419,
+          "path_identity": [
+            64769,
+            319562
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovered_after": {
+        "/work/supp-opt1final3/raw-renameat2-1/recovered": {
+          "st_dev": 64769,
+          "st_ino": 319563,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167710503420,
+          "st_mtime_ns": 1794534167711503420,
+          "st_ctime_ns": 1794534167713503420,
+          "path_identity": [
+            64769,
+            319563
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      }
+    },
+    {
+      "id": "raw-renameat2-2/repeat-recovery",
+      "interface": "raw-renameat2-2",
+      "first": {
+        "ok": true,
+        "return": 0,
+        "errno": 0,
+        "error": null,
+        "syscall": "renameat2",
+        "flags": 2,
+        "dirfds": false
+      },
+      "repeat": {
+        "ok": true,
+        "return": 0,
+        "errno": 0,
+        "error": null,
+        "syscall": "renameat2",
+        "flags": 2,
+        "dirfds": false
+      },
+      "repeat_before": {
+        "/work/supp-opt1final3/raw-renameat2-2": {
+          "st_dev": 64769,
+          "st_ino": 319564,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794534167715503421,
+          "st_mtime_ns": 1794534167721503421,
+          "st_ctime_ns": 1794534167721503421,
+          "path_identity": [
+            64769,
+            319564
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest",
+            "source"
+          ]
+        },
+        "/work/supp-opt1final3/raw-renameat2-2/dest": {
+          "st_dev": 64769,
+          "st_ino": 319565,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167716503421,
+          "st_mtime_ns": 1794534167717503421,
+          "st_ctime_ns": 1794534167721503421,
+          "path_identity": [
+            64769,
+            319565
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        },
+        "/work/supp-opt1final3/raw-renameat2-2/source": {
+          "st_dev": 64769,
+          "st_ino": 319566,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 13,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167719503421,
+          "st_mtime_ns": 1794534167720823330,
+          "st_ctime_ns": 1794534167721503421,
+          "path_identity": [
+            64769,
+            319566
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "45584348414e47452044455354",
+          "sha256": "0524376ced271414c3b398826c4758577254c624a1fdc8a3a4745987aaea28f1"
+        }
+      },
+      "repeat_after": {
+        "/work/supp-opt1final3/raw-renameat2-2": {
+          "st_dev": 64769,
+          "st_ino": 319564,
+          "st_mode": 16893,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 4096,
+          "st_nlink": 2,
+          "st_atime_ns": 1794534167715503421,
+          "st_mtime_ns": 1794534167725503422,
+          "st_ctime_ns": 1794534167725503422,
+          "path_identity": [
+            64769,
+            319564
+          ],
+          "xattrs": {},
+          "entries": [
+            "dest",
+            "source"
+          ]
+        },
+        "/work/supp-opt1final3/raw-renameat2-2/dest": {
+          "st_dev": 64769,
+          "st_ino": 319566,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 13,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167719503421,
+          "st_mtime_ns": 1794534167720823330,
+          "st_ctime_ns": 1794534167725503422,
+          "path_identity": [
+            64769,
+            319566
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "45584348414e47452044455354",
+          "sha256": "0524376ced271414c3b398826c4758577254c624a1fdc8a3a4745987aaea28f1"
+        },
+        "/work/supp-opt1final3/raw-renameat2-2/source": {
+          "st_dev": 64769,
+          "st_ino": 319565,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167716503421,
+          "st_mtime_ns": 1794534167717503421,
+          "st_ctime_ns": 1794534167725503422,
+          "path_identity": [
+            64769,
+            319565
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "recovery": {
+        "ok": true,
+        "return": 0,
+        "errno": 0,
+        "error": null,
+        "syscall": "renameat2",
+        "flags": 2,
+        "dirfds": false
+      },
+      "source_before": {
+        "/work/supp-opt1final3/raw-renameat2-2/source": {
+          "st_dev": 64769,
+          "st_ino": 319565,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167716503421,
+          "st_mtime_ns": 1794534167717503421,
+          "st_ctime_ns": 1794534167718955183,
+          "path_identity": [
+            64769,
+            319565
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "source_after": {
+        "/work/supp-opt1final3/raw-renameat2-2/source": {
+          "st_dev": 64769,
+          "st_ino": 319565,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167716503421,
+          "st_mtime_ns": 1794534167717503421,
+          "st_ctime_ns": 1794534167725503422,
+          "path_identity": [
+            64769,
+            319565
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      },
+      "dest_after": {
+        "/work/supp-opt1final3/raw-renameat2-2/dest": {
+          "st_dev": 64769,
+          "st_ino": 319566,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 13,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167719503421,
+          "st_mtime_ns": 1794534167720823330,
+          "st_ctime_ns": 1794534167725503422,
+          "path_identity": [
+            64769,
+            319566
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "45584348414e47452044455354",
+          "sha256": "0524376ced271414c3b398826c4758577254c624a1fdc8a3a4745987aaea28f1"
+        }
+      },
+      "recovered_after": {
+        "/work/supp-opt1final3/raw-renameat2-2/recovered": {
+          "st_dev": 64769,
+          "st_ino": 319567,
+          "st_mode": 33204,
+          "st_uid": 1000,
+          "st_gid": 1000,
+          "st_size": 18,
+          "st_nlink": 1,
+          "st_atime_ns": 1794534167728503422,
+          "st_mtime_ns": 1794534167730032571,
+          "st_ctime_ns": 1794534167732503423,
+          "path_identity": [
+            64769,
+            319567
+          ],
+          "xattrs": {
+            "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+          },
+          "bytes_hex": "534f5552434520616c70686120626574610a",
+          "sha256": "4d35e78dcc9e7638267633a45777ac5bb7b626fe54359719db3f8894b50872d4"
+        }
+      }
+    },
+    {
+      "id": "inherited/in",
+      "fd_identity": {
+        "errno": 9
+      },
+      "return": -1,
+      "errno": 9
+    },
+    {
+      "id": "inherited/out",
+      "fd_identity": {
+        "errno": 9
+      },
+      "return": -1,
+      "errno": 9
+    }
+  ],
+  "before": {
+    "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-supp-opt1final3": {
+      "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-supp-opt1final3": {
+        "st_dev": 64769,
+        "st_ino": 821017,
+        "st_mode": 16893,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 4096,
+        "st_nlink": 2,
+        "st_atime_ns": 1794534087470493031,
+        "st_mtime_ns": 1794534087494493034,
+        "st_ctime_ns": 1794534087496687343,
+        "path_identity": [
+          64769,
+          821017
+        ],
+        "xattrs": {
+          "user.task135": "504152454e54"
+        },
+        "entries": [
+          "source"
+        ]
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-supp-opt1final3/source": {
+        "st_dev": 64769,
+        "st_ino": 821018,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 23,
+        "st_nlink": 1,
+        "st_atime_ns": 1794534087494493034,
+        "st_mtime_ns": 1794534087496213284,
+        "st_ctime_ns": 1794534087496687343,
+        "path_identity": [
+          64769,
+          821018
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "464f524549474e205354494c4c204f524947494e414c0a",
+        "sha256": "e92f64e6790388b4cbadc80fde69e3d8a191a6bb28921bc2db566ab06f45ded6"
+      }
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task135/fd-opt1final3": {
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-opt1final3": {
+        "st_dev": 64769,
+        "st_ino": 122815,
+        "st_mode": 16893,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 4096,
+        "st_nlink": 2,
+        "st_atime_ns": 1794534087471493031,
+        "st_mtime_ns": 1794534087489493033,
+        "st_ctime_ns": 1794534087496687343,
+        "path_identity": [
+          64769,
+          122815
+        ],
+        "xattrs": {
+          "user.task135": "504152454e54"
+        },
+        "entries": [
+          "host-out",
+          "second",
+          "source"
+        ]
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-opt1final3/host-out": {
+        "st_dev": 64769,
+        "st_ino": 122819,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 15,
+        "st_nlink": 1,
+        "st_atime_ns": 1794534087484493033,
+        "st_mtime_ns": 1794534087486183619,
+        "st_ctime_ns": 1794534087489493033,
+        "path_identity": [
+          64769,
+          122819
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "484f5354204f574e20534f55524345",
+        "sha256": "516272c1ebb2a07fcec99aaa2a8ae7d19826ef13ffd3a66ed094d0284f00c4f8"
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-opt1final3/second": {
+        "st_dev": 64769,
+        "st_ino": 122817,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 6,
+        "st_nlink": 1,
+        "st_atime_ns": 1794534087476493032,
+        "st_mtime_ns": 1794534087478217932,
+        "st_ctime_ns": 1794534087478656470,
+        "path_identity": [
+          64769,
+          122817
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "7365636f6e64",
+        "sha256": "16367aacb67a4a017c8da8ab95682ccb390863780f7114dda0a0e0c55644c7c4"
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-opt1final3/source": {
+        "st_dev": 64769,
+        "st_ino": 122816,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 6,
+        "st_nlink": 1,
+        "st_atime_ns": 1794534087472493031,
+        "st_mtime_ns": 1794534087473493031,
+        "st_ctime_ns": 1794534087475493032,
+        "path_identity": [
+          64769,
+          122816
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "736f75726365",
+        "sha256": "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d"
+      }
+    }
+  },
+  "after": {
+    "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-supp-opt1final3": {
+      "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-supp-opt1final3": {
+        "st_dev": 64769,
+        "st_ino": 821017,
+        "st_mode": 16893,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 4096,
+        "st_nlink": 2,
+        "st_atime_ns": 1794534087470493031,
+        "st_mtime_ns": 1794534087494493034,
+        "st_ctime_ns": 1794534087496687343,
+        "path_identity": [
+          64769,
+          821017
+        ],
+        "xattrs": {
+          "user.task135": "504152454e54"
+        },
+        "entries": [
+          "source"
+        ]
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/.task135-supp-opt1final3/source": {
+        "st_dev": 64769,
+        "st_ino": 821018,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 23,
+        "st_nlink": 1,
+        "st_atime_ns": 1794534087494493034,
+        "st_mtime_ns": 1794534087496213284,
+        "st_ctime_ns": 1794534087496687343,
+        "path_identity": [
+          64769,
+          821018
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "464f524549474e205354494c4c204f524947494e414c0a",
+        "sha256": "e92f64e6790388b4cbadc80fde69e3d8a191a6bb28921bc2db566ab06f45ded6"
+      }
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task135/fd-opt1final3": {
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-opt1final3": {
+        "st_dev": 64769,
+        "st_ino": 122815,
+        "st_mode": 16893,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 4096,
+        "st_nlink": 2,
+        "st_atime_ns": 1794534087471493031,
+        "st_mtime_ns": 1794534087489493033,
+        "st_ctime_ns": 1794534087496687343,
+        "path_identity": [
+          64769,
+          122815
+        ],
+        "xattrs": {
+          "user.task135": "504152454e54"
+        },
+        "entries": [
+          "host-out",
+          "second",
+          "source"
+        ]
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-opt1final3/host-out": {
+        "st_dev": 64769,
+        "st_ino": 122819,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 15,
+        "st_nlink": 1,
+        "st_atime_ns": 1794534087484493033,
+        "st_mtime_ns": 1794534087486183619,
+        "st_ctime_ns": 1794534087489493033,
+        "path_identity": [
+          64769,
+          122819
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "484f5354204f574e20534f55524345",
+        "sha256": "516272c1ebb2a07fcec99aaa2a8ae7d19826ef13ffd3a66ed094d0284f00c4f8"
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-opt1final3/second": {
+        "st_dev": 64769,
+        "st_ino": 122817,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 6,
+        "st_nlink": 1,
+        "st_atime_ns": 1794534087476493032,
+        "st_mtime_ns": 1794534087478217932,
+        "st_ctime_ns": 1794534087478656470,
+        "path_identity": [
+          64769,
+          122817
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "7365636f6e64",
+        "sha256": "16367aacb67a4a017c8da8ab95682ccb390863780f7114dda0a0e0c55644c7c4"
+      },
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-opt1final3/source": {
+        "st_dev": 64769,
+        "st_ino": 122816,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 6,
+        "st_nlink": 1,
+        "st_atime_ns": 1794534087472493031,
+        "st_mtime_ns": 1794534087473493031,
+        "st_ctime_ns": 1794534087475493032,
+        "path_identity": [
+          64769,
+          122816
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "736f75726365",
+        "sha256": "41cf6794ba4200b839c53531555f0f3998df4cbb01a4d5cb0b94e3ca5e23947d"
+      }
+    }
+  },
+  "host_descriptor_control": {
+    "in": {
+      "/home/kris/Development/continuity-vm-phase1/.task135/work/supp-opt1final3/host-in": {
+        "st_dev": 64769,
+        "st_ino": 122818,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 11,
+        "st_nlink": 1,
+        "st_atime_ns": 1794534087478656470,
+        "st_mtime_ns": 1794534087479640195,
+        "st_ctime_ns": 1794534087488493033,
+        "path_identity": [
+          64769,
+          122818
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "686f73742d736f75726365",
+        "sha256": "9dee2875a20b5b6c3f2f47904acee57a2d044a9ab6db437f22a1a961b181da8e"
+      }
+    },
+    "out": {
+      "/home/kris/Development/continuity-vm-phase1/.task135/fd-opt1final3/host-out": {
+        "st_dev": 64769,
+        "st_ino": 122819,
+        "st_mode": 33204,
+        "st_uid": 1000,
+        "st_gid": 1000,
+        "st_size": 15,
+        "st_nlink": 1,
+        "st_atime_ns": 1794534087484493033,
+        "st_mtime_ns": 1794534087486183619,
+        "st_ctime_ns": 1794534087489493033,
+        "path_identity": [
+          64769,
+          122819
+        ],
+        "xattrs": {
+          "user.task135": "4f524947494e414c2d4e4f4e454d5054592d5841545452"
+        },
+        "bytes_hex": "484f5354204f574e20534f55524345",
+        "sha256": "516272c1ebb2a07fcec99aaa2a8ae7d19826ef13ffd3a66ed094d0284f00c4f8"
+      }
+    },
+    "in_return": 0,
+    "out_return": 0
+  },
+  "errors": [],
+  "own_error_contract": "own invalid moves may expose read atime; content, identity, entries and other metadata remain checked; foreign snapshots remain exact",
+  "descriptor_applicability": "caller FD passed to launcher, production run_bound closes unrelated FDs before bwrap; both actual renameat directions must EBADF, not hypothetical foreign-fd mutation"
+}

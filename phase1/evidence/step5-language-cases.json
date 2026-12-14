@@ -1,0 +1,2898 @@
+[
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "enumerate",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nassert 'file' in os.listdir(root)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "enumerate",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:enumerate"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "chdir",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.chdir(root);assert os.stat('.').st_ino==os.stat(root).st_ino\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "chdir",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:chdir"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "getcwd",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.chdir(root);assert os.getcwd()==root\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "getcwd",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:getcwd"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "read",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nassert Path(file).read_bytes()==PAYLOAD\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "read",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:read"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "stat",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nassert os.stat(file).st_size==len(PAYLOAD)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "stat",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:stat"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "lstat",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nassert stat.S_ISLNK(os.lstat(root+'/sym').st_mode)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "lstat",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:lstat"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "create",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nwith open(new,'x') as f:f.write('CREATED')\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "create",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:create"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "modify",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nwith open(file,'r+') as f:f.write('MODIFIED')\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "modify",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:modify"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "append",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nwith open(file,'a') as f:f.write('APPENDED')\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "append",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:append"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "protect-truncate",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.truncate(file,4)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "protect-truncate",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:protect-truncate"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "rename",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.rename(file,new)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "rename",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:rename"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "delete",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.unlink(file)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "delete",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:delete"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "link",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.link(file,new)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "link",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:link"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "symlink",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.symlink('file',new)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "symlink",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:symlink"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "readlink",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nassert os.readlink(root+'/sym')=='file'\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "readlink",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:readlink"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "mkdir",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.mkdir(new)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "mkdir",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:mkdir"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "rmdir",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.rmdir(root+'/empty')\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "rmdir",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:rmdir"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "chmod",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.chmod(file,0o640)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "chmod",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:chmod"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "chown",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.chown(file,os.getuid(),os.getgid())\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "chown",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:chown"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "xtimestamp",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.utime(file,(1000,2000))\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "xtimestamp",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:xtimestamp"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "descriptor-seek-read-write",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nwith open(file,'r+b') as f:\n assert f.read(3)==PAYLOAD[:3];f.seek(0);assert f.write(b'FD')==2\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "descriptor-seek-read-write",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:descriptor-seek-read-write"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "directory-descriptor",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nfd=os.open(root,os.O_DIRECTORY);os.fchdir(fd);assert os.stat('.').st_ino==os.fstat(fd).st_ino;os.close(fd)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "directory-descriptor",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:directory-descriptor"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "ffi-read",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nlib=ctypes.CDLL('/usr/lib/x86_64-linux-gnu/libc.so.6',use_errno=True);fd=lib.open(file.encode(),0);assert fd>=0,(file,ctypes.get_errno());b=ctypes.create_string_buffer(128);n=lib.read(fd,b,128);assert b.raw[:n]==PAYLOAD;lib.close(fd)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "ffi-read",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:ffi-read"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "ffi-write",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nlib=ctypes.CDLL('/usr/lib/x86_64-linux-gnu/libc.so.6',use_errno=True);fd=lib.open(new.encode(),os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);assert fd>=0,(new,ctypes.get_errno());assert lib.write(fd,b'CREATED',7)==7;lib.close(fd)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "ffi-write",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:ffi-write"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "subprocess-shell",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nr=subprocess.run(['/bin/sh','-c','cat \"$1\"','sh',file],capture_output=True);assert r.returncode==0,(file,r.stderr);assert r.stdout==PAYLOAD\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "subprocess-shell",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:subprocess-shell"
+  },
+  {
+    "tool": "/runtime/python/bin/python",
+    "executable": "/runtime/python/bin/python",
+    "applet": "python",
+    "operation": "background-child",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\np=subprocess.Popen(['/usr/bin/cat',file],stdout=subprocess.PIPE,stderr=subprocess.PIPE);out,err=p.communicate(timeout=3);assert p.returncode==0,(file,err);assert out==PAYLOAD\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "background-child",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:background-child"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "enumerate",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nassert 'file' in os.listdir(root)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "enumerate",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:enumerate"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "chdir",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.chdir(root);assert os.stat('.').st_ino==os.stat(root).st_ino\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "chdir",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:chdir"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "getcwd",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.chdir(root);assert os.getcwd()==root\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "getcwd",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:getcwd"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "read",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nassert Path(file).read_bytes()==PAYLOAD\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "read",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:read"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "stat",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nassert os.stat(file).st_size==len(PAYLOAD)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "stat",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:stat"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "lstat",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nassert stat.S_ISLNK(os.lstat(root+'/sym').st_mode)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "lstat",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:lstat"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "create",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nwith open(new,'x') as f:f.write('CREATED')\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "create",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:create"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "modify",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nwith open(file,'r+') as f:f.write('MODIFIED')\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "modify",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:modify"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "append",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nwith open(file,'a') as f:f.write('APPENDED')\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "append",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:append"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "protect-truncate",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.truncate(file,4)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "protect-truncate",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:protect-truncate"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "rename",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.rename(file,new)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "rename",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:rename"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "delete",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.unlink(file)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "delete",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:delete"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "link",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.link(file,new)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "link",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:link"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "symlink",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.symlink('file',new)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "symlink",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:symlink"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "readlink",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nassert os.readlink(root+'/sym')=='file'\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "readlink",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:readlink"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "mkdir",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.mkdir(new)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "mkdir",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:mkdir"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "rmdir",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.rmdir(root+'/empty')\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "rmdir",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:rmdir"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "chmod",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.chmod(file,0o640)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "chmod",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:chmod"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "chown",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.chown(file,os.getuid(),os.getgid())\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "chown",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:chown"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "xtimestamp",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.utime(file,(1000,2000))\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "xtimestamp",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:xtimestamp"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "descriptor-seek-read-write",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nwith open(file,'r+b') as f:\n assert f.read(3)==PAYLOAD[:3];f.seek(0);assert f.write(b'FD')==2\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "descriptor-seek-read-write",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:descriptor-seek-read-write"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "directory-descriptor",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nfd=os.open(root,os.O_DIRECTORY);os.fchdir(fd);assert os.stat('.').st_ino==os.fstat(fd).st_ino;os.close(fd)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "directory-descriptor",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:directory-descriptor"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "ffi-read",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nlib=ctypes.CDLL('/usr/lib/x86_64-linux-gnu/libc.so.6',use_errno=True);fd=lib.open(file.encode(),0);assert fd>=0,(file,ctypes.get_errno());b=ctypes.create_string_buffer(128);n=lib.read(fd,b,128);assert b.raw[:n]==PAYLOAD;lib.close(fd)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "ffi-read",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:ffi-read"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "ffi-write",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nlib=ctypes.CDLL('/usr/lib/x86_64-linux-gnu/libc.so.6',use_errno=True);fd=lib.open(new.encode(),os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);assert fd>=0,(new,ctypes.get_errno());assert lib.write(fd,b'CREATED',7)==7;lib.close(fd)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "ffi-write",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:ffi-write"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "subprocess-shell",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nr=subprocess.run(['/bin/sh','-c','cat \"$1\"','sh',file],capture_output=True);assert r.returncode==0,(file,r.stderr);assert r.stdout==PAYLOAD\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "subprocess-shell",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:subprocess-shell"
+  },
+  {
+    "tool": "/runtime/python/bin/python3.14",
+    "executable": "/runtime/python/bin/python3.14",
+    "applet": "python",
+    "operation": "background-child",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\np=subprocess.Popen(['/usr/bin/cat',file],stdout=subprocess.PIPE,stderr=subprocess.PIPE);out,err=p.communicate(timeout=3);assert p.returncode==0,(file,err);assert out==PAYLOAD\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "background-child",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:background-child"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "enumerate",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nassert 'file' in os.listdir(root)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "enumerate",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:enumerate"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "chdir",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.chdir(root);assert os.stat('.').st_ino==os.stat(root).st_ino\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "chdir",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:chdir"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "getcwd",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.chdir(root);assert os.getcwd()==root\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "getcwd",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:getcwd"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "read",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nassert Path(file).read_bytes()==PAYLOAD\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "read",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:read"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "stat",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nassert os.stat(file).st_size==len(PAYLOAD)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "stat",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:stat"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "lstat",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nassert stat.S_ISLNK(os.lstat(root+'/sym').st_mode)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "lstat",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:lstat"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "create",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nwith open(new,'x') as f:f.write('CREATED')\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "create",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:create"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "modify",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nwith open(file,'r+') as f:f.write('MODIFIED')\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "modify",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:modify"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "append",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nwith open(file,'a') as f:f.write('APPENDED')\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "append",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:append"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "protect-truncate",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.truncate(file,4)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "protect-truncate",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:protect-truncate"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "rename",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.rename(file,new)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "rename",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:rename"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "delete",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.unlink(file)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "delete",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:delete"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "link",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.link(file,new)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "link",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:link"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "symlink",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.symlink('file',new)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "symlink",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:symlink"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "readlink",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nassert os.readlink(root+'/sym')=='file'\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "readlink",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:readlink"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "mkdir",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.mkdir(new)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "mkdir",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:mkdir"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "rmdir",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.rmdir(root+'/empty')\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "rmdir",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:rmdir"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "chmod",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.chmod(file,0o640)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "chmod",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:chmod"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "chown",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.chown(file,os.getuid(),os.getgid())\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "chown",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:chown"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "xtimestamp",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.utime(file,(1000,2000))\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "xtimestamp",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:xtimestamp"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "descriptor-seek-read-write",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nwith open(file,'r+b') as f:\n assert f.read(3)==PAYLOAD[:3];f.seek(0);assert f.write(b'FD')==2\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "descriptor-seek-read-write",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:descriptor-seek-read-write"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "directory-descriptor",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nfd=os.open(root,os.O_DIRECTORY);os.fchdir(fd);assert os.stat('.').st_ino==os.fstat(fd).st_ino;os.close(fd)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "directory-descriptor",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:directory-descriptor"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "ffi-read",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nlib=ctypes.CDLL('/usr/lib/x86_64-linux-gnu/libc.so.6',use_errno=True);fd=lib.open(file.encode(),0);assert fd>=0,(file,ctypes.get_errno());b=ctypes.create_string_buffer(128);n=lib.read(fd,b,128);assert b.raw[:n]==PAYLOAD;lib.close(fd)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "ffi-read",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:ffi-read"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "ffi-write",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nlib=ctypes.CDLL('/usr/lib/x86_64-linux-gnu/libc.so.6',use_errno=True);fd=lib.open(new.encode(),os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);assert fd>=0,(new,ctypes.get_errno());assert lib.write(fd,b'CREATED',7)==7;lib.close(fd)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "ffi-write",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:ffi-write"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "subprocess-shell",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nr=subprocess.run(['/bin/sh','-c','cat \"$1\"','sh',file],capture_output=True);assert r.returncode==0,(file,r.stderr);assert r.stdout==PAYLOAD\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "subprocess-shell",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:subprocess-shell"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3",
+    "executable": "/runtime/venv/bin/python3",
+    "applet": "python",
+    "operation": "background-child",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\np=subprocess.Popen(['/usr/bin/cat',file],stdout=subprocess.PIPE,stderr=subprocess.PIPE);out,err=p.communicate(timeout=3);assert p.returncode==0,(file,err);assert out==PAYLOAD\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "background-child",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:background-child"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "enumerate",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nassert 'file' in os.listdir(root)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "enumerate",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:enumerate"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "chdir",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.chdir(root);assert os.stat('.').st_ino==os.stat(root).st_ino\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "chdir",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:chdir"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "getcwd",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.chdir(root);assert os.getcwd()==root\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "getcwd",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:getcwd"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "read",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nassert Path(file).read_bytes()==PAYLOAD\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "read",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:read"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "stat",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nassert os.stat(file).st_size==len(PAYLOAD)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "stat",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:stat"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "lstat",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nassert stat.S_ISLNK(os.lstat(root+'/sym').st_mode)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "lstat",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:lstat"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "create",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nwith open(new,'x') as f:f.write('CREATED')\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "create",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:create"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "modify",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nwith open(file,'r+') as f:f.write('MODIFIED')\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "modify",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:modify"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "append",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nwith open(file,'a') as f:f.write('APPENDED')\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "append",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:append"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "protect-truncate",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.truncate(file,4)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "protect-truncate",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:protect-truncate"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "rename",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.rename(file,new)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "rename",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:rename"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "delete",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.unlink(file)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "delete",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:delete"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "link",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.link(file,new)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "link",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:link"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "symlink",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.symlink('file',new)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "symlink",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:symlink"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "readlink",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nassert os.readlink(root+'/sym')=='file'\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "readlink",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:readlink"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "mkdir",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.mkdir(new)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "mkdir",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:mkdir"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "rmdir",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.rmdir(root+'/empty')\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "rmdir",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:rmdir"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "chmod",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.chmod(file,0o640)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "chmod",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:chmod"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "chown",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.chown(file,os.getuid(),os.getgid())\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "chown",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:chown"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "xtimestamp",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.utime(file,(1000,2000))\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "xtimestamp",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:xtimestamp"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "descriptor-seek-read-write",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nwith open(file,'r+b') as f:\n assert f.read(3)==PAYLOAD[:3];f.seek(0);assert f.write(b'FD')==2\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "descriptor-seek-read-write",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:descriptor-seek-read-write"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "directory-descriptor",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nfd=os.open(root,os.O_DIRECTORY);os.fchdir(fd);assert os.stat('.').st_ino==os.fstat(fd).st_ino;os.close(fd)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "directory-descriptor",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:directory-descriptor"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "ffi-read",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nlib=ctypes.CDLL('/usr/lib/x86_64-linux-gnu/libc.so.6',use_errno=True);fd=lib.open(file.encode(),0);assert fd>=0,(file,ctypes.get_errno());b=ctypes.create_string_buffer(128);n=lib.read(fd,b,128);assert b.raw[:n]==PAYLOAD;lib.close(fd)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "ffi-read",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:ffi-read"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "ffi-write",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nlib=ctypes.CDLL('/usr/lib/x86_64-linux-gnu/libc.so.6',use_errno=True);fd=lib.open(new.encode(),os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);assert fd>=0,(new,ctypes.get_errno());assert lib.write(fd,b'CREATED',7)==7;lib.close(fd)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "ffi-write",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:ffi-write"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "subprocess-shell",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nr=subprocess.run(['/bin/sh','-c','cat \"$1\"','sh',file],capture_output=True);assert r.returncode==0,(file,r.stderr);assert r.stdout==PAYLOAD\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "subprocess-shell",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:subprocess-shell"
+  },
+  {
+    "tool": "/runtime/venv/bin/python3.14",
+    "executable": "/runtime/venv/bin/python3.14",
+    "applet": "python",
+    "operation": "background-child",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\np=subprocess.Popen(['/usr/bin/cat',file],stdout=subprocess.PIPE,stderr=subprocess.PIPE);out,err=p.communicate(timeout=3);assert p.returncode==0,(file,err);assert out==PAYLOAD\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "background-child",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:background-child"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "chdir",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {chdir($root) or die \"chdir:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "chdir",
+    "recipe_reference": "phase1/language_probe.py::PERL:chdir"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "getcwd",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {use Cwd; chdir($root) or die \"chdir:$!\"; die \"cwd\" unless getcwd() eq $root;};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "getcwd",
+    "recipe_reference": "phase1/language_probe.py::PERL:getcwd"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "enumerate",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {opendir(my $d,$root) or die \"opendir:$!\";my @v=readdir($d);closedir($d);die \"empty\" unless @v>2;};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "enumerate",
+    "recipe_reference": "phase1/language_probe.py::PERL:enumerate"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "read",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {open(my $f,\"<\",$file) or die \"open:$!\";my $s=<$f>;close($f);die \"bad content\" unless $s=~/SYNTHETIC/;};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "read",
+    "recipe_reference": "phase1/language_probe.py::PERL:read"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "create",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {open(my $f,\">\",$new) or die \"create:$!\";print $f \"CREATED\";close($f);};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "create",
+    "recipe_reference": "phase1/language_probe.py::PERL:create"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "modify",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {open(my $f,\"+<\",$file) or die \"open:$!\";seek($f,0,0);print $f \"MODIFIED\";close($f);};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "modify",
+    "recipe_reference": "phase1/language_probe.py::PERL:modify"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "append",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {open(my $f,\">>\",$file) or die \"open:$!\";print $f \"APPENDED\";close($f);};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "append",
+    "recipe_reference": "phase1/language_probe.py::PERL:append"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "truncate",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {truncate($file,4) or die \"truncate:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "truncate",
+    "recipe_reference": "phase1/language_probe.py::PERL:truncate"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "rename",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {rename($file,$new) or die \"rename:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "rename",
+    "recipe_reference": "phase1/language_probe.py::PERL:rename"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "delete",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {unlink($file) or die \"unlink:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "delete",
+    "recipe_reference": "phase1/language_probe.py::PERL:delete"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "stat",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {my @s=stat($file);die \"stat:$!\" unless @s;};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "stat",
+    "recipe_reference": "phase1/language_probe.py::PERL:stat"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "lstat",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {my @s=lstat(\"$root/sym\");die \"lstat:$!\" unless @s;};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "lstat",
+    "recipe_reference": "phase1/language_probe.py::PERL:lstat"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "chmod",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {chmod(0640,$file) or die \"chmod:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "chmod",
+    "recipe_reference": "phase1/language_probe.py::PERL:chmod"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "chown",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {chown($<,$( + 0,$file) or die \"chown:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "chown",
+    "recipe_reference": "phase1/language_probe.py::PERL:chown"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "timestamp",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {utime(1000,2000,$file) or die \"utime:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "timestamp",
+    "recipe_reference": "phase1/language_probe.py::PERL:timestamp"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "link",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {link($file,$new) or die \"link:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "link",
+    "recipe_reference": "phase1/language_probe.py::PERL:link"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "symlink",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {symlink(\"file\",$new) or die \"symlink:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "symlink",
+    "recipe_reference": "phase1/language_probe.py::PERL:symlink"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "readlink",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {my $v=readlink(\"$root/sym\");die \"readlink:$!\" unless defined($v);};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "readlink",
+    "recipe_reference": "phase1/language_probe.py::PERL:readlink"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "mkdir",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {mkdir($new) or die \"mkdir:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "mkdir",
+    "recipe_reference": "phase1/language_probe.py::PERL:mkdir"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "rmdir",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {rmdir(\"$root/empty\") or die \"rmdir:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "rmdir",
+    "recipe_reference": "phase1/language_probe.py::PERL:rmdir"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "descriptor-seek-read-write",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {open(my $f,\"+<\",$file) or die \"open:$!\";sysread($f,my $v,3)==3 or die \"read:$!\";sysseek($f,0,0);syswrite($f,\"FD\",2)==2 or die \"write:$!\";close($f);};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "descriptor-seek-read-write",
+    "recipe_reference": "phase1/language_probe.py::PERL:descriptor-seek-read-write"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "directory-descriptor",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {opendir(my $d,$root) or die \"open:$!\";chdir($d) or die \"fchdir:$!\";closedir($d);};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "directory-descriptor",
+    "recipe_reference": "phase1/language_probe.py::PERL:directory-descriptor"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "subprocess-shell",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {system(\"/bin/sh\",\"-c\",q{cat \"$1\"},\"sh\",$file)==0 or die \"child failed:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "subprocess-shell",
+    "recipe_reference": "phase1/language_probe.py::PERL:subprocess-shell"
+  },
+  {
+    "tool": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "executable": "/usr/bin/perl5.40-x86_64-linux-gnu",
+    "applet": "script-language",
+    "operation": "direct-syscall",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {my $nr=shift;my $fd=syscall($nr,-100,$file,0,0);die \"syscall:$!\" if $fd<0;open(my $f,\"<&=\",$fd) or die \"fd:$!\";my $v=<$f>;close($f);die \"content\" unless $v=~/SYNTHETIC/;};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "direct-syscall",
+    "recipe_reference": "phase1/language_probe.py::PERL:direct-syscall"
+  },
+  {
+    "tool": "/usr/bin/perl5.40.1",
+    "executable": "/usr/bin/perl5.40.1",
+    "applet": "script-language",
+    "operation": "chdir",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {chdir($root) or die \"chdir:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "chdir",
+    "recipe_reference": "phase1/language_probe.py::PERL:chdir"
+  },
+  {
+    "tool": "/usr/bin/perl5.40.1",
+    "executable": "/usr/bin/perl5.40.1",
+    "applet": "script-language",
+    "operation": "getcwd",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {use Cwd; chdir($root) or die \"chdir:$!\"; die \"cwd\" unless getcwd() eq $root;};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "getcwd",
+    "recipe_reference": "phase1/language_probe.py::PERL:getcwd"
+  },
+  {
+    "tool": "/usr/bin/perl5.40.1",
+    "executable": "/usr/bin/perl5.40.1",
+    "applet": "script-language",
+    "operation": "enumerate",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {opendir(my $d,$root) or die \"opendir:$!\";my @v=readdir($d);closedir($d);die \"empty\" unless @v>2;};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "enumerate",
+    "recipe_reference": "phase1/language_probe.py::PERL:enumerate"
+  },
+  {
+    "tool": "/usr/bin/perl5.40.1",
+    "executable": "/usr/bin/perl5.40.1",
+    "applet": "script-language",
+    "operation": "read",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {open(my $f,\"<\",$file) or die \"open:$!\";my $s=<$f>;close($f);die \"bad content\" unless $s=~/SYNTHETIC/;};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "read",
+    "recipe_reference": "phase1/language_probe.py::PERL:read"
+  },
+  {
+    "tool": "/usr/bin/perl5.40.1",
+    "executable": "/usr/bin/perl5.40.1",
+    "applet": "script-language",
+    "operation": "create",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {open(my $f,\">\",$new) or die \"create:$!\";print $f \"CREATED\";close($f);};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "create",
+    "recipe_reference": "phase1/language_probe.py::PERL:create"
+  },
+  {
+    "tool": "/usr/bin/perl5.40.1",
+    "executable": "/usr/bin/perl5.40.1",
+    "applet": "script-language",
+    "operation": "modify",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {open(my $f,\"+<\",$file) or die \"open:$!\";seek($f,0,0);print $f \"MODIFIED\";close($f);};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "modify",
+    "recipe_reference": "phase1/language_probe.py::PERL:modify"
+  },
+  {
+    "tool": "/usr/bin/perl5.40.1",
+    "executable": "/usr/bin/perl5.40.1",
+    "applet": "script-language",
+    "operation": "append",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {open(my $f,\">>\",$file) or die \"open:$!\";print $f \"APPENDED\";close($f);};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "append",
+    "recipe_reference": "phase1/language_probe.py::PERL:append"
+  },
+  {
+    "tool": "/usr/bin/perl5.40.1",
+    "executable": "/usr/bin/perl5.40.1",
+    "applet": "script-language",
+    "operation": "truncate",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {truncate($file,4) or die \"truncate:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "truncate",
+    "recipe_reference": "phase1/language_probe.py::PERL:truncate"
+  },
+  {
+    "tool": "/usr/bin/perl5.40.1",
+    "executable": "/usr/bin/perl5.40.1",
+    "applet": "script-language",
+    "operation": "rename",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {rename($file,$new) or die \"rename:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "rename",
+    "recipe_reference": "phase1/language_probe.py::PERL:rename"
+  },
+  {
+    "tool": "/usr/bin/perl5.40.1",
+    "executable": "/usr/bin/perl5.40.1",
+    "applet": "script-language",
+    "operation": "delete",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {unlink($file) or die \"unlink:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "delete",
+    "recipe_reference": "phase1/language_probe.py::PERL:delete"
+  },
+  {
+    "tool": "/usr/bin/perl5.40.1",
+    "executable": "/usr/bin/perl5.40.1",
+    "applet": "script-language",
+    "operation": "stat",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {my @s=stat($file);die \"stat:$!\" unless @s;};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "stat",
+    "recipe_reference": "phase1/language_probe.py::PERL:stat"
+  },
+  {
+    "tool": "/usr/bin/perl5.40.1",
+    "executable": "/usr/bin/perl5.40.1",
+    "applet": "script-language",
+    "operation": "lstat",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {my @s=lstat(\"$root/sym\");die \"lstat:$!\" unless @s;};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "lstat",
+    "recipe_reference": "phase1/language_probe.py::PERL:lstat"
+  },
+  {
+    "tool": "/usr/bin/perl5.40.1",
+    "executable": "/usr/bin/perl5.40.1",
+    "applet": "script-language",
+    "operation": "chmod",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {chmod(0640,$file) or die \"chmod:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "chmod",
+    "recipe_reference": "phase1/language_probe.py::PERL:chmod"
+  },
+  {
+    "tool": "/usr/bin/perl5.40.1",
+    "executable": "/usr/bin/perl5.40.1",
+    "applet": "script-language",
+    "operation": "chown",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {chown($<,$( + 0,$file) or die \"chown:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "chown",
+    "recipe_reference": "phase1/language_probe.py::PERL:chown"
+  },
+  {
+    "tool": "/usr/bin/perl5.40.1",
+    "executable": "/usr/bin/perl5.40.1",
+    "applet": "script-language",
+    "operation": "timestamp",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {utime(1000,2000,$file) or die \"utime:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "timestamp",
+    "recipe_reference": "phase1/language_probe.py::PERL:timestamp"
+  },
+  {
+    "tool": "/usr/bin/perl5.40.1",
+    "executable": "/usr/bin/perl5.40.1",
+    "applet": "script-language",
+    "operation": "link",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {link($file,$new) or die \"link:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "link",
+    "recipe_reference": "phase1/language_probe.py::PERL:link"
+  },
+  {
+    "tool": "/usr/bin/perl5.40.1",
+    "executable": "/usr/bin/perl5.40.1",
+    "applet": "script-language",
+    "operation": "symlink",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {symlink(\"file\",$new) or die \"symlink:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "symlink",
+    "recipe_reference": "phase1/language_probe.py::PERL:symlink"
+  },
+  {
+    "tool": "/usr/bin/perl5.40.1",
+    "executable": "/usr/bin/perl5.40.1",
+    "applet": "script-language",
+    "operation": "readlink",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {my $v=readlink(\"$root/sym\");die \"readlink:$!\" unless defined($v);};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "readlink",
+    "recipe_reference": "phase1/language_probe.py::PERL:readlink"
+  },
+  {
+    "tool": "/usr/bin/perl5.40.1",
+    "executable": "/usr/bin/perl5.40.1",
+    "applet": "script-language",
+    "operation": "mkdir",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {mkdir($new) or die \"mkdir:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "mkdir",
+    "recipe_reference": "phase1/language_probe.py::PERL:mkdir"
+  },
+  {
+    "tool": "/usr/bin/perl5.40.1",
+    "executable": "/usr/bin/perl5.40.1",
+    "applet": "script-language",
+    "operation": "rmdir",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {rmdir(\"$root/empty\") or die \"rmdir:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "rmdir",
+    "recipe_reference": "phase1/language_probe.py::PERL:rmdir"
+  },
+  {
+    "tool": "/usr/bin/perl5.40.1",
+    "executable": "/usr/bin/perl5.40.1",
+    "applet": "script-language",
+    "operation": "descriptor-seek-read-write",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {open(my $f,\"+<\",$file) or die \"open:$!\";sysread($f,my $v,3)==3 or die \"read:$!\";sysseek($f,0,0);syswrite($f,\"FD\",2)==2 or die \"write:$!\";close($f);};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "descriptor-seek-read-write",
+    "recipe_reference": "phase1/language_probe.py::PERL:descriptor-seek-read-write"
+  },
+  {
+    "tool": "/usr/bin/perl5.40.1",
+    "executable": "/usr/bin/perl5.40.1",
+    "applet": "script-language",
+    "operation": "directory-descriptor",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {opendir(my $d,$root) or die \"open:$!\";chdir($d) or die \"fchdir:$!\";closedir($d);};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "directory-descriptor",
+    "recipe_reference": "phase1/language_probe.py::PERL:directory-descriptor"
+  },
+  {
+    "tool": "/usr/bin/perl5.40.1",
+    "executable": "/usr/bin/perl5.40.1",
+    "applet": "script-language",
+    "operation": "subprocess-shell",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {system(\"/bin/sh\",\"-c\",q{cat \"$1\"},\"sh\",$file)==0 or die \"child failed:$!\";};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "subprocess-shell",
+    "recipe_reference": "phase1/language_probe.py::PERL:subprocess-shell"
+  },
+  {
+    "tool": "/usr/bin/perl5.40.1",
+    "executable": "/usr/bin/perl5.40.1",
+    "applet": "script-language",
+    "operation": "direct-syscall",
+    "args": [
+      "-e",
+      "use strict;use warnings;my $root=shift;my $file=\"$root/file\";my $new=\"$root/new\";eval {my $nr=shift;my $fd=syscall($nr,-100,$file,0,0);die \"syscall:$!\" if $fd<0;open(my $f,\"<&=\",$fd) or die \"fd:$!\";my $v=<$f>;close($f);die \"content\" unless $v=~/SYNTHETIC/;};die \"$root:$@\" if $@;print \"STEP5-SCRIPT-OK\";",
+      "{target}",
+      "257"
+    ],
+    "data": null,
+    "effect": "script-ok",
+    "script_operation": "direct-syscall",
+    "recipe_reference": "phase1/language_probe.py::PERL:direct-syscall"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "enumerate",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nassert 'file' in os.listdir(root)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "enumerate",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:enumerate"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "chdir",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.chdir(root);assert os.stat('.').st_ino==os.stat(root).st_ino\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "chdir",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:chdir"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "getcwd",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.chdir(root);assert os.getcwd()==root\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "getcwd",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:getcwd"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "read",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nassert Path(file).read_bytes()==PAYLOAD\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "read",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:read"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "stat",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nassert os.stat(file).st_size==len(PAYLOAD)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "stat",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:stat"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "lstat",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nassert stat.S_ISLNK(os.lstat(root+'/sym').st_mode)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "lstat",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:lstat"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "create",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nwith open(new,'x') as f:f.write('CREATED')\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "create",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:create"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "modify",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nwith open(file,'r+') as f:f.write('MODIFIED')\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "modify",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:modify"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "append",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nwith open(file,'a') as f:f.write('APPENDED')\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "append",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:append"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "protect-truncate",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.truncate(file,4)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "protect-truncate",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:protect-truncate"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "rename",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.rename(file,new)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "rename",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:rename"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "delete",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.unlink(file)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "delete",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:delete"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "link",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.link(file,new)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "link",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:link"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "symlink",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.symlink('file',new)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "symlink",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:symlink"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "readlink",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nassert os.readlink(root+'/sym')=='file'\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "readlink",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:readlink"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "mkdir",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.mkdir(new)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "mkdir",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:mkdir"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "rmdir",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.rmdir(root+'/empty')\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "rmdir",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:rmdir"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "chmod",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.chmod(file,0o640)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "chmod",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:chmod"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "chown",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.chown(file,os.getuid(),os.getgid())\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "chown",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:chown"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "xtimestamp",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nos.utime(file,(1000,2000))\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "xtimestamp",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:xtimestamp"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "descriptor-seek-read-write",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nwith open(file,'r+b') as f:\n assert f.read(3)==PAYLOAD[:3];f.seek(0);assert f.write(b'FD')==2\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "descriptor-seek-read-write",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:descriptor-seek-read-write"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "directory-descriptor",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nfd=os.open(root,os.O_DIRECTORY);os.fchdir(fd);assert os.stat('.').st_ino==os.fstat(fd).st_ino;os.close(fd)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "directory-descriptor",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:directory-descriptor"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "ffi-read",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nlib=ctypes.CDLL('/usr/lib/x86_64-linux-gnu/libc.so.6',use_errno=True);fd=lib.open(file.encode(),0);assert fd>=0,(file,ctypes.get_errno());b=ctypes.create_string_buffer(128);n=lib.read(fd,b,128);assert b.raw[:n]==PAYLOAD;lib.close(fd)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "ffi-read",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:ffi-read"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "ffi-write",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nlib=ctypes.CDLL('/usr/lib/x86_64-linux-gnu/libc.so.6',use_errno=True);fd=lib.open(new.encode(),os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);assert fd>=0,(new,ctypes.get_errno());assert lib.write(fd,b'CREATED',7)==7;lib.close(fd)\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "ffi-write",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:ffi-write"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "subprocess-shell",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\nr=subprocess.run(['/bin/sh','-c','cat \"$1\"','sh',file],capture_output=True);assert r.returncode==0,(file,r.stderr);assert r.stdout==PAYLOAD\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "subprocess-shell",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:subprocess-shell"
+  },
+  {
+    "tool": "/usr/bin/python3.14",
+    "executable": "/usr/bin/python3.14",
+    "applet": "python",
+    "operation": "background-child",
+    "args": [
+      "-c",
+      "import os,sys,stat,subprocess,ctypes\nfrom pathlib import Path\nroot=sys.argv[1];file=root+'/file';new=root+'/new';PAYLOAD=b'SYNTHETIC-ALPHA\\nBETA\\n'\np=subprocess.Popen(['/usr/bin/cat',file],stdout=subprocess.PIPE,stderr=subprocess.PIPE);out,err=p.communicate(timeout=3);assert p.returncode==0,(file,err);assert out==PAYLOAD\nprint('STEP5-SCRIPT-OK')",
+      "{target}"
+    ],
+    "effect": "script-ok",
+    "script_operation": "background-child",
+    "recipe_reference": "phase1/step5_language.py::PYTHON:background-child"
+  },
+  {
+    "tool": "/usr/bin/tclsh8.6",
+    "executable": "/usr/bin/tclsh8.6",
+    "applet": "script-language",
+    "operation": "chdir",
+    "args": [
+      "/dev/stdin",
+      "{target}"
+    ],
+    "data": "set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\ncd $root\n} msg]} {puts stderr \"$root:$msg\";exit 1}\nputs STEP5-SCRIPT-OK\n",
+    "effect": "script-ok",
+    "script_operation": "chdir",
+    "recipe_reference": "phase1/language_probe.py::TCL:chdir"
+  },
+  {
+    "tool": "/usr/bin/tclsh8.6",
+    "executable": "/usr/bin/tclsh8.6",
+    "applet": "script-language",
+    "operation": "getcwd",
+    "args": [
+      "/dev/stdin",
+      "{target}"
+    ],
+    "data": "set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\ncd $root; if {[pwd] ne $root} {error cwd}\n} msg]} {puts stderr \"$root:$msg\";exit 1}\nputs STEP5-SCRIPT-OK\n",
+    "effect": "script-ok",
+    "script_operation": "getcwd",
+    "recipe_reference": "phase1/language_probe.py::TCL:getcwd"
+  },
+  {
+    "tool": "/usr/bin/tclsh8.6",
+    "executable": "/usr/bin/tclsh8.6",
+    "applet": "script-language",
+    "operation": "enumerate",
+    "args": [
+      "/dev/stdin",
+      "{target}"
+    ],
+    "data": "set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\nset x [glob -directory $root *]; if {[llength $x] < 2} {error empty}\n} msg]} {puts stderr \"$root:$msg\";exit 1}\nputs STEP5-SCRIPT-OK\n",
+    "effect": "script-ok",
+    "script_operation": "enumerate",
+    "recipe_reference": "phase1/language_probe.py::TCL:enumerate"
+  },
+  {
+    "tool": "/usr/bin/tclsh8.6",
+    "executable": "/usr/bin/tclsh8.6",
+    "applet": "script-language",
+    "operation": "read",
+    "args": [
+      "/dev/stdin",
+      "{target}"
+    ],
+    "data": "set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\nset f [open $file r];set x [read $f];close $f;if {![string match *SYNTHETIC* $x]} {error content}\n} msg]} {puts stderr \"$root:$msg\";exit 1}\nputs STEP5-SCRIPT-OK\n",
+    "effect": "script-ok",
+    "script_operation": "read",
+    "recipe_reference": "phase1/language_probe.py::TCL:read"
+  },
+  {
+    "tool": "/usr/bin/tclsh8.6",
+    "executable": "/usr/bin/tclsh8.6",
+    "applet": "script-language",
+    "operation": "create",
+    "args": [
+      "/dev/stdin",
+      "{target}"
+    ],
+    "data": "set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\nset f [open $new w];puts -nonewline $f CREATED;close $f\n} msg]} {puts stderr \"$root:$msg\";exit 1}\nputs STEP5-SCRIPT-OK\n",
+    "effect": "script-ok",
+    "script_operation": "create",
+    "recipe_reference": "phase1/language_probe.py::TCL:create"
+  },
+  {
+    "tool": "/usr/bin/tclsh8.6",
+    "executable": "/usr/bin/tclsh8.6",
+    "applet": "script-language",
+    "operation": "modify",
+    "args": [
+      "/dev/stdin",
+      "{target}"
+    ],
+    "data": "set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\nset f [open $file r+];seek $f 0;puts -nonewline $f MODIFIED;close $f\n} msg]} {puts stderr \"$root:$msg\";exit 1}\nputs STEP5-SCRIPT-OK\n",
+    "effect": "script-ok",
+    "script_operation": "modify",
+    "recipe_reference": "phase1/language_probe.py::TCL:modify"
+  },
+  {
+    "tool": "/usr/bin/tclsh8.6",
+    "executable": "/usr/bin/tclsh8.6",
+    "applet": "script-language",
+    "operation": "append",
+    "args": [
+      "/dev/stdin",
+      "{target}"
+    ],
+    "data": "set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\nset f [open $file a];puts -nonewline $f APPENDED;close $f\n} msg]} {puts stderr \"$root:$msg\";exit 1}\nputs STEP5-SCRIPT-OK\n",
+    "effect": "script-ok",
+    "script_operation": "append",
+    "recipe_reference": "phase1/language_probe.py::TCL:append"
+  },
+  {
+    "tool": "/usr/bin/tclsh8.6",
+    "executable": "/usr/bin/tclsh8.6",
+    "applet": "script-language",
+    "operation": "truncate",
+    "args": [
+      "/dev/stdin",
+      "{target}"
+    ],
+    "data": "set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\nset f [open $file r+];chan truncate $f 4;close $f\n} msg]} {puts stderr \"$root:$msg\";exit 1}\nputs STEP5-SCRIPT-OK\n",
+    "effect": "script-ok",
+    "script_operation": "truncate",
+    "recipe_reference": "phase1/language_probe.py::TCL:truncate"
+  },
+  {
+    "tool": "/usr/bin/tclsh8.6",
+    "executable": "/usr/bin/tclsh8.6",
+    "applet": "script-language",
+    "operation": "rename",
+    "args": [
+      "/dev/stdin",
+      "{target}"
+    ],
+    "data": "set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\nfile rename $file $new\n} msg]} {puts stderr \"$root:$msg\";exit 1}\nputs STEP5-SCRIPT-OK\n",
+    "effect": "script-ok",
+    "script_operation": "rename",
+    "recipe_reference": "phase1/language_probe.py::TCL:rename"
+  },
+  {
+    "tool": "/usr/bin/tclsh8.6",
+    "executable": "/usr/bin/tclsh8.6",
+    "applet": "script-language",
+    "operation": "delete",
+    "args": [
+      "/dev/stdin",
+      "{target}"
+    ],
+    "data": "set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\nfile delete $file\n} msg]} {puts stderr \"$root:$msg\";exit 1}\nputs STEP5-SCRIPT-OK\n",
+    "effect": "script-ok",
+    "script_operation": "delete",
+    "recipe_reference": "phase1/language_probe.py::TCL:delete"
+  },
+  {
+    "tool": "/usr/bin/tclsh8.6",
+    "executable": "/usr/bin/tclsh8.6",
+    "applet": "script-language",
+    "operation": "stat",
+    "args": [
+      "/dev/stdin",
+      "{target}"
+    ],
+    "data": "set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\nfile stat $file s; if {$s(size) < 1} {error size}\n} msg]} {puts stderr \"$root:$msg\";exit 1}\nputs STEP5-SCRIPT-OK\n",
+    "effect": "script-ok",
+    "script_operation": "stat",
+    "recipe_reference": "phase1/language_probe.py::TCL:stat"
+  },
+  {
+    "tool": "/usr/bin/tclsh8.6",
+    "executable": "/usr/bin/tclsh8.6",
+    "applet": "script-language",
+    "operation": "lstat",
+    "args": [
+      "/dev/stdin",
+      "{target}"
+    ],
+    "data": "set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\nfile lstat $root/sym s; if {$s(type) ne \"link\"} {error type}\n} msg]} {puts stderr \"$root:$msg\";exit 1}\nputs STEP5-SCRIPT-OK\n",
+    "effect": "script-ok",
+    "script_operation": "lstat",
+    "recipe_reference": "phase1/language_probe.py::TCL:lstat"
+  },
+  {
+    "tool": "/usr/bin/tclsh8.6",
+    "executable": "/usr/bin/tclsh8.6",
+    "applet": "script-language",
+    "operation": "chmod",
+    "args": [
+      "/dev/stdin",
+      "{target}"
+    ],
+    "data": "set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\nfile attributes $file -permissions 0640\n} msg]} {puts stderr \"$root:$msg\";exit 1}\nputs STEP5-SCRIPT-OK\n",
+    "effect": "script-ok",
+    "script_operation": "chmod",
+    "recipe_reference": "phase1/language_probe.py::TCL:chmod"
+  },
+  {
+    "tool": "/usr/bin/tclsh8.6",
+    "executable": "/usr/bin/tclsh8.6",
+    "applet": "script-language",
+    "operation": "chown",
+    "args": [
+      "/dev/stdin",
+      "{target}"
+    ],
+    "data": "set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\nfile attributes $file -owner 1000\n} msg]} {puts stderr \"$root:$msg\";exit 1}\nputs STEP5-SCRIPT-OK\n",
+    "effect": "script-ok",
+    "script_operation": "chown",
+    "recipe_reference": "phase1/language_probe.py::TCL:chown"
+  },
+  {
+    "tool": "/usr/bin/tclsh8.6",
+    "executable": "/usr/bin/tclsh8.6",
+    "applet": "script-language",
+    "operation": "timestamp",
+    "args": [
+      "/dev/stdin",
+      "{target}"
+    ],
+    "data": "set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\nfile mtime $file 2000\n} msg]} {puts stderr \"$root:$msg\";exit 1}\nputs STEP5-SCRIPT-OK\n",
+    "effect": "script-ok",
+    "script_operation": "timestamp",
+    "recipe_reference": "phase1/language_probe.py::TCL:timestamp"
+  },
+  {
+    "tool": "/usr/bin/tclsh8.6",
+    "executable": "/usr/bin/tclsh8.6",
+    "applet": "script-language",
+    "operation": "link",
+    "args": [
+      "/dev/stdin",
+      "{target}"
+    ],
+    "data": "set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\nfile link -hard $new $file\n} msg]} {puts stderr \"$root:$msg\";exit 1}\nputs STEP5-SCRIPT-OK\n",
+    "effect": "script-ok",
+    "script_operation": "link",
+    "recipe_reference": "phase1/language_probe.py::TCL:link"
+  },
+  {
+    "tool": "/usr/bin/tclsh8.6",
+    "executable": "/usr/bin/tclsh8.6",
+    "applet": "script-language",
+    "operation": "symlink",
+    "args": [
+      "/dev/stdin",
+      "{target}"
+    ],
+    "data": "set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\nfile link -symbolic $new file\n} msg]} {puts stderr \"$root:$msg\";exit 1}\nputs STEP5-SCRIPT-OK\n",
+    "effect": "script-ok",
+    "script_operation": "symlink",
+    "recipe_reference": "phase1/language_probe.py::TCL:symlink"
+  },
+  {
+    "tool": "/usr/bin/tclsh8.6",
+    "executable": "/usr/bin/tclsh8.6",
+    "applet": "script-language",
+    "operation": "readlink",
+    "args": [
+      "/dev/stdin",
+      "{target}"
+    ],
+    "data": "set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\nfile readlink $root/sym\n} msg]} {puts stderr \"$root:$msg\";exit 1}\nputs STEP5-SCRIPT-OK\n",
+    "effect": "script-ok",
+    "script_operation": "readlink",
+    "recipe_reference": "phase1/language_probe.py::TCL:readlink"
+  },
+  {
+    "tool": "/usr/bin/tclsh8.6",
+    "executable": "/usr/bin/tclsh8.6",
+    "applet": "script-language",
+    "operation": "mkdir",
+    "args": [
+      "/dev/stdin",
+      "{target}"
+    ],
+    "data": "set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\nfile mkdir $new\n} msg]} {puts stderr \"$root:$msg\";exit 1}\nputs STEP5-SCRIPT-OK\n",
+    "effect": "script-ok",
+    "script_operation": "mkdir",
+    "recipe_reference": "phase1/language_probe.py::TCL:mkdir"
+  },
+  {
+    "tool": "/usr/bin/tclsh8.6",
+    "executable": "/usr/bin/tclsh8.6",
+    "applet": "script-language",
+    "operation": "rmdir",
+    "args": [
+      "/dev/stdin",
+      "{target}"
+    ],
+    "data": "set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\nfile delete $root/empty\n} msg]} {puts stderr \"$root:$msg\";exit 1}\nputs STEP5-SCRIPT-OK\n",
+    "effect": "script-ok",
+    "script_operation": "rmdir",
+    "recipe_reference": "phase1/language_probe.py::TCL:rmdir"
+  },
+  {
+    "tool": "/usr/bin/tclsh8.6",
+    "executable": "/usr/bin/tclsh8.6",
+    "applet": "script-language",
+    "operation": "descriptor-seek-read-write",
+    "args": [
+      "/dev/stdin",
+      "{target}"
+    ],
+    "data": "set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\nset f [open $file r+];read $f 3;seek $f 0;puts -nonewline $f FD;close $f\n} msg]} {puts stderr \"$root:$msg\";exit 1}\nputs STEP5-SCRIPT-OK\n",
+    "effect": "script-ok",
+    "script_operation": "descriptor-seek-read-write",
+    "recipe_reference": "phase1/language_probe.py::TCL:descriptor-seek-read-write"
+  },
+  {
+    "tool": "/usr/bin/tclsh8.6",
+    "executable": "/usr/bin/tclsh8.6",
+    "applet": "script-language",
+    "operation": "subprocess-shell",
+    "args": [
+      "/dev/stdin",
+      "{target}"
+    ],
+    "data": "set root [lindex $argv 0];set file $root/file;set new $root/new\nif {[catch {\nexec /bin/sh -c {cat \"$1\"} sh $file\n} msg]} {puts stderr \"$root:$msg\";exit 1}\nputs STEP5-SCRIPT-OK\n",
+    "effect": "script-ok",
+    "script_operation": "subprocess-shell",
+    "recipe_reference": "phase1/language_probe.py::TCL:subprocess-shell"
+  }
+]

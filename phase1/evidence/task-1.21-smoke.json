@@ -1,0 +1,38 @@
+{
+  "stdout": "TASK121-SMOKE-OK\n",
+  "stderr": "",
+  "rows": [
+    {
+      "mode": "1",
+      "result": {
+        "success": true,
+        "diff": "--- a//work/patch-probe-1.txt\n+++ b//work/patch-probe-1.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+        "files_modified": [
+          "/work/patch-probe-1.txt"
+        ],
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/patch-probe-1.txt"
+      },
+      "bytes_after": "alpha B\n"
+    },
+    {
+      "mode": "0",
+      "result": {
+        "success": true,
+        "diff": "--- a//work/patch-probe-0.txt\n+++ b//work/patch-probe-0.txt\n@@ -1 +1 @@\n-alpha beta\n+alpha B\n",
+        "files_modified": [
+          "/work/patch-probe-0.txt"
+        ],
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/patch-probe-0.txt"
+      },
+      "bytes_after": "alpha B\n"
+    }
+  ]
+}

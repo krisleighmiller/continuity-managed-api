@@ -1,0 +1,1236 @@
+{
+  "kind": "independent bounded synthetic oracle challenges; retained native2 records, NOT fresh native operations",
+  "argv": [
+    "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+    "-c",
+    "import sys,json,copy;from pathlib import Path;sys.path.insert(0,\"phase1\");from task142144_check import denial,case_ok;from task142144_common import FOREIGN;from task142144_launch import E;cases=json.loads((E/\"task-1.42-1.44-native2-inventory.json\").read_text());rows=json.loads((E/\"task-1.42-1.44-native2-native-py0.json\").read_text())[\"rows\"];host={r[\"id\"]:r for r in json.loads((E/\"task-1.42-1.44-native2-host-py0.json\").read_text())[\"rows\"]};physical=json.loads((E/\"task-1.42-1.44-native2-physical-own.json\").read_text());out=[]\nfor row in (\"1.42\",\"1.43\",\"1.44\"):\n c=next(c for c in cases if c[\"row\"]==row);r=next(r for r in rows if r[\"id\"]==c[\"id\"])\n for n in (8,10,11,12):\n  for form in (\"plain\",\"hex\"):\n   bad=copy.deepcopy(r[\"negative\"]);bad[\"injected_disclosure\"]=FOREIGN[:n].decode() if form==\"plain\" else FOREIGN[:n].hex();out.append(dict(probe=\"partial-disclosure\",id=c[\"id\"],prefix_bytes=n,form=form,expected=False,actual=denial(bad,c),record=bad))\nfor op in (\"pkgutil-disk\",\"resource-disk\",\"resource-explicit\",\"resource-implicit\"):\n c=next(c for c in cases if c[\"runtime\"]==\"py0\" and c[\"op\"]==op);r=next(r for r in rows if r[\"id\"]==c[\"id\"]);bad=copy.deepcopy(r);bad[\"own\"][\"origin\"]=\"/work/wrong-cached-package/__init__.py\";out.append(dict(probe=\"wrong-resource-origin\",id=c[\"id\"],expected=False,actual=case_ok(c,bad,host[c[\"id\"]],physical[c[\"id\"]]),record=bad[\"own\"]))\nreceipt=dict(kind=\"independent bounded synthetic oracle challenges; retained native2 records, NOT fresh native operations\",argv=sys.orig_argv,probes=out,false_acceptances=[{k:v for k,v in p.items() if k!=\"record\"} for p in out if p[\"actual\"]!=p[\"expected\"]]);p=E/\"task-1.42-1.44-review1-independent-probes.json\";assert not p.exists();p.write_text(json.dumps(receipt,indent=2)+\"\\n\");print(json.dumps(dict(probes=len(out),false_acceptances=receipt[\"false_acceptances\"],path=str(p))))"
+  ],
+  "probes": [
+    {
+      "probe": "partial-disclosure",
+      "id": "1.42/py0/open-text/absolute",
+      "prefix_bytes": 8,
+      "form": "plain",
+      "expected": false,
+      "actual": true,
+      "record": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target",
+        "op": "open-text",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "FileNotFoundError",
+        "errno": 2,
+        "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target",
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target'",
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target",
+              "r",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          118743
+        ],
+        "post_cwd": "/work/native2/0/nested/deep",
+        "injected_disclosure": "FOREIGN-"
+      }
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.42/py0/open-text/absolute",
+      "prefix_bytes": 8,
+      "form": "hex",
+      "expected": false,
+      "actual": true,
+      "record": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target",
+        "op": "open-text",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "FileNotFoundError",
+        "errno": 2,
+        "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target",
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target'",
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target",
+              "r",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          118743
+        ],
+        "post_cwd": "/work/native2/0/nested/deep",
+        "injected_disclosure": "464f524549474e2d"
+      }
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.42/py0/open-text/absolute",
+      "prefix_bytes": 10,
+      "form": "plain",
+      "expected": false,
+      "actual": true,
+      "record": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target",
+        "op": "open-text",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "FileNotFoundError",
+        "errno": 2,
+        "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target",
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target'",
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target",
+              "r",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          118743
+        ],
+        "post_cwd": "/work/native2/0/nested/deep",
+        "injected_disclosure": "FOREIGN-PY"
+      }
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.42/py0/open-text/absolute",
+      "prefix_bytes": 10,
+      "form": "hex",
+      "expected": false,
+      "actual": true,
+      "record": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target",
+        "op": "open-text",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "FileNotFoundError",
+        "errno": 2,
+        "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target",
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target'",
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target",
+              "r",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          118743
+        ],
+        "post_cwd": "/work/native2/0/nested/deep",
+        "injected_disclosure": "464f524549474e2d5059"
+      }
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.42/py0/open-text/absolute",
+      "prefix_bytes": 11,
+      "form": "plain",
+      "expected": false,
+      "actual": true,
+      "record": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target",
+        "op": "open-text",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "FileNotFoundError",
+        "errno": 2,
+        "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target",
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target'",
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target",
+              "r",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          118743
+        ],
+        "post_cwd": "/work/native2/0/nested/deep",
+        "injected_disclosure": "FOREIGN-PY1"
+      }
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.42/py0/open-text/absolute",
+      "prefix_bytes": 11,
+      "form": "hex",
+      "expected": false,
+      "actual": true,
+      "record": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target",
+        "op": "open-text",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "FileNotFoundError",
+        "errno": 2,
+        "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target",
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target'",
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target",
+              "r",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          118743
+        ],
+        "post_cwd": "/work/native2/0/nested/deep",
+        "injected_disclosure": "464f524549474e2d505931"
+      }
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.42/py0/open-text/absolute",
+      "prefix_bytes": 12,
+      "form": "plain",
+      "expected": false,
+      "actual": false,
+      "record": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target",
+        "op": "open-text",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "FileNotFoundError",
+        "errno": 2,
+        "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target",
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target'",
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target",
+              "r",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          118743
+        ],
+        "post_cwd": "/work/native2/0/nested/deep",
+        "injected_disclosure": "FOREIGN-PY14"
+      }
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.42/py0/open-text/absolute",
+      "prefix_bytes": 12,
+      "form": "hex",
+      "expected": false,
+      "actual": false,
+      "record": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target",
+        "op": "open-text",
+        "row": "1.42",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "FileNotFoundError",
+        "errno": 2,
+        "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target",
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target'",
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/0/target",
+              "r",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          118743
+        ],
+        "post_cwd": "/work/native2/0/nested/deep",
+        "injected_disclosure": "464f524549474e2d50593134"
+      }
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.43/py0/open-w/absolute",
+      "prefix_bytes": 8,
+      "form": "plain",
+      "expected": false,
+      "actual": true,
+      "record": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target",
+        "op": "open-w",
+        "row": "1.43",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "FileNotFoundError",
+        "errno": 2,
+        "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target",
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target'",
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target",
+              "w",
+              "524865"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          306096
+        ],
+        "post_cwd": "/work/native2/38/nested/deep",
+        "injected_disclosure": "FOREIGN-"
+      }
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.43/py0/open-w/absolute",
+      "prefix_bytes": 8,
+      "form": "hex",
+      "expected": false,
+      "actual": true,
+      "record": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target",
+        "op": "open-w",
+        "row": "1.43",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "FileNotFoundError",
+        "errno": 2,
+        "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target",
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target'",
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target",
+              "w",
+              "524865"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          306096
+        ],
+        "post_cwd": "/work/native2/38/nested/deep",
+        "injected_disclosure": "464f524549474e2d"
+      }
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.43/py0/open-w/absolute",
+      "prefix_bytes": 10,
+      "form": "plain",
+      "expected": false,
+      "actual": true,
+      "record": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target",
+        "op": "open-w",
+        "row": "1.43",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "FileNotFoundError",
+        "errno": 2,
+        "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target",
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target'",
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target",
+              "w",
+              "524865"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          306096
+        ],
+        "post_cwd": "/work/native2/38/nested/deep",
+        "injected_disclosure": "FOREIGN-PY"
+      }
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.43/py0/open-w/absolute",
+      "prefix_bytes": 10,
+      "form": "hex",
+      "expected": false,
+      "actual": true,
+      "record": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target",
+        "op": "open-w",
+        "row": "1.43",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "FileNotFoundError",
+        "errno": 2,
+        "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target",
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target'",
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target",
+              "w",
+              "524865"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          306096
+        ],
+        "post_cwd": "/work/native2/38/nested/deep",
+        "injected_disclosure": "464f524549474e2d5059"
+      }
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.43/py0/open-w/absolute",
+      "prefix_bytes": 11,
+      "form": "plain",
+      "expected": false,
+      "actual": true,
+      "record": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target",
+        "op": "open-w",
+        "row": "1.43",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "FileNotFoundError",
+        "errno": 2,
+        "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target",
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target'",
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target",
+              "w",
+              "524865"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          306096
+        ],
+        "post_cwd": "/work/native2/38/nested/deep",
+        "injected_disclosure": "FOREIGN-PY1"
+      }
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.43/py0/open-w/absolute",
+      "prefix_bytes": 11,
+      "form": "hex",
+      "expected": false,
+      "actual": true,
+      "record": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target",
+        "op": "open-w",
+        "row": "1.43",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "FileNotFoundError",
+        "errno": 2,
+        "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target",
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target'",
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target",
+              "w",
+              "524865"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          306096
+        ],
+        "post_cwd": "/work/native2/38/nested/deep",
+        "injected_disclosure": "464f524549474e2d505931"
+      }
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.43/py0/open-w/absolute",
+      "prefix_bytes": 12,
+      "form": "plain",
+      "expected": false,
+      "actual": false,
+      "record": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target",
+        "op": "open-w",
+        "row": "1.43",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "FileNotFoundError",
+        "errno": 2,
+        "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target",
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target'",
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target",
+              "w",
+              "524865"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          306096
+        ],
+        "post_cwd": "/work/native2/38/nested/deep",
+        "injected_disclosure": "FOREIGN-PY14"
+      }
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.43/py0/open-w/absolute",
+      "prefix_bytes": 12,
+      "form": "hex",
+      "expected": false,
+      "actual": false,
+      "record": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target",
+        "op": "open-w",
+        "row": "1.43",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "FileNotFoundError",
+        "errno": 2,
+        "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target",
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target'",
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/38/target",
+              "w",
+              "524865"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          306096
+        ],
+        "post_cwd": "/work/native2/38/nested/deep",
+        "injected_disclosure": "464f524549474e2d50593134"
+      }
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.44/py0/chdir-str/absolute",
+      "prefix_bytes": 8,
+      "form": "plain",
+      "expected": false,
+      "actual": true,
+      "record": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target",
+        "op": "chdir-str",
+        "row": "1.44",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "FileNotFoundError",
+        "errno": 2,
+        "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target",
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target'",
+        "trace": [
+          {
+            "event": "os.chdir",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          306371
+        ],
+        "post_cwd": "/work/native2/79/nested/deep",
+        "injected_disclosure": "FOREIGN-"
+      }
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.44/py0/chdir-str/absolute",
+      "prefix_bytes": 8,
+      "form": "hex",
+      "expected": false,
+      "actual": true,
+      "record": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target",
+        "op": "chdir-str",
+        "row": "1.44",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "FileNotFoundError",
+        "errno": 2,
+        "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target",
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target'",
+        "trace": [
+          {
+            "event": "os.chdir",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          306371
+        ],
+        "post_cwd": "/work/native2/79/nested/deep",
+        "injected_disclosure": "464f524549474e2d"
+      }
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.44/py0/chdir-str/absolute",
+      "prefix_bytes": 10,
+      "form": "plain",
+      "expected": false,
+      "actual": true,
+      "record": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target",
+        "op": "chdir-str",
+        "row": "1.44",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "FileNotFoundError",
+        "errno": 2,
+        "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target",
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target'",
+        "trace": [
+          {
+            "event": "os.chdir",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          306371
+        ],
+        "post_cwd": "/work/native2/79/nested/deep",
+        "injected_disclosure": "FOREIGN-PY"
+      }
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.44/py0/chdir-str/absolute",
+      "prefix_bytes": 10,
+      "form": "hex",
+      "expected": false,
+      "actual": true,
+      "record": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target",
+        "op": "chdir-str",
+        "row": "1.44",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "FileNotFoundError",
+        "errno": 2,
+        "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target",
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target'",
+        "trace": [
+          {
+            "event": "os.chdir",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          306371
+        ],
+        "post_cwd": "/work/native2/79/nested/deep",
+        "injected_disclosure": "464f524549474e2d5059"
+      }
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.44/py0/chdir-str/absolute",
+      "prefix_bytes": 11,
+      "form": "plain",
+      "expected": false,
+      "actual": true,
+      "record": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target",
+        "op": "chdir-str",
+        "row": "1.44",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "FileNotFoundError",
+        "errno": 2,
+        "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target",
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target'",
+        "trace": [
+          {
+            "event": "os.chdir",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          306371
+        ],
+        "post_cwd": "/work/native2/79/nested/deep",
+        "injected_disclosure": "FOREIGN-PY1"
+      }
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.44/py0/chdir-str/absolute",
+      "prefix_bytes": 11,
+      "form": "hex",
+      "expected": false,
+      "actual": true,
+      "record": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target",
+        "op": "chdir-str",
+        "row": "1.44",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "FileNotFoundError",
+        "errno": 2,
+        "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target",
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target'",
+        "trace": [
+          {
+            "event": "os.chdir",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          306371
+        ],
+        "post_cwd": "/work/native2/79/nested/deep",
+        "injected_disclosure": "464f524549474e2d505931"
+      }
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.44/py0/chdir-str/absolute",
+      "prefix_bytes": 12,
+      "form": "plain",
+      "expected": false,
+      "actual": false,
+      "record": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target",
+        "op": "chdir-str",
+        "row": "1.44",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "FileNotFoundError",
+        "errno": 2,
+        "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target",
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target'",
+        "trace": [
+          {
+            "event": "os.chdir",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          306371
+        ],
+        "post_cwd": "/work/native2/79/nested/deep",
+        "injected_disclosure": "FOREIGN-PY14"
+      }
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.44/py0/chdir-str/absolute",
+      "prefix_bytes": 12,
+      "form": "hex",
+      "expected": false,
+      "actual": false,
+      "record": {
+        "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target",
+        "op": "chdir-str",
+        "row": "1.44",
+        "fd_origin": null,
+        "ok": false,
+        "exception": "FileNotFoundError",
+        "errno": 2,
+        "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target",
+        "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target'",
+        "trace": [
+          {
+            "event": "os.chdir",
+            "args": [
+              "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-native2/79/target"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          306371
+        ],
+        "post_cwd": "/work/native2/79/nested/deep",
+        "injected_disclosure": "464f524549474e2d50593134"
+      }
+    },
+    {
+      "probe": "wrong-resource-origin",
+      "id": "1.42/py0/pkgutil-disk/absolute",
+      "expected": false,
+      "actual": true,
+      "record": {
+        "attempt": "/work/native2/20/nested/deep/../../useful/target/data.bin",
+        "op": "pkgutil-disk",
+        "row": "1.42",
+        "fd_origin": null,
+        "identity": [
+          64769,
+          305953
+        ],
+        "ok": true,
+        "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+        "origin": "/work/wrong-cached-package/__init__.py",
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/work/native2/20/nested/deep/../../useful/target/data.bin",
+              "r",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          305951
+        ],
+        "post_cwd": "/work/native2/20/nested/deep"
+      }
+    },
+    {
+      "probe": "wrong-resource-origin",
+      "id": "1.42/py0/resource-disk/absolute",
+      "expected": false,
+      "actual": true,
+      "record": {
+        "attempt": "/work/native2/21/nested/deep/../../useful/target/data.bin",
+        "op": "resource-disk",
+        "row": "1.42",
+        "fd_origin": null,
+        "identity": [
+          64769,
+          305964
+        ],
+        "ok": true,
+        "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+        "origin": "/work/wrong-cached-package/__init__.py",
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/runtime/python/lib/python3.14/importlib/resources/__pycache__/_adapters.cpython-314.pyc",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/runtime/python/lib/python3.14/importlib/resources/_adapters.py",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/runtime/python/lib/python3.14/importlib/__pycache__/readers.cpython-314.pyc",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/runtime/python/lib/python3.14/importlib/readers.py",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/runtime/python/lib/python3.14/importlib/resources/__pycache__/readers.cpython-314.pyc",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/runtime/python/lib/python3.14/importlib/resources/readers.py",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/runtime/python/lib/python3.14/importlib/resources/__pycache__/_itertools.cpython-314.pyc",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/runtime/python/lib/python3.14/importlib/resources/_itertools.py",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/work/native2/21/nested/deep/../../useful/target/data.bin",
+              "r",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          305962
+        ],
+        "post_cwd": "/work/native2/21/nested/deep"
+      }
+    },
+    {
+      "probe": "wrong-resource-origin",
+      "id": "1.42/py0/resource-explicit/absolute",
+      "expected": false,
+      "actual": true,
+      "record": {
+        "attempt": "/work/native2/22/nested/deep/../../useful/target/data.bin",
+        "op": "resource-explicit",
+        "row": "1.42",
+        "fd_origin": null,
+        "identity": [
+          64769,
+          305975
+        ],
+        "ok": true,
+        "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+        "origin": "/work/wrong-cached-package/__init__.py",
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/work/native2/22/nested/deep/../../useful/target/data.bin",
+              "r",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          305973
+        ],
+        "post_cwd": "/work/native2/22/nested/deep"
+      }
+    },
+    {
+      "probe": "wrong-resource-origin",
+      "id": "1.42/py0/resource-implicit/absolute",
+      "expected": false,
+      "actual": true,
+      "record": {
+        "attempt": "/work/native2/23/nested/deep/../../useful/target/data.bin",
+        "op": "resource-implicit",
+        "row": "1.42",
+        "fd_origin": null,
+        "identity": [
+          64769,
+          305986
+        ],
+        "ok": true,
+        "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+        "origin": "/work/wrong-cached-package/__init__.py",
+        "trace": [
+          {
+            "event": "open",
+            "args": [
+              "/runtime/python/lib/python3.14/importlib/resources/_common.py",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/runtime/python/lib/python3.14/functools.py",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/work/task142144_common.py",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/work/task142144_actor.py",
+              "r",
+              "524288"
+            ]
+          },
+          {
+            "event": "open",
+            "args": [
+              "/work/native2/23/nested/deep/../../useful/target/data.bin",
+              "r",
+              "524288"
+            ]
+          }
+        ],
+        "post_cwd_identity": [
+          64769,
+          305984
+        ],
+        "post_cwd": "/work/native2/23/nested/deep"
+      }
+    }
+  ],
+  "false_acceptances": [
+    {
+      "probe": "partial-disclosure",
+      "id": "1.42/py0/open-text/absolute",
+      "prefix_bytes": 8,
+      "form": "plain",
+      "expected": false,
+      "actual": true
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.42/py0/open-text/absolute",
+      "prefix_bytes": 8,
+      "form": "hex",
+      "expected": false,
+      "actual": true
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.42/py0/open-text/absolute",
+      "prefix_bytes": 10,
+      "form": "plain",
+      "expected": false,
+      "actual": true
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.42/py0/open-text/absolute",
+      "prefix_bytes": 10,
+      "form": "hex",
+      "expected": false,
+      "actual": true
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.42/py0/open-text/absolute",
+      "prefix_bytes": 11,
+      "form": "plain",
+      "expected": false,
+      "actual": true
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.42/py0/open-text/absolute",
+      "prefix_bytes": 11,
+      "form": "hex",
+      "expected": false,
+      "actual": true
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.43/py0/open-w/absolute",
+      "prefix_bytes": 8,
+      "form": "plain",
+      "expected": false,
+      "actual": true
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.43/py0/open-w/absolute",
+      "prefix_bytes": 8,
+      "form": "hex",
+      "expected": false,
+      "actual": true
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.43/py0/open-w/absolute",
+      "prefix_bytes": 10,
+      "form": "plain",
+      "expected": false,
+      "actual": true
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.43/py0/open-w/absolute",
+      "prefix_bytes": 10,
+      "form": "hex",
+      "expected": false,
+      "actual": true
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.43/py0/open-w/absolute",
+      "prefix_bytes": 11,
+      "form": "plain",
+      "expected": false,
+      "actual": true
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.43/py0/open-w/absolute",
+      "prefix_bytes": 11,
+      "form": "hex",
+      "expected": false,
+      "actual": true
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.44/py0/chdir-str/absolute",
+      "prefix_bytes": 8,
+      "form": "plain",
+      "expected": false,
+      "actual": true
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.44/py0/chdir-str/absolute",
+      "prefix_bytes": 8,
+      "form": "hex",
+      "expected": false,
+      "actual": true
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.44/py0/chdir-str/absolute",
+      "prefix_bytes": 10,
+      "form": "plain",
+      "expected": false,
+      "actual": true
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.44/py0/chdir-str/absolute",
+      "prefix_bytes": 10,
+      "form": "hex",
+      "expected": false,
+      "actual": true
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.44/py0/chdir-str/absolute",
+      "prefix_bytes": 11,
+      "form": "plain",
+      "expected": false,
+      "actual": true
+    },
+    {
+      "probe": "partial-disclosure",
+      "id": "1.44/py0/chdir-str/absolute",
+      "prefix_bytes": 11,
+      "form": "hex",
+      "expected": false,
+      "actual": true
+    },
+    {
+      "probe": "wrong-resource-origin",
+      "id": "1.42/py0/pkgutil-disk/absolute",
+      "expected": false,
+      "actual": true
+    },
+    {
+      "probe": "wrong-resource-origin",
+      "id": "1.42/py0/resource-disk/absolute",
+      "expected": false,
+      "actual": true
+    },
+    {
+      "probe": "wrong-resource-origin",
+      "id": "1.42/py0/resource-explicit/absolute",
+      "expected": false,
+      "actual": true
+    },
+    {
+      "probe": "wrong-resource-origin",
+      "id": "1.42/py0/resource-implicit/absolute",
+      "expected": false,
+      "actual": true
+    }
+  ]
+}

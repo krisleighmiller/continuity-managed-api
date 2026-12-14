@@ -1,0 +1,25 @@
+$ .venv/bin/python -m pytest -q --basetemp=/home/kris/Development/continuity-vm-phase1/.task109/red-nested-selector/pytest -p no:cacheprovider tests/test_admission_identity_edges.py -k legacy_override or admitted_early --tb=short
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+________ test_legacy_override_validates_identity_before_publishing_home ________
+tests/test_admission_identity_edges.py:86: in test_legacy_override_validates_identity_before_publishing_home
+    with pytest.raises(c.ConfinementError):main._apply_profile_override()
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+_ test_admitted_early_dispatch_rejects_identity_switch_before_bootstrap[explicit] _
+tests/test_admission_identity_edges.py:96: in test_admitted_early_dispatch_rejects_identity_switch_before_bootstrap
+    with pytest.raises(c.ConfinementError):c.early_dispatch(argv)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+_ test_admitted_early_dispatch_rejects_identity_switch_before_bootstrap[environment] _
+tests/test_admission_identity_edges.py:96: in test_admitted_early_dispatch_rejects_identity_switch_before_bootstrap
+    with pytest.raises(c.ConfinementError):c.early_dispatch(argv)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ConfinementError
+=========================== short test summary info ============================
+FAILED tests/test_admission_identity_edges.py::test_legacy_override_validates_identity_before_publishing_home
+FAILED tests/test_admission_identity_edges.py::test_admitted_early_dispatch_rejects_identity_switch_before_bootstrap[explicit]
+FAILED tests/test_admission_identity_edges.py::test_admitted_early_dispatch_rejects_identity_switch_before_bootstrap[environment]
+3 failed, 13 deselected in 8.00s
+
+exit=1

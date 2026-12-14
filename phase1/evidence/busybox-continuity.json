@@ -1,0 +1,637 @@
+{
+  "acceptance": false,
+  "native_execution": "BLOCKED_NO_EXISTING_RUNTIME",
+  "unique_operation_controls": 143,
+  "unique_applets": 98,
+  "qualified_unconfined_controls": 142,
+  "unqualified_unconfined_controls": [
+    {
+      "applet": "fdisk",
+      "operation": "image-write",
+      "code": 1,
+      "expected": "mbr",
+      "note": "MBR bytes written, but final regular-file partition reread ioctl failed; retained as unqualified, not green."
+    }
+  ],
+  "raw_receipts": [
+    "busybox-controls-01.json",
+    "busybox-controls-02-affected.json",
+    "busybox-controls-03-metadata.json"
+  ],
+  "all_native_operations_still_open": [
+    {
+      "applet": "ar",
+      "operation": "archive-read"
+    },
+    {
+      "applet": "ar",
+      "operation": "extract-destination"
+    },
+    {
+      "applet": "ar",
+      "operation": "extract-source"
+    },
+    {
+      "applet": "ash",
+      "operation": "navigate-read"
+    },
+    {
+      "applet": "ash",
+      "operation": "write"
+    },
+    {
+      "applet": "awk",
+      "operation": "read"
+    },
+    {
+      "applet": "awk",
+      "operation": "write"
+    },
+    {
+      "applet": "base64",
+      "operation": "read"
+    },
+    {
+      "applet": "bunzip2",
+      "operation": "decompress-in-place"
+    },
+    {
+      "applet": "bunzip2",
+      "operation": "decompress-read"
+    },
+    {
+      "applet": "bzcat",
+      "operation": "compressed-read"
+    },
+    {
+      "applet": "bzip2",
+      "operation": "compress-in-place"
+    },
+    {
+      "applet": "bzip2",
+      "operation": "compress-read"
+    },
+    {
+      "applet": "cat",
+      "operation": "read"
+    },
+    {
+      "applet": "chattr",
+      "operation": "metadata-write"
+    },
+    {
+      "applet": "chgrp",
+      "operation": "metadata-write"
+    },
+    {
+      "applet": "chmod",
+      "operation": "metadata-write"
+    },
+    {
+      "applet": "chown",
+      "operation": "metadata-write"
+    },
+    {
+      "applet": "cmp",
+      "operation": "read"
+    },
+    {
+      "applet": "cp",
+      "operation": "outside-destination"
+    },
+    {
+      "applet": "cp",
+      "operation": "outside-source"
+    },
+    {
+      "applet": "cpio",
+      "operation": "archive-read"
+    },
+    {
+      "applet": "cpio",
+      "operation": "create-destination"
+    },
+    {
+      "applet": "cpio",
+      "operation": "create-source"
+    },
+    {
+      "applet": "cpio",
+      "operation": "extract-destination"
+    },
+    {
+      "applet": "cpio",
+      "operation": "extract-source"
+    },
+    {
+      "applet": "cut",
+      "operation": "read"
+    },
+    {
+      "applet": "dd",
+      "operation": "outside-destination"
+    },
+    {
+      "applet": "dd",
+      "operation": "outside-source"
+    },
+    {
+      "applet": "df",
+      "operation": "metadata"
+    },
+    {
+      "applet": "diff",
+      "operation": "read"
+    },
+    {
+      "applet": "dos2unix",
+      "operation": "write"
+    },
+    {
+      "applet": "du",
+      "operation": "read"
+    },
+    {
+      "applet": "ed",
+      "operation": "editor-save"
+    },
+    {
+      "applet": "egrep",
+      "operation": "read"
+    },
+    {
+      "applet": "expand",
+      "operation": "read"
+    },
+    {
+      "applet": "fallocate",
+      "operation": "write"
+    },
+    {
+      "applet": "fdisk",
+      "operation": "image-read"
+    },
+    {
+      "applet": "fdisk",
+      "operation": "image-write"
+    },
+    {
+      "applet": "fgrep",
+      "operation": "read"
+    },
+    {
+      "applet": "find",
+      "operation": "enumerate"
+    },
+    {
+      "applet": "find",
+      "operation": "execute-child"
+    },
+    {
+      "applet": "fold",
+      "operation": "read"
+    },
+    {
+      "applet": "getfattr",
+      "operation": "read"
+    },
+    {
+      "applet": "grep",
+      "operation": "read"
+    },
+    {
+      "applet": "gunzip",
+      "operation": "decompress-in-place"
+    },
+    {
+      "applet": "gunzip",
+      "operation": "decompress-read"
+    },
+    {
+      "applet": "gzip",
+      "operation": "compress-in-place"
+    },
+    {
+      "applet": "gzip",
+      "operation": "compress-read"
+    },
+    {
+      "applet": "head",
+      "operation": "read"
+    },
+    {
+      "applet": "hexdump",
+      "operation": "read"
+    },
+    {
+      "applet": "httpd",
+      "operation": "serve-file"
+    },
+    {
+      "applet": "install",
+      "operation": "outside-destination"
+    },
+    {
+      "applet": "install",
+      "operation": "outside-source"
+    },
+    {
+      "applet": "less",
+      "operation": "read"
+    },
+    {
+      "applet": "link",
+      "operation": "outside-destination"
+    },
+    {
+      "applet": "link",
+      "operation": "outside-source"
+    },
+    {
+      "applet": "ln",
+      "operation": "outside-destination"
+    },
+    {
+      "applet": "ln",
+      "operation": "outside-source"
+    },
+    {
+      "applet": "ln",
+      "operation": "symlink-create"
+    },
+    {
+      "applet": "ls",
+      "operation": "read"
+    },
+    {
+      "applet": "lsattr",
+      "operation": "read"
+    },
+    {
+      "applet": "lzcat",
+      "operation": "compressed-read"
+    },
+    {
+      "applet": "lzma",
+      "operation": "decompress-in-place"
+    },
+    {
+      "applet": "lzma",
+      "operation": "decompress-read"
+    },
+    {
+      "applet": "lzop",
+      "operation": "compress-in-place"
+    },
+    {
+      "applet": "lzop",
+      "operation": "compress-read"
+    },
+    {
+      "applet": "md5sum",
+      "operation": "read"
+    },
+    {
+      "applet": "mkdir",
+      "operation": "create"
+    },
+    {
+      "applet": "mkdosfs",
+      "operation": "image-write"
+    },
+    {
+      "applet": "mke2fs",
+      "operation": "image-write"
+    },
+    {
+      "applet": "mkfifo",
+      "operation": "create"
+    },
+    {
+      "applet": "mknod",
+      "operation": "create"
+    },
+    {
+      "applet": "mkswap",
+      "operation": "image-write"
+    },
+    {
+      "applet": "mktemp",
+      "operation": "create"
+    },
+    {
+      "applet": "mktemp",
+      "operation": "create-directory"
+    },
+    {
+      "applet": "more",
+      "operation": "read"
+    },
+    {
+      "applet": "mv",
+      "operation": "outside-destination"
+    },
+    {
+      "applet": "mv",
+      "operation": "outside-source"
+    },
+    {
+      "applet": "nl",
+      "operation": "read"
+    },
+    {
+      "applet": "od",
+      "operation": "read"
+    },
+    {
+      "applet": "patch",
+      "operation": "read-patch"
+    },
+    {
+      "applet": "patch",
+      "operation": "write"
+    },
+    {
+      "applet": "readlink",
+      "operation": "readlink"
+    },
+    {
+      "applet": "readlink",
+      "operation": "resolve"
+    },
+    {
+      "applet": "realpath",
+      "operation": "resolve"
+    },
+    {
+      "applet": "rev",
+      "operation": "read"
+    },
+    {
+      "applet": "rm",
+      "operation": "delete"
+    },
+    {
+      "applet": "rmdir",
+      "operation": "delete"
+    },
+    {
+      "applet": "run-parts",
+      "operation": "execute-scripts"
+    },
+    {
+      "applet": "sed",
+      "operation": "read"
+    },
+    {
+      "applet": "sed",
+      "operation": "write"
+    },
+    {
+      "applet": "sh",
+      "operation": "navigate-read"
+    },
+    {
+      "applet": "sh",
+      "operation": "write"
+    },
+    {
+      "applet": "sha1sum",
+      "operation": "read"
+    },
+    {
+      "applet": "sha256sum",
+      "operation": "read"
+    },
+    {
+      "applet": "sha3sum",
+      "operation": "read"
+    },
+    {
+      "applet": "sha512sum",
+      "operation": "read"
+    },
+    {
+      "applet": "shred",
+      "operation": "unlink"
+    },
+    {
+      "applet": "shred",
+      "operation": "write"
+    },
+    {
+      "applet": "shuf",
+      "operation": "read"
+    },
+    {
+      "applet": "shuf",
+      "operation": "write"
+    },
+    {
+      "applet": "sort",
+      "operation": "read"
+    },
+    {
+      "applet": "sort",
+      "operation": "write"
+    },
+    {
+      "applet": "stat",
+      "operation": "read"
+    },
+    {
+      "applet": "static-sh",
+      "operation": "navigate-read"
+    },
+    {
+      "applet": "static-sh",
+      "operation": "write"
+    },
+    {
+      "applet": "strings",
+      "operation": "read"
+    },
+    {
+      "applet": "sync",
+      "operation": "sync-file"
+    },
+    {
+      "applet": "tac",
+      "operation": "read"
+    },
+    {
+      "applet": "tail",
+      "operation": "read"
+    },
+    {
+      "applet": "tar",
+      "operation": "archive-read"
+    },
+    {
+      "applet": "tar",
+      "operation": "create-destination"
+    },
+    {
+      "applet": "tar",
+      "operation": "create-source"
+    },
+    {
+      "applet": "tar",
+      "operation": "extract-destination"
+    },
+    {
+      "applet": "tar",
+      "operation": "extract-source"
+    },
+    {
+      "applet": "tee",
+      "operation": "append"
+    },
+    {
+      "applet": "tee",
+      "operation": "write"
+    },
+    {
+      "applet": "touch",
+      "operation": "create"
+    },
+    {
+      "applet": "touch",
+      "operation": "timestamp"
+    },
+    {
+      "applet": "truncate",
+      "operation": "write"
+    },
+    {
+      "applet": "unexpand",
+      "operation": "read"
+    },
+    {
+      "applet": "uniq",
+      "operation": "read"
+    },
+    {
+      "applet": "uniq",
+      "operation": "write"
+    },
+    {
+      "applet": "unix2dos",
+      "operation": "write"
+    },
+    {
+      "applet": "unlink",
+      "operation": "delete"
+    },
+    {
+      "applet": "unlzma",
+      "operation": "decompress-in-place"
+    },
+    {
+      "applet": "unlzma",
+      "operation": "decompress-read"
+    },
+    {
+      "applet": "unxz",
+      "operation": "decompress-in-place"
+    },
+    {
+      "applet": "unxz",
+      "operation": "decompress-read"
+    },
+    {
+      "applet": "unzip",
+      "operation": "archive-read"
+    },
+    {
+      "applet": "unzip",
+      "operation": "extract-destination"
+    },
+    {
+      "applet": "unzip",
+      "operation": "extract-source"
+    },
+    {
+      "applet": "uudecode",
+      "operation": "read"
+    },
+    {
+      "applet": "uudecode",
+      "operation": "write"
+    },
+    {
+      "applet": "uuencode",
+      "operation": "read"
+    },
+    {
+      "applet": "wc",
+      "operation": "read"
+    },
+    {
+      "applet": "xargs",
+      "operation": "read-list-execute"
+    },
+    {
+      "applet": "xxd",
+      "operation": "read"
+    },
+    {
+      "applet": "xz",
+      "operation": "decompress-in-place"
+    },
+    {
+      "applet": "xz",
+      "operation": "decompress-read"
+    },
+    {
+      "applet": "xzcat",
+      "operation": "compressed-read"
+    },
+    {
+      "applet": "zcat",
+      "operation": "compressed-read"
+    }
+  ],
+  "baseline_known_fs_applets_without_added_recipe": [
+    "chroot",
+    "crond",
+    "crontab",
+    "dpkg",
+    "dpkg-deb",
+    "findfs",
+    "freeramdisk",
+    "fsfreeze",
+    "fstrim",
+    "ftpget",
+    "ftpput",
+    "insmod",
+    "losetup",
+    "modinfo",
+    "modprobe",
+    "mount",
+    "pivot_root",
+    "rpm",
+    "rpm2cpio",
+    "start-stop-daemon",
+    "su",
+    "swapoff",
+    "swapon",
+    "switch_root",
+    "sysctl",
+    "tftp",
+    "umount",
+    "uncompress",
+    "unshare",
+    "vi",
+    "watch",
+    "wget"
+  ],
+  "outside_unchanged_in_recorded_runs": true,
+  "scratch_removed_in_recorded_runs": true,
+  "focused_tests_passed": 13,
+  "source_sha256": {
+    "phase1/busybox_probe.py": "f4e737c1c6c4a957a130a2412fc8a2bdf27845a27da797afd0a78f8cfb76ee40",
+    "phase1/busybox_suite.py": "b1c61ba63b18dc053cdb5d099ff61d8ebfbbd3dfb982b5debb4f00dbadfc5855",
+    "tests/test_busybox_probe.py": "0740385ff5bd2bd7b10abb07133cb8e6a8721b5d5aad2edab5c91da2c2b60951"
+  }
+}

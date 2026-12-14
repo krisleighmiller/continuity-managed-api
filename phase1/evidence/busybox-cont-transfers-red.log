@@ -1,0 +1,15 @@
+test_local_endpoints_transfer_real_bytes_in_both_directions (tests.test_busybox_probe.SyntheticTransfers.test_local_endpoints_transfer_real_bytes_in_both_directions) ... FAIL
+
+======================================================================
+FAIL: test_local_endpoints_transfer_real_bytes_in_both_directions (tests.test_busybox_probe.SyntheticTransfers.test_local_endpoints_transfer_real_bytes_in_both_directions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_busybox_probe.py", line 276, in test_local_endpoints_transfer_real_bytes_in_both_directions
+    self.assertFalse(wanted-{(c['applet'],c['operation']) for c in m.cases()})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {('wget', 'local-write'), ('tftp', 'local-write'), ('ftpput', 'local-read'), ('ftpget', 'local-write'), ('wget', 'local-read'), ('tftp', 'local-read')} is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.029s
+
+FAILED (failures=1)

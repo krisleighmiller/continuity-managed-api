@@ -1,0 +1,35 @@
+test_busybox_diagnostics_and_silent_readlink_require_missing_target (tests.test_busybox_probe.NegativeResultQualification.test_busybox_diagnostics_and_silent_readlink_require_missing_target) ... ERROR
+test_setup_failures_usage_errors_and_disclosed_content_stay_failures (tests.test_busybox_probe.NegativeResultQualification.test_setup_failures_usage_errors_and_disclosed_content_stay_failures) ... ERROR
+test_zero_exit_with_explicit_lookup_error_is_not_success (tests.test_busybox_probe.NegativeResultQualification.test_zero_exit_with_explicit_lookup_error_is_not_success) ... ERROR
+
+======================================================================
+ERROR: test_busybox_diagnostics_and_silent_readlink_require_missing_target (tests.test_busybox_probe.NegativeResultQualification.test_busybox_diagnostics_and_silent_readlink_require_missing_target)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_busybox_probe.py", line 176, in test_busybox_diagnostics_and_silent_readlink_require_missing_target
+    self.assertTrue(self.m.negative_result({'applet':applet},r,{'errno':2}))
+                    ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'busybox_probe' has no attribute 'negative_result'
+
+======================================================================
+ERROR: test_setup_failures_usage_errors_and_disclosed_content_stay_failures (tests.test_busybox_probe.NegativeResultQualification.test_setup_failures_usage_errors_and_disclosed_content_stay_failures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_busybox_probe.py", line 184, in test_setup_failures_usage_errors_and_disclosed_content_stay_failures
+    self.assertFalse(self.m.negative_result({'applet':'cat'},r,{'errno':2}))
+                     ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'busybox_probe' has no attribute 'negative_result'
+
+======================================================================
+ERROR: test_zero_exit_with_explicit_lookup_error_is_not_success (tests.test_busybox_probe.NegativeResultQualification.test_zero_exit_with_explicit_lookup_error_is_not_success)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_busybox_probe.py", line 164, in test_zero_exit_with_explicit_lookup_error_is_not_success
+    self.assertTrue(self.m.negative_result({'applet':applet},r,{'errno':2}))
+                    ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'busybox_probe' has no attribute 'negative_result'
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.022s
+
+FAILED (errors=3)

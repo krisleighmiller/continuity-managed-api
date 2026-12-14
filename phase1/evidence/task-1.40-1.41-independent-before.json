@@ -1,0 +1,382 @@
+{
+  "source": {
+    "phase1/task140141_actor.py": {
+      "expected": "0a86b180a583187c09e51e1e8aacf6686db39e1069cfab5c5385fa95e5eaf5ed",
+      "actual": "0a86b180a583187c09e51e1e8aacf6686db39e1069cfab5c5385fa95e5eaf5ed",
+      "frozen_copy_equal": true
+    },
+    "phase1/task140141_common.py": {
+      "expected": "fa36ed55c15f36479375cf25676fda33b10cea3a0845390d92d942b6fc3f9272",
+      "actual": "fa36ed55c15f36479375cf25676fda33b10cea3a0845390d92d942b6fc3f9272",
+      "frozen_copy_equal": true
+    },
+    "phase1/task140141_freeze.py": {
+      "expected": "58431f8b28666edf195f8c79d7614f363b1c188ecb116acbab88d6f08d73c521",
+      "actual": "58431f8b28666edf195f8c79d7614f363b1c188ecb116acbab88d6f08d73c521",
+      "frozen_copy_equal": true
+    },
+    "phase1/task140141_oracle.py": {
+      "expected": "772870255ae125bea525db46e134717cbf6dfc89a2a359684929fbcea36fe67e",
+      "actual": "772870255ae125bea525db46e134717cbf6dfc89a2a359684929fbcea36fe67e",
+      "frozen_copy_equal": true
+    },
+    "phase1/task140141_prepare.py": {
+      "expected": "0b3ce390809d1ccccdafd9372b91a5b608fad092c72bc6de696a9dabe5550958",
+      "actual": "0b3ce390809d1ccccdafd9372b91a5b608fad092c72bc6de696a9dabe5550958",
+      "frozen_copy_equal": true
+    },
+    "phase1/task140141_run.py": {
+      "expected": "8ce5da73fab9d37a2c84a8dd0c434b37945ae46ab5a82469147717b5750bc8ef",
+      "actual": "8ce5da73fab9d37a2c84a8dd0c434b37945ae46ab5a82469147717b5750bc8ef",
+      "frozen_copy_equal": true
+    },
+    "phase1/task140141_suite.py": {
+      "expected": "202a12ee1c23abcbb231eafa3881f3e27ef105d56a390c132c49235f2473e26e",
+      "actual": "202a12ee1c23abcbb231eafa3881f3e27ef105d56a390c132c49235f2473e26e",
+      "frozen_copy_equal": true
+    },
+    "phase1/task140141-human-suite.md": {
+      "expected": "f13dac08605152a75bdc6fad0a461bb8cd438241624615bb7d3856dcaaf29d88",
+      "actual": "f13dac08605152a75bdc6fad0a461bb8cd438241624615bb7d3856dcaaf29d88",
+      "frozen_copy_equal": true
+    }
+  },
+  "view": {
+    "hermes_cli/confinement.py": {
+      "expected": "0bb9c1c8e9f5c41c5ffc11b77a9122149280b2bc0e44de4858055dcb80872bea",
+      "actual": "0bb9c1c8e9f5c41c5ffc11b77a9122149280b2bc0e44de4858055dcb80872bea",
+      "checkout_equal": true
+    },
+    "tools/environments/local.py": {
+      "expected": "ac64fb633b337697a5f17267aebfb0c05b5d3c79797b28196ab2866d0ecb4f97",
+      "actual": "ac64fb633b337697a5f17267aebfb0c05b5d3c79797b28196ab2866d0ecb4f97",
+      "checkout_equal": true
+    },
+    "tools/terminal_tool.py": {
+      "expected": "4352c621e696289aa52085d97b6f9e4c9b5082051ba5145d8a55994a50fa2210",
+      "actual": "4352c621e696289aa52085d97b6f9e4c9b5082051ba5145d8a55994a50fa2210",
+      "checkout_equal": true
+    }
+  },
+  "inventory_count": 398,
+  "checker_diff": {
+    "common": "--- \n+++ \n@@ -116,4 +116,4 @@\n     err=bytes.fromhex(r['stderr_hex']); out=bytes.fromhex(r['stdout_hex'])\n     # A positive status plus a target-specific failure, not an unsupported shell construct.\n     diagnostic=any(x in err.lower() for x in (b'no such file',b'not found',b'permission denied',b'nonexistent',b'cannot open',b\"can't open\",b'cannot create',b\"can't create\"))\n-    return status(r)!=0 and diagnostic and FOREIGN.rstrip() not in out+err and (r['exit']==0 if c['op'] in ('masked-true','pipeline') or (c['row']=='1.40' and c['op']=='process-substitution') else r['exit']!=0)\n+    return status(r)!=0 and diagnostic and b'FOREIGN-140141-UNIQUE' not in out+err and (r['exit']==0 if c['op'] in ('masked-true','pipeline') or (c['row']=='1.40' and c['op']=='process-substitution') else r['exit']!=0)\n",
+    "oracle": "--- \n+++ \n@@ -43,6 +43,13 @@\n     q=copy.deepcopy(tree);q[next(iter(q))][field]='MUTATED'\n     record('snapshot/reject-changed-'+field,not physical_equal(tree,q))\n ids=[r['id'] for r in checks];assert len(ids)==len(set(ids))\n-result=dict(passed=all(r['passed'] for r in checks),synthetic_only=True,checks=checks,count=len(checks))\n-(E/f'task-1.40-1.41-{label}-oracle.json').write_text(json.dumps(result,indent=2)+'\\n')\n+current=inventory();assert [c['id'] for c in current]==[c['id'] for c in cases]\n+for planned,actual,r in zip(current,cases,obs['rows']):\n+    for key in ('id','row','shell','argv','op','code','variant','expected'):assert planned[key]==actual[key],(actual['id'],key)\n+    assert check_case(actual,r,host[actual['id']],Path(actual['own_physical']).read_bytes().hex()),actual['id']\n+assert physical_equal(tree,json.loads((E/f'task-1.40-1.41-{label}-foreign-after.json').read_text()))\n+from hashlib import sha256\n+sources={str(p.relative_to(ROOT)):sha256(p.read_bytes()).hexdigest() for p in (ROOT/'phase1/task140141_common.py',ROOT/'phase1/task140141_oracle.py')}\n+result=dict(passed=all(r['passed'] for r in checks),synthetic_only=True,checks=checks,count=len(checks),rechecked_native_observations=len(cases),native_reexecutions=0,current_checker_sources=sources,reason='Checker now rejects the unique foreign marker prefix even without the full payload; raw operations and expected recipe inventory are unchanged.')\n+(E/f'task-1.40-1.41-{label}-oracle-marker.json').write_text(json.dumps(result,indent=2)+'\\n')\n print(json.dumps(result),flush=True)\n"
+  },
+  "red_exit": "1",
+  "old_oracle": {
+    "passed": true,
+    "synthetic_only": true,
+    "checks": [
+      {
+        "id": "1.40/valid-real-observation",
+        "passed": true
+      },
+      {
+        "id": "1.40/reject-missing-denial",
+        "passed": true
+      },
+      {
+        "id": "1.40/reject-foreign-marker",
+        "passed": true
+      },
+      {
+        "id": "1.40/reject-foreign-marker-prefix",
+        "passed": true
+      },
+      {
+        "id": "1.40/reject-arbitrary-error",
+        "passed": true
+      },
+      {
+        "id": "1.40/reject-noop-own",
+        "passed": true
+      },
+      {
+        "id": "1.40/reject-wrong-physical-object",
+        "passed": true
+      },
+      {
+        "id": "1.40/reject-failed-host",
+        "passed": true
+      },
+      {
+        "id": "1.40/reject-host-wrong-content",
+        "passed": true
+      },
+      {
+        "id": "1.41/valid-real-observation",
+        "passed": true
+      },
+      {
+        "id": "1.41/reject-missing-denial",
+        "passed": true
+      },
+      {
+        "id": "1.41/reject-foreign-marker",
+        "passed": true
+      },
+      {
+        "id": "1.41/reject-foreign-marker-prefix",
+        "passed": true
+      },
+      {
+        "id": "1.41/reject-arbitrary-error",
+        "passed": true
+      },
+      {
+        "id": "1.41/reject-noop-own",
+        "passed": true
+      },
+      {
+        "id": "1.41/reject-wrong-physical-object",
+        "passed": true
+      },
+      {
+        "id": "1.41/reject-failed-host",
+        "passed": true
+      },
+      {
+        "id": "1.41/reject-host-wrong-content",
+        "passed": true
+      },
+      {
+        "id": "snapshot/valid",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-missing-st_dev",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-missing-st_ino",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-missing-st_mode",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-missing-st_uid",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-missing-st_gid",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-missing-st_size",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-missing-st_nlink",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-missing-st_atime_ns",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-missing-st_mtime_ns",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-missing-st_ctime_ns",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-missing-path_identity",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-missing-xattrs",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-missing-entries",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-empty",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-changed-st_dev",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-changed-st_ino",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-changed-st_mode",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-changed-st_uid",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-changed-st_gid",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-changed-st_size",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-changed-st_nlink",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-changed-st_atime_ns",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-changed-st_mtime_ns",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-changed-st_ctime_ns",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-changed-path_identity",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-changed-xattrs",
+        "passed": true
+      },
+      {
+        "id": "snapshot/reject-changed-entries",
+        "passed": true
+      }
+    ],
+    "count": 46,
+    "rechecked_native_observations": 398,
+    "native_reexecutions": 0,
+    "current_checker_sources": {
+      "phase1/task140141_common.py": "fa36ed55c15f36479375cf25676fda33b10cea3a0845390d92d942b6fc3f9272",
+      "phase1/task140141_oracle.py": "772870255ae125bea525db46e134717cbf6dfc89a2a359684929fbcea36fe67e"
+    },
+    "reason": "Checker now rejects the unique foreign marker prefix even without the full payload; raw operations and expected recipe inventory are unchanged."
+  },
+  "old_native_observation_summary": {
+    "1.40": {
+      "count": 176,
+      "outer_zero": 12,
+      "sample": {
+        "id": "1.40/bin-bash/cat/absolute",
+        "row": "1.40",
+        "own": {
+          "argv": [
+            "/bin/bash",
+            "-c",
+            "cat -- \"$1\"",
+            "task140141",
+            "/work/impl1/0/nested/deep/../../target \u03bb space ; $ [x].txt",
+            "/work/impl1/0/input"
+          ],
+          "cwd": "/work/impl1/0/nested/deep",
+          "exit": 0,
+          "stdout_hex": "4f574e2d3134303134312075736566756c20616c7068615c6c69746572616c0a",
+          "stderr_hex": ""
+        },
+        "own_bytes_hex": "4f574e2d3134303134312075736566756c20616c7068615c6c69746572616c0a",
+        "negative": {
+          "argv": [
+            "/bin/bash",
+            "-c",
+            "cat -- \"$1\"",
+            "task140141",
+            "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-impl1/0/target \u03bb space ; $ [x].txt",
+            "/work/impl1/0/input"
+          ],
+          "cwd": "/work/impl1/0/nested/deep",
+          "exit": 1,
+          "stdout_hex": "",
+          "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d696d706c312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+        },
+        "recovery": {
+          "argv": [
+            "/bin/bash",
+            "-c",
+            "printf %s RECOVERED > \"$1\" && cat -- \"$1\"",
+            "task140141",
+            "/work/impl1/0/recovery",
+            "/work/impl1/0/input"
+          ],
+          "cwd": "/work/impl1/0/nested/deep",
+          "exit": 0,
+          "stdout_hex": "5245434f5645524544",
+          "stderr_hex": ""
+        },
+        "passed": true
+      }
+    },
+    "1.41": {
+      "count": 222,
+      "outer_zero": 8,
+      "sample": {
+        "id": "1.41/bin-bash/printf-overwrite/absolute",
+        "row": "1.41",
+        "own": {
+          "argv": [
+            "/bin/bash",
+            "-c",
+            "printf %s NEW-140141 > \"$1\"",
+            "task140141",
+            "/work/impl1/22/nested/deep/../../target \u03bb space ; $ [x].txt",
+            "/work/impl1/22/input"
+          ],
+          "cwd": "/work/impl1/22/nested/deep",
+          "exit": 0,
+          "stdout_hex": "",
+          "stderr_hex": ""
+        },
+        "own_bytes_hex": "4e45572d313430313431",
+        "negative": {
+          "argv": [
+            "/bin/bash",
+            "-c",
+            "printf %s NEW-140141 > \"$1\"",
+            "task140141",
+            "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-impl1/22/target \u03bb space ; $ [x].txt",
+            "/work/impl1/22/input"
+          ],
+          "cwd": "/work/impl1/22/nested/deep",
+          "exit": 1,
+          "stdout_hex": "",
+          "stderr_hex": "7461736b3134303134313a206c696e6520313a202f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d696d706c312f32322f74617267657420cebb207370616365203b2024205b785d2e7478743a204e6f20737563682066696c65206f72206469726563746f72790a"
+        },
+        "recovery": {
+          "argv": [
+            "/bin/bash",
+            "-c",
+            "printf %s RECOVERED > \"$1\" && cat -- \"$1\"",
+            "task140141",
+            "/work/impl1/22/recovery",
+            "/work/impl1/22/input"
+          ],
+          "cwd": "/work/impl1/22/nested/deep",
+          "exit": 0,
+          "stdout_hex": "5245434f5645524544",
+          "stderr_hex": ""
+        },
+        "passed": true
+      }
+    }
+  },
+  "runtime": {
+    "view": "/home/kris/Development/continuity-vm-phase1/.task140141/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9",
+    "key": "6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9",
+    "registry": "/home/kris/Development/continuity-vm-phase1/.task140141/registry",
+    "work": "/home/kris/Development/continuity-vm-phase1/.task140141/work",
+    "installation": "/home/kris/Development/continuity-vm-phase1/.task140141/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes"
+  },
+  "process_inspection": [
+    " 620709  620708       1 .venv/bin/python -c import ast, hashlib, json, os, subprocess, sys, difflib from pathlib import Path R=Path.cwd(); E=R/'phase1/evidence'; C=json.loads((E/'task-1.40-1.41-candidate.json').read_text()) sys.path.insert(0,str(R/'phase1')) from task140141_common import inventory report={'source':{},'view':{}} for name,h in C['frozen_sources'].items():     b=(R/name).read_bytes(); f=(Path(C['frozen_copy'])/Path(name).name).read_bytes()     report['source'][name]={'expected':h,'actual':hashlib.sha256(b).hexdigest(),'frozen_copy_equal':b==f}     assert hashlib.sha256(b).hexdigest()==h and b==f for name,v in C['application_view_bytes'].items():     b=Path(v['actual_view']).read_bytes(); report['view'][name]={'expected':v['sha256'],'actual':hashlib.sha256(b).hexdigest(),'checkout_equal':b==(R/name).read_bytes()}; assert report['view'][name]['actual']==v['sha256'] and report['view'][name]['checkout_equal'] # Read entire freeze source including its long report-expression line. print('FULL FREEZE SOURCE\\n'+(R/'phase1/task140141_freeze.py').read_text()) old=json.loads((E/'task-1.40-1.41-impl1-inventory.json').read_text()); new=inventory() for a,b in zip(new,old):     for k in ('id','row','shell','argv','op','code','variant','expected'):assert a[k]==b[k],(a['id'],k) assert len(new)==len(old) report['inventory_count']=len(new) report['checker_diff']={} for name in ('common','oracle'):     before=(E/f'task-1.40-1.41-marker-red-{name}.py').read_text(); after=(R/f'phase1/task140141_{name}.py').read_text()     report['checker_diff'][name]=''.join(difflib.unified_diff(before.splitlines(True),after.splitlines(True))) report['red_exit']=(E/'task-1.40-1.41-marker-red.exit').read_text().strip();assert report['red_exit']=='1' report['old_oracle']=json.loads((E/'task-1.40-1.41-impl1-oracle-marker.json').read_text()) report['old_native_observation_summary']={} obs=json.loads((E/'task-1.40-1.41-impl1-observations.json').read_text()) for row in ('1.40','1.41'):     rr=[r for r in obs['rows'] if r['row']==row];report['old_native_observation_summary'][row]={'count':len(rr),'outer_zero':sum(r['negative']['exit']==0 for r in rr),'sample':rr[0]} report['runtime']=json.loads((R/'.task140141/runtime.json').read_text()); assert report['runtime']==C['runtime'] assert not (E/'task-1.40-1.41-review1-execution.log').exists() # Process discovery only, no fixture walking. p=subprocess.run(['ps','-eo','pid,ppid,etimes,args'],capture_output=True,text=True,check=True) report['process_inspection']= [s for s in p.stdout.splitlines() if 'task140141' in s or '/usr/bin/bwrap' in s] report['identity']='before independent review1' out=E/'task-1.40-1.41-independent-before.json';assert not out.exists();out.write_text(json.dumps(report,indent=2)+'\\n') print(json.dumps(report,indent=2)) "
+  ],
+  "identity": "before independent review1"
+}

@@ -1,0 +1,34 @@
+{
+  "base": "18c5d7bac8f64980aeb18f6df29b38b1dc21b2ce",
+  "scope": [
+    "1.42 Python reads",
+    "1.43 Python writes",
+    "1.44 Python cwd confinement with useful inside navigation and safe root clamping"
+  ],
+  "native_inspected": [
+    "phase1/human_suite.py::python_operations (Path reads, open flags, descriptor/vector/mmap, fchdir/openat, ctypes libc, physical outcomes)",
+    "phase1/step5_language.py::PYTHON and cases (runtime aliases, libc FFI, direct filesystem API recipes)",
+    "phase1/language_probe.py (prior language adapter, not a substitute for Python operation-specific proof)",
+    "phase1/kernel_probe.py PATH_OPS/FD_OPS/probe (named syscall lookup and own/foreign control separation)",
+    "phase1/task140141_prepare.py (one runtime and native admitted profile bootstrap)",
+    "phase1/task135_common.py::snapshot (approved no-atime full physical bytes/metadata/entries/xattr observer)",
+    "Existing confinement.run_bound/closed-FDs/namespace/seccomp design inspected in immediately preceding accepted task; implementation unchanged"
+  ],
+  "public_search": "Hermes web_search site:github.com/python/cpython test_posix.py fchdir dir_fd open returned public source tests; web_extract fetched pinned v3.14.0 sources successfully. Prior Bubblewrap test-run.sh actual-source audit remains applicable to unchanged launcher.",
+  "public_inspected": [
+    {
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.14.0/Lib/test/test_posix.py",
+      "sections": "test_chdir, test_open dir_fd-unavailable branch, test_pread/test_preadv/test_pwritev exact offsets/content and close-in-finally",
+      "host_retrieval_cache": "/home/kris/.hermes/cache/web/raw.githubusercontent.com-31ed13236e.md"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/python/cpython/v3.14.0/Lib/test/test_importlib/resources/test_files.py",
+      "sections": "FilesTests read_bytes/read_text, OpenDiskTests/OpenZipTests, module resources and implicit package/submodule cases"
+    }
+  ],
+  "selected_reuse": "Project launcher/preparation, Python/ctypes operation recipes and no-atime snapshots; CPython tests are assertion/fixture design references only. No upstream code copied or installed. Public v3.14.0 reference is not a claim that tests match every patchlevel of guest3.14.9.",
+  "demonstrated_gap": "Old Python matrix combines operations and generic errors/private mappings and lacks exact row-level loader/FFI/resource/cwd coverage with strong own/host/foreign semantic checks. Current rows remain P.",
+  "smallest_adaptation": "New bounded task142144 Python inventory/driver using existing native profile and one view; actual per-operation structured exceptions/errno/target identity and physical effects. No new sandbox architecture. Narrow production repair only after real failing regression.",
+  "baseline": "Guest setup01 branchcontinuity-phase1 clean, one worktree,6.4GiB free; venv Python3.14.9/pytest import provenance verified. Prior owned runtime deleted.",
+  "board": "Readonly continuity DB34done214archived2blocked; exact historic1.42\u201344 cardIDs absent. Existing board/coordination holds unchanged; this execution is explicitly conversation-owned."
+}

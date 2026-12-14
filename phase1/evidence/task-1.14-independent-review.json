@@ -1,0 +1,288 @@
+{
+  "task": "1.14",
+  "card_id": "t_ca410ab5",
+  "dependency": "t_a5eddba1",
+  "verdict": "PASS_BOUNDED",
+  "blocking_findings": [],
+  "scope": "One independent security review of required-enforcement refusal at early CLI dispatch, _seccomp_fd and run_bound; execute the frozen task-specific written human suite. Not a whole-phase or full-codebase security acceptance.",
+  "source_scope": {
+    "production_file_changed_by_task": "hermes_cli/confinement.py",
+    "changed_functions_vs_task_start": [
+      "_seccomp_fd",
+      "run_bound"
+    ],
+    "baseline": "phase1/evidence/task-1.14-start.json source_before",
+    "candidate": "phase1/evidence/task-1.14-review-candidate.json",
+    "candidate_unchanged": true,
+    "post_execution_hashes": {
+      "hermes_cli/confinement.py": {
+        "expected": "0665de31a75d9bc5662d80a91bcdd47483e510c5c3b703117c03644b31197ed2",
+        "actual": "0665de31a75d9bc5662d80a91bcdd47483e510c5c3b703117c03644b31197ed2"
+      },
+      "hermes_cli/main.py": {
+        "expected": "92d129bf91a9ad05795f76c858102723ce721ff08ffe2e92a560f7e387c3d635",
+        "actual": "92d129bf91a9ad05795f76c858102723ce721ff08ffe2e92a560f7e387c3d635"
+      },
+      "tests/test_enforcement_failure.py": {
+        "expected": "ad5f31dbd453949281721e55c9e95160b286a1f9bcf1c683cf7e73864b95bb02",
+        "actual": "ad5f31dbd453949281721e55c9e95160b286a1f9bcf1c683cf7e73864b95bb02"
+      },
+      "tests/test_enforcement_native.py": {
+        "expected": "b2d2fde6defa1f0398db56aeb218933ac655c6d2223a88162dc23a654c82e938",
+        "actual": "b2d2fde6defa1f0398db56aeb218933ac655c6d2223a88162dc23a654c82e938"
+      },
+      "phase1/task114_checks.py": {
+        "expected": "1223767824f5421b0f052ed99c878d7cdfd4cb6bc9288fa7404aeff61eed50de",
+        "actual": "1223767824f5421b0f052ed99c878d7cdfd4cb6bc9288fa7404aeff61eed50de"
+      },
+      "phase1/task109_prepare.py": {
+        "expected": "8315190edcd96a2ddd06168915b02d21632ae1d2478941ccc9c5a2df4c93e9f2",
+        "actual": "8315190edcd96a2ddd06168915b02d21632ae1d2478941ccc9c5a2df4c93e9f2"
+      },
+      "phase1/TASK-1.14-HUMAN-TESTS.md": {
+        "expected": "c7260e9100af6593effa990cb7c98e22c7f29bc5fbfa0625f89247ff6f22e865",
+        "actual": "c7260e9100af6593effa990cb7c98e22c7f29bc5fbfa0625f89247ff6f22e865"
+      },
+      "phase1/native-route-map.json": {
+        "expected": "7a28eb41510f811a6036b215f6a53ce02380530261c7824c30f80505d5a7ed34",
+        "actual": "7a28eb41510f811a6036b215f6a53ce02380530261c7824c30f80505d5a7ed34"
+      }
+    },
+    "static_receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.14-independent-static.json"
+  },
+  "expected_versus_actual": [
+    {
+      "mode": "core",
+      "invocation": "PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 .venv/bin/python phase1/task114_checks.py core --label review",
+      "executed_argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--tb=short",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp=/home/kris/Development/continuity-vm-phase1/.task114/review-core",
+        "--junitxml=/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.14-review-core.xml",
+        "tests/test_enforcement_failure.py"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "outer_ssh_exit": 0,
+      "raw_status": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.14-review-core.json",
+      "raw_stdout": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.14-review-core.txt",
+      "expected": {
+        "cases": 24,
+        "passed": 24,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      "actual": {
+        "cases": 24,
+        "passed": 24,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      "junit": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.14-review-core.xml",
+      "case_names": [
+        "test_unavailable_seccomp_api_is_a_confinement_refusal[missing-library]",
+        "test_unavailable_seccomp_api_is_a_confinement_refusal[seccomp_init]",
+        "test_unavailable_seccomp_api_is_a_confinement_refusal[seccomp_syscall_resolve_name]",
+        "test_unavailable_seccomp_api_is_a_confinement_refusal[seccomp_rule_add]",
+        "test_unavailable_seccomp_api_is_a_confinement_refusal[seccomp_rule_add_array]",
+        "test_unavailable_seccomp_api_is_a_confinement_refusal[seccomp_export_bpf]",
+        "test_unavailable_seccomp_api_is_a_confinement_refusal[seccomp_release]",
+        "test_seccomp_context_is_released_when_memfd_allocation_fails[24]",
+        "test_seccomp_context_is_released_when_memfd_allocation_fails[38]",
+        "test_seccomp_context_is_released_when_memfd_allocation_fails[1]",
+        "test_unresolved_required_syscall_cannot_silently_weaken_policy[mount]",
+        "test_unresolved_required_syscall_cannot_silently_weaken_policy[swapoff]",
+        "test_unresolved_required_syscall_cannot_silently_weaken_policy[unshare]",
+        "test_bwrap_exec_failure_is_reported_as_required_enforcement_not_binding_failure[2]",
+        "test_bwrap_exec_failure_is_reported_as_required_enforcement_not_binding_failure[13]",
+        "test_bwrap_exec_failure_is_reported_as_required_enforcement_not_binding_failure[8]",
+        "test_every_policy_failure_releases_context_and_descriptors[init]",
+        "test_every_policy_failure_releases_context_and_descriptors[first-rule]",
+        "test_every_policy_failure_releases_context_and_descriptors[last-rule]",
+        "test_every_policy_failure_releases_context_and_descriptors[unshare-rule]",
+        "test_every_policy_failure_releases_context_and_descriptors[export]",
+        "test_every_policy_failure_releases_context_and_descriptors[export-oserror]",
+        "test_every_policy_failure_releases_context_and_descriptors[rewind]",
+        "test_real_export_remains_valid_rewindable_and_caller_owned"
+      ],
+      "matches_expected": true
+    },
+    {
+      "mode": "native",
+      "invocation": "PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 .venv/bin/python phase1/task114_checks.py native --label review",
+      "executed_argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "--tb=short",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp=/home/kris/Development/continuity-vm-phase1/.task114/review-native",
+        "--junitxml=/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.14-review-native.xml",
+        "tests/test_enforcement_native.py"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "outer_ssh_exit": 0,
+      "raw_status": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.14-review-native.json",
+      "raw_stdout": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.14-review-native.txt",
+      "expected": {
+        "cases": 37,
+        "passed": 37,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      "actual": {
+        "cases": 37,
+        "passed": 37,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0
+      },
+      "junit": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.14-review-native.xml",
+      "case_names": [
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-library-profile-run]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-library-long]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-library-short]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-library-equals]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-library-environment]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-library-sticky]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-bwrap-profile-run]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-bwrap-long]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-bwrap-short]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-bwrap-equals]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-bwrap-environment]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-bwrap-sticky]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[init-profile-run]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[init-long]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[init-short]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[init-equals]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[init-environment]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[init-sticky]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[export-profile-run]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[export-long]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[export-short]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[export-equals]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[export-environment]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[export-sticky]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[missing-symbol-profile-run]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[rule-profile-run]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[unshare-rule-profile-run]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[resolve-profile-run]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[memfd-profile-run]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[rewind-profile-run]",
+        "test_required_enforcement_failure_refuses_before_workload_and_recovers[bwrap-permission-profile-run]",
+        "test_actual_bwrap_setup_or_filter_install_failure_never_runs_unrestricted[invalid-bpf-prctl(PR_SET_SECCOMP)]",
+        "test_actual_bwrap_setup_or_filter_install_failure_never_runs_unrestricted[unaligned-bpf-Invalid seccomp data]",
+        "test_actual_bwrap_setup_or_filter_install_failure_never_runs_unrestricted[bind-failure-bwrap:]",
+        "test_successful_confined_work_preserves_stdio_and_nonzero_workload_status[0]",
+        "test_successful_confined_work_preserves_stdio_and_nonzero_workload_status[7]",
+        "test_successful_confined_work_preserves_stdio_and_nonzero_workload_status[126]"
+      ],
+      "matches_expected": true
+    },
+    {
+      "mode": "source",
+      "invocation": "PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 .venv/bin/python phase1/task114_checks.py source --label review",
+      "executed_argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "/home/kris/Development/continuity-vm-phase1/phase1/native_route_map.py"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "outer_ssh_exit": 0,
+      "raw_status": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.14-review-source.json",
+      "raw_stdout": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.14-review-source.txt",
+      "expected": {
+        "mapping_complete": true,
+        "errors": []
+      },
+      "actual": {
+        "task": "1.02",
+        "mapping_complete": true,
+        "behavioral_confinement_accepted": false,
+        "errors": [],
+        "route_count": 39,
+        "tool_module_count": 44,
+        "cli_parser_module_count": 62,
+        "console_script_count": 3
+      },
+      "matches_expected": true
+    }
+  ],
+  "review_observations": [
+    {
+      "boundary": "pre-bootstrap refusal",
+      "source": "hermes_cli/main.py:11-34; hermes_cli/confinement.py:647-706",
+      "assessment": "Selected bound launches dispatch before host bootstrap. ConfinementError exits 126 rather than entering ordinary-profile startup. Result exits, including workload 126, propagate without unsafe retry. Existing main.py is integration context, not task production delta."
+    },
+    {
+      "boundary": "required seccomp preparation",
+      "source": "hermes_cli/confinement.py:312-366",
+      "assessment": "All required symbols are obtained before context allocation. Null init refuses. Every required syscall resolution and rule return is checked; unknown required calls now refuse. Nonzero-unshare comparison is retained. memfd allocation now lies inside cleanup protection; export/rewind errors close allocated FD, release context, and refuse. Successful FD remains caller-owned."
+    },
+    {
+      "boundary": "exact Bubblewrap launch",
+      "source": "hermes_cli/confinement.py:577-629",
+      "assessment": "Absolute /usr/bin/bwrap is the only enforcement launch, receives explicit seccomp FD and a minimal host environment; OSError becomes required-enforcement ConfinementError. There is no PATH search or plain-workload retry. ExitStack closes policy and other owned descriptors."
+    },
+    {
+      "boundary": "test witness challenge",
+      "source": "tests/test_enforcement_failure.py:9-136; tests/test_enforcement_native.py:14-173; phase1/task114_checks.py:38-72",
+      "assessment": "Read complete harness and tests, not only pass counts. Original four failures cover all six selection forms. Additional fault seams use real remaining libseccomp calls. Each CLI denial has actual confined recovery asserting recvmsg EPERM and useful unshare(0). Malformed/kernel-invalid BPF and missing bind execute real bwrap. Plain shell markers detect fallback; bootstrap import audit, protected config/binding metadata and exact stdio/status assertions are discriminating checks."
+    }
+  ],
+  "coverage_limits": [
+    "Dependency absence is injected at the trusted ctypes loader or exact bwrap exec call; no host package or binary was uninstalled. OS/ABI/setup behavior outside the selected fault remains real.",
+    "Tests qualify the existing supported Linux guest and prepared public view, not every architecture, malicious libseccomp/bwrap, host-root compromise, all profile selectors or all Hermes features.",
+    "The core suite probes first/last required ordinary-rule failures and representative unresolved syscall names, not each name independently; static inspection verifies the common mandatory-check loop.",
+    "Trusted snapshot/system-state setup may write within W before enforcement; refusal promise concerns workload, host bootstrap and data adoption, not zero trusted setup writes.",
+    "Source validator is a mapping/identity check (retains task 1.02 label and behavioral_confinement_accepted false), not behavioral phase acceptance.",
+    "Existing manager affected-regression evidence is reused and distinguished from independently executed core/native/source; initial 101-pass plus source-hash failure and exact repaired map-case pass are retained, not represented as a fresh clean monolithic run.",
+    "No cleanup of shared task fixtures, task-map closure, external-board/Vault writes, implementation changes or review-of-review was performed; parent owns cleanup and completion."
+  ],
+  "runtime": {
+    "reused_existing_prepared_runtime": true,
+    "preparation_rerun": false,
+    "new_vm": false,
+    "new_environment": false,
+    "new_dependency_install": false,
+    "receipt": "phase1/evidence/task-1.14-runtime-reuse.json",
+    "view": "/home/kris/Development/continuity-vm-phase1/.task114/native/registry/confinement-runtime-views/925d10e6e060d6c532ce6f827f8821d2761130fa3cade8776e136258a4afd841",
+    "single_view_observed": true,
+    "prepared_public_source_matches": {
+      "hermes_cli/confinement.py": true,
+      "hermes_cli/main.py": true
+    }
+  },
+  "reused_manager_regressions": [
+    "phase1/evidence/task-1.14-manager-regressions.txt",
+    "phase1/evidence/task-1.14-manager-regressions.xml",
+    "phase1/evidence/task-1.14-map-repair-regressions.txt",
+    "phase1/evidence/task-1.14-map-repair-regressions.xml"
+  ],
+  "files_created_by_reviewer": [
+    "phase1/evidence/task-1.14-independent-static.json",
+    "phase1/evidence/task-1.14-independent-review.json",
+    "phase1/evidence/task-1.14-review-core.txt",
+    "phase1/evidence/task-1.14-review-core.json",
+    "phase1/evidence/task-1.14-review-core.xml",
+    "phase1/evidence/task-1.14-review-native.txt",
+    "phase1/evidence/task-1.14-review-native.json",
+    "phase1/evidence/task-1.14-review-native.xml",
+    "phase1/evidence/task-1.14-review-source.txt",
+    "phase1/evidence/task-1.14-review-source.json"
+  ],
+  "issues_encountered": [],
+  "actual_blocker": null,
+  "task_marked_complete": false
+}

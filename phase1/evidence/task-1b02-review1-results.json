@@ -1,0 +1,110 @@
+[
+  {
+    "id": "1b.02/allow-flow",
+    "actual": "rc=0 out='ALLOW-RESP: HTTP/1.1 200 Connection Established\\nALLOW-DATA: SPIKE-ORIGIN-PONG HELLO-1B02\\n'",
+    "ok": true,
+    "detail": "full stack: forwarder -> FD -> proxy -> origin -> bytes back"
+  },
+  {
+    "id": "1b.02/refuse-nonallowlisted",
+    "actual": "rc=0 out='REFUSE-RESP: HTTP/1.1 403 Forbidden\\n'",
+    "ok": true,
+    "detail": "origin never touched"
+  },
+  {
+    "id": "1b.02/guard-localhost",
+    "actual": "rc=0 out='REFUSE-RESP: HTTP/1.1 403 Forbidden\\n' logs=['egress profile=proc1b02a ssrf guard refused 127.0.0.1 for localhost:9119', 'egress profile=proc1b02a refused 1: all addresses refused by ssrf guard', 'egress profile=proc1b02a close-all: proxy endpoint EOF']",
+    "ok": true,
+    "detail": "allowlist passes; SSRF guard refuses"
+  },
+  {
+    "id": "1b.02/guard-ip-literal",
+    "actual": "rc=0 out='REFUSE-RESP: HTTP/1.1 403 Forbidden\\n' logs=['egress profile=proc1b02a ssrf guard refused 127.0.0.1 for 127.0.0.1:22', 'egress profile=proc1b02a refused 1: all addresses refused by ssrf guard', 'egress profile=proc1b02a close-all: proxy endpoint EOF']",
+    "ok": true,
+    "detail": "IP-literal allow entry still refused by the guard"
+  },
+  {
+    "id": "1b.02/allowlisted-offline",
+    "actual": "rc=0 out='REFUSE-RESP: HTTP/1.1 403 Forbidden\\n' logs=['egress profile=proc1b02a refused 1: resolve failed: [Errno -3] Temporary failure in name resolution', 'egress profile=proc1b02a close-all: proxy endpoint EOF']",
+    "ok": true,
+    "detail": "host-side resolution is the only DNS"
+  },
+  {
+    "id": "1b.02/dns-less",
+    "actual": "rc=0 out='RESOLVCONF-EXISTS: False\\nGAI-FAILED: True\\n'",
+    "ok": true,
+    "detail": "no resolver inside the sandbox"
+  },
+  {
+    "id": "1b.02/netns-direct",
+    "actual": "rc=0 out='NETNS-9119: refused [Errno 111] Connection refused\\nNETNS-22: refused [Errno 111] Connection refused\\n'",
+    "ok": true,
+    "detail": "fresh netns: host loopback unreachable without the proxy"
+  },
+  {
+    "id": "1b.02/no-egress-posture",
+    "actual": "rc=0 out='REFUSE-RESP: NO-PROXY-ENV\\n'",
+    "ok": true,
+    "detail": "no egress block = today's no-network behavior"
+  },
+  {
+    "id": "1b.02/malformed-config",
+    "actual": "refused=True marker_written=False",
+    "ok": true,
+    "detail": "bad allow entry refuses the launch loudly"
+  },
+  {
+    "id": "1b.02/concurrent-isolation",
+    "actual": "a='CONCURRENT hostA.test:18881 -> HTTP/1.1 200 Connection Established\\nCONCURRENT hostB.test:18881 -> HTTP/1.1 403 Forbidden\\n' b='CONCURRENT hostB.test:18881 -> HTTP/1.1 200 Connection Established\\nCONCURRENT hostA.test:18881 -> HTTP/1.1 403 Forbidden\\n'",
+    "ok": true,
+    "detail": "each profile reaches only its own allowlist"
+  },
+  {
+    "id": "1b.02/env-hygiene",
+    "actual": "rc=0 out=\"EGRESS_FD-in-env: False\\nHTTP_PROXY: http://127.0.0.1:41037\\nNO_PROXY: '' ''\\nSSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt\\nCA-CERTS: 120\\nPOSTURE: 1000 0000000000000000 1 2\\n\"",
+    "ok": true,
+    "detail": "payload never sees the fd; proxy env exact; NO_PROXY stripped"
+  },
+  {
+    "id": "1b.02/ca-store",
+    "actual": "rc=0 out=\"EGRESS_FD-in-env: False\\nHTTP_PROXY: http://127.0.0.1:41037\\nNO_PROXY: '' ''\\nSSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt\\nCA-CERTS: 120\\nPOSTURE: 1000 0000000000000000 1 2\\n\"",
+    "ok": true,
+    "detail": "TLS verification material is usable in the sandbox"
+  },
+  {
+    "id": "1b.02/exit-7",
+    "actual": "rc=7",
+    "ok": true,
+    "detail": "payload exit propagates through the egress gate child path"
+  },
+  {
+    "id": "1b.02/exit-signal-15",
+    "actual": "rc=143",
+    "ok": true,
+    "detail": "128+signal propagation"
+  },
+  {
+    "id": "1b.02/empty-allowlist",
+    "actual": "rc=0 out='REFUSE-RESP: NO-PROXY-ENV\\n'",
+    "ok": true,
+    "detail": "allow: [] = no-network posture"
+  },
+  {
+    "id": "1b.02/nfr-posture",
+    "actual": "1000 0000000000000000 1 2",
+    "ok": true,
+    "detail": "UID1000 CapEff0 NoNewPrivs1 Seccomp2 with egress on"
+  },
+  {
+    "id": "1b.02/foreign-unchanged",
+    "actual": "foreign_equal=True",
+    "ok": true,
+    "detail": "bytes/metadata/xattr byte-identical"
+  },
+  {
+    "id": "1b.02/nfr-disclosure",
+    "actual": "hits=[]",
+    "ok": true,
+    "detail": "no foreign marker in any retained observation"
+  }
+]

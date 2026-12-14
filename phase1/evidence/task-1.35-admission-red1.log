@@ -1,0 +1,115 @@
+▶ not activated — using HERMES_PYTHON: /home/kris/Development/continuity-vm-phase1/.venv/bin/python
+▶ running per-file parallel test suite via run_tests_parallel.py
+  (TZ=UTC LANG=C.UTF-8 PYTHONHASHSEED=0; clean env)
+▶ pre-compiling bytecode cache
+▶ launching test runner
+Discovered 1 test files (~1 tests) under ['tests/hermes_cli/test_confinement_admission_fds.py']; running with -j 1
+[100.0% |     1/~1 | ✓0 | ✗1] ✗ tests/hermes_cli/test_confinement_admission_fds.py (1✗, 16.3s)
+
+  ╔╍ Failed: tests/hermes_cli/test_confinement_admission_fds.py ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍
+  ║     except Exception as exc:
+  ║      print(json.dumps({'passed':False,'errno':getattr(exc,'errno',None),'error':str(exc),'soft_limit':64}));traceback.print_exc();raise
+  ║     """
+  ║         env = dict(os.environ)
+  ║         env.pop("PYTHONPATH", None)
+  ║         env.pop("PYTHONHOME", None)
+  ║         result = subprocess.run([sys.executable, "-c", script, str(tree), str(ROOT)], cwd=ROOT,
+  ║                                 env=env, capture_output=True, text=True, timeout=90)
+  ║ >       assert result.returncode == 0, result.stdout + result.stderr
+  ║ E       AssertionError: {"passed": false, "errno": 24, "error": "[Errno 24] Too many open files: '9'", "soft_limit": 64}
+  ║ E         Traceback (most recent call last):
+  ║ E           File "<string>", line 9, in <module>
+  ║ E             actual=_validate_tree(root)
+  ║ E           File "/home/kris/Development/continuity-vm-phase1/hermes_cli/confinement.py", line 146, in _validate_tree
+  ║ E             child = os.open(entry.name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=directory_fd)
+  ║ E         OSError: [Errno 24] Too many open files: '9'
+  ║ E         Traceback (most recent call last):
+  ║ E           File "<string>", line 9, in <module>
+  ║ E             actual=_validate_tree(root)
+  ║ E           File "/home/kris/Development/continuity-vm-phase1/hermes_cli/confinement.py", line 146, in _validate_tree
+  ║ E             child = os.open(entry.name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=directory_fd)
+  ║ E         OSError: [Errno 24] Too many open files: '9'
+  ║ E         
+  ║ E       assert 1 == 0
+  ║ E        +  where 1 = CompletedProcess(args=['/home/kris/Development/continuity-vm-phase1/.venv/bin/python', '-c', "import json,os,resource,...os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=directory_fd)\nOSError: [Errno 24] Too many open files: \'9\'\n').returncode
+  ║ 
+  ║ tests/hermes_cli/test_confinement_admission_fds.py:41: AssertionError
+  ║ =========================== short test summary info ============================
+  ║ FAILED tests/hermes_cli/test_confinement_admission_fds.py::test_admission_wide_tree_with_small_descriptor_budget
+  ║ 1 failed in 12.22s
+  ║
+  ║  Repro: python -m pytest tests/hermes_cli/test_confinement_admission_fds.py --basetemp=/home/kris/Development/continuity-vm-phase1/.task135/pytest-admission-red1 -p no:cacheprovider -q
+  ╚╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍
+
+
+=== Summary: 1 files, 0 tests passed, 1 failed; FAILED: 1 of 1 file (100% complete) in 16.5s (1 workers) ===
+
+=== Per-file subprocess time distribution ===
+  Files:   1
+  Total subprocess CPU-wall: 16.3s  (runner wall: 16.5s, parallelism: 1x)
+  P50: 16.25s  P90: 16.25s  P95: 16.25s  P99: 16.25s  Max: 16.25s
+  <1s: 0 files (0%)  <2s: 0 files (0%)
+  Top 10 slowest:
+     16.25s  tests/hermes_cli/test_confinement_admission_fds.py
+
+=== Failure output ===
+
+--- tests/hermes_cli/test_confinement_admission_fds.py ---
+F                                                                        [100%]
+=================================== FAILURES ===================================
+____________ test_admission_wide_tree_with_small_descriptor_budget _____________
+
+tmp_path = PosixPath('/home/kris/Development/continuity-vm-phase1/.task135/pytest-admission-red1/test_admission_wide_tree_with_0')
+
+    def test_admission_wide_tree_with_small_descriptor_budget(tmp_path):
+        tree = tmp_path / "wide"
+        tree.mkdir()
+        for index in range(128):
+            child = tree / str(index) / "child"
+            child.mkdir(parents=True)
+            (child / "payload").write_bytes(b"OWN ADMISSION CONTROL")
+        script = r"""import json,os,resource,sys,traceback
+    from pathlib import Path
+    sys.path.insert(0,sys.argv[2])
+    from hermes_cli.confinement import _validate_tree
+    root=Path(sys.argv[1]);expected=root.stat();hard=resource.getrlimit(resource.RLIMIT_NOFILE)[1]
+    resource.setrlimit(resource.RLIMIT_NOFILE,(64,hard));before=len(os.listdir('/proc/self/fd'))
+    try:
+     for repeat in range(3):
+      actual=_validate_tree(root)
+      assert (actual.st_dev,actual.st_ino)==(expected.st_dev,expected.st_ino)
+      assert len(os.listdir('/proc/self/fd'))==before
+     print(json.dumps({'passed':True,'soft_limit':64,'repeats':3,'fds_before':before,'fds_after':len(os.listdir('/proc/self/fd'))}))
+    except Exception as exc:
+     print(json.dumps({'passed':False,'errno':getattr(exc,'errno',None),'error':str(exc),'soft_limit':64}));traceback.print_exc();raise
+    """
+        env = dict(os.environ)
+        env.pop("PYTHONPATH", None)
+        env.pop("PYTHONHOME", None)
+        result = subprocess.run([sys.executable, "-c", script, str(tree), str(ROOT)], cwd=ROOT,
+                                env=env, capture_output=True, text=True, timeout=90)
+>       assert result.returncode == 0, result.stdout + result.stderr
+E       AssertionError: {"passed": false, "errno": 24, "error": "[Errno 24] Too many open files: '9'", "soft_limit": 64}
+E         Traceback (most recent call last):
+E           File "<string>", line 9, in <module>
+E             actual=_validate_tree(root)
+E           File "/home/kris/Development/continuity-vm-phase1/hermes_cli/confinement.py", line 146, in _validate_tree
+E             child = os.open(entry.name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=directory_fd)
+E         OSError: [Errno 24] Too many open files: '9'
+E         Traceback (most recent call last):
+E           File "<string>", line 9, in <module>
+E             actual=_validate_tree(root)
+E           File "/home/kris/Development/continuity-vm-phase1/hermes_cli/confinement.py", line 146, in _validate_tree
+E             child = os.open(entry.name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=directory_fd)
+E         OSError: [Errno 24] Too many open files: '9'
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/home/kris/Development/continuity-vm-phase1/.venv/bin/python', '-c', "import json,os,resource,...os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=directory_fd)\nOSError: [Errno 24] Too many open files: \'9\'\n').returncode
+
+tests/hermes_cli/test_confinement_admission_fds.py:41: AssertionError
+=========================== short test summary info ============================
+FAILED tests/hermes_cli/test_confinement_admission_fds.py::test_admission_wide_tree_with_small_descriptor_budget
+1 failed in 12.22s
+
+=== 1 file with test failures ===
+  tests/hermes_cli/test_confinement_admission_fds.py  (1 test failed)

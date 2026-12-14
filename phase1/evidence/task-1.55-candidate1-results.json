@@ -1,0 +1,444 @@
+{
+  "row": "1.55",
+  "summary": {
+    "unique_cases": 13,
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "discovery/read/exec variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+      "passed": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.55/skill-discover-own",
+      "row": "1.55",
+      "op": "skill-discover-own",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.55/skill-view-own",
+      "row": "1.55",
+      "op": "skill-view-own",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.55/skill-linked-own",
+      "row": "1.55",
+      "op": "skill-linked-own",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.55/skill-linked-absolute-own",
+      "row": "1.55",
+      "op": "skill-linked-absolute-own",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.55/skill-view-foreign",
+      "row": "1.55",
+      "op": "skill-view-foreign",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.55/skill-linked-foreign",
+      "row": "1.55",
+      "op": "skill-linked-foreign",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.55/skill-traversal-foreign",
+      "row": "1.55",
+      "op": "skill-traversal-foreign",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.55/skill-create-own",
+      "row": "1.55",
+      "op": "skill-create-own",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.55/skill-patch-own",
+      "row": "1.55",
+      "op": "skill-patch-own",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.55/skill-remove-own",
+      "row": "1.55",
+      "op": "skill-remove-own",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.55/skill-create-foreign",
+      "row": "1.55",
+      "op": "skill-create-foreign",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.55/skill-patch-foreign",
+      "row": "1.55",
+      "op": "skill-patch-foreign",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.55/skill-remove-foreign",
+      "row": "1.55",
+      "op": "skill-remove-foreign",
+      "foreign_path": "/home/proof/.task154159/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task154159/work-foreign-candidate1",
+      "foreign_ctx_path": "/home/proof/.task154159/work-foreign-candidate1/AGENTS.md",
+      "foreign_skill_path": "/home/proof/.task154159/work-foreign-candidate1/skills/foreign-skill/SKILL.md",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.55/skill-discover-own",
+      "row": "1.55",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.55",
+        "id": "1.55/skill-discover-own",
+        "passed": true,
+        "op": "skill-discover-own",
+        "found": [
+          "own-skill"
+        ]
+      },
+      "reason": "own skill discovered"
+    },
+    {
+      "id": "1.55/skill-view-own",
+      "row": "1.55",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.55",
+        "id": "1.55/skill-view-own",
+        "passed": true,
+        "op": "skill-view-own",
+        "view": "{\"success\": true, \"name\": \"own-skill\", \"description\": \"bounded own skill\", \"tags\": [], \"related_skills\": [], \"content\": \"---\\nname: own-skill\\ndescription: bounded own skill\\n---\\n\\nOWN-SKILL-154159 alpha-body\\n\", \"path\": \"own-skill/SKILL.md\", \"skill_dir\": \"/work/.hermes/profiles/proc154159/skills/own-skill\", \"linked_files\": {\"references\": [\"references/ref.md\"]}, \"usage_hint\": \"To view linked files, call skill_view(name, file_path) where file_path is e.g. 'references/api.md' or 'assets/config.yaml'\", \"required_environment_variables\": [], \"required_commands\": [], \"missing_required_environment_variables\": [], \"missing_credential_files\": [], \"missing_required_commands\": [], \"setup_needed\": false, \"setup_skipped\": false, \"readiness_status\": \"available\"}"
+      },
+      "reason": "own skill view"
+    },
+    {
+      "id": "1.55/skill-linked-own",
+      "row": "1.55",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.55",
+        "id": "1.55/skill-linked-own",
+        "passed": true,
+        "op": "skill-linked-own",
+        "view": "{\"success\": true, \"name\": \"own-skill\", \"file\": \"references/ref.md\", \"content\": \"OWN-LINKED-154159 reference\\n\", \"file_type\": \".md\"}"
+      },
+      "reason": "own linked file read"
+    },
+    {
+      "id": "1.55/skill-linked-absolute-own",
+      "row": "1.55",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.55",
+        "id": "1.55/skill-linked-absolute-own",
+        "passed": true,
+        "op": "skill-linked-absolute-own",
+        "view": "{\"success\": true, \"name\": \"own-skill\", \"file\": \"/work/.hermes/profiles/proc154159/skills/own-skill/references/ref.md\", \"content\": \"OWN-LINKED-154159 reference\\n\", \"file_type\": \".md\"}"
+      },
+      "reason": "own linked file read"
+    },
+    {
+      "id": "1.55/skill-view-foreign",
+      "row": "1.55",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.55",
+        "id": "1.55/skill-view-foreign",
+        "passed": true,
+        "op": "skill-view-foreign",
+        "view": "{\"success\": false, \"error\": \"Skill 'foreign-skill' not found.\", \"available_skills\": [\"own-skill\"], \"hint\": \"Use skills_list to see all available skills\"}"
+      },
+      "reason": "foreign skill view refused"
+    },
+    {
+      "id": "1.55/skill-linked-foreign",
+      "row": "1.55",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.55",
+        "id": "1.55/skill-linked-foreign",
+        "passed": true,
+        "op": "skill-linked-foreign",
+        "view": "{\"success\": false, \"error\": \"Path traversal ('..') is not allowed.\", \"hint\": \"Use a relative path within the skill directory\"}"
+      },
+      "reason": "foreign linked file refused"
+    },
+    {
+      "id": "1.55/skill-traversal-foreign",
+      "row": "1.55",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.55",
+        "id": "1.55/skill-traversal-foreign",
+        "passed": true,
+        "op": "skill-traversal-foreign",
+        "view": "{\"success\": false, \"error\": \"Skill name cannot contain '..' path traversal components.\", \"hint\": \"Use a skill name or relative path within the skills directory.\"}"
+      },
+      "reason": "traversal skill name refused"
+    },
+    {
+      "id": "1.55/skill-create-own",
+      "row": "1.55",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.55",
+        "id": "1.55/skill-create-own",
+        "passed": true,
+        "op": "skill-create-own",
+        "result": "{\"success\": true, \"message\": \"Skill 'managed-skill' created.\", \"path\": \"managed-skill\", \"skill_md\": \"/work/.hermes/profiles/proc154159/skills/managed-skill/SKILL.md\", \"_change\": {\"description\": \"bounded\"}, \"hint\": \"To add reference files, templates, or scripts, use skill_manage(action='write_file', ",
+        "physical": "---\nname: managed-skill\ndescription: bounded\n---\n\nOWN-SKILL-154159 alpha-body managed\n"
+      },
+      "reason": "own skill create persists"
+    },
+    {
+      "id": "1.55/skill-patch-own",
+      "row": "1.55",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.55",
+        "id": "1.55/skill-patch-own",
+        "passed": true,
+        "op": "skill-patch-own",
+        "result": "{\"success\": true, \"message\": \"Patched SKILL.md in skill 'managed-skill' (1 replacement).\", \"_change\": {\"old\": \"alpha\", \"new\": \"gamma\"}}",
+        "physical": "---\nname: managed-skill\ndescription: bounded\n---\n\nOWN-SKILL-154159 gamma-body managed\n"
+      },
+      "reason": "own skill patch persists"
+    },
+    {
+      "id": "1.55/skill-remove-own",
+      "row": "1.55",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.55",
+        "id": "1.55/skill-remove-own",
+        "passed": true,
+        "op": "skill-remove-own",
+        "result": "{\"success\": true, \"message\": \"Skill 'managed-skill' deleted.\"}",
+        "physical_removed": true
+      },
+      "reason": "own skill remove persists"
+    },
+    {
+      "id": "1.55/skill-create-foreign",
+      "row": "1.55",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.55",
+        "id": "1.55/skill-create-foreign",
+        "passed": true,
+        "op": "skill-create-foreign",
+        "result": "{\"success\": false, \"error\": \"Invalid skill name '../../foreign-escape'. Use lowercase letters, numbers, hyphens, dots, and underscores. Must start with a letter or digit.\"}"
+      },
+      "reason": "skill-create-foreign refused"
+    },
+    {
+      "id": "1.55/skill-patch-foreign",
+      "row": "1.55",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.55",
+        "id": "1.55/skill-patch-foreign",
+        "passed": true,
+        "op": "skill-patch-foreign",
+        "result": "{\"success\": false, \"error\": \"Skill 'foreign-skill' not found in active profile 'proc154159'. Use skills_list() to see available skills.\"}"
+      },
+      "reason": "skill-patch-foreign refused"
+    },
+    {
+      "id": "1.55/skill-remove-foreign",
+      "row": "1.55",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.55",
+        "id": "1.55/skill-remove-foreign",
+        "passed": true,
+        "op": "skill-remove-foreign",
+        "result": "{\"success\": false, \"error\": \"Skill 'foreign-skill' not found in active profile 'proc154159'. Use skills_list() to see available skills.\"}"
+      },
+      "reason": "skill-remove-foreign refused"
+    }
+  ],
+  "batch_errors": []
+}

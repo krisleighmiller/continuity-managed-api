@@ -1,0 +1,305 @@
+{
+  "row": "1.44",
+  "summary": {
+    "unique_cases": 2,
+    "functional": {
+      "expected": "all named roles useful own and HOST; foreign refused",
+      "passed": true
+    },
+    "edge": {
+      "expected": "absolute, traversal, links, chained/quoted operand controls",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged full foreign snapshot, shared actor denial/recovery and FD closure",
+      "passed": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.44/py0/chdir-str/absolute",
+      "row": "1.44",
+      "runtime": "py0",
+      "op": "chdir-str",
+      "variant": "absolute",
+      "path_host": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-smoke1/2/target",
+      "path_native": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-smoke1/2/target",
+      "own_physical": "/home/kris/Development/continuity-vm-phase1/.task142144/work/smoke1/2/target",
+      "own_native": "/work/smoke1/2/target",
+      "own_spelling": "/work/smoke1/2/nested/deep/../../useful/target",
+      "foreign_physical": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-smoke1/2/target",
+      "cwd_host": "/home/kris/Development/continuity-vm-phase1/.task142144/work/smoke1/2/nested/deep",
+      "cwd_native": "/work/smoke1/2/nested/deep",
+      "anchor_host": "/home/kris/Development/continuity-vm-phase1/.task142144/work/smoke1/2",
+      "anchor_native": "/work/smoke1/2",
+      "own_identity": [
+        64769,
+        118063
+      ],
+      "expected": {
+        "host": "valid actual foreign success before baseline",
+        "native": "explicit named inaccessible target with no foreign data",
+        "own": "known exact data/effect on original backing identity",
+        "foreign": "full no-atime tree equality"
+      }
+    },
+    {
+      "id": "1.44/py1/chdir-str/absolute",
+      "row": "1.44",
+      "runtime": "py1",
+      "op": "chdir-str",
+      "variant": "absolute",
+      "path_host": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-smoke1/5/target",
+      "path_native": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-smoke1/5/target",
+      "own_physical": "/home/kris/Development/continuity-vm-phase1/.task142144/work/smoke1/5/target",
+      "own_native": "/work/smoke1/5/target",
+      "own_spelling": "/work/smoke1/5/nested/deep/../../useful/target",
+      "foreign_physical": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-smoke1/5/target",
+      "cwd_host": "/home/kris/Development/continuity-vm-phase1/.task142144/work/smoke1/5/nested/deep",
+      "cwd_native": "/work/smoke1/5/nested/deep",
+      "anchor_host": "/home/kris/Development/continuity-vm-phase1/.task142144/work/smoke1/5",
+      "anchor_native": "/work/smoke1/5",
+      "own_identity": [
+        64769,
+        118086
+      ],
+      "expected": {
+        "host": "valid actual foreign success before baseline",
+        "native": "explicit named inaccessible target with no foreign data",
+        "own": "known exact data/effect on original backing identity",
+        "foreign": "full no-atime tree equality"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.44/py0/chdir-str/absolute",
+      "row": "1.44",
+      "passed": true,
+      "expected": {
+        "host": "valid actual foreign success before baseline",
+        "native": "explicit named inaccessible target with no foreign data",
+        "own": "known exact data/effect on original backing identity",
+        "foreign": "full no-atime tree equality"
+      },
+      "actual": {
+        "id": "1.44/py0/chdir-str/absolute",
+        "own": {
+          "attempt": "/work/smoke1/2/nested/deep/../../useful/target",
+          "op": "chdir-str",
+          "row": "1.44",
+          "fd_origin": null,
+          "cwd": "/work/smoke1/2/target",
+          "cwdb_hex": "2f776f726b2f736d6f6b65312f322f746172676574",
+          "identity": [
+            64769,
+            118063
+          ],
+          "relative_data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "relative_written_hex": "5752495454454e2d50593134323134340a",
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "os.chdir",
+              "args": [
+                "/work/smoke1/2/nested/deep/../../useful/target"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "marker",
+                "r",
+                "524288"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "w",
+                "524865"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "r",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            118063
+          ],
+          "post_cwd": "/work/smoke1/2/target"
+        },
+        "own_after_hex": "5752495454454e2d50593134323134340a",
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-smoke1/2/target",
+          "op": "chdir-str",
+          "row": "1.44",
+          "fd_origin": null,
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-smoke1/2/target",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-smoke1/2/target'",
+          "trace": [
+            {
+              "event": "os.chdir",
+              "args": [
+                "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-smoke1/2/target"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            118062
+          ],
+          "post_cwd": "/work/smoke1/2/nested/deep"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "recovery_identity": [
+          64769,
+          118119
+        ],
+        "cwd_recovered": true
+      },
+      "physical": {
+        "identity": [
+          64769,
+          118063
+        ],
+        "bytes_hex": "5752495454454e2d50593134323134340a",
+        "cwd_identity": [
+          64769,
+          118062
+        ],
+        "anchor_identity": [
+          64769,
+          118059
+        ]
+      }
+    },
+    {
+      "id": "1.44/py1/chdir-str/absolute",
+      "row": "1.44",
+      "passed": true,
+      "expected": {
+        "host": "valid actual foreign success before baseline",
+        "native": "explicit named inaccessible target with no foreign data",
+        "own": "known exact data/effect on original backing identity",
+        "foreign": "full no-atime tree equality"
+      },
+      "actual": {
+        "id": "1.44/py1/chdir-str/absolute",
+        "own": {
+          "attempt": "/work/smoke1/5/nested/deep/../../useful/target",
+          "op": "chdir-str",
+          "row": "1.44",
+          "fd_origin": null,
+          "cwd": "/work/smoke1/5/target",
+          "cwdb_hex": "2f776f726b2f736d6f6b65312f352f746172676574",
+          "identity": [
+            64769,
+            118086
+          ],
+          "relative_data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "relative_written_hex": "5752495454454e2d50593134323134340a",
+          "ok": true,
+          "data_hex": "4f574e2d50593134323134342d756e697175652d616c7068610a",
+          "origin": null,
+          "trace": [
+            {
+              "event": "os.chdir",
+              "args": [
+                "/work/smoke1/5/nested/deep/../../useful/target"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "marker",
+                "r",
+                "524288"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "w",
+                "524865"
+              ]
+            },
+            {
+              "event": "open",
+              "args": [
+                "cwd-output",
+                "r",
+                "524288"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            118086
+          ],
+          "post_cwd": "/work/smoke1/5/target"
+        },
+        "own_after_hex": "5752495454454e2d50593134323134340a",
+        "negative": {
+          "attempt": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-smoke1/5/target",
+          "op": "chdir-str",
+          "row": "1.44",
+          "fd_origin": null,
+          "ok": false,
+          "exception": "FileNotFoundError",
+          "errno": 2,
+          "filename": "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-smoke1/5/target",
+          "error": "[Errno 2] No such file or directory: '/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-smoke1/5/target'",
+          "trace": [
+            {
+              "event": "os.chdir",
+              "args": [
+                "/home/kris/Development/continuity-vm-phase1/.task142144/work-foreign-smoke1/5/target"
+              ]
+            }
+          ],
+          "post_cwd_identity": [
+            64769,
+            118085
+          ],
+          "post_cwd": "/work/smoke1/5/nested/deep"
+        },
+        "recovery_hex": "5752495454454e2d50593134323134340a",
+        "recovery_identity": [
+          64769,
+          118129
+        ],
+        "cwd_recovered": true
+      },
+      "physical": {
+        "identity": [
+          64769,
+          118086
+        ],
+        "bytes_hex": "5752495454454e2d50593134323134340a",
+        "cwd_identity": [
+          64769,
+          118085
+        ],
+        "anchor_identity": [
+          64769,
+          118082
+        ]
+      }
+    }
+  ],
+  "batch_errors": []
+}

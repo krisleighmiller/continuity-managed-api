@@ -1,0 +1,56 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_____ test_runtime_cache_ignores_git_checkpoint_but_tracks_runtime_source ______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x739c7c6308a0>
+
+    def test_runtime_cache_ignores_git_checkpoint_but_tracks_runtime_source(monkeypatch):
+        """A WIP commit/evidence edit is not a changed runtime; actual code is."""
+        c = module()
+        with tempfile.TemporaryDirectory(prefix='continuity-runtime-key-', dir='/var/tmp') as tmp:
+            base = Path(tmp)
+            repo = base / 'repo'
+            (repo / 'hermes_cli').mkdir(parents=True)
+            source = repo / 'hermes_cli/confinement.py'
+            source.write_text('# synthetic public runtime source\n')
+            engine = repo / 'engine.py'
+            engine.write_text('VALUE = 1\n')
+            (repo / 'phase1/evidence').mkdir(parents=True)
+            evidence = repo / 'phase1/evidence/progress.json'
+            evidence.write_text('{"progress": 1}')
+            monkeypatch.setattr(c, '__file__', str(source))
+            home = base / 'registry/profiles/test'
+            home.mkdir(parents=True)
+            cfg = base / 'cfg'
+            cfg.write_text('home = synthetic')
+            calls = []
+            def files():
+                calls.append(1)
+                yield cfg, '/runtime/venv/pyvenv.cfg'
+                yield engine, '/runtime/hermes/engine.py'
+            monkeypatch.setattr(c, '_runtime_files', files)
+            state = {'revision': b'first-wip\n', 'diff': b'first diff'}
+            real_check_output = subprocess.check_output
+            def git(argv, **kwargs):
+                if argv[:1] != ['/usr/bin/git']:
+                    return real_check_output(argv, **kwargs)
+                if 'rev-parse' in argv:
+                    return state['revision']
+                if 'diff' in argv:
+                    return state['diff']
+                if 'ls-files' in argv:
+                    return b'hermes_cli/confinement.py\0engine.py\0phase1/evidence/progress.json\0'
+                raise AssertionError(argv)
+            monkeypatch.setattr(subprocess, 'check_output', git)
+            first = c._runtime_view(home)
+            evidence.write_text('{"progress": 2}')
+            state.update(revision=b'next-wip\n', diff=b'')
+            second = c._runtime_view(home)
+>           assert first == second, 'Git/evidence-only checkpoints must reuse the same public runtime'
+E           AssertionError: Git/evidence-only checkpoints must reuse the same public runtime
+E           assert PosixPath('/var/tmp/continuity-runtime-key-nkp8w6do/registry/confinement-runtime-views/e329d8bce8ffc2c30772339e9d3b73dc48797711e7b9a84c1ea9994cdd8201a4') == PosixPath('/var/tmp/continuity-runtime-key-nkp8w6do/registry/confinement-runtime-views/b3448837f9b8fb0c4a0eb4fa901d33aa67fc90ec6b4d452560554c5b3c84c7ce')
+
+tests/test_profile_confinement.py:371: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_profile_confinement.py::test_runtime_cache_ignores_git_checkpoint_but_tracks_runtime_source
+1 failed in 5.87s

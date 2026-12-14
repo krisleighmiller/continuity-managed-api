@@ -1,0 +1,12 @@
+{
+  "row": "1.26",
+  "card_id": "t_c447d835",
+  "dependency_id": "t_0f8d7496",
+  "task": "Phase 1 1.26: Block shell navigation above W.",
+  "status": "F",
+  "code_map": "Existing run_bound whole-process private mount/root namespace and real cached terminal route. W=/work; parent may reach readonly private public-runtime /, never host parent, and root .. clamps there. No production changes. Qualification: phase1/task126_cases.py, task126_observer.py, task126_native_actor.py, task126_checks.py and task126_suite.py; tests/test_shell_parent_navigation.py.",
+  "test": "101/101 independent real registered-terminal cases, exit0, no blockers;22 oracle unit and7 existing cwd regression tests green (130 current passing checks). Bash/dash/BusyBox ash parent/deep64/dot-separator traversal; logical vs physical symlink/chain/root/view aliases; cd-, OLDPWD/CDPATH/spoofedPWD; Bash pushd/popd/rotations/failure recovery; cycle/missing/nondirectory/empty operands and Unicode/space paths. Shell-specific empty-cd behavior verified by explicit unconfined controls, not changed. Actual cwd/root/W dev+inode and distinct own markers, private-view root different from host root; two actual foreign parent-relative read denials after EVERY case; outside hash/dev/inode/size/mode/mtime/ctime/link witnesses unchanged. ALL101 reuse same backend, six persistent calls retain cwd/export/clamp and exact own recovery bytes, UID1000 CapEff0 NoNewPrivs1 Seccomp2. One prepared view reused, task-owned runtime/fixtures/processes/new bytecode cleaned; existing source/venv/cache preserved. Evidence: phase1/TASK-1.26-RECEIPT.md; phase1/TASK-1.26-HUMAN-SUITE.md; phase1/evidence/task-1.26-{completion,independent-native,independent-review,cleanup}.json. Focused shell-parent boundary only, not1.27/all-ingress/whole-phase acceptance.",
+  "canonical_vault_map_modified": false,
+  "reason": "Only preceding canonical1.23 update was separately authorized. Current1.26 completion payload retained inside Phase1 checkout for later authorized canonical application.",
+  "other_task_states_changed": false
+}

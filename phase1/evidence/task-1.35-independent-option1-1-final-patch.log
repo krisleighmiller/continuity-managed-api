@@ -1,0 +1,18 @@
+▶ not activated — using HERMES_PYTHON: /home/kris/Development/continuity-vm-phase1/.venv/bin/python
+▶ running per-file parallel test suite via run_tests_parallel.py
+  (TZ=UTC LANG=C.UTF-8 PYTHONHASHSEED=0; clean env)
+▶ pre-compiling bytecode cache
+▶ launching test runner
+Discovered 1 test files (~2 tests) under ['phase1/task135_patch_regression.py']; running with -j 1
+[100.0% |     2/~2 | ✓85 | ✗ 0] ✓ phase1/task135_patch_regression.py (85✓, 403.9s)
+
+=== Summary: 1 files, 85 tests passed, 0 failed (100% complete) in 404.1s (1 workers) ===
+  Durations cached to /home/kris/Development/continuity-vm-phase1/.task135/test_durations.json (1 files)
+
+=== Per-file subprocess time distribution ===
+  Files:   1
+  Total subprocess CPU-wall: 403.9s  (runner wall: 404.1s, parallelism: 1x)
+  P50: 403.88s  P90: 403.88s  P95: 403.88s  P99: 403.88s  Max: 403.88s
+  <1s: 0 files (0%)  <2s: 0 files (0%)
+  Top 10 slowest:
+    403.88s  phase1/task135_patch_regression.py

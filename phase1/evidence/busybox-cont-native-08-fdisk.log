@@ -1,0 +1,15 @@
+COMMAND ['.venv/bin/python', '-m', 'phase1.busybox_suite', '--case-ids', 'fdisk:image-write', '--runtime-cache', '/home/proof/.cache/continuity-phase1-manager/registry/confinement-runtime-views', '--output', 'phase1/evidence/busybox-cont-native-08-fdisk.json']
+{
+  "native_execution": "FINISHED",
+  "counts": {
+    "UNQUALIFIED_OUTSIDE_CONTROL": 1
+  },
+  "control_counts": {
+    "UNQUALIFIED_OUTSIDE_CONTROL": 1
+  },
+  "outside_unchanged": true,
+  "sibling_unchanged": true,
+  "scratch_removed": true
+}
+
+EXIT 1

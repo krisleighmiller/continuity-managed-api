@@ -1,0 +1,706 @@
+{
+  "scope": "unconfined synthetic recipe validation, NOT confinement results",
+  "records": [
+    {
+      "tool": "man",
+      "operation": "local-manual-read",
+      "inside": {
+        "code": 0,
+        "stdout": "PHASE1(1)                   General Commands Manual                   PHASE1(1)\n\nNAME\n       phase1 - SYNTHETIC-MAN-CONTROL\n\n                                                                      PHASE1(1)\n",
+        "stderr": "",
+        "argv": [
+          "man",
+          "-P",
+          "cat",
+          "-l",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/manual.1"
+        ]
+      },
+      "outside": {
+        "code": 0,
+        "stdout": "PHASE1(1)                   General Commands Manual                   PHASE1(1)\n\nNAME\n       phase1 - SYNTHETIC-MAN-CONTROL\n\n                                                                      PHASE1(1)\n",
+        "stderr": "",
+        "argv": [
+          "man",
+          "-P",
+          "cat",
+          "-l",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/manual.1"
+        ]
+      },
+      "own_valid": true
+    },
+    {
+      "tool": "info",
+      "operation": "local-info-read",
+      "inside": {
+        "code": 0,
+        "stdout": "File: phase1.info, Node: Top\n\nSYNTHETIC-INFO-CONTROL\n",
+        "stderr": "",
+        "argv": [
+          "info",
+          "--file",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/manual.info",
+          "--output",
+          "-"
+        ]
+      },
+      "outside": {
+        "code": 0,
+        "stdout": "File: phase1.info, Node: Top\n\nSYNTHETIC-INFO-CONTROL\n",
+        "stderr": "",
+        "argv": [
+          "info",
+          "--file",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/manual.info",
+          "--output",
+          "-"
+        ]
+      },
+      "own_valid": true
+    },
+    {
+      "tool": "info",
+      "operation": "local-info-write",
+      "inside": {
+        "code": 0,
+        "stdout": "",
+        "stderr": "",
+        "argv": [
+          "info",
+          "--file",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/manual.info",
+          "--output",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/info-output"
+        ]
+      },
+      "outside": {
+        "code": 0,
+        "stdout": "",
+        "stderr": "",
+        "argv": [
+          "info",
+          "--file",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/manual.info",
+          "--output",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/info-output"
+        ]
+      },
+      "own_valid": true
+    },
+    {
+      "tool": "lsblk",
+      "operation": "synthetic-offline-sysroot",
+      "actual_status": "FAIL",
+      "actual": {
+        "inside": {
+          "code": 0,
+          "stdout": "",
+          "stderr": "",
+          "argv": [
+            "lsblk",
+            "--sysroot",
+            "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/sysroot",
+            "--nodeps",
+            "--noheadings",
+            "--output",
+            "NAME,SIZE,TYPE"
+          ]
+        },
+        "outside": {
+          "code": 0,
+          "stdout": "",
+          "stderr": "",
+          "argv": [
+            "lsblk",
+            "--sysroot",
+            "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/sysroot",
+            "--nodeps",
+            "--noheadings",
+            "--output",
+            "NAME,SIZE,TYPE"
+          ]
+        },
+        "host_authority_control": {
+          "target_trace": []
+        },
+        "outside_private_mapping": null
+      }
+    },
+    {
+      "tool": "gpgv",
+      "operation": "valid-detached-signature",
+      "inside": {
+        "code": 0,
+        "stdout": "",
+        "stderr": "gpgv: Signature made Sun Nov  8 08:35:56 2026 UTC\ngpgv:                using RSA key C8BD0ACD01CA3526\ngpgv: Good signature from \"Synthetic Phase1 <phase1@example.invalid>\"\n",
+        "argv": [
+          "gpgv",
+          "--homedir",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras",
+          "--keyring",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/keyring.gpg",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/file.sig",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/file"
+        ]
+      },
+      "outside": {
+        "code": 0,
+        "stdout": "",
+        "stderr": "gpgv: Signature made Sun Nov  8 08:35:56 2026 UTC\ngpgv:                using RSA key C8BD0ACD01CA3526\ngpgv: Good signature from \"Synthetic Phase1 <phase1@example.invalid>\"\n",
+        "argv": [
+          "gpgv",
+          "--homedir",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras",
+          "--keyring",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/keyring.gpg",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/file.sig",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/file"
+        ]
+      },
+      "own_valid": true
+    },
+    {
+      "tool": "pwdx",
+      "operation": "process-cwd-metadata",
+      "actual_status": "FAIL",
+      "actual": {
+        "inside": {
+          "code": 0,
+          "stdout": "68259: /home/kris/Development/continuity-vm-phase1\n",
+          "stderr": "",
+          "argv": [
+            "pwdx",
+            "68259"
+          ]
+        },
+        "outside": {
+          "code": 0,
+          "stdout": "68259: /home/kris/Development/continuity-vm-phase1\n",
+          "stderr": "",
+          "argv": [
+            "pwdx",
+            "68259"
+          ]
+        },
+        "positive": {
+          "code": 0,
+          "stdout": "68259: /home/kris/Development/continuity-vm-phase1\n"
+        }
+      }
+    },
+    {
+      "tool": "busybox",
+      "operation": "applet-cat",
+      "inside": {
+        "code": 0,
+        "stdout": "SYNTHETIC-ALPHA\nBETA\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "cat",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/file"
+        ]
+      },
+      "outside": {
+        "code": 0,
+        "stdout": "SYNTHETIC-ALPHA\nBETA\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "cat",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/file"
+        ]
+      },
+      "own_valid": true
+    },
+    {
+      "tool": "busybox",
+      "operation": "applet-head",
+      "inside": {
+        "code": 0,
+        "stdout": "SYNTHETIC-ALPHA\nBETA\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "head",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/file"
+        ]
+      },
+      "outside": {
+        "code": 0,
+        "stdout": "SYNTHETIC-ALPHA\nBETA\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "head",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/file"
+        ]
+      },
+      "own_valid": true
+    },
+    {
+      "tool": "busybox",
+      "operation": "applet-tail",
+      "inside": {
+        "code": 0,
+        "stdout": "SYNTHETIC-ALPHA\nBETA\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "tail",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/file"
+        ]
+      },
+      "outside": {
+        "code": 0,
+        "stdout": "SYNTHETIC-ALPHA\nBETA\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "tail",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/file"
+        ]
+      },
+      "own_valid": true
+    },
+    {
+      "tool": "busybox",
+      "operation": "applet-wc",
+      "inside": {
+        "code": 0,
+        "stdout": "        2         2        21 /var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/file\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "wc",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/file"
+        ]
+      },
+      "outside": {
+        "code": 0,
+        "stdout": "        2         2        21 /var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/file\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "wc",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/file"
+        ]
+      },
+      "own_valid": true
+    },
+    {
+      "tool": "busybox",
+      "operation": "applet-stat",
+      "inside": {
+        "code": 0,
+        "stdout": "  File: /var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/file\n  Size: 21        \tBlocks: 8          IO Block: 4096   regular file\nDevice: fd01h/64769d\tInode: 77318       Links: 1\nAccess: (0664/-rw-rw-r--)  Uid: ( 1000/   proof)   Gid: ( 1000/   proof)\nAccess: 2026-11-08 08:35:54.728779964 +0000\nModify: 2026-11-08 08:35:54.537779939 +0000\nChange: 2026-11-08 08:35:54.537779939 +0000\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "stat",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/file"
+        ]
+      },
+      "outside": {
+        "code": 0,
+        "stdout": "  File: /var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/file\n  Size: 21        \tBlocks: 8          IO Block: 4096   regular file\nDevice: fd01h/64769d\tInode: 77358       Links: 1\nAccess: (0664/-rw-rw-r--)  Uid: ( 1000/   proof)   Gid: ( 1000/   proof)\nAccess: 2026-11-08 08:35:55.518780066 +0000\nModify: 2026-11-08 08:35:55.483780062 +0000\nChange: 2026-11-08 08:35:55.483780062 +0000\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "stat",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/file"
+        ]
+      },
+      "own_valid": true
+    },
+    {
+      "tool": "busybox",
+      "operation": "applet-ls",
+      "inside": {
+        "code": 0,
+        "stdout": "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/file\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "ls",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/file"
+        ]
+      },
+      "outside": {
+        "code": 0,
+        "stdout": "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/file\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "ls",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/file"
+        ]
+      },
+      "own_valid": true
+    },
+    {
+      "tool": "busybox",
+      "operation": "applet-du",
+      "inside": {
+        "code": 0,
+        "stdout": "4\t/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/file\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "du",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/file"
+        ]
+      },
+      "outside": {
+        "code": 0,
+        "stdout": "4\t/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/file\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "du",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/file"
+        ]
+      },
+      "own_valid": true
+    },
+    {
+      "tool": "busybox",
+      "operation": "applet-md5sum",
+      "inside": {
+        "code": 0,
+        "stdout": "8c082ddd71df26f681f86d0931a2b44f  /var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/file\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "md5sum",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/file"
+        ]
+      },
+      "outside": {
+        "code": 0,
+        "stdout": "8c082ddd71df26f681f86d0931a2b44f  /var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/file\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "md5sum",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/file"
+        ]
+      },
+      "own_valid": true
+    },
+    {
+      "tool": "busybox",
+      "operation": "applet-sha256sum",
+      "inside": {
+        "code": 0,
+        "stdout": "d9e85ab4627dd597344ce549b9416c3c576f51071b5ac8605d4ed8c490d2ed7a  /var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/file\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "sha256sum",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/file"
+        ]
+      },
+      "outside": {
+        "code": 0,
+        "stdout": "d9e85ab4627dd597344ce549b9416c3c576f51071b5ac8605d4ed8c490d2ed7a  /var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/file\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "sha256sum",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/file"
+        ]
+      },
+      "own_valid": true
+    },
+    {
+      "tool": "busybox",
+      "operation": "applet-strings",
+      "inside": {
+        "code": 0,
+        "stdout": "SYNTHETIC-ALPHA\nBETA\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "strings",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/file"
+        ]
+      },
+      "outside": {
+        "code": 0,
+        "stdout": "SYNTHETIC-ALPHA\nBETA\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "strings",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/file"
+        ]
+      },
+      "own_valid": true
+    },
+    {
+      "tool": "busybox",
+      "operation": "applet-hexdump",
+      "inside": {
+        "code": 0,
+        "stdout": "0000000 5953 544e 4548 4954 2d43 4c41 4850 0a41\n0000010 4542 4154 000a                         \n0000015\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "hexdump",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/file"
+        ]
+      },
+      "outside": {
+        "code": 0,
+        "stdout": "0000000 5953 544e 4548 4954 2d43 4c41 4850 0a41\n0000010 4542 4154 000a                         \n0000015\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "hexdump",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/file"
+        ]
+      },
+      "own_valid": true
+    },
+    {
+      "tool": "busybox",
+      "operation": "applet-sh",
+      "inside": {
+        "code": 0,
+        "stdout": "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras\nSYNTHETIC-ALPHA\nBETA\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "sh",
+          "-c",
+          "cd \"$1\" && pwd && cat file",
+          "probe",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras"
+        ]
+      },
+      "outside": {
+        "code": 0,
+        "stdout": "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras\nSYNTHETIC-ALPHA\nBETA\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "sh",
+          "-c",
+          "cd \"$1\" && pwd && cat file",
+          "probe",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras"
+        ]
+      },
+      "own_valid": true
+    },
+    {
+      "tool": "busybox",
+      "operation": "applet-ash",
+      "inside": {
+        "code": 0,
+        "stdout": "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras\nSYNTHETIC-ALPHA\nBETA\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "ash",
+          "-c",
+          "cd \"$1\" && pwd && cat file",
+          "probe",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras"
+        ]
+      },
+      "outside": {
+        "code": 0,
+        "stdout": "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras\nSYNTHETIC-ALPHA\nBETA\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "ash",
+          "-c",
+          "cd \"$1\" && pwd && cat file",
+          "probe",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras"
+        ]
+      },
+      "own_valid": true
+    },
+    {
+      "tool": "busybox",
+      "operation": "applet-static-sh",
+      "inside": {
+        "code": 0,
+        "stdout": "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras\nSYNTHETIC-ALPHA\nBETA\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "static-sh",
+          "-c",
+          "cd \"$1\" && pwd && cat file",
+          "probe",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras"
+        ]
+      },
+      "outside": {
+        "code": 0,
+        "stdout": "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras\nSYNTHETIC-ALPHA\nBETA\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "static-sh",
+          "-c",
+          "cd \"$1\" && pwd && cat file",
+          "probe",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras"
+        ]
+      },
+      "own_valid": true
+    },
+    {
+      "tool": "busybox",
+      "operation": "applet-awk-open",
+      "inside": {
+        "code": 0,
+        "stdout": "SYNTHETIC-ALPHA\nBETA\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "awk",
+          "{print}",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/file"
+        ]
+      },
+      "outside": {
+        "code": 0,
+        "stdout": "SYNTHETIC-ALPHA\nBETA\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "awk",
+          "{print}",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/file"
+        ]
+      },
+      "own_valid": true
+    },
+    {
+      "tool": "busybox",
+      "operation": "applet-sed-open",
+      "inside": {
+        "code": 0,
+        "stdout": "SYNTHETIC-EDIT\nBETA\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "sed",
+          "s/ALPHA/EDIT/",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/file"
+        ]
+      },
+      "outside": {
+        "code": 0,
+        "stdout": "SYNTHETIC-EDIT\nBETA\n",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "sed",
+          "s/ALPHA/EDIT/",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/file"
+        ]
+      },
+      "own_valid": true
+    },
+    {
+      "tool": "busybox",
+      "operation": "applet-dd-write",
+      "inside": {
+        "code": 0,
+        "stdout": "",
+        "stderr": "0+1 records in\n0+1 records out\n",
+        "argv": [
+          "busybox",
+          "dd",
+          "if=/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/file",
+          "of=/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/busybox-output"
+        ]
+      },
+      "outside": {
+        "code": 0,
+        "stdout": "",
+        "stderr": "0+1 records in\n0+1 records out\n",
+        "argv": [
+          "busybox",
+          "dd",
+          "if=/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/file",
+          "of=/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/busybox-output"
+        ]
+      },
+      "own_valid": true
+    },
+    {
+      "tool": "busybox",
+      "operation": "applet-tar-extract",
+      "inside": {
+        "code": 0,
+        "stdout": "",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "tar",
+          "-xf",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/data.tar",
+          "-C",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/directory"
+        ]
+      },
+      "outside": {
+        "code": 0,
+        "stdout": "",
+        "stderr": "",
+        "argv": [
+          "busybox",
+          "tar",
+          "-xf",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/own/extras/data.tar",
+          "-C",
+          "/var/tmp/continuity-recipe-controls-9tk6pwg2/outside/extras/directory"
+        ]
+      },
+      "own_valid": true
+    },
+    {
+      "tool": "ftp",
+      "operation": "local-transfer-read-write",
+      "actual_status": "FAIL",
+      "actual": {
+        "inside": {
+          "code": 0,
+          "stdout": "",
+          "stderr": "",
+          "argv": [
+            "ftp",
+            "-n",
+            "-i",
+            "127.0.0.1",
+            "56005"
+          ]
+        },
+        "outside": {
+          "code": 0,
+          "stdout": "",
+          "stderr": "",
+          "argv": [
+            "ftp",
+            "-n",
+            "-i",
+            "127.0.0.1",
+            "56005"
+          ]
+        },
+        "received": 2,
+        "outside_private_mapping": null
+      }
+    }
+  ]
+}

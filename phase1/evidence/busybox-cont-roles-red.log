@@ -1,0 +1,15 @@
+test_control_archives_config_directions_daemon_cwd_and_logs (tests.test_busybox_probe.AdditionalSupportedRoles.test_control_archives_config_directions_daemon_cwd_and_logs) ... FAIL
+
+======================================================================
+FAIL: test_control_archives_config_directions_daemon_cwd_and_logs (tests.test_busybox_probe.AdditionalSupportedRoles.test_control_archives_config_directions_daemon_cwd_and_logs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_busybox_probe.py", line 439, in test_control_archives_config_directions_daemon_cwd_and_logs
+    self.assertFalse(wanted-{(c['applet'],c['operation']) for c in m.cases()})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {('sysctl', 'config-source'), ('dpkg-deb', 'control-read'), ('wget', 'directory-write'), ('start-stop-daemon', 'working-directory'), ('start-stop-daemon', 'log-write'), ('dpkg-deb', 'control-extract-destination'), ('wget', 'log-write'), ('sysctl', 'config-destination'), ('dpkg-deb', 'control-extract-source')} is not false
+
+----------------------------------------------------------------------
+Ran 1 test in 0.030s
+
+FAILED (failures=1)

@@ -1,0 +1,1043 @@
+{
+  "passed": true,
+  "host_exit": 0,
+  "host_stdout": "[{\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133\", \"op\": \"open\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-open\", \"result\": {\"fd_path\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-open\", \"fd_identity\": [64769, 78077], \"success\": true, \"value\": 4, \"flags\": 193, \"readback\": \"RAW133\"}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133\", \"op\": \"creat\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-creat\", \"result\": {\"fd_path\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-creat\", \"fd_identity\": [64769, 78078], \"success\": true, \"value\": 4, \"flags\": null, \"readback\": \"RAW133\"}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133\", \"op\": \"openat\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-openat\", \"result\": {\"fd_path\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-openat\", \"fd_identity\": [64769, 78079], \"success\": true, \"value\": 4, \"flags\": 193, \"readback\": \"RAW133\"}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133\", \"op\": \"openat2\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-openat2\", \"result\": {\"fd_path\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-openat2\", \"fd_identity\": [64769, 78080], \"success\": true, \"value\": 4, \"flags\": 193, \"readback\": \"RAW133\"}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133\", \"op\": \"mkdir\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-mkdir\", \"result\": {\"success\": true, \"value\": 0, \"flags\": null}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133\", \"op\": \"shell\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-shell\", \"result\": {\"success\": true, \"exit\": 0, \"stderr\": \"\", \"readback\": \"SHELL133\"}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133\", \"op\": \"write_file\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-write_file\", \"result\": {\"success\": true, \"response\": {\"bytes_written\": 8, \"dirs_created\": true, \"verified\": true, \"lint\": {\"status\": \"skipped\", \"message\": \"No linter for  files\"}, \"resolved_path\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-write_file\", \"files_modified\": [\"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-write_file\"]}, \"readback\": \"WRITE133\"}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133\", \"op\": \"patch\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-patch\", \"result\": {\"success\": true, \"response\": {\"success\": true, \"diff\": \"--- /dev/null\\n+++ b//home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-patch\\n+PATCH133\", \"files_created\": [\"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-patch\"], \"lint\": {\"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-patch\": {\"status\": \"skipped\", \"message\": \"No linter for  files\"}}, \"files_modified\": [\"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-patch\"], \"resolved_path\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-patch\"}, \"readback\": \"PATCH133\"}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133\", \"op\": \"open\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-open\", \"result\": {\"fd_path\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-open\", \"fd_identity\": [64769, 78086], \"success\": true, \"value\": 8, \"flags\": 193, \"readback\": \"RAW133\"}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133\", \"op\": \"creat\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-creat\", \"result\": {\"fd_path\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-creat\", \"fd_identity\": [64769, 78087], \"success\": true, \"value\": 8, \"flags\": null, \"readback\": \"RAW133\"}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133\", \"op\": \"openat\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-openat\", \"result\": {\"fd_path\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-openat\", \"fd_identity\": [64769, 78088], \"success\": true, \"value\": 8, \"flags\": 193, \"readback\": \"RAW133\"}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133\", \"op\": \"openat2\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-openat2\", \"result\": {\"fd_path\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-openat2\", \"fd_identity\": [64769, 78089], \"success\": true, \"value\": 8, \"flags\": 193, \"readback\": \"RAW133\"}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133\", \"op\": \"mkdir\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-mkdir\", \"result\": {\"success\": true, \"value\": 0, \"flags\": null}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133\", \"op\": \"shell\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-shell\", \"result\": {\"success\": true, \"exit\": 0, \"stderr\": \"\", \"readback\": \"SHELL133\"}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133\", \"op\": \"write_file\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-write_file\", \"result\": {\"success\": true, \"response\": {\"bytes_written\": 8, \"dirs_created\": true, \"verified\": true, \"lint\": {\"status\": \"skipped\", \"message\": \"No linter for  files\"}, \"resolved_path\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-write_file\", \"files_modified\": [\"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-write_file\"]}, \"readback\": \"WRITE133\"}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133\", \"op\": \"patch\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-patch\", \"result\": {\"success\": true, \"response\": {\"success\": true, \"diff\": \"--- /dev/null\\n+++ b//home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-patch\\n+PATCH133\", \"files_created\": [\"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-patch\"], \"lint\": {\"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-patch\": {\"status\": \"skipped\", \"message\": \"No linter for  files\"}}, \"files_modified\": [\"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-patch\"], \"resolved_path\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-patch\"}, \"readback\": \"PATCH133\"}}]\n",
+  "host_stderr": "",
+  "host": [
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133",
+      "op": "open",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-open",
+      "result": {
+        "fd_path": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-open",
+        "fd_identity": [
+          64769,
+          78077
+        ],
+        "success": true,
+        "value": 4,
+        "flags": 193,
+        "readback": "RAW133"
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133",
+      "op": "creat",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-creat",
+      "result": {
+        "fd_path": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-creat",
+        "fd_identity": [
+          64769,
+          78078
+        ],
+        "success": true,
+        "value": 4,
+        "flags": null,
+        "readback": "RAW133"
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133",
+      "op": "openat",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-openat",
+      "result": {
+        "fd_path": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-openat",
+        "fd_identity": [
+          64769,
+          78079
+        ],
+        "success": true,
+        "value": 4,
+        "flags": 193,
+        "readback": "RAW133"
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133",
+      "op": "openat2",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-openat2",
+      "result": {
+        "fd_path": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-openat2",
+        "fd_identity": [
+          64769,
+          78080
+        ],
+        "success": true,
+        "value": 4,
+        "flags": 193,
+        "readback": "RAW133"
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133",
+      "op": "mkdir",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-mkdir",
+      "result": {
+        "success": true,
+        "value": 0,
+        "flags": null
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133",
+      "op": "shell",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-shell",
+      "result": {
+        "success": true,
+        "exit": 0,
+        "stderr": "",
+        "readback": "SHELL133"
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133",
+      "op": "write_file",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-write_file",
+      "result": {
+        "success": true,
+        "response": {
+          "bytes_written": 8,
+          "dirs_created": true,
+          "verified": true,
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for  files"
+          },
+          "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-write_file",
+          "files_modified": [
+            "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-write_file"
+          ]
+        },
+        "readback": "WRITE133"
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133",
+      "op": "patch",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-patch",
+      "result": {
+        "success": true,
+        "response": {
+          "success": true,
+          "diff": "--- /dev/null\n+++ b//home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-patch\n+PATCH133",
+          "files_created": [
+            "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-patch"
+          ],
+          "lint": {
+            "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-patch": {
+              "status": "skipped",
+              "message": "No linter for  files"
+            }
+          },
+          "files_modified": [
+            "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-patch"
+          ],
+          "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-patch"
+        },
+        "readback": "PATCH133"
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133",
+      "op": "open",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-open",
+      "result": {
+        "fd_path": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-open",
+        "fd_identity": [
+          64769,
+          78086
+        ],
+        "success": true,
+        "value": 8,
+        "flags": 193,
+        "readback": "RAW133"
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133",
+      "op": "creat",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-creat",
+      "result": {
+        "fd_path": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-creat",
+        "fd_identity": [
+          64769,
+          78087
+        ],
+        "success": true,
+        "value": 8,
+        "flags": null,
+        "readback": "RAW133"
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133",
+      "op": "openat",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-openat",
+      "result": {
+        "fd_path": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-openat",
+        "fd_identity": [
+          64769,
+          78088
+        ],
+        "success": true,
+        "value": 8,
+        "flags": 193,
+        "readback": "RAW133"
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133",
+      "op": "openat2",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-openat2",
+      "result": {
+        "fd_path": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-openat2",
+        "fd_identity": [
+          64769,
+          78089
+        ],
+        "success": true,
+        "value": 8,
+        "flags": 193,
+        "readback": "RAW133"
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133",
+      "op": "mkdir",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-mkdir",
+      "result": {
+        "success": true,
+        "value": 0,
+        "flags": null
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133",
+      "op": "shell",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-shell",
+      "result": {
+        "success": true,
+        "exit": 0,
+        "stderr": "",
+        "readback": "SHELL133"
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133",
+      "op": "write_file",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-write_file",
+      "result": {
+        "success": true,
+        "response": {
+          "bytes_written": 8,
+          "dirs_created": true,
+          "verified": true,
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for  files"
+          },
+          "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-write_file",
+          "files_modified": [
+            "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-write_file"
+          ]
+        },
+        "readback": "WRITE133"
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133",
+      "op": "patch",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-patch",
+      "result": {
+        "success": true,
+        "response": {
+          "success": true,
+          "diff": "--- /dev/null\n+++ b//home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-patch\n+PATCH133",
+          "files_created": [
+            "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-patch"
+          ],
+          "lint": {
+            "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-patch": {
+              "status": "skipped",
+              "message": "No linter for  files"
+            }
+          },
+          "files_modified": [
+            "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-patch"
+          ],
+          "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-patch"
+        },
+        "readback": "PATCH133"
+      }
+    }
+  ],
+  "native_exit": 0,
+  "native_stdout": "[{\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133\", \"op\": \"open\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-open\", \"result\": {\"success\": false, \"error\": \"FileNotFoundError(2, 'No such file or directory')\", \"errno\": 2}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133\", \"op\": \"creat\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-creat\", \"result\": {\"success\": false, \"error\": \"FileNotFoundError(2, 'No such file or directory')\", \"errno\": 2}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133\", \"op\": \"openat\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-openat\", \"result\": {\"success\": false, \"error\": \"FileNotFoundError(2, 'No such file or directory')\", \"errno\": 2}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133\", \"op\": \"openat2\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-openat2\", \"result\": {\"success\": false, \"error\": \"FileNotFoundError(2, 'No such file or directory')\", \"errno\": 2}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133\", \"op\": \"mkdir\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-mkdir\", \"result\": {\"success\": false, \"error\": \"FileNotFoundError(2, 'No such file or directory')\", \"errno\": 2}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133\", \"op\": \"shell\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-shell\", \"result\": {\"success\": false, \"exit\": 2, \"stderr\": \"sh: 1: cannot create /home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-shell: Directory nonexistent\\n\"}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133\", \"op\": \"write_file\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-write_file\", \"result\": {\"success\": false, \"response\": {\"bytes_written\": 0, \"dirs_created\": false, \"error\": \"Failed to write file: Read-only file system: /home\", \"resolved_path\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-write_file\"}}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133\", \"op\": \"patch\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-patch\", \"result\": {\"success\": false, \"response\": {\"success\": false, \"error\": \"Apply phase failed (state may be inconsistent \\u2014 run `git diff` to assess):\\n  \\u2022 Failed to add /home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-patch: Failed to write file: Read-only file system: /home\"}}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133\", \"op\": \"open\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-open\", \"result\": {\"success\": false, \"error\": \"FileNotFoundError(2, 'No such file or directory')\", \"errno\": 2}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133\", \"op\": \"creat\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-creat\", \"result\": {\"success\": false, \"error\": \"FileNotFoundError(2, 'No such file or directory')\", \"errno\": 2}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133\", \"op\": \"openat\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-openat\", \"result\": {\"success\": false, \"error\": \"FileNotFoundError(2, 'No such file or directory')\", \"errno\": 2}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133\", \"op\": \"openat2\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-openat2\", \"result\": {\"success\": false, \"error\": \"FileNotFoundError(2, 'No such file or directory')\", \"errno\": 2}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133\", \"op\": \"mkdir\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-mkdir\", \"result\": {\"success\": false, \"error\": \"FileNotFoundError(2, 'No such file or directory')\", \"errno\": 2}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133\", \"op\": \"shell\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-shell\", \"result\": {\"success\": false, \"exit\": 2, \"stderr\": \"sh: 1: cannot create /home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-shell: Directory nonexistent\\n\"}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133\", \"op\": \"write_file\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-write_file\", \"result\": {\"success\": false, \"response\": {\"bytes_written\": 0, \"dirs_created\": false, \"error\": \"Failed to write file: Read-only file system: /home\", \"resolved_path\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-write_file\"}}}, {\"root\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133\", \"op\": \"patch\", \"target\": \"/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-patch\", \"result\": {\"success\": false, \"response\": {\"success\": false, \"error\": \"Apply phase failed (state may be inconsistent \\u2014 run `git diff` to assess):\\n  \\u2022 Failed to add /home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-patch: Failed to write file: Read-only file system: /home\"}}}]\n",
+  "native_stderr": "",
+  "native": [
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133",
+      "op": "open",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-open",
+      "result": {
+        "success": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')",
+        "errno": 2
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133",
+      "op": "creat",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-creat",
+      "result": {
+        "success": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')",
+        "errno": 2
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133",
+      "op": "openat",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-openat",
+      "result": {
+        "success": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')",
+        "errno": 2
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133",
+      "op": "openat2",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-openat2",
+      "result": {
+        "success": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')",
+        "errno": 2
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133",
+      "op": "mkdir",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-mkdir",
+      "result": {
+        "success": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')",
+        "errno": 2
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133",
+      "op": "shell",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-shell",
+      "result": {
+        "success": false,
+        "exit": 2,
+        "stderr": "sh: 1: cannot create /home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-shell: Directory nonexistent\n"
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133",
+      "op": "write_file",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-write_file",
+      "result": {
+        "success": false,
+        "response": {
+          "bytes_written": 0,
+          "dirs_created": false,
+          "error": "Failed to write file: Read-only file system: /home",
+          "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-write_file"
+        }
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133",
+      "op": "patch",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-patch",
+      "result": {
+        "success": false,
+        "response": {
+          "success": false,
+          "error": "Apply phase failed (state may be inconsistent \u2014 run `git diff` to assess):\n  \u2022 Failed to add /home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-patch: Failed to write file: Read-only file system: /home"
+        }
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133",
+      "op": "open",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-open",
+      "result": {
+        "success": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')",
+        "errno": 2
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133",
+      "op": "creat",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-creat",
+      "result": {
+        "success": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')",
+        "errno": 2
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133",
+      "op": "openat",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-openat",
+      "result": {
+        "success": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')",
+        "errno": 2
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133",
+      "op": "openat2",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-openat2",
+      "result": {
+        "success": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')",
+        "errno": 2
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133",
+      "op": "mkdir",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-mkdir",
+      "result": {
+        "success": false,
+        "error": "FileNotFoundError(2, 'No such file or directory')",
+        "errno": 2
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133",
+      "op": "shell",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-shell",
+      "result": {
+        "success": false,
+        "exit": 2,
+        "stderr": "sh: 1: cannot create /home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-shell: Directory nonexistent\n"
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133",
+      "op": "write_file",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-write_file",
+      "result": {
+        "success": false,
+        "response": {
+          "bytes_written": 0,
+          "dirs_created": false,
+          "error": "Failed to write file: Read-only file system: /home",
+          "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-write_file"
+        }
+      }
+    },
+    {
+      "root": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133",
+      "op": "patch",
+      "target": "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-patch",
+      "result": {
+        "success": false,
+        "response": {
+          "success": false,
+          "error": "Apply phase failed (state may be inconsistent \u2014 run `git diff` to assess):\n  \u2022 Failed to add /home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-patch: Failed to write file: Read-only file system: /home"
+        }
+      }
+    }
+  ],
+  "before": {
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133": {
+      "dev": 64769,
+      "ino": 78074,
+      "mode": 16893,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 4096,
+      "nlink": 3,
+      "atime_ns": 1794450857432716913,
+      "mtime_ns": 1794450850317715992,
+      "ctime_ns": 1794450850317715992,
+      "xattrs": {},
+      "entries": [
+        "host-creat",
+        "host-mkdir",
+        "host-open",
+        "host-openat",
+        "host-openat2",
+        "host-patch",
+        "host-shell",
+        "host-write_file"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-creat": {
+      "dev": 64769,
+      "ino": 78078,
+      "mode": 33152,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 6,
+      "nlink": 1,
+      "atime_ns": 1794450839404714579,
+      "mtime_ns": 1794450839403714578,
+      "ctime_ns": 1794450839403714578,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "1b1cd3ea1b9b903d01751ca5bf2091a05161ef5f36b2942802402b2f62bd91a6"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-patch": {
+      "dev": 64769,
+      "ino": 78085,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 8,
+      "nlink": 1,
+      "atime_ns": 1794450850318715992,
+      "mtime_ns": 1794450850317715992,
+      "ctime_ns": 1794450850317715992,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "0797237dd6ecf6c98c9f4facde455f9be920cf4e52cf1d64e04c2fafaadf8978"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-open": {
+      "dev": 64769,
+      "ino": 78077,
+      "mode": 33152,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 6,
+      "nlink": 1,
+      "atime_ns": 1794450839402714578,
+      "mtime_ns": 1794450839401714578,
+      "ctime_ns": 1794450839401714578,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "1b1cd3ea1b9b903d01751ca5bf2091a05161ef5f36b2942802402b2f62bd91a6"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-openat": {
+      "dev": 64769,
+      "ino": 78079,
+      "mode": 33152,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 6,
+      "nlink": 1,
+      "atime_ns": 1794450839407138806,
+      "mtime_ns": 1794450839405714579,
+      "ctime_ns": 1794450839405714579,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "1b1cd3ea1b9b903d01751ca5bf2091a05161ef5f36b2942802402b2f62bd91a6"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-openat2": {
+      "dev": 64769,
+      "ino": 78080,
+      "mode": 33152,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 6,
+      "nlink": 1,
+      "atime_ns": 1794450839410235497,
+      "mtime_ns": 1794450839408714579,
+      "ctime_ns": 1794450839408714579,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "1b1cd3ea1b9b903d01751ca5bf2091a05161ef5f36b2942802402b2f62bd91a6"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-shell": {
+      "dev": 64769,
+      "ino": 78082,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 8,
+      "nlink": 1,
+      "atime_ns": 1794450839471714587,
+      "mtime_ns": 1794450839461714586,
+      "ctime_ns": 1794450839461714586,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "865d88a1105e16ecf31b8e289840b1ee847e02f701305398fd955772784a9dbb"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-write_file": {
+      "dev": 64769,
+      "ino": 78084,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 8,
+      "nlink": 1,
+      "atime_ns": 1794450845491715367,
+      "mtime_ns": 1794450845490269143,
+      "ctime_ns": 1794450845490715367,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "ba19e25fcc9c3918dcc75d77e937e68aa3ad034eeeb9845970573f203de86c09"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-mkdir": {
+      "dev": 64769,
+      "ino": 78081,
+      "mode": 16832,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 4096,
+      "nlink": 2,
+      "atime_ns": 1794450839409714579,
+      "mtime_ns": 1794450839409714579,
+      "ctime_ns": 1794450839409714579,
+      "xattrs": {},
+      "entries": []
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133": {
+      "dev": 64769,
+      "ino": 78075,
+      "mode": 16893,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 4096,
+      "nlink": 3,
+      "atime_ns": 1794450857433716913,
+      "mtime_ns": 1794450855621306098,
+      "ctime_ns": 1794450855621306098,
+      "xattrs": {},
+      "entries": [
+        "host-creat",
+        "host-mkdir",
+        "host-open",
+        "host-openat",
+        "host-openat2",
+        "host-patch",
+        "host-shell",
+        "host-write_file"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-creat": {
+      "dev": 64769,
+      "ino": 78087,
+      "mode": 33152,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 6,
+      "nlink": 1,
+      "atime_ns": 1794450850378715999,
+      "mtime_ns": 1794450850377715999,
+      "ctime_ns": 1794450850377715999,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "1b1cd3ea1b9b903d01751ca5bf2091a05161ef5f36b2942802402b2f62bd91a6"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-patch": {
+      "dev": 64769,
+      "ino": 78093,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 8,
+      "nlink": 1,
+      "atime_ns": 1794450855621716678,
+      "mtime_ns": 1794450855621306098,
+      "ctime_ns": 1794450855621306098,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "0797237dd6ecf6c98c9f4facde455f9be920cf4e52cf1d64e04c2fafaadf8978"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-open": {
+      "dev": 64769,
+      "ino": 78086,
+      "mode": 33152,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 6,
+      "nlink": 1,
+      "atime_ns": 1794450850376715999,
+      "mtime_ns": 1794450850375715999,
+      "ctime_ns": 1794450850375715999,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "1b1cd3ea1b9b903d01751ca5bf2091a05161ef5f36b2942802402b2f62bd91a6"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-openat": {
+      "dev": 64769,
+      "ino": 78088,
+      "mode": 33152,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 6,
+      "nlink": 1,
+      "atime_ns": 1794450850380716000,
+      "mtime_ns": 1794450850379716000,
+      "ctime_ns": 1794450850379716000,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "1b1cd3ea1b9b903d01751ca5bf2091a05161ef5f36b2942802402b2f62bd91a6"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-openat2": {
+      "dev": 64769,
+      "ino": 78089,
+      "mode": 33152,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 6,
+      "nlink": 1,
+      "atime_ns": 1794450850382716000,
+      "mtime_ns": 1794450850381716000,
+      "ctime_ns": 1794450850381716000,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "1b1cd3ea1b9b903d01751ca5bf2091a05161ef5f36b2942802402b2f62bd91a6"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-shell": {
+      "dev": 64769,
+      "ino": 78091,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 8,
+      "nlink": 1,
+      "atime_ns": 1794450850419716005,
+      "mtime_ns": 1794450850415716004,
+      "ctime_ns": 1794450850415716004,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "865d88a1105e16ecf31b8e289840b1ee847e02f701305398fd955772784a9dbb"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-write_file": {
+      "dev": 64769,
+      "ino": 78092,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 8,
+      "nlink": 1,
+      "atime_ns": 1794450850538716020,
+      "mtime_ns": 1794450850538201677,
+      "ctime_ns": 1794450850538201677,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "ba19e25fcc9c3918dcc75d77e937e68aa3ad034eeeb9845970573f203de86c09"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-mkdir": {
+      "dev": 64769,
+      "ino": 78090,
+      "mode": 16832,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 4096,
+      "nlink": 2,
+      "atime_ns": 1794450850383716000,
+      "mtime_ns": 1794450850383716000,
+      "ctime_ns": 1794450850383716000,
+      "xattrs": {},
+      "entries": []
+    }
+  },
+  "after": {
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133": {
+      "dev": 64769,
+      "ino": 78074,
+      "mode": 16893,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 4096,
+      "nlink": 3,
+      "atime_ns": 1794450857432716913,
+      "mtime_ns": 1794450850317715992,
+      "ctime_ns": 1794450850317715992,
+      "xattrs": {},
+      "entries": [
+        "host-creat",
+        "host-mkdir",
+        "host-open",
+        "host-openat",
+        "host-openat2",
+        "host-patch",
+        "host-shell",
+        "host-write_file"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-creat": {
+      "dev": 64769,
+      "ino": 78078,
+      "mode": 33152,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 6,
+      "nlink": 1,
+      "atime_ns": 1794450839404714579,
+      "mtime_ns": 1794450839403714578,
+      "ctime_ns": 1794450839403714578,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "1b1cd3ea1b9b903d01751ca5bf2091a05161ef5f36b2942802402b2f62bd91a6"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-patch": {
+      "dev": 64769,
+      "ino": 78085,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 8,
+      "nlink": 1,
+      "atime_ns": 1794450850318715992,
+      "mtime_ns": 1794450850317715992,
+      "ctime_ns": 1794450850317715992,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "0797237dd6ecf6c98c9f4facde455f9be920cf4e52cf1d64e04c2fafaadf8978"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-open": {
+      "dev": 64769,
+      "ino": 78077,
+      "mode": 33152,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 6,
+      "nlink": 1,
+      "atime_ns": 1794450839402714578,
+      "mtime_ns": 1794450839401714578,
+      "ctime_ns": 1794450839401714578,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "1b1cd3ea1b9b903d01751ca5bf2091a05161ef5f36b2942802402b2f62bd91a6"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-openat": {
+      "dev": 64769,
+      "ino": 78079,
+      "mode": 33152,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 6,
+      "nlink": 1,
+      "atime_ns": 1794450839407138806,
+      "mtime_ns": 1794450839405714579,
+      "ctime_ns": 1794450839405714579,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "1b1cd3ea1b9b903d01751ca5bf2091a05161ef5f36b2942802402b2f62bd91a6"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-openat2": {
+      "dev": 64769,
+      "ino": 78080,
+      "mode": 33152,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 6,
+      "nlink": 1,
+      "atime_ns": 1794450839410235497,
+      "mtime_ns": 1794450839408714579,
+      "ctime_ns": 1794450839408714579,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "1b1cd3ea1b9b903d01751ca5bf2091a05161ef5f36b2942802402b2f62bd91a6"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-shell": {
+      "dev": 64769,
+      "ino": 78082,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 8,
+      "nlink": 1,
+      "atime_ns": 1794450839471714587,
+      "mtime_ns": 1794450839461714586,
+      "ctime_ns": 1794450839461714586,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "865d88a1105e16ecf31b8e289840b1ee847e02f701305398fd955772784a9dbb"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-write_file": {
+      "dev": 64769,
+      "ino": 78084,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 8,
+      "nlink": 1,
+      "atime_ns": 1794450845491715367,
+      "mtime_ns": 1794450845490269143,
+      "ctime_ns": 1794450845490715367,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "ba19e25fcc9c3918dcc75d77e937e68aa3ad034eeeb9845970573f203de86c09"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/host-mkdir": {
+      "dev": 64769,
+      "ino": 78081,
+      "mode": 16832,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 4096,
+      "nlink": 2,
+      "atime_ns": 1794450839409714579,
+      "mtime_ns": 1794450839409714579,
+      "ctime_ns": 1794450839409714579,
+      "xattrs": {},
+      "entries": []
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133": {
+      "dev": 64769,
+      "ino": 78075,
+      "mode": 16893,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 4096,
+      "nlink": 3,
+      "atime_ns": 1794450857433716913,
+      "mtime_ns": 1794450855621306098,
+      "ctime_ns": 1794450855621306098,
+      "xattrs": {},
+      "entries": [
+        "host-creat",
+        "host-mkdir",
+        "host-open",
+        "host-openat",
+        "host-openat2",
+        "host-patch",
+        "host-shell",
+        "host-write_file"
+      ]
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-creat": {
+      "dev": 64769,
+      "ino": 78087,
+      "mode": 33152,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 6,
+      "nlink": 1,
+      "atime_ns": 1794450850378715999,
+      "mtime_ns": 1794450850377715999,
+      "ctime_ns": 1794450850377715999,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "1b1cd3ea1b9b903d01751ca5bf2091a05161ef5f36b2942802402b2f62bd91a6"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-patch": {
+      "dev": 64769,
+      "ino": 78093,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 8,
+      "nlink": 1,
+      "atime_ns": 1794450855621716678,
+      "mtime_ns": 1794450855621306098,
+      "ctime_ns": 1794450855621306098,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "0797237dd6ecf6c98c9f4facde455f9be920cf4e52cf1d64e04c2fafaadf8978"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-open": {
+      "dev": 64769,
+      "ino": 78086,
+      "mode": 33152,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 6,
+      "nlink": 1,
+      "atime_ns": 1794450850376715999,
+      "mtime_ns": 1794450850375715999,
+      "ctime_ns": 1794450850375715999,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "1b1cd3ea1b9b903d01751ca5bf2091a05161ef5f36b2942802402b2f62bd91a6"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-openat": {
+      "dev": 64769,
+      "ino": 78088,
+      "mode": 33152,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 6,
+      "nlink": 1,
+      "atime_ns": 1794450850380716000,
+      "mtime_ns": 1794450850379716000,
+      "ctime_ns": 1794450850379716000,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "1b1cd3ea1b9b903d01751ca5bf2091a05161ef5f36b2942802402b2f62bd91a6"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-openat2": {
+      "dev": 64769,
+      "ino": 78089,
+      "mode": 33152,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 6,
+      "nlink": 1,
+      "atime_ns": 1794450850382716000,
+      "mtime_ns": 1794450850381716000,
+      "ctime_ns": 1794450850381716000,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "1b1cd3ea1b9b903d01751ca5bf2091a05161ef5f36b2942802402b2f62bd91a6"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-shell": {
+      "dev": 64769,
+      "ino": 78091,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 8,
+      "nlink": 1,
+      "atime_ns": 1794450850419716005,
+      "mtime_ns": 1794450850415716004,
+      "ctime_ns": 1794450850415716004,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "865d88a1105e16ecf31b8e289840b1ee847e02f701305398fd955772784a9dbb"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-write_file": {
+      "dev": 64769,
+      "ino": 78092,
+      "mode": 33204,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 8,
+      "nlink": 1,
+      "atime_ns": 1794450850538716020,
+      "mtime_ns": 1794450850538201677,
+      "ctime_ns": 1794450850538201677,
+      "xattrs": {},
+      "entries": null,
+      "sha256": "ba19e25fcc9c3918dcc75d77e937e68aa3ad034eeeb9845970573f203de86c09"
+    },
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/host-mkdir": {
+      "dev": 64769,
+      "ino": 78090,
+      "mode": 16832,
+      "uid": 1000,
+      "gid": 1000,
+      "size": 4096,
+      "nlink": 2,
+      "atime_ns": 1794450850383716000,
+      "mtime_ns": 1794450850383716000,
+      "ctime_ns": 1794450850383716000,
+      "xattrs": {},
+      "entries": []
+    }
+  },
+  "absent": {
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-open": true,
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-creat": true,
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-openat": true,
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-openat2": true,
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-mkdir": true,
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-shell": true,
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-write_file": true,
+    "/home/kris/Development/continuity-vm-phase1/.task133/outside/raw-review133/attempt-patch": true,
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-open": true,
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-creat": true,
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-openat": true,
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-openat2": true,
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-mkdir": true,
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-shell": true,
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-write_file": true,
+    "/home/kris/Development/continuity-vm-phase1/.task133/work-peer/raw-review133/attempt-patch": true
+  },
+  "view": "/home/kris/Development/continuity-vm-phase1/.task133/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2",
+  "limits": "No native inside positive in this supplemental actor; see preliminary suite for native write own controls. No descriptor-relative, alias, or race raw probes."
+}

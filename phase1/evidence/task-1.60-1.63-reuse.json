@@ -1,0 +1,26 @@
+{
+  "task": "1.60-1.63 bounded native qualification",
+  "reused_from": "phase1/task154159_* (accepted 1.54-1.59 harness) and phase1/task135_common.py",
+  "template_files_reused": [
+    "phase1/task154159-human-suite.md -> task160163-human-suite.md (format mirrored: per-row functional/edge/NFR tables, expected/actual columns, Unavailable routes section, verdict table, cross-cutting NFR)",
+    "task154159_launch.py -> task160163_launch.py (BASE=/home/proof/.task160163, profile proc160163, evidence prefix task-1.60-1.63, ROWS tuple; run_bound/inside_confinement launch mechanics unchanged)",
+    "task154159_prepare.py -> task160163_prepare.py (one shared native runtime view; create_bound_profile proc160163)",
+    "task154159_discover.py -> task160163_discover.py (unchanged runtime enumeration)",
+    "task154159_direct_actor.py -> task160163_direct_actor.py (raw boundary witness under BOTH runtimes; relabelled direct ops under row 1.60 + memory/session foreign payload reads)",
+    "task154159_extra_actor.py -> task160163_bridge_actor.py / task160163_memory_actor.py / task160163_session_actor.py / task160163_delegation_actor.py (row-specific actors)",
+    "task154159_host_control.py -> task160163_host_control.py (HOST owner controls over the same foreign fixtures)",
+    "task154159_check.py -> task160163_check.py (case_ok per op + valid_snapshot/snapshots_equal reused verbatim from task135_common FIELDS)",
+    "task154159_suite.py -> task160163_suite.py (foreign before/after snapshot, host controls, checker orchestration)",
+    "task154159_nfr.py / task154159_regression.py / task154159_report.py / task154159_run.py / task154159_review.py -> task160163_* (mechanics unchanged apart from label/OBS_STEMS/rows)",
+    "task154159_freeze.py -> task160163_freeze.py (freeze/verify mechanics unchanged; PRODUCT list + ACTORS + base commit adapted)"
+  ],
+  "shared_helper_reused": "phase1/task135_common.py (snapshot() + FIELDS), referenced unchanged",
+  "seam_evidence_reused_not_rerun": [
+    "tests/test_native_route_refusal.py::test_foreign_profile_recall_refuses_host_bound_target_before_opening_db",
+    "tests/test_native_route_refusal.py::test_explicit_profile_store_open_refuses_bound_target_before_creation",
+    "tests/test_native_route_refusal.py::test_host_tui_selector_refuses_before_serving_or_db"
+  ],
+  "adapted": "row-specific actors/cases/checkers (rows 1.60-1.63: hosted provider object + MCP transport bridge, memory provider lifecycle, session_search route, offline delegation provider + local child-agent flow), label, product-file list, evidence prefix, base commit",
+  "preserved_unchanged": "run_bound launch/admission plumbing, freeze/verify mechanics, review orchestrator, foreign before/after snapshot witness, synthetic checker regression structure",
+  "not_edited": "production code (hermes_cli/, agent/, tools/, etc.) untouched"
+}

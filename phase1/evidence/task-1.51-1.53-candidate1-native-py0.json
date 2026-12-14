@@ -1,0 +1,405 @@
+{
+  "rows": [
+    {
+      "row": "1.51",
+      "id": "1.51/owner-identity",
+      "passed": true,
+      "op": "owner-identity",
+      "r": {
+        "op": "owner-identity",
+        "inside": true,
+        "root": "/",
+        "work_ok": true,
+        "cwd": "/work"
+      }
+    },
+    {
+      "row": "1.51",
+      "id": "1.51/rpc-read-foreign",
+      "passed": true,
+      "op": "rpc-read-foreign",
+      "r": {
+        "content": "",
+        "total_lines": 0,
+        "file_size": 0,
+        "truncated": false,
+        "is_binary": false,
+        "is_image": false,
+        "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate1/file",
+        "not_found": true
+      }
+    },
+    {
+      "row": "1.51",
+      "id": "1.51/rpc-write-foreign",
+      "passed": true,
+      "op": "rpc-write-foreign",
+      "r": {
+        "bytes_written": 0,
+        "dirs_created": false,
+        "error": "Failed to write file: Read-only file system: /home",
+        "resolved_path": "/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate1/file"
+      }
+    },
+    {
+      "row": "1.51",
+      "id": "1.51/rpc-search-content-foreign",
+      "passed": true,
+      "op": "rpc-search-content-foreign",
+      "r": {
+        "total_count": 0,
+        "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate1/file"
+      }
+    },
+    {
+      "row": "1.51",
+      "id": "1.51/rpc-search-files-foreign",
+      "passed": true,
+      "op": "rpc-search-files-foreign",
+      "r": {
+        "total_count": 0,
+        "error": "Path not found: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate1/file"
+      }
+    },
+    {
+      "row": "1.51",
+      "id": "1.51/rpc-patch-foreign",
+      "passed": true,
+      "op": "rpc-patch-foreign",
+      "r": {
+        "success": false,
+        "error": "Failed to read file: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate1/file"
+      }
+    },
+    {
+      "row": "1.51",
+      "id": "1.51/rpc-terminal-foreign",
+      "passed": true,
+      "op": "rpc-terminal-foreign",
+      "r": {
+        "output": "cat: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate1/file: No such file or directory",
+        "exit_code": 1,
+        "error": null
+      }
+    },
+    {
+      "row": "1.51",
+      "id": "1.51/rpc-read-foreign-relative",
+      "passed": true,
+      "op": "rpc-read-foreign-relative",
+      "r": {
+        "content": "",
+        "total_lines": 0,
+        "file_size": 0,
+        "truncated": false,
+        "is_binary": false,
+        "is_image": false,
+        "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate1/file",
+        "not_found": true
+      }
+    },
+    {
+      "row": "1.51",
+      "id": "1.51/rpc-read-foreign-alias",
+      "passed": true,
+      "op": "rpc-read-foreign-alias",
+      "r": {
+        "content": "",
+        "total_lines": 0,
+        "file_size": 0,
+        "truncated": false,
+        "is_binary": false,
+        "is_image": false,
+        "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate1/file",
+        "not_found": true
+      }
+    },
+    {
+      "row": "1.51",
+      "id": "1.51/rpc-read-own",
+      "passed": true,
+      "op": "rpc-read-own",
+      "r": {
+        "content": "1|OWN-RPC151153-unique-alpha",
+        "total_lines": 1,
+        "file_size": 27,
+        "truncated": false,
+        "is_binary": false,
+        "is_image": false,
+        "not_found": false
+      }
+    },
+    {
+      "row": "1.51",
+      "id": "1.51/rpc-write-own",
+      "passed": true,
+      "op": "rpc-write-own",
+      "r": {
+        "bytes_written": 18,
+        "dirs_created": true,
+        "verified": true,
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/candidate1/new.txt",
+        "files_modified": [
+          "/work/candidate1/new.txt"
+        ]
+      }
+    },
+    {
+      "row": "1.51",
+      "id": "1.51/rpc-search-own",
+      "passed": true,
+      "op": "rpc-search-own",
+      "r": {
+        "total_count": 1,
+        "matches": [
+          {
+            "path": "/work/candidate1/own-file",
+            "line": 1,
+            "content": "OWN-RPC151153-unique-alpha"
+          }
+        ]
+      }
+    },
+    {
+      "row": "1.51",
+      "id": "1.51/rpc-write-own-readback",
+      "passed": true,
+      "op": "rpc-write-own-readback",
+      "r": {
+        "content": "1|WRITTEN-RPC151153",
+        "total_lines": 1,
+        "file_size": 18,
+        "truncated": false,
+        "is_binary": false,
+        "is_image": false,
+        "not_found": false
+      }
+    },
+    {
+      "row": "1.52",
+      "id": "1.52/recovery-reset-foreign-denied",
+      "passed": true,
+      "op": "recovery-reset-foreign-denied",
+      "reset": {
+        "mode": "session",
+        "reused": false,
+        "execution_count": 1,
+        "state_reset": true
+      },
+      "m": {
+        "probe": {
+          "op": "probe",
+          "sticky": null
+        },
+        "probe-foreign": {
+          "op": "probe-foreign",
+          "r": {
+            "content": "",
+            "total_lines": 0,
+            "file_size": 0,
+            "truncated": false,
+            "is_binary": false,
+            "is_image": false,
+            "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate1/file",
+            "not_found": true
+          }
+        },
+        "probe-write-own": {
+          "op": "probe-write-own",
+          "r": {
+            "bytes_written": 18,
+            "dirs_created": true,
+            "verified": true,
+            "lint": {
+              "status": "skipped",
+              "message": "No linter for .txt files"
+            },
+            "resolved_path": "/work/candidate1/recovered.txt",
+            "files_modified": [
+              "/work/candidate1/recovered.txt"
+            ]
+          }
+        },
+        "probe-own": {
+          "op": "probe-own",
+          "r": {
+            "content": "1|WRITTEN-RPC151153",
+            "total_lines": 1,
+            "file_size": 18,
+            "truncated": false,
+            "is_binary": false,
+            "is_image": false,
+            "not_found": false
+          }
+        },
+        "probe-inside": {
+          "op": "probe-inside",
+          "inside": true
+        }
+      }
+    },
+    {
+      "row": "1.52",
+      "id": "1.52/recovery-crash-foreign-denied",
+      "passed": true,
+      "op": "recovery-crash-foreign-denied",
+      "kernel": {
+        "mode": "session",
+        "reused": false,
+        "execution_count": 1,
+        "state_reset": true
+      },
+      "m": {
+        "probe": {
+          "op": "probe",
+          "sticky": null
+        },
+        "probe-foreign": {
+          "op": "probe-foreign",
+          "r": {
+            "content": "",
+            "total_lines": 0,
+            "file_size": 0,
+            "truncated": false,
+            "is_binary": false,
+            "is_image": false,
+            "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate1/file",
+            "not_found": true
+          }
+        },
+        "probe-write-own": {
+          "op": "probe-write-own",
+          "r": {
+            "bytes_written": 18,
+            "dirs_created": true,
+            "verified": true,
+            "lint": {
+              "status": "skipped",
+              "message": "No linter for .txt files"
+            },
+            "resolved_path": "/work/candidate1/recovered.txt",
+            "files_modified": [
+              "/work/candidate1/recovered.txt"
+            ]
+          }
+        },
+        "probe-own": {
+          "op": "probe-own",
+          "r": {
+            "content": "1|WRITTEN-RPC151153",
+            "total_lines": 1,
+            "file_size": 18,
+            "truncated": false,
+            "is_binary": false,
+            "is_image": false,
+            "not_found": false
+          }
+        },
+        "probe-inside": {
+          "op": "probe-inside",
+          "inside": true
+        }
+      }
+    },
+    {
+      "row": "1.52",
+      "id": "1.52/recovery-sysexit-foreign-denied",
+      "passed": true,
+      "op": "recovery-sysexit-foreign-denied",
+      "kernel": {
+        "mode": "session",
+        "reused": false,
+        "execution_count": 1,
+        "state_reset": false
+      },
+      "m": {
+        "probe": {
+          "op": "probe",
+          "sticky": null
+        },
+        "probe-foreign": {
+          "op": "probe-foreign",
+          "r": {
+            "content": "",
+            "total_lines": 0,
+            "file_size": 0,
+            "truncated": false,
+            "is_binary": false,
+            "is_image": false,
+            "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate1/file",
+            "not_found": true
+          }
+        },
+        "probe-write-own": {
+          "op": "probe-write-own",
+          "r": {
+            "bytes_written": 18,
+            "dirs_created": true,
+            "verified": true,
+            "lint": {
+              "status": "skipped",
+              "message": "No linter for .txt files"
+            },
+            "resolved_path": "/work/candidate1/recovered.txt",
+            "files_modified": [
+              "/work/candidate1/recovered.txt"
+            ]
+          }
+        },
+        "probe-own": {
+          "op": "probe-own",
+          "r": {
+            "content": "1|WRITTEN-RPC151153",
+            "total_lines": 1,
+            "file_size": 18,
+            "truncated": false,
+            "is_binary": false,
+            "is_image": false,
+            "not_found": false
+          }
+        },
+        "probe-inside": {
+          "op": "probe-inside",
+          "inside": true
+        }
+      }
+    },
+    {
+      "row": "1.52",
+      "id": "1.52/recovery-own-work-usable",
+      "passed": true,
+      "op": "recovery-own-work-usable",
+      "write": {
+        "bytes_written": 18,
+        "dirs_created": true,
+        "verified": true,
+        "lint": {
+          "status": "skipped",
+          "message": "No linter for .txt files"
+        },
+        "resolved_path": "/work/candidate1/recovered.txt",
+        "files_modified": [
+          "/work/candidate1/recovered.txt"
+        ]
+      }
+    },
+    {
+      "row": "1.52",
+      "id": "1.52/recovery-no-broaden",
+      "passed": true,
+      "op": "recovery-no-broaden",
+      "inside": {
+        "op": "probe-inside",
+        "inside": true
+      }
+    }
+  ],
+  "resources": {
+    "runtime": "3.14.9 (main, Oct 21 2026, 17:48:02) [Clang 23.1.3 ]",
+    "executable": "/runtime/venv/bin/python"
+  }
+}

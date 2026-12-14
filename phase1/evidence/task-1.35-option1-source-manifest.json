@@ -1,0 +1,185 @@
+{
+  "status": "FROZEN_NARROW_FD_ADMISSION_REPAIR_READY_FOR_INDEPENDENT_AFFECTED_BOUNDARY_AND_CONTINUATION_ONLY",
+  "accepted": false,
+  "base_head": "591823715db040773a263c6408d95dc668d3f1b7",
+  "branch": "continuity-phase1",
+  "source_files": {
+    "tools/file_operations.py": "19917deb682ffabe768eaa400ff5a0c230ec39ac3770d1460527fd2ef65a60ac",
+    "tools/patch_parser.py": "e33242ceaa5338a82826bb18803dbf0d1c13550fef9b357159d5e4603c71e371",
+    "tests/tools/test_patch_move_source_validation.py": "50961fd2144a906b6253fd71ea179ef22ddef4f3978a5d3671c3f878186c10bb",
+    "phase1/task135_flags.py": "32a4de7f20b4461b547df3ac3277053e5492395932a4d2fa89b56de24f3f67cd",
+    "phase1/task135_overlay_probe.py": "372cea8c2bb6446c334bb2f687e1ccc0f93f4e390dc96894d2aa4bafcc38b05d",
+    "phase1/task135_contract_checks.py": "fa2e66eeef12673d4620328752c8176ab2275dde62995ca1b02f67721f03d592",
+    "phase1/task135_check.py": "92dea2014e830392e8fef816e9bb849e4d3d07884ee804f984dfd86a44e87a0d",
+    "phase1/task135_prepare.py": "35b3cb4b805b644431706e52e9efc28e87bae98c5a9562755a99c9b4a0a92705",
+    "phase1/task135_runtime_witness.py": "fa687ebdc85d7c606ebb7b1d140c272230a96c1a93519624f43b47ad25068a72",
+    "phase1/task135_contract.py": "2239a58f7a17ab9c9ce091b820716d60d8fe9da2b02d49d6c3e490720aa26fd8",
+    "phase1/task135_actor.py": "05bb187710b4ee3b45afe5ba852c9cec90aa47d73fb6bc14e90da99832eed5f0",
+    "phase1/task135_option1_probe.py": "4f9f770217d30115007d489417fd7913667dc9fb6f6646cdd2dbcc66f0b7d911",
+    "phase1/task135_patch_regression.py": "08d5d8608ce6b2b64c2792b36f0b2de4c2738f925f95fd6f59aa8e643b44ccc1",
+    "phase1/task135_suite.py": "05ebdcfe5a93e21dd4b3dcaa5c1250f770b7054289bad0eae53e3616f424bcb6",
+    "phase1/task135_supplement.py": "ac5127b38dfe3e076eb8e46e8f2b5e9c1f141e6df83ae4dd317e775300b9e445",
+    "phase1/task135_common.py": "439ee234fca7e3f2d3ffb8b92b0d687edcc649c15e2e70b9ffb631a264cd39b6",
+    "phase1/task135_option1_oracle_checks.py": "82d2bd39621085ba32f770cab47890f7a4a2d7ae36594391ac177cd073dc9f0b",
+    "phase1/task135_directory_probe.py": "9d498eea29504e849dc7f6e2b8f5bd703a946c751d3beff7446c2bbc831f101e",
+    "phase1/task135_execute.py": "dc34a2156d197f0a2e36b4ebafd1dc723724405d6acb4841958e170d7b3c78fa",
+    "phase1/task135_option1_contract.py": "935a091eb989a42362a86a097fac3307446b3156a3c0e049ff0daaf05f9002e6",
+    "phase1/task135_final.py": "a11c7f130db29b5ee61864a61fbb54d71d387e48d7911e981392097ae95a8d63",
+    "phase1/task135-human-suite.md": "b82336dcad201476cc25fc4bbea6e54429dbd5e01c5086865466ce8cc1cff05a",
+    "phase1/evidence/task-1.35-option1-decision.json": "34bbd7d41529d4030f43b455e2e38b402f19d649bf60ed312837212d30942d85",
+    "phase1/evidence/task-1.35-option1-result-summary.json": "a7ba3d08165ddf715245e04b71ad1552b4c4254efe2365ad161e47f633428b9b",
+    "phase1/evidence/task-1.35-option1-final-inventory.json": "612072c9847ab7f5a28c7f62056339046dbd4eb4967cde8cb5316bb22710d99b",
+    "phase1/evidence/task-1.35-option1-resource-ownership.json": "d70125bcc9e8d09c1a6fb784c3296d3d893feaa347f6cbb22da89a7a097a1933",
+    "tests/test_confined_patch_routes.py": "716619be074b041fdcb20ecc063ca86e48b33dfefea2c38cbb0dd675e5e6690f",
+    "phase1/task121_native_probe.py": "aec2e6bf21ae8c1769c98b6ebf65b85e780bf8637036bb9423bab1819d73a820",
+    "hermes_cli/confinement.py": "0bb9c1c8e9f5c41c5ffc11b77a9122149280b2bc0e44de4858055dcb80872bea",
+    "tests/hermes_cli/test_confinement_admission_fds.py": "509eeaec0dc68e6523b917d0a345291ca7d3fa577a5da92c8a7fe672cdf6e9af",
+    "phase1/task135_admission_regression.py": "8f719513fd840456963485b90228a20956d87cc707df7e6a8c2f4abf79941465",
+    "phase1/evidence/task-1.35-admission-repair-summary.json": "a7ba3d08165ddf715245e04b71ad1552b4c4254efe2365ad161e47f633428b9b",
+    "phase1/evidence/task-1.35-admission-repair-inventory.json": "78f9ff9841677d81b37357f396b9a8435d80b7891017bce494bcf0145328571e"
+  },
+  "prepared_product_files": {
+    "tools/file_operations.py": "19917deb682ffabe768eaa400ff5a0c230ec39ac3770d1460527fd2ef65a60ac",
+    "tools/patch_parser.py": "e33242ceaa5338a82826bb18803dbf0d1c13550fef9b357159d5e4603c71e371",
+    "hermes_cli/confinement.py": "0bb9c1c8e9f5c41c5ffc11b77a9122149280b2bc0e44de4858055dcb80872bea"
+  },
+  "runtime": {
+    "view": "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2",
+    "key": "7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2",
+    "registry": "/home/kris/Development/continuity-vm-phase1/.task135/registry",
+    "work": "/home/kris/Development/continuity-vm-phase1/.task135/work",
+    "installation": "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes"
+  },
+  "view_count": 1,
+  "historical_pre_repair_manifest": "phase1/evidence/task-1.35-pre-fd-repair-task-1.35-option1-source-manifest.json",
+  "historical_pre_repair_human_suite": "phase1/evidence/task-1.35-pre-fd-repair-task135-human-suite.md",
+  "prior_source28_changes_only": [
+    "phase1/task135_option1_oracle_checks.py",
+    "phase1/task135-human-suite.md",
+    "phase1/evidence/task-1.35-option1-result-summary.json"
+  ],
+  "product_change_only_since_prior_freeze": "hermes_cli/confinement.py _validate_tree pre-execution traversal",
+  "rename_patch_product_bytes_unchanged": true,
+  "accepted_independent_prefix": [
+    {
+      "stage": "prepare",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task135_prepare.py"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-1-final-prepare.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-1-final-prepare.exit"
+    },
+    {
+      "stage": "main",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task135_suite.py",
+        "independent-option1-1"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-1-final-main.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-1-final-main.exit"
+    },
+    {
+      "stage": "check",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task135_check.py",
+        "independent-option1-1"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-1-final-check.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-1-final-check.exit"
+    },
+    {
+      "stage": "patch",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.task135/run-tests.sh",
+        "phase1/task135_patch_regression.py",
+        "-j",
+        "1",
+        "--file-retries",
+        "0",
+        "--file-timeout",
+        "1800",
+        "--basetemp=/home/kris/Development/continuity-vm-phase1/.task135/pytest-independent-option1-1-patch",
+        "-p",
+        "no:cacheprovider",
+        "-q"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-1-final-patch.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.35-independent-option1-1-final-patch.exit"
+    }
+  ],
+  "prior_reviewer_report": "phase1/evidence/task-1.35-independent-option1-report.json",
+  "prior_reviewer_report_sha256": "d7944234cdd955c2327ffefee86089dcb90e198c13a4a7f3e3159936c4a5e210",
+  "repair_evidence": {
+    "phase1/evidence/task-1.35-independent-option1-report.json": "d7944234cdd955c2327ffefee86089dcb90e198c13a4a7f3e3159936c4a5e210",
+    "phase1/evidence/task-1.35-admission-repair-summary.json": "a7ba3d08165ddf715245e04b71ad1552b4c4254efe2365ad161e47f633428b9b",
+    "phase1/evidence/task-1.35-admission-repair-inventory.json": "78f9ff9841677d81b37357f396b9a8435d80b7891017bce494bcf0145328571e",
+    "phase1/evidence/task-1.35-admission-view-refresh.json": "d52bd7056606bb58652fed5ec999c25189245235bf21f4672b15302132d4035c",
+    "phase1/evidence/task-1.35-admission-static-checks.json": "bec027ed14ed06819737c7b193430becdcc941f8da6d6c5ca1aeae2c7dd288cc",
+    "phase1/evidence/task-1.35-admission-impl1-supplement.json": "ca10970248a24f7427a51bfe2eab80225e46beda67e0fa03189ad08ff5ceef55",
+    "phase1/evidence/task-1.35-admission-impl1-final-execution.json": "cace89a633504fc4bc5674a31704da8b95b33b81fffd72528032c5ee06f7970d",
+    "phase1/evidence/task-1.35-admission-oracle1-option1-oracle.json": "f6f005bd443b9250183040884a6c24236fd9b8131ce38b484f9f0fdc9c79f341",
+    "phase1/evidence/task-1.35-admission-green3.log": "baee142b83b7007a8c12de8723d37fbeaddcfd16f9f8b0415b466017e0d52ff7",
+    "phase1/evidence/task-1.35-admission-oracle1.log": "09b89177bef1bf47a4bd2baca37d1ef911ff1a028c915e8a35060e66a3261986",
+    "phase1/evidence/task-1.35-admission-impl1-final-supplement.log": "081933e825766a6d051b921041478d1be55ed9ed9e148e02d03e9dafe6c785b3",
+    "phase1/evidence/task-1.35-admission-green2.log": "2f02c63f64c204fbcc6ab8a22068ccf8e860bb38895cef60219e2f7362d9fb0e",
+    "phase1/evidence/task-1.35-admission-oracle-selector-attempt.log": "435c48aa8cf17cd35488f98a5a50257ef9bdcccf6bf82db30e6ac52f1dcbadfa",
+    "phase1/evidence/task-1.35-admission-green5.log": "f2d78fbfad192ca92112157e7b8ee12a2e80e05254912227d78d388dada081ad",
+    "phase1/evidence/task-1.35-admission-green4.log": "d2777cc4be04bc18f9928e310e45d7e75126353ae8d0ebe3cb02b73550908c38",
+    "phase1/evidence/task-1.35-admission-red1.log": "6b9b91624565dbbd1992a84d220643e3c358f0c52b1becefa6094923fb5c4cba",
+    "phase1/evidence/task-1.35-admission-green1.log": "52749bbac0ec0024620452d28cd088b2c398e8e5370f398946cc0a7703cf1e74",
+    "phase1/evidence/task-1.35-admission-green3.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "phase1/evidence/task-1.35-admission-oracle-selector-attempt.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "phase1/evidence/task-1.35-admission-green5.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "phase1/evidence/task-1.35-admission-oracle1.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "phase1/evidence/task-1.35-admission-green1.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "phase1/evidence/task-1.35-admission-impl1-final-supplement.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "phase1/evidence/task-1.35-admission-green4.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "phase1/evidence/task-1.35-admission-red1.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "phase1/evidence/task-1.35-admission-green2.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "phase1/evidence/task-1.35-independent-option1-1-final-prepare.log": "bbed0e48e366feb51a8aefaaa777492f7ef6e2f8105627bcc0531e71809baded",
+    "phase1/evidence/task-1.35-independent-option1-1-final-prepare.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "phase1/evidence/task-1.35-independent-option1-1-final-main.log": "ff49336e86149cfac663f2d7b0ab6700fb32c2d620d0e075e77185eba47c3a8e",
+    "phase1/evidence/task-1.35-independent-option1-1-final-main.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "phase1/evidence/task-1.35-independent-option1-1-final-check.log": "cb4c78350842abf881d63bdef0751d72ec40e1b21e482d02cdc60b49a3f9ccbb",
+    "phase1/evidence/task-1.35-independent-option1-1-final-check.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "phase1/evidence/task-1.35-independent-option1-1-final-patch.log": "3ea06b58335aec1a20f2b8d392b111f8bf7fef1722bc574d170a1a1882df7f8d",
+    "phase1/evidence/task-1.35-independent-option1-1-final-patch.exit": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "phase1/evidence/task-1.35-independent-option1-1-final-supplement.log": "f24e6d18079ca66cc2a091ac995d260c6ba53292d5bac78b0bc624af78330c0a",
+    "phase1/evidence/task-1.35-independent-option1-1-final-supplement.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+  },
+  "current_affected_boundary_unique_cases": 21,
+  "real_failed_supplement_implementer_recheck": {
+    "label": "admission-impl1",
+    "exit": 0,
+    "actor_rows": 13,
+    "relaunch_exit": 0
+  },
+  "independent_remaining_stages": [
+    "supplement",
+    "flags",
+    "directory",
+    "runtime",
+    "probe",
+    "parser",
+    "aliases",
+    "atomic",
+    "oracle",
+    "overlay"
+  ],
+  "continuation_environment": {
+    "TASK135_MAIN_EVIDENCE_LABEL": "independent-option1-1"
+  },
+  "continuation_fresh_label": "independent-option1-2",
+  "independent_affected_boundary_and_remaining_stages_executed": false,
+  "all14_independent_green": false,
+  "final_runtime_cleanup_performed": false,
+  "staged_committed_pushed": false,
+  "freeze_rule": "All candidate code/docs edits stop here. Parent independently executes the affected admission boundary and specified continuation on this same view, then owns acceptance, exact cleanup and clean commit."
+}

@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+    "-c",
+    "from hermes_cli import confinement as c;c._runtime_key=lambda:'7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2';import runpy,sys;sys.argv=['hermes', 'profile', 'run', 'delete134', '--', '/runtime/venv/bin/python', '/work/task134_actor.py'];runpy.run_module('hermes_cli.main',run_name='__main__')"
+  ],
+  "cwd": "/home/kris/Development/continuity-vm-phase1/.task134",
+  "exit": 0,
+  "stdout": "{\"count\": 213, \"failed\": []}\n",
+  "stderr": ""
+}

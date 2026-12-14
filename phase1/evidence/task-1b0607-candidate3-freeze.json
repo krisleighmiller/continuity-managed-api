@@ -1,0 +1,58 @@
+{
+  "label": "candidate3",
+  "base": "40c38d623f1e49d1e493282bd966bdcb87ba556f",
+  "source_files": {
+    "phase1/task1b0607_check.py": "6693ec330b739793b27dc115b7b1b93d51fa7beb246e8b6426eb06a3c10ec0ea",
+    "phase1/task1b0607_common.py": "76cfce287d8bd8be986a8d23f51ad1cee8eb92c6de140af66d0c38aa848a292e",
+    "phase1/task1b0607_freeze.py": "5a654cfe6d9fb99c5f1a14cf9f5b8cc8817c4d6d0083d62c87ca3b325776fbd2",
+    "phase1/task1b0607_launch.py": "ab57adbd698b660f37489e19d93d0ccfa9f111233cbc48482e62210d9d9f5781",
+    "phase1/task1b0607_prepare.py": "3b8fc15739c965402b1ef8f423fffb854625c6289e4ea37d28a87b20f8457e78",
+    "phase1/task1b0607_review.py": "b66261861b08dd5ebded518a5fc8fdba28efca571f4a43c198bd4afda240d422",
+    "phase1/task1b0607_run.py": "a974cac1ec32e84ddcb5a0ce34102c9ccabcc40c6e8f7ea9d643f8f94c6b4fbc",
+    "phase1/task1b0607_suite.py": "746c534fdafc3cd7b488b7adfcf21cbbd652bdaafbdecbef612a62a2ef9f879e",
+    "phase1/task1b0607-human-suite.md": "2166004e9c7ebde562db9413b45f4156170cad479d41c75de40e9680ead31298",
+    "tests/test_runtime_key.py": "47cd30229f1443396d37503886cd808a000f42099773cdbb38ddc96d32216c24",
+    "tests/test_view_gc.py": "3fbdb2153eb7b6b6041096a898d5eb6a6cff736370e5399c2b4deb80912c4e7b",
+    "hermes_cli/confinement.py": "0fee72822256bb170d6192ff8342f7e2adf5c7b3869423f6369c58afc6ae9ee7",
+    "hermes_cli/egress.py": "bec145bfe76c40bed0558aa0b997c11f5d96895cce57662770b4590b6e9e9553",
+    "phase1/evidence/task-1b0607-candidate3-qualified.json": "2e23678d253f43a4bc5557b86f5063cfc57b087a2cd9311cfab410daa05f034e"
+  },
+  "view_files": {},
+  "work_roots": {
+    "root_a": "/home/proof/.task1b0607/root-a"
+  },
+  "work_identities": {
+    "root_a": [
+      64769,
+      603519
+    ]
+  },
+  "profiles": {
+    "a": "/home/proof/.task1b0607/registry/profiles/proc1b0607a"
+  },
+  "production_matched": {
+    "hermes_cli/confinement.py": "0fee72822256bb170d6192ff8342f7e2adf5c7b3869423f6369c58afc6ae9ee7",
+    "hermes_cli/egress.py": "bec145bfe76c40bed0558aa0b997c11f5d96895cce57662770b4590b6e9e9553"
+  },
+  "qualification": {
+    "label": "candidate3",
+    "passed": true,
+    "errors": [],
+    "synthetic_cases": 8,
+    "per_row": {
+      "1b.0607": {
+        "unique_cases": 10,
+        "functional": "view build/reuse, GC removes obsolete/keeps live/keeps current, key timing, foreign unchanged",
+        "edge": "dot entries skipped, key stability, dependency-key unit coverage",
+        "nfr": "zero disclosure, no task-owned processes",
+        "errors": [],
+        "passed": true
+      }
+    },
+    "classification": "retained native execution replayed through corrected checker",
+    "independent_review": false,
+    "acceptance": false
+  },
+  "acceptance": false,
+  "independent_review": false
+}

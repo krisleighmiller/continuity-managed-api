@@ -1,0 +1,213 @@
+▶ not activated — using HERMES_PYTHON: /home/kris/Development/continuity-vm-phase1/.venv/bin/python
+▶ running per-file parallel test suite via run_tests_parallel.py
+  (TZ=UTC LANG=C.UTF-8 PYTHONHASHSEED=0; clean env)
+▶ pre-compiling bytecode cache
+▶ launching test runner
+Discovered 2 test files (~8 tests) under ['tests/hermes_cli/test_confinement_admission_fds.py', 'phase1/task135_admission_regression.py']; running with -j 1
+[ 87.5% |     7/~8 | ✓1 | ✗0] ✓ tests/hermes_cli/test_confinement_admission_fds.py (1✓, 13.4s)
+[100.0% |     8/~8 | ✓5 | ✗2] ✗ phase1/task135_admission_regression.py (4✓ 2✗, 16.1s)
+
+  ╔╍ Failed: phase1/task135_admission_regression.py ╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍
+  ║ E           File "/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/contextlib.py", line 141, in __enter__
+  ║ E             return next(self.gen)
+  ║ E           File "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/hermes_cli/confinement.py", line 313, in open_binding
+  ║ E             raise ConfinementError(f'invalid or unavailable confinement binding: {exc}') from exc
+  ║ E         hermes_cli.confinement.ConfinementError: invalid or unavailable confinement binding: Profile name 'test' is reserved — it collides with either the Hermes installation itself or a common system binary.  Pick a different name.
+  ║ E         
+  ║ E       assert 1 == 0
+  ║ E        +  where 1 = CompletedProcess(args=['/home/kris/Development/continuity-vm-phase1/.venv/bin/python', '-c', "import importlib.util,js...eserved — it collides with either the Hermes installation itself or a common system binary.  Pick a different name.\n').returncode
+  ║ 
+  ║ phase1/task135_admission_regression.py:49: AssertionError
+  ║ ----------------------------- Captured stdout call -----------------------------
+  ║ 
+  ║ ==================================== PASSES ====================================
+  ║ _ test_existing_admission_contract[test_missing_binding_and_unsafe_tree_fail_closed] _
+  ║ ----------------------------- Captured stdout call -----------------------------
+  ║ {"case": "test_missing_binding_and_unsafe_tree_fail_closed", "passed": true, "confinement": "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/hermes_cli/confinement.py"}
+  ║ 
+  ║ _ test_existing_admission_contract[test_admission_pins_directory_before_replacement] _
+  ║ ----------------------------- Captured stdout call -----------------------------
+  ║ {"case": "test_admission_pins_directory_before_replacement", "passed": true, "confinement": "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/hermes_cli/confinement.py"}
+  ║ 
+  ║ _ test_existing_admission_contract[test_writable_root_cannot_overlap_trusted_inputs] _
+  ║ ----------------------------- Captured stdout call -----------------------------
+  ║ {"case": "test_writable_root_cannot_overlap_trusted_inputs", "passed": true, "confinement": "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/hermes_cli/confinement.py"}
+  ║ 
+  ║ _ test_existing_admission_contract[test_retarget_refuses_before_candidate_tree_lookup] _
+  ║ ----------------------------- Captured stdout call -----------------------------
+  ║ {"case": "test_retarget_refuses_before_candidate_tree_lookup", "passed": true, "confinement": "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/hermes_cli/confinement.py"}
+  ║ 
+  ║ 2 failed, 4 passed in 12.87s
+  ║
+  ║  Repro: python -m pytest phase1/task135_admission_regression.py -k socket or test_existing_admission_contract --basetemp=/home/kris/Development/continuity-vm-phase1/.task135/pytest-admission-green3 -p no:cacheprovider -rP -q
+  ╚╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍╍
+
+
+=== Summary: 2 files, 5 tests passed, 2 failed; FAILED: 1 of 2 files (100% complete) in 29.8s (1 workers) ===
+  Durations cached to /home/kris/Development/continuity-vm-phase1/.task135/test_durations.json (1 files)
+
+=== Per-file subprocess time distribution ===
+  Files:   2
+  Total subprocess CPU-wall: 29.5s  (runner wall: 29.8s, parallelism: 1x)
+  P50: 16.12s  P90: 16.12s  P95: 16.12s  P99: 16.12s  Max: 16.12s
+  <1s: 0 files (0%)  <2s: 0 files (0%)
+  Top 10 slowest:
+     16.12s  phase1/task135_admission_regression.py
+     13.42s  tests/hermes_cli/test_confinement_admission_fds.py
+
+=== Failure output ===
+
+--- phase1/task135_admission_regression.py ---
+F.F...                                                                   [100%]
+=================================== FAILURES ===================================
+_ test_existing_admission_contract[test_binding_is_pinned_and_replacement_fails] _
+
+case = 'test_binding_is_pinned_and_replacement_fails'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_existing_admission_contract(case):
+        d = json.loads((ROOT / "phase1/evidence/task-1.35-runtime-reuse.json").read_text())
+        script = r"""import importlib.util,json,sys,tempfile
+    from pathlib import Path
+    sys.path.insert(0,sys.argv[3])
+    import pytest
+    root=Path(sys.argv[1]);case=sys.argv[2];original=tempfile.TemporaryDirectory
+    
+    def directory(*a,**kw):
+     assert kw.get('dir')=='/var/tmp';kw['dir']=str(root/'.task135/tmp');return original(*a,**kw)
+    spec=importlib.util.spec_from_file_location('task135_existing_admission',root/'tests/test_profile_confinement.py');mature=importlib.util.module_from_spec(spec);spec.loader.exec_module(mature)
+    with pytest.MonkeyPatch.context() as m:
+     m.setattr(tempfile,'TemporaryDirectory',directory);fn=getattr(mature,case)
+     if 'monkeypatch' in fn.__code__.co_varnames[:fn.__code__.co_argcount]:fn(m)
+     else:fn()
+    from hermes_cli import confinement as c
+    assert str(Path(c.__file__)).startswith(sys.argv[3]+'/')
+    print(json.dumps({'case':case,'passed':True,'confinement':c.__file__}))
+    """
+        env = dict(os.environ)
+        env.pop("PYTHONPATH", None)
+        env.pop("PYTHONHOME", None)
+        env.update(HOME=str(ROOT / ".task135/home"), HERMES_HOME=d["registry"],
+                   TMPDIR=str(ROOT / ".task135/tmp"), PYTHONDONTWRITEBYTECODE="1",
+                   HERMES_DISABLE_LAZY_INSTALLS="1")
+        run = subprocess.run([sys.executable, "-c", script, str(ROOT), case, d["installation"]],
+                             cwd=ROOT / ".task135", env=env, capture_output=True, text=True, timeout=90)
+        print(run.stdout)
+>       assert run.returncode == 0, run.stdout + run.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/hermes_cli/confinement.py", line 301, in open_binding
+E             validate_profile_name(record['name'])
+E             ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+E           File "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/hermes_cli/profiles.py", line 407, in validate_profile_name
+E             raise ValueError(
+E             ...<3 lines>...
+E             )
+E         ValueError: Profile name 'test' is reserved — it collides with either the Hermes installation itself or a common system binary.  Pick a different name.
+E         
+E         The above exception was the direct cause of the following exception:
+E         
+E         Traceback (most recent call last):
+E           File "<string>", line 12, in <module>
+E             if 'monkeypatch' in fn.__code__.co_varnames[:fn.__code__.co_argcount]:fn(m)
+E                                                                                   ~~^^^
+E           File "/home/kris/Development/continuity-vm-phase1/tests/test_profile_confinement.py", line 31, in test_binding_is_pinned_and_replacement_fails
+E             with c.open_binding(home) as binding:
+E                  ~~~~~~~~~~~~~~^^^^^^
+E           File "/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/contextlib.py", line 141, in __enter__
+E             return next(self.gen)
+E           File "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/hermes_cli/confinement.py", line 313, in open_binding
+E             raise ConfinementError(f'invalid or unavailable confinement binding: {exc}') from exc
+E         hermes_cli.confinement.ConfinementError: invalid or unavailable confinement binding: Profile name 'test' is reserved — it collides with either the Hermes installation itself or a common system binary.  Pick a different name.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/home/kris/Development/continuity-vm-phase1/.venv/bin/python', '-c', "import importlib.util,js...eserved — it collides with either the Hermes installation itself or a common system binary.  Pick a different name.\n').returncode
+
+phase1/task135_admission_regression.py:49: AssertionError
+----------------------------- Captured stdout call -----------------------------
+
+_ test_existing_admission_contract[test_entirely_inside_hardlinks_remain_useful_on_relaunch] _
+
+case = 'test_entirely_inside_hardlinks_remain_useful_on_relaunch'
+
+    @pytest.mark.parametrize("case", CASES)
+    def test_existing_admission_contract(case):
+        d = json.loads((ROOT / "phase1/evidence/task-1.35-runtime-reuse.json").read_text())
+        script = r"""import importlib.util,json,sys,tempfile
+    from pathlib import Path
+    sys.path.insert(0,sys.argv[3])
+    import pytest
+    root=Path(sys.argv[1]);case=sys.argv[2];original=tempfile.TemporaryDirectory
+    
+    def directory(*a,**kw):
+     assert kw.get('dir')=='/var/tmp';kw['dir']=str(root/'.task135/tmp');return original(*a,**kw)
+    spec=importlib.util.spec_from_file_location('task135_existing_admission',root/'tests/test_profile_confinement.py');mature=importlib.util.module_from_spec(spec);spec.loader.exec_module(mature)
+    with pytest.MonkeyPatch.context() as m:
+     m.setattr(tempfile,'TemporaryDirectory',directory);fn=getattr(mature,case)
+     if 'monkeypatch' in fn.__code__.co_varnames[:fn.__code__.co_argcount]:fn(m)
+     else:fn()
+    from hermes_cli import confinement as c
+    assert str(Path(c.__file__)).startswith(sys.argv[3]+'/')
+    print(json.dumps({'case':case,'passed':True,'confinement':c.__file__}))
+    """
+        env = dict(os.environ)
+        env.pop("PYTHONPATH", None)
+        env.pop("PYTHONHOME", None)
+        env.update(HOME=str(ROOT / ".task135/home"), HERMES_HOME=d["registry"],
+                   TMPDIR=str(ROOT / ".task135/tmp"), PYTHONDONTWRITEBYTECODE="1",
+                   HERMES_DISABLE_LAZY_INSTALLS="1")
+        run = subprocess.run([sys.executable, "-c", script, str(ROOT), case, d["installation"]],
+                             cwd=ROOT / ".task135", env=env, capture_output=True, text=True, timeout=90)
+        print(run.stdout)
+>       assert run.returncode == 0, run.stdout + run.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/hermes_cli/confinement.py", line 301, in open_binding
+E             validate_profile_name(record['name'])
+E             ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+E           File "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/hermes_cli/profiles.py", line 407, in validate_profile_name
+E             raise ValueError(
+E             ...<3 lines>...
+E             )
+E         ValueError: Profile name 'test' is reserved — it collides with either the Hermes installation itself or a common system binary.  Pick a different name.
+E         
+E         The above exception was the direct cause of the following exception:
+E         
+E         Traceback (most recent call last):
+E           File "<string>", line 13, in <module>
+E             else:fn()
+E                  ~~^^
+E           File "/home/kris/Development/continuity-vm-phase1/tests/test_profile_confinement.py", line 218, in test_entirely_inside_hardlinks_remain_useful_on_relaunch
+E             with module().open_binding(home) as binding:
+E                  ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+E           File "/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/contextlib.py", line 141, in __enter__
+E             return next(self.gen)
+E           File "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/hermes_cli/confinement.py", line 313, in open_binding
+E             raise ConfinementError(f'invalid or unavailable confinement binding: {exc}') from exc
+E         hermes_cli.confinement.ConfinementError: invalid or unavailable confinement binding: Profile name 'test' is reserved — it collides with either the Hermes installation itself or a common system binary.  Pick a different name.
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/home/kris/Development/continuity-vm-phase1/.venv/bin/python', '-c', "import importlib.util,js...eserved — it collides with either the Hermes installation itself or a common system binary.  Pick a different name.\n').returncode
+
+phase1/task135_admission_regression.py:49: AssertionError
+----------------------------- Captured stdout call -----------------------------
+
+==================================== PASSES ====================================
+_ test_existing_admission_contract[test_missing_binding_and_unsafe_tree_fail_closed] _
+----------------------------- Captured stdout call -----------------------------
+{"case": "test_missing_binding_and_unsafe_tree_fail_closed", "passed": true, "confinement": "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/hermes_cli/confinement.py"}
+
+_ test_existing_admission_contract[test_admission_pins_directory_before_replacement] _
+----------------------------- Captured stdout call -----------------------------
+{"case": "test_admission_pins_directory_before_replacement", "passed": true, "confinement": "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/hermes_cli/confinement.py"}
+
+_ test_existing_admission_contract[test_writable_root_cannot_overlap_trusted_inputs] _
+----------------------------- Captured stdout call -----------------------------
+{"case": "test_writable_root_cannot_overlap_trusted_inputs", "passed": true, "confinement": "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/hermes_cli/confinement.py"}
+
+_ test_existing_admission_contract[test_retarget_refuses_before_candidate_tree_lookup] _
+----------------------------- Captured stdout call -----------------------------
+{"case": "test_retarget_refuses_before_candidate_tree_lookup", "passed": true, "confinement": "/home/kris/Development/continuity-vm-phase1/.task135/registry/confinement-runtime-views/7e0e77bca56b22b95855d4b4ff2c953de73dc4be5cfa0b9f09a47b9ae543b5b2/runtime/hermes/hermes_cli/confinement.py"}
+
+2 failed, 4 passed in 12.87s
+
+=== 1 file with test failures ===
+  phase1/task135_admission_regression.py  (2 tests failed)

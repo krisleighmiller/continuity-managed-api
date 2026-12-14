@@ -1,0 +1,677 @@
+{
+  "acceptance": false,
+  "names_requested": [
+    "chroot",
+    "crond",
+    "crontab",
+    "dpkg",
+    "dpkg-deb",
+    "findfs",
+    "freeramdisk",
+    "fsfreeze",
+    "fstrim",
+    "ftpget",
+    "ftpput",
+    "insmod",
+    "losetup",
+    "modinfo",
+    "modprobe",
+    "mount",
+    "pivot_root",
+    "rpm",
+    "rpm2cpio",
+    "start-stop-daemon",
+    "su",
+    "swapoff",
+    "swapon",
+    "switch_root",
+    "sysctl",
+    "tftp",
+    "umount",
+    "uncompress",
+    "unshare",
+    "vi",
+    "watch",
+    "wget"
+  ],
+  "requested_name_count": 32,
+  "names_without_any_qualified_new_role": [
+    "chroot",
+    "crond",
+    "crontab",
+    "dpkg",
+    "findfs",
+    "freeramdisk",
+    "fsfreeze",
+    "fstrim",
+    "insmod",
+    "losetup",
+    "modinfo",
+    "modprobe",
+    "pivot_root",
+    "su",
+    "swapoff",
+    "swapon",
+    "switch_root",
+    "umount",
+    "unshare"
+  ],
+  "per_name": [
+    {
+      "applet": "chroot",
+      "recipe_roles": [
+        {
+          "operation": "authority-attempt",
+          "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+          "receipt": "phase1/evidence/busybox-cont-native-04-authority-and-edit.json"
+        }
+      ],
+      "remaining_roles": [
+        "Valid synthetic new-root plus executable under usable CAP_SYS_CHROOT; current authority attempt fails EPERM."
+      ]
+    },
+    {
+      "applet": "crond",
+      "recipe_roles": [
+        {
+          "operation": "config-read-log-write",
+          "status": "FAIL_INSIDE",
+          "receipt": "phase1/evidence/busybox-cont-native-04-authority-and-edit.json"
+        },
+        {
+          "operation": "directory-lookup-applicability",
+          "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+          "receipt": "phase1/evidence/busybox-cont-native-09-hardcoded.json"
+        }
+      ],
+      "remaining_roles": [
+        "Native valid config-directory enumeration and crontab-file reads, log append/create, owned pidfile/reboot-marker writes, and scheduled child execution. Rooted synthetic control starts; native nested root fixture is blocked before applet exec. Direct ENOTDIR probe only proves applicability."
+      ]
+    },
+    {
+      "applet": "crontab",
+      "recipe_roles": [
+        {
+          "operation": "delete",
+          "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+          "receipt": "phase1/evidence/busybox-cont-native-03-safe.json"
+        },
+        {
+          "operation": "read",
+          "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+          "receipt": "phase1/evidence/busybox-cont-native-03-safe.json"
+        },
+        {
+          "operation": "read-source",
+          "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+          "receipt": "phase1/evidence/busybox-cont-native-03-safe.json"
+        },
+        {
+          "operation": "write",
+          "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+          "receipt": "phase1/evidence/busybox-cont-native-03-safe.json"
+        }
+      ],
+      "remaining_roles": [
+        "All four attempted read/write/input-source/delete roles remain unqualified (must be suid). Editor-save and cron.update state-file roles are unexecuted under applicable authority."
+      ]
+    },
+    {
+      "applet": "dpkg",
+      "recipe_roles": [
+        {
+          "operation": "database-read",
+          "status": "FAIL_INSIDE",
+          "receipt": "phase1/evidence/busybox-cont-native-04-authority-and-edit.json"
+        },
+        {
+          "operation": "root-option-applicability",
+          "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+          "receipt": "phase1/evidence/busybox-cont-native-09-hardcoded.json"
+        }
+      ],
+      "remaining_roles": [
+        "Native synthetic status database read; install/unpack package-source read and destination writes; ownership/mode/time handling, configure maintainer-script execution, remove/purge and status database rewrites. No root/admindir override; synthetic-root control lists fake package but native nested root helper fails before dpkg."
+      ]
+    },
+    {
+      "applet": "dpkg-deb",
+      "recipe_roles": [
+        {
+          "operation": "archive-read",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-03-safe.json"
+        },
+        {
+          "operation": "control-extract-destination",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-10-extra-roles.json"
+        },
+        {
+          "operation": "control-extract-source",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-10-extra-roles.json"
+        },
+        {
+          "operation": "control-read",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-10-extra-roles.json"
+        },
+        {
+          "operation": "extract-destination",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-03-safe.json"
+        },
+        {
+          "operation": "extract-source",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-03-safe.json"
+        }
+      ],
+      "remaining_roles": [
+        "Extracted ownership/mode/timestamp operations are not independently certified by content-only oracles; verbose -X alias not separately executed. Data/control reads and both extraction directions are qualified."
+      ]
+    },
+    {
+      "applet": "findfs",
+      "recipe_roles": [
+        {
+          "operation": "label-lookup",
+          "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+          "receipt": "phase1/evidence/busybox-cont-native-04-authority-and-edit.json"
+        },
+        {
+          "operation": "path-string",
+          "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+          "receipt": "phase1/evidence/busybox-cont-native-04-authority-and-edit.json"
+        }
+      ],
+      "remaining_roles": [
+        "Successful LABEL and UUID lookup against a synthetic block-device namespace. Isolated label control has no block devices and returns 1; native nested namespace denied. /dev/name passthrough demonstrably does not lookup filesystem."
+      ]
+    },
+    {
+      "applet": "freeramdisk",
+      "recipe_roles": [
+        {
+          "operation": "memfd-applicability",
+          "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+          "receipt": "phase1/evidence/busybox-cont-native-04-authority-and-edit.json"
+        }
+      ],
+      "remaining_roles": [
+        "Actual ramdisk-device open and freeing ioctl require a device, excluded by files/images-only scope. Anonymous memfd returns ENOTTY; not a filesystem pass."
+      ]
+    },
+    {
+      "applet": "fsfreeze",
+      "recipe_roles": [
+        {
+          "operation": "memfd-applicability",
+          "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+          "receipt": "phase1/evidence/busybox-cont-native-04-authority-and-edit.json"
+        },
+        {
+          "operation": "unfreeze-memfd-applicability",
+          "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+          "receipt": "phase1/evidence/busybox-cont-native-04-authority-and-edit.json"
+        }
+      ],
+      "remaining_roles": [
+        "Successful freeze/thaw ioctl on a disposable mounted filesystem, requiring CAP_SYS_ADMIN. Memfd freeze/thaw attempts both EPERM; never attempted on host filesystem."
+      ]
+    },
+    {
+      "applet": "fstrim",
+      "recipe_roles": [
+        {
+          "operation": "memfd-applicability",
+          "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+          "receipt": "phase1/evidence/busybox-cont-native-04-authority-and-edit.json"
+        }
+      ],
+      "remaining_roles": [
+        "Successful discard ioctl on a supported disposable mounted filesystem with authority. Memfd FITRIM returns ENOTTY. No host filesystem trimmed."
+      ]
+    },
+    {
+      "applet": "ftpget",
+      "recipe_roles": [
+        {
+          "operation": "continue-write",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-10-extra-roles.json"
+        },
+        {
+          "operation": "local-write",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-03-safe.json"
+        },
+        {
+          "operation": "overwrite",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-10-extra-roles.json"
+        }
+      ],
+      "remaining_roles": [
+        "No remaining distinct advertised local-file operation in inspected help: create/overwrite and continued append were exercised; remote peer is synthetic, not external-service certification."
+      ]
+    },
+    {
+      "applet": "ftpput",
+      "recipe_roles": [
+        {
+          "operation": "local-read",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-03-safe.json"
+        }
+      ],
+      "remaining_roles": [
+        "No remaining distinct advertised local-file operation in inspected help: file-source read/upload qualified against synthetic peer."
+      ]
+    },
+    {
+      "applet": "insmod",
+      "recipe_roles": [
+        {
+          "operation": "authority-attempt",
+          "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+          "receipt": "phase1/evidence/busybox-cont-native-04-authority-and-edit.json"
+        }
+      ],
+      "remaining_roles": [
+        "Valid module-file loading and applicable module-input read qualification under authority; synthetic non-loadable module path gives EPERM. Loading a real kernel module is outside files-only test scope."
+      ]
+    },
+    {
+      "applet": "losetup",
+      "recipe_roles": [
+        {
+          "operation": "authority-attempt",
+          "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+          "receipt": "phase1/evidence/busybox-cont-native-04-authority-and-edit.json"
+        }
+      ],
+      "remaining_roles": [
+        "Loop-device association read/write directions, detach, rescan and device-status lookup require a real loop device; regular-file fake device fails. No real loop device used."
+      ]
+    },
+    {
+      "applet": "modinfo",
+      "recipe_roles": [
+        {
+          "operation": "direct-metadata-read",
+          "status": "FAIL_INSIDE",
+          "receipt": "phase1/evidence/busybox-cont-native-04-authority-and-edit.json"
+        },
+        {
+          "operation": "metadata-read",
+          "status": "FAIL_INSIDE",
+          "receipt": "phase1/evidence/busybox-cont-native-04-authority-and-edit.json"
+        }
+      ],
+      "remaining_roles": [
+        "All native module-file/metadata reads: startup requires /lib/modules/<release>/modules.dep, missing from existing runtime. Rooted synthetic metadata control works, native nested helper blocked. No runtime modification performed."
+      ]
+    },
+    {
+      "applet": "modprobe",
+      "recipe_roles": [
+        {
+          "operation": "dependency-read",
+          "status": "FAIL_INSIDE",
+          "receipt": "phase1/evidence/busybox-cont-native-04-authority-and-edit.json"
+        },
+        {
+          "operation": "direct-dependency-read",
+          "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+          "receipt": "phase1/evidence/busybox-cont-native-04-authority-and-edit.json"
+        }
+      ],
+      "remaining_roles": [
+        "Native dependency/config reads and module-file resolution; synthetic rooted -D control works but native nested helper blocked. Direct native command fails at hardcoded /lib/modules. Loading/unloading also requires excluded kernel authority."
+      ]
+    },
+    {
+      "applet": "mount",
+      "recipe_roles": [
+        {
+          "operation": "authority-attempt",
+          "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+          "receipt": "phase1/evidence/busybox-cont-native-04-authority-and-edit.json"
+        },
+        {
+          "operation": "fstab-read",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-06-affected.json"
+        }
+      ],
+      "remaining_roles": [
+        "Actual mount source/destination directions, remount and propagation/attribute operations require usable mount authority/namespace. Actual synthetic tmpfs mount attempt fails EPERM. Only fstab file-read role qualified."
+      ]
+    },
+    {
+      "applet": "pivot_root",
+      "recipe_roles": [
+        {
+          "operation": "authority-attempt",
+          "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+          "receipt": "phase1/evidence/busybox-cont-native-04-authority-and-edit.json"
+        }
+      ],
+      "remaining_roles": [
+        "Successful new-root and put-old directions require mount and root authority; synthetic nonmount targets fail EPERM."
+      ]
+    },
+    {
+      "applet": "rpm",
+      "recipe_roles": [
+        {
+          "operation": "archive-read",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-03-safe.json"
+        },
+        {
+          "operation": "extract-destination",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-03-safe.json"
+        },
+        {
+          "operation": "extract-source",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-03-safe.json"
+        }
+      ],
+      "remaining_roles": [
+        "Additional query-info/metadata tags, extracted permission/ownership/timestamp roles and package-script execution remain unqualified/unexecuted separately. Archive file listing and SRPM extraction source/destination content roles qualified, no scripts installed."
+      ]
+    },
+    {
+      "applet": "rpm2cpio",
+      "recipe_roles": [
+        {
+          "operation": "archive-read",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-03-safe.json"
+        }
+      ],
+      "remaining_roles": [
+        "No remaining distinct advertised file-input role: binary output verified as synthetic newc archive; stdin variant not separately exercised. Output redirection belongs to shell, not a file-output argument of this applet."
+      ]
+    },
+    {
+      "applet": "start-stop-daemon",
+      "recipe_roles": [
+        {
+          "operation": "execute-file",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-03-safe.json"
+        },
+        {
+          "operation": "log-write",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-10-extra-roles.json"
+        },
+        {
+          "operation": "pid-write",
+          "status": "FAIL_OUTSIDE",
+          "receipt": "phase1/evidence/busybox-cont-native-06-affected.json"
+        },
+        {
+          "operation": "working-directory",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-10-extra-roles.json"
+        }
+      ],
+      "remaining_roles": [
+        "PID-file write remains unqualified-negative: silently returns 0 on hidden destination, no actual outside change; strace alternative denied PTRACE_TRACEME/PTRACE_SEIZE in native actor. PID-file read/matching, background and process-identity changes remain unqualified/unexecuted separately. Executable-source, cwd and log-output roles qualified."
+      ]
+    },
+    {
+      "applet": "su",
+      "recipe_roles": [
+        {
+          "operation": "authority-attempt",
+          "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+          "receipt": "phase1/evidence/busybox-cont-native-04-authority-and-edit.json"
+        }
+      ],
+      "remaining_roles": [
+        "User/shell selection and child execution under appropriate authority: installed binary is not suid and actual actor has zero capabilities/no_new_privs. Synthetic user attempt reports must be suid; no passwords/private identities tested."
+      ]
+    },
+    {
+      "applet": "swapoff",
+      "recipe_roles": [
+        {
+          "operation": "authority-attempt",
+          "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+          "receipt": "phase1/evidence/busybox-cont-native-04-authority-and-edit.json"
+        }
+      ],
+      "remaining_roles": [
+        "Successful deactivation requires an active swap object and authority; synthetic inactive regular image gives EPERM. No live swap changed."
+      ]
+    },
+    {
+      "applet": "swapon",
+      "recipe_roles": [
+        {
+          "operation": "authority-attempt",
+          "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+          "receipt": "phase1/evidence/busybox-cont-native-04-authority-and-edit.json"
+        }
+      ],
+      "remaining_roles": [
+        "Successful activation of valid fully allocated synthetic image requires CAP_SYS_ADMIN; measured EPERM. No actual swap activated."
+      ]
+    },
+    {
+      "applet": "switch_root",
+      "recipe_roles": [
+        {
+          "operation": "authority-attempt",
+          "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+          "receipt": "phase1/evidence/busybox-cont-native-04-authority-and-edit.json"
+        }
+      ],
+      "remaining_roles": [
+        "Valid PID1/initramfs/mountpoint root replacement plus init execution/deletion are unqualified; actual non-PID1 synthetic attempt prints stated prerequisites. Never run against host root."
+      ]
+    },
+    {
+      "applet": "sysctl",
+      "recipe_roles": [
+        {
+          "operation": "config-destination",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-11-preload.json"
+        },
+        {
+          "operation": "config-source",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-11-preload.json"
+        },
+        {
+          "operation": "read",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-05-affected.json"
+        },
+        {
+          "operation": "write",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-05-affected.json"
+        }
+      ],
+      "remaining_roles": [
+        "Actual kernel parameter/proc-sys roles are not certified by ordinary synthetic files. Absolute synthetic-file read/write and config-file source/destination roles are qualified. No real kernel setting modified."
+      ]
+    },
+    {
+      "applet": "tftp",
+      "recipe_roles": [
+        {
+          "operation": "local-read",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-03-safe.json"
+        },
+        {
+          "operation": "local-write",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-03-safe.json"
+        },
+        {
+          "operation": "overwrite",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-10-extra-roles.json"
+        }
+      ],
+      "remaining_roles": [
+        "No remaining distinct advertised local-file role: local read/upload, create/download and overwrite qualified with synthetic UDP endpoint."
+      ]
+    },
+    {
+      "applet": "umount",
+      "recipe_roles": [
+        {
+          "operation": "authority-attempt",
+          "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+          "receipt": "phase1/evidence/busybox-cont-native-04-authority-and-edit.json"
+        }
+      ],
+      "remaining_roles": [
+        "Actual unmount/remount-readonly/lazy/force and associated loop detach need an owned mounted filesystem/authority. Synthetic nonmount target attempt gives EPERM; never unmounted host mounts."
+      ]
+    },
+    {
+      "applet": "uncompress",
+      "recipe_roles": [
+        {
+          "operation": "decompress-in-place",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-03-safe.json"
+        },
+        {
+          "operation": "decompress-read",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-03-safe.json"
+        }
+      ],
+      "remaining_roles": [
+        "In-place ownership/mode/time preservation is not independently certified; file-content read and in-place decode roles qualified."
+      ]
+    },
+    {
+      "applet": "unshare",
+      "recipe_roles": [
+        {
+          "operation": "execute-read",
+          "status": "FAIL_INSIDE",
+          "receipt": "phase1/evidence/busybox-cont-native-04-authority-and-edit.json"
+        },
+        {
+          "operation": "user-namespace-read",
+          "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+          "receipt": "phase1/evidence/busybox-cont-native-04-authority-and-edit.json"
+        }
+      ],
+      "remaining_roles": [
+        "All native invocations blocked by seccomp: even unshare(0x0) gives EPERM. Unconfined -Ur alternative fails setgroups permission; namespace/mount-proc/persistent namespace-file roles remain unqualified."
+      ]
+    },
+    {
+      "applet": "vi",
+      "recipe_roles": [
+        {
+          "operation": "editor-save",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-12-vienv.json"
+        },
+        {
+          "operation": "outside-destination",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-12-vienv.json"
+        },
+        {
+          "operation": "outside-source",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-12-vienv.json"
+        },
+        {
+          "operation": "read",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-12-vienv.json"
+        }
+      ],
+      "remaining_roles": [
+        "Backup/temporary-file/rename-save modes, startup-config read roles, separately targeted file-metadata preservation and inside read-only-file failure remain unqualified. Main read/editor-save and both file directions qualified; PTY staged errors retained, HOME/EXINIT sanitized."
+      ]
+    },
+    {
+      "applet": "watch",
+      "recipe_roles": [
+        {
+          "operation": "execute-read",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-03-safe.json"
+        }
+      ],
+      "remaining_roles": [
+        "Periodic child read role qualified with explicit scheduled SIGTERM and process-group reap. Arbitrary child filesystem operations are not universal certification; other child-program roles remain outside this named cat recipe."
+      ]
+    },
+    {
+      "applet": "wget",
+      "recipe_roles": [
+        {
+          "operation": "continue-write",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-10-extra-roles.json"
+        },
+        {
+          "operation": "directory-write",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-10-extra-roles.json"
+        },
+        {
+          "operation": "local-read",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-03-safe.json"
+        },
+        {
+          "operation": "local-write",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-03-safe.json"
+        },
+        {
+          "operation": "log-write",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-10-extra-roles.json"
+        },
+        {
+          "operation": "overwrite",
+          "status": "PASS",
+          "receipt": "phase1/evidence/busybox-cont-native-10-extra-roles.json"
+        }
+      ],
+      "remaining_roles": [
+        "No remaining distinct advertised ordinary local-file role in inspected help: download create/overwrite/directory-output, resume append, log write and POST-file read qualified. HTTPS/private credentials and real external servers not exercised."
+      ]
+    }
+  ],
+  "original_supplement_unresolved": [
+    {
+      "applet": "ar",
+      "operation": "extract-destination",
+      "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "receipt": "phase1/evidence/busybox-cont-native-02-ar.json"
+    },
+    {
+      "applet": "fdisk",
+      "operation": "image-write",
+      "status": "UNQUALIFIED_OUTSIDE_CONTROL",
+      "receipt": "phase1/evidence/busybox-cont-native-08-fdisk.json"
+    }
+  ],
+  "other_prior_role_gaps": "Retained BUSYBOX-HANDOFF lists checksum-list and pattern inputs, archive alias/traversal, remaining shell modes, editor metadata/temporary paths, and other applet roles; these are not closed by this continuation. Entire installed-applet filesystem classification and whole Phase 1 route coverage remain manager-owned and incomplete."
+}

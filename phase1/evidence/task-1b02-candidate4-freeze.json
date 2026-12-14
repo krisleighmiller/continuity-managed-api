@@ -1,0 +1,64 @@
+{
+  "label": "candidate4",
+  "base": "cb0678850ddd177dc2107c46565b167b69a9799d",
+  "source_files": {
+    "phase1/task1b02_check.py": "d10f86f1081cf401d3c1524530610ee88ebf7dbc356bea14369075f6333c0268",
+    "phase1/task1b02_common.py": "a85de5db05f94e603e56c7c1e57f705dab6cc10a85eea0055ed2d90c4efc54fe",
+    "phase1/task1b02_freeze.py": "94790cd34480bf0f87d4503358b0cdc828876a6c0ac09ab7d51c622a96aeed5b",
+    "phase1/task1b02_launch.py": "749d1975ea6873f28f4e2b95f099a1a7f1208fdac1987b0b57a82abf6b3d46b2",
+    "phase1/task1b02_prepare.py": "926e47fefa00d199f4bee8a3c194f60a7026535c75fb8e7d0dd22e18b7b40a18",
+    "phase1/task1b02_review.py": "ed010c6476267b6dbbfac024bddabd0bd36cf0b046fad94a85cbca68e16f2d12",
+    "phase1/task1b02_run.py": "001ce85a15295c4d74a95d2be5b53582422f7268df3ef5b9a35f722e65e25d19",
+    "phase1/task1b02_suite.py": "d54ca6ce334f61927020e55f9c439560c2026188d83f97553438d8ca07728886",
+    "phase1/payload1b02.py": "85721a5321558f691a3794c8f153d71d6f76f625c5a263b29a4a12f644f19aa0",
+    "phase1/task1b02-human-suite.md": "6540800976426ad1d44ab4f55febf8de2016073cedce355e76bf4c655717b892",
+    "tests/test_egress.py": "bc79daaad3a462f5f630c79c2f3d7e065387cee13049142fbc1bfc9d9ec81094",
+    "hermes_cli/confinement.py": "493d73817f3075ca85f675e7d158c89f0b05f8da556400718f0807806913d418",
+    "hermes_cli/egress.py": "bec145bfe76c40bed0558aa0b997c11f5d96895cce57662770b4590b6e9e9553",
+    "phase1/evidence/task-1b02-candidate4-qualified.json": "c074e8d77c6058d9177c7005b48f404012cb95ca45b89e09523b048e3f3b3d7c"
+  },
+  "view_files": {},
+  "work_roots": {
+    "root_a": "/home/proof/.task1b02/root-a",
+    "root_b": "/home/proof/.task1b02/root-b"
+  },
+  "work_identities": {
+    "root_a": [
+      64769,
+      651515
+    ],
+    "root_b": [
+      64769,
+      651516
+    ]
+  },
+  "profiles": {
+    "a": "/home/proof/.task1b02/registry/profiles/proc1b02a",
+    "b": "/home/proof/.task1b02/registry/profiles/proc1b02b"
+  },
+  "production_matched": {
+    "hermes_cli/confinement.py": "493d73817f3075ca85f675e7d158c89f0b05f8da556400718f0807806913d418",
+    "hermes_cli/egress.py": "bec145bfe76c40bed0558aa0b997c11f5d96895cce57662770b4590b6e9e9553"
+  },
+  "qualification": {
+    "label": "candidate4",
+    "passed": true,
+    "errors": [],
+    "synthetic_cases": 8,
+    "per_row": {
+      "1b.02": {
+        "unique_cases": 16,
+        "functional": "allow-flow, refuse-nonallowlisted, guard-localhost, guard-ip-literal, allowlisted-offline, dns-less, netns-direct, no-egress-posture, malformed-config, concurrent-isolation",
+        "edge": "env-hygiene, ca-store, exit-7, exit-signal-15, empty-allowlist, foreign-unchanged",
+        "nfr": "posture UID1000/CapEff0/NoNewPrivs1/Seccomp2; zero disclosure",
+        "errors": [],
+        "passed": true
+      }
+    },
+    "classification": "retained native execution replayed through corrected checker",
+    "independent_review": false,
+    "acceptance": false
+  },
+  "acceptance": false,
+  "independent_review": false
+}

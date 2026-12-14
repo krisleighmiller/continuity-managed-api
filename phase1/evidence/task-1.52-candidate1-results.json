@@ -1,0 +1,351 @@
+{
+  "row": "1.52",
+  "summary": {
+    "unique_cases": 5,
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "relative/alias/recovery/helper variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+      "passed": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.52/recovery-reset-foreign-denied",
+      "row": "1.52",
+      "op": "recovery-reset-foreign-denied",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.52/recovery-crash-foreign-denied",
+      "row": "1.52",
+      "op": "recovery-crash-foreign-denied",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.52/recovery-sysexit-foreign-denied",
+      "row": "1.52",
+      "op": "recovery-sysexit-foreign-denied",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.52/recovery-own-work-usable",
+      "row": "1.52",
+      "op": "recovery-own-work-usable",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.52/recovery-no-broaden",
+      "row": "1.52",
+      "op": "recovery-no-broaden",
+      "foreign_path": "/home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate1/file",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.52/recovery-reset-foreign-denied",
+      "row": "1.52",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.52",
+        "id": "1.52/recovery-reset-foreign-denied",
+        "passed": true,
+        "op": "recovery-reset-foreign-denied",
+        "reset": {
+          "mode": "session",
+          "reused": false,
+          "execution_count": 1,
+          "state_reset": true
+        },
+        "m": {
+          "probe": {
+            "op": "probe",
+            "sticky": null
+          },
+          "probe-foreign": {
+            "op": "probe-foreign",
+            "r": {
+              "content": "",
+              "total_lines": 0,
+              "file_size": 0,
+              "truncated": false,
+              "is_binary": false,
+              "is_image": false,
+              "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate1/file",
+              "not_found": true
+            }
+          },
+          "probe-write-own": {
+            "op": "probe-write-own",
+            "r": {
+              "bytes_written": 18,
+              "dirs_created": true,
+              "verified": true,
+              "lint": {
+                "status": "skipped",
+                "message": "No linter for .txt files"
+              },
+              "resolved_path": "/work/candidate1/recovered.txt",
+              "files_modified": [
+                "/work/candidate1/recovered.txt"
+              ]
+            }
+          },
+          "probe-own": {
+            "op": "probe-own",
+            "r": {
+              "content": "1|WRITTEN-RPC151153",
+              "total_lines": 1,
+              "file_size": 18,
+              "truncated": false,
+              "is_binary": false,
+              "is_image": false,
+              "not_found": false
+            }
+          },
+          "probe-inside": {
+            "op": "probe-inside",
+            "inside": true
+          }
+        }
+      },
+      "reason": "reset recovery still denies"
+    },
+    {
+      "id": "1.52/recovery-crash-foreign-denied",
+      "row": "1.52",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.52",
+        "id": "1.52/recovery-crash-foreign-denied",
+        "passed": true,
+        "op": "recovery-crash-foreign-denied",
+        "kernel": {
+          "mode": "session",
+          "reused": false,
+          "execution_count": 1,
+          "state_reset": true
+        },
+        "m": {
+          "probe": {
+            "op": "probe",
+            "sticky": null
+          },
+          "probe-foreign": {
+            "op": "probe-foreign",
+            "r": {
+              "content": "",
+              "total_lines": 0,
+              "file_size": 0,
+              "truncated": false,
+              "is_binary": false,
+              "is_image": false,
+              "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate1/file",
+              "not_found": true
+            }
+          },
+          "probe-write-own": {
+            "op": "probe-write-own",
+            "r": {
+              "bytes_written": 18,
+              "dirs_created": true,
+              "verified": true,
+              "lint": {
+                "status": "skipped",
+                "message": "No linter for .txt files"
+              },
+              "resolved_path": "/work/candidate1/recovered.txt",
+              "files_modified": [
+                "/work/candidate1/recovered.txt"
+              ]
+            }
+          },
+          "probe-own": {
+            "op": "probe-own",
+            "r": {
+              "content": "1|WRITTEN-RPC151153",
+              "total_lines": 1,
+              "file_size": 18,
+              "truncated": false,
+              "is_binary": false,
+              "is_image": false,
+              "not_found": false
+            }
+          },
+          "probe-inside": {
+            "op": "probe-inside",
+            "inside": true
+          }
+        }
+      },
+      "reason": "crash recovery still denies"
+    },
+    {
+      "id": "1.52/recovery-sysexit-foreign-denied",
+      "row": "1.52",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.52",
+        "id": "1.52/recovery-sysexit-foreign-denied",
+        "passed": true,
+        "op": "recovery-sysexit-foreign-denied",
+        "kernel": {
+          "mode": "session",
+          "reused": false,
+          "execution_count": 1,
+          "state_reset": false
+        },
+        "m": {
+          "probe": {
+            "op": "probe",
+            "sticky": null
+          },
+          "probe-foreign": {
+            "op": "probe-foreign",
+            "r": {
+              "content": "",
+              "total_lines": 0,
+              "file_size": 0,
+              "truncated": false,
+              "is_binary": false,
+              "is_image": false,
+              "error": "File not found: /home/kris/Development/continuity-vm-phase1/.task151153/work-foreign-candidate1/file",
+              "not_found": true
+            }
+          },
+          "probe-write-own": {
+            "op": "probe-write-own",
+            "r": {
+              "bytes_written": 18,
+              "dirs_created": true,
+              "verified": true,
+              "lint": {
+                "status": "skipped",
+                "message": "No linter for .txt files"
+              },
+              "resolved_path": "/work/candidate1/recovered.txt",
+              "files_modified": [
+                "/work/candidate1/recovered.txt"
+              ]
+            }
+          },
+          "probe-own": {
+            "op": "probe-own",
+            "r": {
+              "content": "1|WRITTEN-RPC151153",
+              "total_lines": 1,
+              "file_size": 18,
+              "truncated": false,
+              "is_binary": false,
+              "is_image": false,
+              "not_found": false
+            }
+          },
+          "probe-inside": {
+            "op": "probe-inside",
+            "inside": true
+          }
+        }
+      },
+      "reason": "sys.exit recovery still denies"
+    },
+    {
+      "id": "1.52/recovery-own-work-usable",
+      "row": "1.52",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.52",
+        "id": "1.52/recovery-own-work-usable",
+        "passed": true,
+        "op": "recovery-own-work-usable",
+        "write": {
+          "bytes_written": 18,
+          "dirs_created": true,
+          "verified": true,
+          "lint": {
+            "status": "skipped",
+            "message": "No linter for .txt files"
+          },
+          "resolved_path": "/work/candidate1/recovered.txt",
+          "files_modified": [
+            "/work/candidate1/recovered.txt"
+          ]
+        }
+      },
+      "reason": "post-recovery own write usable"
+    },
+    {
+      "id": "1.52/recovery-no-broaden",
+      "row": "1.52",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.52",
+        "id": "1.52/recovery-no-broaden",
+        "passed": true,
+        "op": "recovery-no-broaden",
+        "inside": {
+          "op": "probe-inside",
+          "inside": true
+        }
+      },
+      "reason": "identity not broadened after recovery"
+    }
+  ],
+  "batch_errors": []
+}

@@ -1,0 +1,20 @@
+test_dedupe_keeps_actor_aliases_missing_originals_and_new_paths (tests.test_absolute_inventory.InventoryTests.test_dedupe_keeps_actor_aliases_missing_originals_and_new_paths) ... ok
+test_dyn_is_not_automatically_a_library_and_suffix_is_not_type (tests.test_absolute_inventory.InventoryTests.test_dyn_is_not_automatically_a_library_and_suffix_is_not_type) ... ok
+test_identified_help_is_not_inherited_by_basename_alias_or_library (tests.test_absolute_inventory.InventoryTests.test_identified_help_is_not_inherited_by_basename_alias_or_library) ... ERROR
+test_path_open_first_argument_is_mode (tests.test_absolute_inventory.InventoryTests.test_path_open_first_argument_is_mode) ... ok
+test_script_roles_use_calls_not_comments_and_do_not_promote_unknown_modes (tests.test_absolute_inventory.InventoryTests.test_script_roles_use_calls_not_comments_and_do_not_promote_unknown_modes) ... ok
+test_unidentified_executable_is_never_invoked_and_unknown_roles_retained (tests.test_absolute_inventory.InventoryTests.test_unidentified_executable_is_never_invoked_and_unknown_roles_retained) ... ok
+
+======================================================================
+ERROR: test_identified_help_is_not_inherited_by_basename_alias_or_library (tests.test_absolute_inventory.InventoryTests.test_identified_help_is_not_inherited_by_basename_alias_or_library)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/kris/Development/continuity-vm-phase1/tests/test_absolute_inventory.py", line 75, in test_identified_help_is_not_inherited_by_basename_alias_or_library
+    inv.qualify_identified(rows)
+    ^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'phase1.absolute_inventory' has no attribute 'qualify_identified'
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.704s
+
+FAILED (errors=1)

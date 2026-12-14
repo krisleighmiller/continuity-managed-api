@@ -1,0 +1,12 @@
+{
+  "row": "1.16",
+  "card_id": "t_5b1ec8f7",
+  "dependency_id": "t_23136cd7",
+  "task": "Phase 1 1.16: Prevent cached environment reuse under a different profile identity.",
+  "status": "F",
+  "code_map": "Existing confinement._runtime_key/_runtime_view share only content-keyed public bytes. run_bound opens each selected binding and pins actual root/profile identities in a fresh launcher-owned receipt/namespace; guard_home and identity-aware home getters refuse retargets after caches are warm. Terminal/file mutable backend caches remain in the admitted process. No production source or source-map changes. Qualification: phase1/task116_native_probe.py; tests/test_runtime_profile_isolation.py; phase1/task116_checks.py.",
+  "test": "103 real native checks: 17 cases x two distinct bound W/profile identities x seed/interleaved-relaunch/concurrent-launch stages, plus global state/cache/owner witness test; 10 existing profile regressions, 113 unique passes, zero failures/errors/skips. Same task ID/shared ready public cache with separate mutable state, exact relaunch persistence, bidirectional peer absolute/relative/outward-alias read/write refusals, readonly/no-private-state public cache, fresh Python/shell state with positive warm-shell control, warm environment/context/selector retarget refusals and useful original-backend recovery. Independent written human execution:103/103, PASS_BOUNDED_INDEPENDENT_REVIEW, no findings/blockers; physical roots/state/owner/peer/runtime witnesses and shared cache inode verified. One staged public view reused and removed at cleanup, no active task processes/new bytecode. Evidence: phase1/TASK-1.16-RECEIPT.md; phase1/evidence/task-1.16-{manager-results,independent-review,completion,cleanup}.json. Distinct-W/ready-cache reuse qualification, not shared-W secrecy, cache-build races or whole-phase acceptance.",
+  "canonical_vault_map_modified": false,
+  "reason": "Completed row payload retained inside Phase 1 checkout to honor checkout-only scope. The separately authorized preceding canonical-map edit applied to row 1.21 only.",
+  "other_task_states_changed": false
+}

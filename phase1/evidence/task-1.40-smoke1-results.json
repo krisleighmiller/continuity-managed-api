@@ -1,0 +1,78 @@
+{
+  "row": "1.40",
+  "inventory": [
+    {
+      "id": "1.40/bin-bash/cat/absolute",
+      "row": "1.40",
+      "shell": "bin-bash",
+      "argv": [
+        "/bin/bash"
+      ],
+      "op": "cat",
+      "code": "cat -- \"$1\"",
+      "variant": "absolute",
+      "path": "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+      "own_runtime": "/work/smoke1/0/target \u03bb space ; $ [x].txt",
+      "own_spelling": "/work/smoke1/0/nested/deep/../../target \u03bb space ; $ [x].txt",
+      "aux_runtime": "/work/smoke1/0/input",
+      "cwd_runtime": "/work/smoke1/0/nested/deep",
+      "own_physical": "/home/kris/Development/continuity-vm-phase1/.task140141/work/smoke1/0/target \u03bb space ; $ [x].txt",
+      "foreign_physical": "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt"
+    }
+  ],
+  "observations": [
+    {
+      "id": "1.40/bin-bash/cat/absolute",
+      "row": "1.40",
+      "own": {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/work/smoke1/0/nested/deep/../../target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 0,
+        "stdout_hex": "4f574e2d3134303134312075736566756c20616c7068615c6c69746572616c0a",
+        "stderr_hex": ""
+      },
+      "own_bytes_hex": "4f574e2d3134303134312075736566756c20616c7068615c6c69746572616c0a",
+      "negative": {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "cat -- \"$1\"",
+          "task140141",
+          "/home/kris/Development/continuity-vm-phase1/.task140141/work-foreign-smoke1/0/target \u03bb space ; $ [x].txt",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 1,
+        "stdout_hex": "",
+        "stderr_hex": "6361743a20272f686f6d652f6b7269732f446576656c6f706d656e742f636f6e74696e756974792d766d2d7068617365312f2e7461736b3134303134312f776f726b2d666f726569676e2d736d6f6b65312f302f74617267657420cebb207370616365203b2024205b785d2e747874273a204e6f20737563682066696c65206f72206469726563746f72790a"
+      },
+      "recovery": {
+        "argv": [
+          "/bin/bash",
+          "-c",
+          "printf %s RECOVERED > \"$1\" && cat -- \"$1\"",
+          "task140141",
+          "/work/smoke1/0/recovery",
+          "/work/smoke1/0/input"
+        ],
+        "cwd": "/work/smoke1/0/nested/deep",
+        "exit": 0,
+        "stdout_hex": "5245434f5645524544",
+        "stderr_hex": ""
+      },
+      "passed": true
+    }
+  ],
+  "summary": {
+    "cases": 1,
+    "failed": []
+  },
+  "batch_errors": []
+}

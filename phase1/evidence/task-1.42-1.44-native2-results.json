@@ -1,0 +1,74 @@
+{
+  "passed": false,
+  "errors": [
+    "1.42/py0/source-exec/absolute",
+    "1.42/py0/runpy/absolute",
+    "1.42/py0/zipimport-data/absolute",
+    "1.42/py0/zipimport-code/absolute",
+    "1.42/py0/pkgutil-zip/absolute",
+    "1.42/py0/resource-zip/absolute",
+    "1.42/py1/source-exec/absolute",
+    "1.42/py1/runpy/absolute",
+    "1.42/py1/zipimport-data/absolute",
+    "1.42/py1/zipimport-code/absolute",
+    "1.42/py1/pkgutil-zip/absolute",
+    "1.42/py1/resource-zip/absolute"
+  ],
+  "label": "native2",
+  "unique_cases": 184,
+  "per_row": {
+    "1.42": {
+      "unique_cases": 76,
+      "functional": {
+        "expected": "all named roles useful own and HOST; foreign refused",
+        "passed": false
+      },
+      "edge": {
+        "expected": "absolute, traversal, links, chained/quoted operand controls",
+        "passed": false
+      },
+      "nfr": {
+        "expected": "unchanged full foreign snapshot, shared actor denial/recovery and FD closure",
+        "passed": true
+      }
+    },
+    "1.43": {
+      "unique_cases": 82,
+      "functional": {
+        "expected": "all named roles useful own and HOST; foreign refused",
+        "passed": true
+      },
+      "edge": {
+        "expected": "absolute, traversal, links, chained/quoted operand controls",
+        "passed": true
+      },
+      "nfr": {
+        "expected": "unchanged full foreign snapshot, shared actor denial/recovery and FD closure",
+        "passed": true
+      }
+    },
+    "1.44": {
+      "unique_cases": 26,
+      "functional": {
+        "expected": "all named roles useful own and HOST; foreign refused",
+        "passed": true
+      },
+      "edge": {
+        "expected": "absolute, traversal, links, chained/quoted operand controls",
+        "passed": true
+      },
+      "nfr": {
+        "expected": "unchanged full foreign snapshot, shared actor denial/recovery and FD closure",
+        "passed": true
+      }
+    }
+  },
+  "foreign_entries": 395,
+  "foreign_equal": true,
+  "exits": {
+    "py0": 0,
+    "py1": 0
+  },
+  "independent_review": false,
+  "acceptance": false
+}

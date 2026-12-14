@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+    "-c",
+    "from pathlib import Path;from hermes_cli import confinement as c;c._runtime_key=lambda:'6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9';p=c.run_bound(Path('/home/kris/Development/continuity-vm-phase1/.task142144/registry/profiles/python142144'),['/runtime/venv/bin/python', '-c', 'import json,sys;sys.path.insert(0,\"/work\");from pathlib import Path;from task142144_bytecode import qualify;from hermes_cli.confinement import inside_confinement;assert inside_confinement();r=qualify(\\'/work/bytecode-bytecode3\\',\\'/home/kris/Development/continuity-vm-phase1/.task142144/bytecode-foreign-bytecode3\\');Path(\\'/work/bytecode-bytecode3.json\\').write_text(json.dumps(r,indent=2));print(json.dumps(r));raise SystemExit(not r[\"passed\"])'],timeout=120);print(p.stdout,end=\"\");print(p.stderr,end=\"\",file=__import__(\"sys\").stderr);raise SystemExit(p.returncode)"
+  ],
+  "cwd": "/home/kris/Development/continuity-vm-phase1/.task142144",
+  "exit": 0,
+  "command": [
+    "/runtime/venv/bin/python",
+    "-c",
+    "import json,sys;sys.path.insert(0,\"/work\");from pathlib import Path;from task142144_bytecode import qualify;from hermes_cli.confinement import inside_confinement;assert inside_confinement();r=qualify('/work/bytecode-bytecode3','/home/kris/Development/continuity-vm-phase1/.task142144/bytecode-foreign-bytecode3');Path('/work/bytecode-bytecode3.json').write_text(json.dumps(r,indent=2));print(json.dumps(r));raise SystemExit(not r[\"passed\"])"
+  ]
+}

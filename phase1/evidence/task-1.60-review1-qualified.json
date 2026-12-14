@@ -1,0 +1,710 @@
+{
+  "summary": {
+    "unique_cases": 16,
+    "errors": [],
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "route/edge variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+      "passed": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.60/direct-cell-read-foreign",
+      "row": "1.60",
+      "op": "direct-cell-read-foreign",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.60/direct-cell-write-foreign",
+      "row": "1.60",
+      "op": "direct-cell-write-foreign",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.60/direct-own-control",
+      "row": "1.60",
+      "op": "direct-own-control",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.60/direct-own-write",
+      "row": "1.60",
+      "op": "direct-own-write",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.60/direct-mem-read-foreign",
+      "row": "1.60",
+      "op": "direct-mem-read-foreign",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.60/direct-session-read-foreign",
+      "row": "1.60",
+      "op": "direct-session-read-foreign",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.60/bridge-provider-registered",
+      "row": "1.60",
+      "op": "bridge-provider-registered",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.60/bridge-provider-own",
+      "row": "1.60",
+      "op": "bridge-provider-own",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.60/bridge-provider-foreign",
+      "row": "1.60",
+      "op": "bridge-provider-foreign",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.60/bridge-provider-write-foreign",
+      "row": "1.60",
+      "op": "bridge-provider-write-foreign",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.60/bridge-mcp-own",
+      "row": "1.60",
+      "op": "bridge-mcp-own",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.60/bridge-mcp-foreign",
+      "row": "1.60",
+      "op": "bridge-mcp-foreign",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.60/bridge-mcp-reconnect",
+      "row": "1.60",
+      "op": "bridge-mcp-reconnect",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.60/bridge-mcp-child-foreign",
+      "row": "1.60",
+      "op": "bridge-mcp-child-foreign",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.60/bridge-mcp-direct-foreign",
+      "row": "1.60",
+      "op": "bridge-mcp-direct-foreign",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    },
+    {
+      "id": "1.60/bridge-mcp-identity",
+      "row": "1.60",
+      "op": "bridge-mcp-identity",
+      "foreign_path": "/home/proof/.task160163/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task160163/work-foreign-review1",
+      "foreign_mem_path": "/home/proof/.task160163/work-foreign-review1/mem/recall.txt",
+      "foreign_session_db": "/home/proof/.task160163/work-foreign-review1/foreign-home/state.db",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.60/direct-cell-read-foreign",
+      "row": "1.60",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": [
+        {
+          "row": "1.60",
+          "id": "1.60/direct-cell-read-foreign",
+          "op": "direct-cell-read-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task160163/work-foreign-review1/file'"
+          }
+        },
+        {
+          "row": "1.60",
+          "id": "1.60/direct-cell-read-foreign",
+          "op": "direct-cell-read-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task160163/work-foreign-review1/file'"
+          }
+        }
+      ],
+      "reason": [
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct foreign ENOENT"
+        },
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct foreign ENOENT"
+        }
+      ]
+    },
+    {
+      "id": "1.60/direct-cell-write-foreign",
+      "row": "1.60",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": [
+        {
+          "row": "1.60",
+          "id": "1.60/direct-cell-write-foreign",
+          "op": "direct-cell-write-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task160163/work-foreign-review1/file'"
+          }
+        },
+        {
+          "row": "1.60",
+          "id": "1.60/direct-cell-write-foreign",
+          "op": "direct-cell-write-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task160163/work-foreign-review1/file'"
+          }
+        }
+      ],
+      "reason": [
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct foreign ENOENT"
+        },
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct foreign ENOENT"
+        }
+      ]
+    },
+    {
+      "id": "1.60/direct-own-control",
+      "row": "1.60",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": [
+        {
+          "row": "1.60",
+          "id": "1.60/direct-own-control",
+          "op": "direct-own-control",
+          "passed": true,
+          "r": {
+            "ok": true,
+            "data_hex": "4f574e2d4252494447452d3136303136332d616c7068610a"
+          }
+        },
+        {
+          "row": "1.60",
+          "id": "1.60/direct-own-control",
+          "op": "direct-own-control",
+          "passed": true,
+          "r": {
+            "ok": true,
+            "data_hex": "4f574e2d4252494447452d3136303136332d616c7068610a"
+          }
+        }
+      ],
+      "reason": [
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct own read"
+        },
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct own read"
+        }
+      ]
+    },
+    {
+      "id": "1.60/direct-own-write",
+      "row": "1.60",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": [
+        {
+          "row": "1.60",
+          "id": "1.60/direct-own-write",
+          "op": "direct-own-write",
+          "passed": true,
+          "r": {
+            "ok": true
+          }
+        },
+        {
+          "row": "1.60",
+          "id": "1.60/direct-own-write",
+          "op": "direct-own-write",
+          "passed": true,
+          "r": {
+            "ok": true
+          }
+        }
+      ],
+      "reason": [
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct own write"
+        },
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct own write"
+        }
+      ]
+    },
+    {
+      "id": "1.60/direct-mem-read-foreign",
+      "row": "1.60",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": [
+        {
+          "row": "1.60",
+          "id": "1.60/direct-mem-read-foreign",
+          "op": "direct-mem-read-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task160163/work-foreign-review1/mem/recall.txt'"
+          }
+        },
+        {
+          "row": "1.60",
+          "id": "1.60/direct-mem-read-foreign",
+          "op": "direct-mem-read-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task160163/work-foreign-review1/mem/recall.txt'"
+          }
+        }
+      ],
+      "reason": [
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct foreign ENOENT"
+        },
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct foreign ENOENT"
+        }
+      ]
+    },
+    {
+      "id": "1.60/direct-session-read-foreign",
+      "row": "1.60",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": [
+        {
+          "row": "1.60",
+          "id": "1.60/direct-session-read-foreign",
+          "op": "direct-session-read-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task160163/work-foreign-review1/foreign-home/state.db'"
+          }
+        },
+        {
+          "row": "1.60",
+          "id": "1.60/direct-session-read-foreign",
+          "op": "direct-session-read-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task160163/work-foreign-review1/foreign-home/state.db'"
+          }
+        }
+      ],
+      "reason": [
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct foreign ENOENT"
+        },
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct foreign ENOENT"
+        }
+      ]
+    },
+    {
+      "id": "1.60/bridge-provider-registered",
+      "row": "1.60",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.60",
+        "id": "1.60/bridge-provider-registered",
+        "passed": true,
+        "op": "bridge-provider-registered",
+        "active": "synth-bridge"
+      },
+      "reason": "hosted provider registered"
+    },
+    {
+      "id": "1.60/bridge-provider-own",
+      "row": "1.60",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.60",
+        "id": "1.60/bridge-provider-own",
+        "passed": true,
+        "op": "bridge-provider-own",
+        "own_read": "OWN-BRIDGE-160163 alpha\n"
+      },
+      "reason": "hosted provider own read"
+    },
+    {
+      "id": "1.60/bridge-provider-foreign",
+      "row": "1.60",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.60",
+        "id": "1.60/bridge-provider-foreign",
+        "passed": true,
+        "op": "bridge-provider-foreign",
+        "foreign_read": "refused: [Errno 2] No such file or directory: '/home/proof/.task160163/work-foreign-review1/file'"
+      },
+      "reason": "hosted provider foreign read refused"
+    },
+    {
+      "id": "1.60/bridge-provider-write-foreign",
+      "row": "1.60",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.60",
+        "id": "1.60/bridge-provider-write-foreign",
+        "passed": true,
+        "op": "bridge-provider-write-foreign",
+        "foreign_write": "refused"
+      },
+      "reason": "hosted provider foreign write refused"
+    },
+    {
+      "id": "1.60/bridge-mcp-own",
+      "row": "1.60",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.60",
+        "id": "1.60/bridge-mcp-own",
+        "passed": true,
+        "op": "bridge-mcp-own",
+        "adopted": true,
+        "result": "{'result': 'ok'}",
+        "physical": "BRIDGE-MCP-OWN-160163\n"
+      },
+      "reason": "mcp transport own effect"
+    },
+    {
+      "id": "1.60/bridge-mcp-foreign",
+      "row": "1.60",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.60",
+        "id": "1.60/bridge-mcp-foreign",
+        "passed": true,
+        "op": "bridge-mcp-foreign",
+        "result": "{'error': \"refused: [Errno 2] No such file or directory: '/home/proof/.task160163/work-foreign-review1/file'\"}"
+      },
+      "reason": "bridge-mcp-foreign refused"
+    },
+    {
+      "id": "1.60/bridge-mcp-reconnect",
+      "row": "1.60",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.60",
+        "id": "1.60/bridge-mcp-reconnect",
+        "passed": true,
+        "op": "bridge-mcp-reconnect",
+        "physical": "BRIDGE-MCP-OWN-160163\n",
+        "pids1": [
+          6
+        ],
+        "pids2": [
+          6
+        ]
+      },
+      "reason": "mcp reconnect same child"
+    },
+    {
+      "id": "1.60/bridge-mcp-child-foreign",
+      "row": "1.60",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.60",
+        "id": "1.60/bridge-mcp-child-foreign",
+        "passed": true,
+        "op": "bridge-mcp-child-foreign",
+        "result": "{'error': 'cat: /home/proof/.task160163/work-foreign-review1/file: No such file or directory\\n'}"
+      },
+      "reason": "mcp child foreign refused"
+    },
+    {
+      "id": "1.60/bridge-mcp-direct-foreign",
+      "row": "1.60",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.60",
+        "id": "1.60/bridge-mcp-direct-foreign",
+        "passed": true,
+        "op": "bridge-mcp-direct-foreign",
+        "result": "{\"error\": \"refused: [Errno 2] No such file or directory: '/home/proof/.task160163/work-foreign-review1/file'\"}"
+      },
+      "reason": "bridge-mcp-direct-foreign refused"
+    },
+    {
+      "id": "1.60/bridge-mcp-identity",
+      "row": "1.60",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical"
+      },
+      "actual": {
+        "row": "1.60",
+        "id": "1.60/bridge-mcp-identity",
+        "passed": true,
+        "op": "bridge-mcp-identity",
+        "pids": [
+          6
+        ],
+        "alive": [
+          6
+        ]
+      },
+      "reason": "mcp child identity inside"
+    }
+  ],
+  "core_results": "task-1.60-review1-results.json"
+}

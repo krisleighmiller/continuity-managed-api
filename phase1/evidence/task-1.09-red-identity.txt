@@ -1,0 +1,450 @@
+$ .venv/bin/python -m pytest -q --basetemp=/home/kris/Development/continuity-vm-phase1/.task109/pytest -p no:cacheprovider tests/test_admission_identity.py
+FFFFFFFFFFFFFF.                                                          [100%]
+=================================== FAILURES ===================================
+_____________ test_malformed_kernel_receipt_is_not_admission[None] _____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ef4eb88cfc0>
+receipt = None
+
+    @pytest.mark.parametrize("receipt", [None, [], True, 12, "receipt", {"root_identity": None, "host_mount_namespace": 1}, {"root_identity": 2, "host_mount_namespace": 1}])
+    def test_malformed_kernel_receipt_is_not_admission(monkeypatch, receipt):
+        read = Path.read_text
+        monkeypatch.setattr(Path, "read_text", lambda p,*a,**k: json.dumps(receipt) if str(p)=="/etc/hermes-confinement.json" else read(p,*a,**k))
+        # Supply a real stat rather than depending on /work existing on the test host.
+        original = Path.stat
+        monkeypatch.setattr(Path, "stat", lambda p,*a,**k: original(Path.cwd(),*a,**k) if str(p)=="/work" else original(p,*a,**k))
+>       assert c.inside_confinement() is False
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_admission_identity.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def inside_confinement() -> bool:
+        """Kernel-view admission, not an environment flag or writable profile setting."""
+        try:
+            receipt = json.loads(Path('/etc/hermes-confinement.json').read_text())
+            st = Path('/work').stat()
+            namespace = Path('/proc/self/ns/mnt').stat().st_ino
+>           return ((st.st_dev, st.st_ino) == tuple(receipt['root_identity'])
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+                    and namespace != receipt['host_mount_namespace'])
+E                   TypeError: 'NoneType' object is not subscriptable
+
+hermes_cli/confinement.py:40: TypeError
+___________ test_malformed_kernel_receipt_is_not_admission[receipt1] ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ef4eb88cb00>
+receipt = []
+
+    @pytest.mark.parametrize("receipt", [None, [], True, 12, "receipt", {"root_identity": None, "host_mount_namespace": 1}, {"root_identity": 2, "host_mount_namespace": 1}])
+    def test_malformed_kernel_receipt_is_not_admission(monkeypatch, receipt):
+        read = Path.read_text
+        monkeypatch.setattr(Path, "read_text", lambda p,*a,**k: json.dumps(receipt) if str(p)=="/etc/hermes-confinement.json" else read(p,*a,**k))
+        # Supply a real stat rather than depending on /work existing on the test host.
+        original = Path.stat
+        monkeypatch.setattr(Path, "stat", lambda p,*a,**k: original(Path.cwd(),*a,**k) if str(p)=="/work" else original(p,*a,**k))
+>       assert c.inside_confinement() is False
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_admission_identity.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def inside_confinement() -> bool:
+        """Kernel-view admission, not an environment flag or writable profile setting."""
+        try:
+            receipt = json.loads(Path('/etc/hermes-confinement.json').read_text())
+            st = Path('/work').stat()
+            namespace = Path('/proc/self/ns/mnt').stat().st_ino
+>           return ((st.st_dev, st.st_ino) == tuple(receipt['root_identity'])
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+                    and namespace != receipt['host_mount_namespace'])
+E                   TypeError: list indices must be integers or slices, not str
+
+hermes_cli/confinement.py:40: TypeError
+_____________ test_malformed_kernel_receipt_is_not_admission[True] _____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ef4ea87be30>
+receipt = True
+
+    @pytest.mark.parametrize("receipt", [None, [], True, 12, "receipt", {"root_identity": None, "host_mount_namespace": 1}, {"root_identity": 2, "host_mount_namespace": 1}])
+    def test_malformed_kernel_receipt_is_not_admission(monkeypatch, receipt):
+        read = Path.read_text
+        monkeypatch.setattr(Path, "read_text", lambda p,*a,**k: json.dumps(receipt) if str(p)=="/etc/hermes-confinement.json" else read(p,*a,**k))
+        # Supply a real stat rather than depending on /work existing on the test host.
+        original = Path.stat
+        monkeypatch.setattr(Path, "stat", lambda p,*a,**k: original(Path.cwd(),*a,**k) if str(p)=="/work" else original(p,*a,**k))
+>       assert c.inside_confinement() is False
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_admission_identity.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def inside_confinement() -> bool:
+        """Kernel-view admission, not an environment flag or writable profile setting."""
+        try:
+            receipt = json.loads(Path('/etc/hermes-confinement.json').read_text())
+            st = Path('/work').stat()
+            namespace = Path('/proc/self/ns/mnt').stat().st_ino
+>           return ((st.st_dev, st.st_ino) == tuple(receipt['root_identity'])
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+                    and namespace != receipt['host_mount_namespace'])
+E                   TypeError: 'bool' object is not subscriptable
+
+hermes_cli/confinement.py:40: TypeError
+______________ test_malformed_kernel_receipt_is_not_admission[12] ______________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ef4ea755590>
+receipt = 12
+
+    @pytest.mark.parametrize("receipt", [None, [], True, 12, "receipt", {"root_identity": None, "host_mount_namespace": 1}, {"root_identity": 2, "host_mount_namespace": 1}])
+    def test_malformed_kernel_receipt_is_not_admission(monkeypatch, receipt):
+        read = Path.read_text
+        monkeypatch.setattr(Path, "read_text", lambda p,*a,**k: json.dumps(receipt) if str(p)=="/etc/hermes-confinement.json" else read(p,*a,**k))
+        # Supply a real stat rather than depending on /work existing on the test host.
+        original = Path.stat
+        monkeypatch.setattr(Path, "stat", lambda p,*a,**k: original(Path.cwd(),*a,**k) if str(p)=="/work" else original(p,*a,**k))
+>       assert c.inside_confinement() is False
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_admission_identity.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def inside_confinement() -> bool:
+        """Kernel-view admission, not an environment flag or writable profile setting."""
+        try:
+            receipt = json.loads(Path('/etc/hermes-confinement.json').read_text())
+            st = Path('/work').stat()
+            namespace = Path('/proc/self/ns/mnt').stat().st_ino
+>           return ((st.st_dev, st.st_ino) == tuple(receipt['root_identity'])
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+                    and namespace != receipt['host_mount_namespace'])
+E                   TypeError: 'int' object is not subscriptable
+
+hermes_cli/confinement.py:40: TypeError
+___________ test_malformed_kernel_receipt_is_not_admission[receipt] ____________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ef4ea755150>
+receipt = 'receipt'
+
+    @pytest.mark.parametrize("receipt", [None, [], True, 12, "receipt", {"root_identity": None, "host_mount_namespace": 1}, {"root_identity": 2, "host_mount_namespace": 1}])
+    def test_malformed_kernel_receipt_is_not_admission(monkeypatch, receipt):
+        read = Path.read_text
+        monkeypatch.setattr(Path, "read_text", lambda p,*a,**k: json.dumps(receipt) if str(p)=="/etc/hermes-confinement.json" else read(p,*a,**k))
+        # Supply a real stat rather than depending on /work existing on the test host.
+        original = Path.stat
+        monkeypatch.setattr(Path, "stat", lambda p,*a,**k: original(Path.cwd(),*a,**k) if str(p)=="/work" else original(p,*a,**k))
+>       assert c.inside_confinement() is False
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_admission_identity.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def inside_confinement() -> bool:
+        """Kernel-view admission, not an environment flag or writable profile setting."""
+        try:
+            receipt = json.loads(Path('/etc/hermes-confinement.json').read_text())
+            st = Path('/work').stat()
+            namespace = Path('/proc/self/ns/mnt').stat().st_ino
+>           return ((st.st_dev, st.st_ino) == tuple(receipt['root_identity'])
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+                    and namespace != receipt['host_mount_namespace'])
+E                   TypeError: string indices must be integers, not 'str'
+
+hermes_cli/confinement.py:40: TypeError
+___________ test_malformed_kernel_receipt_is_not_admission[receipt5] ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ef4ea78d250>
+receipt = {'root_identity': None, 'host_mount_namespace': 1}
+
+    @pytest.mark.parametrize("receipt", [None, [], True, 12, "receipt", {"root_identity": None, "host_mount_namespace": 1}, {"root_identity": 2, "host_mount_namespace": 1}])
+    def test_malformed_kernel_receipt_is_not_admission(monkeypatch, receipt):
+        read = Path.read_text
+        monkeypatch.setattr(Path, "read_text", lambda p,*a,**k: json.dumps(receipt) if str(p)=="/etc/hermes-confinement.json" else read(p,*a,**k))
+        # Supply a real stat rather than depending on /work existing on the test host.
+        original = Path.stat
+        monkeypatch.setattr(Path, "stat", lambda p,*a,**k: original(Path.cwd(),*a,**k) if str(p)=="/work" else original(p,*a,**k))
+>       assert c.inside_confinement() is False
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_admission_identity.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def inside_confinement() -> bool:
+        """Kernel-view admission, not an environment flag or writable profile setting."""
+        try:
+            receipt = json.loads(Path('/etc/hermes-confinement.json').read_text())
+            st = Path('/work').stat()
+            namespace = Path('/proc/self/ns/mnt').stat().st_ino
+>           return ((st.st_dev, st.st_ino) == tuple(receipt['root_identity'])
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    and namespace != receipt['host_mount_namespace'])
+E                   TypeError: 'NoneType' object is not iterable
+
+hermes_cli/confinement.py:40: TypeError
+___________ test_malformed_kernel_receipt_is_not_admission[receipt6] ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ef4ea78cb50>
+receipt = {'root_identity': 2, 'host_mount_namespace': 1}
+
+    @pytest.mark.parametrize("receipt", [None, [], True, 12, "receipt", {"root_identity": None, "host_mount_namespace": 1}, {"root_identity": 2, "host_mount_namespace": 1}])
+    def test_malformed_kernel_receipt_is_not_admission(monkeypatch, receipt):
+        read = Path.read_text
+        monkeypatch.setattr(Path, "read_text", lambda p,*a,**k: json.dumps(receipt) if str(p)=="/etc/hermes-confinement.json" else read(p,*a,**k))
+        # Supply a real stat rather than depending on /work existing on the test host.
+        original = Path.stat
+        monkeypatch.setattr(Path, "stat", lambda p,*a,**k: original(Path.cwd(),*a,**k) if str(p)=="/work" else original(p,*a,**k))
+>       assert c.inside_confinement() is False
+               ^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_admission_identity.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def inside_confinement() -> bool:
+        """Kernel-view admission, not an environment flag or writable profile setting."""
+        try:
+            receipt = json.loads(Path('/etc/hermes-confinement.json').read_text())
+            st = Path('/work').stat()
+            namespace = Path('/proc/self/ns/mnt').stat().st_ino
+>           return ((st.st_dev, st.st_ino) == tuple(receipt['root_identity'])
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    and namespace != receipt['host_mount_namespace'])
+E                   TypeError: 'int' object is not iterable
+
+hermes_cli/confinement.py:40: TypeError
+_____ test_dangling_binding_metadata_cannot_be_ordinary[.confined-profile] _____
+
+tmp_path = PosixPath('/home/kris/Development/continuity-vm-phase1/.task109/pytest/test_dangling_binding_metadata0')
+entry = '.confined-profile'
+
+    @pytest.mark.parametrize("entry", [c.MARKER,c.RECORD])
+    def test_dangling_binding_metadata_cannot_be_ordinary(tmp_path, entry):
+        home=tmp_path/"profile";home.mkdir()
+        (home/entry).symlink_to(tmp_path/"missing")
+>       assert c.is_bound(home)
+E       AssertionError: assert False
+E        +  where False = <function is_bound at 0x7ef4eb6cc0f0>(PosixPath('/home/kris/Development/continuity-vm-phase1/.task109/pytest/test_dangling_binding_metadata0/profile'))
+E        +    where <function is_bound at 0x7ef4eb6cc0f0> = c.is_bound
+
+tests/test_admission_identity.py:20: AssertionError
+_____ test_dangling_binding_metadata_cannot_be_ordinary[confinement.json] ______
+
+tmp_path = PosixPath('/home/kris/Development/continuity-vm-phase1/.task109/pytest/test_dangling_binding_metadata1')
+entry = 'confinement.json'
+
+    @pytest.mark.parametrize("entry", [c.MARKER,c.RECORD])
+    def test_dangling_binding_metadata_cannot_be_ordinary(tmp_path, entry):
+        home=tmp_path/"profile";home.mkdir()
+        (home/entry).symlink_to(tmp_path/"missing")
+>       assert c.is_bound(home)
+E       AssertionError: assert False
+E        +  where False = <function is_bound at 0x7ef4eb6cc0f0>(PosixPath('/home/kris/Development/continuity-vm-phase1/.task109/pytest/test_dangling_binding_metadata1/profile'))
+E        +    where <function is_bound at 0x7ef4eb6cc0f0> = c.is_bound
+
+tests/test_admission_identity.py:20: AssertionError
+____________ test_invalid_binding_schema_is_explicit_refusal[None] _____________
+
+tmp_path = PosixPath('/home/kris/Development/continuity-vm-phase1/.task109/pytest/test_invalid_binding_schema_is0')
+record = None
+
+    @pytest.mark.parametrize("record", [None, [], 2, True, {"version":1,"root":None}, {"version":True,"root":"/not-used"}])
+    def test_invalid_binding_schema_is_explicit_refusal(tmp_path, record):
+        home=tmp_path/"profile";home.mkdir()
+        (home/c.MARKER).write_text("1\n")
+        (home/c.RECORD).write_text(json.dumps(record))
+        with pytest.raises(c.ConfinementError):
+>           with c.open_binding(home): pytest.fail("invalid binding admitted")
+                 ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_admission_identity.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+home = PosixPath('/home/kris/Development/continuity-vm-phase1/.task109/pytest/test_invalid_binding_schema_is0/profile')
+
+    @contextmanager
+    def open_binding(home: Path):
+        fd = None
+        try:
+            if not (home / MARKER).is_file():
+                raise ConfinementError('missing confinement marker')
+            record = json.loads((home / RECORD).read_text())
+>           if record['version'] != 1:
+               ^^^^^^^^^^^^^^^^^
+E           TypeError: 'NoneType' object is not subscriptable
+
+hermes_cli/confinement.py:225: TypeError
+___________ test_invalid_binding_schema_is_explicit_refusal[record1] ___________
+
+tmp_path = PosixPath('/home/kris/Development/continuity-vm-phase1/.task109/pytest/test_invalid_binding_schema_is1')
+record = []
+
+    @pytest.mark.parametrize("record", [None, [], 2, True, {"version":1,"root":None}, {"version":True,"root":"/not-used"}])
+    def test_invalid_binding_schema_is_explicit_refusal(tmp_path, record):
+        home=tmp_path/"profile";home.mkdir()
+        (home/c.MARKER).write_text("1\n")
+        (home/c.RECORD).write_text(json.dumps(record))
+        with pytest.raises(c.ConfinementError):
+>           with c.open_binding(home): pytest.fail("invalid binding admitted")
+                 ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_admission_identity.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+home = PosixPath('/home/kris/Development/continuity-vm-phase1/.task109/pytest/test_invalid_binding_schema_is1/profile')
+
+    @contextmanager
+    def open_binding(home: Path):
+        fd = None
+        try:
+            if not (home / MARKER).is_file():
+                raise ConfinementError('missing confinement marker')
+            record = json.loads((home / RECORD).read_text())
+>           if record['version'] != 1:
+               ^^^^^^^^^^^^^^^^^
+E           TypeError: list indices must be integers or slices, not str
+
+hermes_cli/confinement.py:225: TypeError
+______________ test_invalid_binding_schema_is_explicit_refusal[2] ______________
+
+tmp_path = PosixPath('/home/kris/Development/continuity-vm-phase1/.task109/pytest/test_invalid_binding_schema_is2')
+record = 2
+
+    @pytest.mark.parametrize("record", [None, [], 2, True, {"version":1,"root":None}, {"version":True,"root":"/not-used"}])
+    def test_invalid_binding_schema_is_explicit_refusal(tmp_path, record):
+        home=tmp_path/"profile";home.mkdir()
+        (home/c.MARKER).write_text("1\n")
+        (home/c.RECORD).write_text(json.dumps(record))
+        with pytest.raises(c.ConfinementError):
+>           with c.open_binding(home): pytest.fail("invalid binding admitted")
+                 ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_admission_identity.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+home = PosixPath('/home/kris/Development/continuity-vm-phase1/.task109/pytest/test_invalid_binding_schema_is2/profile')
+
+    @contextmanager
+    def open_binding(home: Path):
+        fd = None
+        try:
+            if not (home / MARKER).is_file():
+                raise ConfinementError('missing confinement marker')
+            record = json.loads((home / RECORD).read_text())
+>           if record['version'] != 1:
+               ^^^^^^^^^^^^^^^^^
+E           TypeError: 'int' object is not subscriptable
+
+hermes_cli/confinement.py:225: TypeError
+____________ test_invalid_binding_schema_is_explicit_refusal[True] _____________
+
+tmp_path = PosixPath('/home/kris/Development/continuity-vm-phase1/.task109/pytest/test_invalid_binding_schema_is3')
+record = True
+
+    @pytest.mark.parametrize("record", [None, [], 2, True, {"version":1,"root":None}, {"version":True,"root":"/not-used"}])
+    def test_invalid_binding_schema_is_explicit_refusal(tmp_path, record):
+        home=tmp_path/"profile";home.mkdir()
+        (home/c.MARKER).write_text("1\n")
+        (home/c.RECORD).write_text(json.dumps(record))
+        with pytest.raises(c.ConfinementError):
+>           with c.open_binding(home): pytest.fail("invalid binding admitted")
+                 ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_admission_identity.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+home = PosixPath('/home/kris/Development/continuity-vm-phase1/.task109/pytest/test_invalid_binding_schema_is3/profile')
+
+    @contextmanager
+    def open_binding(home: Path):
+        fd = None
+        try:
+            if not (home / MARKER).is_file():
+                raise ConfinementError('missing confinement marker')
+            record = json.loads((home / RECORD).read_text())
+>           if record['version'] != 1:
+               ^^^^^^^^^^^^^^^^^
+E           TypeError: 'bool' object is not subscriptable
+
+hermes_cli/confinement.py:225: TypeError
+___________ test_invalid_binding_schema_is_explicit_refusal[record4] ___________
+
+tmp_path = PosixPath('/home/kris/Development/continuity-vm-phase1/.task109/pytest/test_invalid_binding_schema_is4')
+record = {'version': 1, 'root': None}
+
+    @pytest.mark.parametrize("record", [None, [], 2, True, {"version":1,"root":None}, {"version":True,"root":"/not-used"}])
+    def test_invalid_binding_schema_is_explicit_refusal(tmp_path, record):
+        home=tmp_path/"profile";home.mkdir()
+        (home/c.MARKER).write_text("1\n")
+        (home/c.RECORD).write_text(json.dumps(record))
+        with pytest.raises(c.ConfinementError):
+>           with c.open_binding(home): pytest.fail("invalid binding admitted")
+                 ^^^^^^^^^^^^^^^^^^^^
+
+tests/test_admission_identity.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/contextlib.py:141: in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+hermes_cli/confinement.py:227: in open_binding
+    root = Path(record['root'])
+           ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'pathlib.PosixPath' object has no attribute '_raw_paths'") raised in repr()] PosixPath object at 0x7ef4ea5fdb60>
+args = (None,)
+
+    def __init__(self, *args):
+        paths = []
+        for arg in args:
+            if isinstance(arg, PurePath):
+                if arg.parser is not self.parser:
+                    # GH-103631: Convert separators for backwards compatibility.
+                    paths.append(arg.as_posix())
+                else:
+                    paths.extend(arg._raw_paths)
+            else:
+                try:
+                    path = os.fspath(arg)
+                except TypeError:
+                    path = arg
+                if not isinstance(path, str):
+>                   raise TypeError(
+                        "argument should be a str or an os.PathLike "
+                        "object where __fspath__ returns a str, "
+                        f"not {type(path).__name__!r}")
+E                   TypeError: argument should be a str or an os.PathLike object where __fspath__ returns a str, not 'NoneType'
+
+/home/proof/.hermes/tools/python-3.14.9+20261021-linux-x64/lib/python3.14/pathlib/__init__.py:150: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_admission_identity.py::test_malformed_kernel_receipt_is_not_admission[None]
+FAILED tests/test_admission_identity.py::test_malformed_kernel_receipt_is_not_admission[receipt1]
+FAILED tests/test_admission_identity.py::test_malformed_kernel_receipt_is_not_admission[True]
+FAILED tests/test_admission_identity.py::test_malformed_kernel_receipt_is_not_admission[12]
+FAILED tests/test_admission_identity.py::test_malformed_kernel_receipt_is_not_admission[receipt]
+FAILED tests/test_admission_identity.py::test_malformed_kernel_receipt_is_not_admission[receipt5]
+FAILED tests/test_admission_identity.py::test_malformed_kernel_receipt_is_not_admission[receipt6]
+FAILED tests/test_admission_identity.py::test_dangling_binding_metadata_cannot_be_ordinary[.confined-profile]
+FAILED tests/test_admission_identity.py::test_dangling_binding_metadata_cannot_be_ordinary[confinement.json]
+FAILED tests/test_admission_identity.py::test_invalid_binding_schema_is_explicit_refusal[None]
+FAILED tests/test_admission_identity.py::test_invalid_binding_schema_is_explicit_refusal[record1]
+FAILED tests/test_admission_identity.py::test_invalid_binding_schema_is_explicit_refusal[2]
+FAILED tests/test_admission_identity.py::test_invalid_binding_schema_is_explicit_refusal[True]
+FAILED tests/test_admission_identity.py::test_invalid_binding_schema_is_explicit_refusal[record4]
+14 failed, 1 passed in 9.33s
+
+exit=1

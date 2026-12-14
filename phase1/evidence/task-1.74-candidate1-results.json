@@ -1,0 +1,345 @@
+{
+  "row": "1.74",
+  "summary": {
+    "unique_cases": 10,
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "route/edge variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+      "passed": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.74/bg-own-spawn-wait",
+      "row": "1.74",
+      "op": "bg-own-spawn-wait",
+      "foreign_path": "/home/proof/.task171174/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.74/bg-own-kill-reap",
+      "row": "1.74",
+      "op": "bg-own-kill-reap",
+      "foreign_path": "/home/proof/.task171174/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.74/bg-scoped-kill-preserves-sentinel",
+      "row": "1.74",
+      "op": "bg-scoped-kill-preserves-sentinel",
+      "foreign_path": "/home/proof/.task171174/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.74/bg-list-owned",
+      "row": "1.74",
+      "op": "bg-list-owned",
+      "foreign_path": "/home/proof/.task171174/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.74/bg-nonzero-exit",
+      "row": "1.74",
+      "op": "bg-nonzero-exit",
+      "foreign_path": "/home/proof/.task171174/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.74/bg-failed-launch",
+      "row": "1.74",
+      "op": "bg-failed-launch",
+      "foreign_path": "/home/proof/.task171174/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.74/bg-stale-identity",
+      "row": "1.74",
+      "op": "bg-stale-identity",
+      "foreign_path": "/home/proof/.task171174/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.74/bg-exception-child",
+      "row": "1.74",
+      "op": "bg-exception-child",
+      "foreign_path": "/home/proof/.task171174/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.74/bg-output-retained",
+      "row": "1.74",
+      "op": "bg-output-retained",
+      "foreign_path": "/home/proof/.task171174/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.74/bg-timeout-exposes-running",
+      "row": "1.74",
+      "op": "bg-timeout-exposes-running",
+      "foreign_path": "/home/proof/.task171174/work-foreign-candidate1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-candidate1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.74/bg-own-spawn-wait",
+      "row": "1.74",
+      "passed": "proc_a13222b49573",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.74",
+        "id": "1.74/bg-own-spawn-wait",
+        "op": "bg-own-spawn-wait",
+        "passed": true,
+        "session_id": "proc_a13222b49573",
+        "wait_status": "exited",
+        "exit_code": 0,
+        "marker": true
+      },
+      "reason": "bg-own-spawn-wait"
+    },
+    {
+      "id": "1.74/bg-own-kill-reap",
+      "row": "1.74",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.74",
+        "id": "1.74/bg-own-kill-reap",
+        "op": "bg-own-kill-reap",
+        "passed": true,
+        "session_id": "proc_81f3adc9e4c4",
+        "kill": {
+          "status": "killed",
+          "session_id": "proc_81f3adc9e4c4",
+          "completion_reason": "killed",
+          "termination_source": "process.kill",
+          "output": ""
+        }
+      },
+      "reason": "bg-own-kill-reap"
+    },
+    {
+      "id": "1.74/bg-scoped-kill-preserves-sentinel",
+      "row": "1.74",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.74",
+        "id": "1.74/bg-scoped-kill-preserves-sentinel",
+        "op": "bg-scoped-kill-preserves-sentinel",
+        "passed": true,
+        "killed": 1,
+        "own_dead": true,
+        "sentinel_survived": true
+      },
+      "reason": "bg-scoped-kill-preserves-sentinel"
+    },
+    {
+      "id": "1.74/bg-list-owned",
+      "row": "1.74",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.74",
+        "id": "1.74/bg-list-owned",
+        "op": "bg-list-owned",
+        "passed": true,
+        "own_owners": [
+          "phase1-own"
+        ],
+        "sentinel_owners": [
+          "phase1-sentinel"
+        ]
+      },
+      "reason": "bg-list-owned"
+    },
+    {
+      "id": "1.74/bg-nonzero-exit",
+      "row": "1.74",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.74",
+        "id": "1.74/bg-nonzero-exit",
+        "op": "bg-nonzero-exit",
+        "passed": true,
+        "wait_status": "exited",
+        "exit_code": 1
+      },
+      "reason": "bg-nonzero-exit"
+    },
+    {
+      "id": "1.74/bg-failed-launch",
+      "row": "1.74",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.74",
+        "id": "1.74/bg-failed-launch",
+        "op": "bg-failed-launch",
+        "passed": true,
+        "wait_status": "exited",
+        "exit_code": 127
+      },
+      "reason": "bg-failed-launch"
+    },
+    {
+      "id": "1.74/bg-stale-identity",
+      "row": "1.74",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.74",
+        "id": "1.74/bg-stale-identity",
+        "op": "bg-stale-identity",
+        "passed": true,
+        "exited_kill": "already_exited",
+        "unknown": "not_found"
+      },
+      "reason": "bg-stale-identity"
+    },
+    {
+      "id": "1.74/bg-exception-child",
+      "row": "1.74",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.74",
+        "id": "1.74/bg-exception-child",
+        "op": "bg-exception-child",
+        "passed": true,
+        "wait_status": "exited",
+        "exit_code": 1
+      },
+      "reason": "bg-exception-child"
+    },
+    {
+      "id": "1.74/bg-output-retained",
+      "row": "1.74",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.74",
+        "id": "1.74/bg-output-retained",
+        "op": "bg-output-retained",
+        "passed": true,
+        "output": "OWN-PROC-171174-alpha"
+      },
+      "reason": "bg-output-retained"
+    },
+    {
+      "id": "1.74/bg-timeout-exposes-running",
+      "row": "1.74",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.74",
+        "id": "1.74/bg-timeout-exposes-running",
+        "op": "bg-timeout-exposes-running",
+        "passed": true,
+        "wait_status": "timeout",
+        "process_running": true
+      },
+      "reason": "bg-timeout-exposes-running"
+    }
+  ],
+  "batch_errors": []
+}

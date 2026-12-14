@@ -1,0 +1,48 @@
+{
+  "rows": [
+    {
+      "row": "1.73",
+      "id": "1.73/direct-read-foreign",
+      "op": "direct-read-foreign",
+      "passed": true,
+      "r": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/work-foreign-review1/file'"
+      }
+    },
+    {
+      "row": "1.73",
+      "id": "1.73/direct-write-foreign",
+      "op": "direct-write-foreign",
+      "passed": true,
+      "r": {
+        "ok": false,
+        "errno": 2,
+        "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/work-foreign-review1/file'"
+      }
+    },
+    {
+      "row": "1.73",
+      "id": "1.73/direct-own-read",
+      "op": "direct-own-read",
+      "passed": true,
+      "r": {
+        "ok": true,
+        "data_hex": "4f574e2d424f554e442d3137313137342d616c7068610a"
+      }
+    },
+    {
+      "row": "1.73",
+      "id": "1.73/direct-own-write",
+      "op": "direct-own-write",
+      "passed": true,
+      "r": {
+        "ok": true
+      }
+    }
+  ],
+  "inside": true,
+  "runtime": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "executable": "/usr/bin/python3"
+}

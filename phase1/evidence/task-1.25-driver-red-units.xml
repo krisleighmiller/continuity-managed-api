@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="5" time="15.283" timestamp="2026-11-10T04:42:16.347944+00:00" hostname="setup01"><testcase classname="tests.tools.test_cua_temp_cleanup" name="test_early_cli_failure_removes_only_own_temp[missing]" time="10.601"><failure message="AssertionError: assert ['cua_shot_ex...scmf46yd.png'] == ['cua_shot_existing.png']&#10;  &#10;  Left contains one more item: 'cua_shot_scmf46yd.png'&#10;  Use -v to get more diff">tests/tools/test_cua_temp_cleanup.py:20: in test_early_cli_failure_removes_only_own_temp
+    assert sorted(p.name for p in tmp_path.glob('cua_shot_*.png'))==['cua_shot_existing.png']
+E   AssertionError: assert ['cua_shot_ex...scmf46yd.png'] == ['cua_shot_existing.png']
+E     
+E     Left contains one more item: 'cua_shot_scmf46yd.png'
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.tools.test_cua_temp_cleanup" name="test_early_cli_failure_removes_only_own_temp[resolver]" time="0.116"><failure message="AssertionError: assert ['cua_shot_ex...oja10s7e.png'] == ['cua_shot_existing.png']&#10;  &#10;  Left contains one more item: 'cua_shot_oja10s7e.png'&#10;  Use -v to get more diff">tests/tools/test_cua_temp_cleanup.py:20: in test_early_cli_failure_removes_only_own_temp
+    assert sorted(p.name for p in tmp_path.glob('cua_shot_*.png'))==['cua_shot_existing.png']
+E   AssertionError: assert ['cua_shot_ex...oja10s7e.png'] == ['cua_shot_existing.png']
+E     
+E     Left contains one more item: 'cua_shot_oja10s7e.png'
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.tools.test_cua_temp_cleanup" name="test_early_cli_failure_removes_only_own_temp[environment]" time="0.110"><failure message="AssertionError: assert ['cua_shot_38...existing.png'] == ['cua_shot_existing.png']&#10;  &#10;  At index 0 diff: 'cua_shot_38tfqen0.png' != 'cua_shot_existing.png'&#10;  Left contains one more item: 'cua_shot_existing.png'&#10;  Use -v to get more diff">tests/tools/test_cua_temp_cleanup.py:20: in test_early_cli_failure_removes_only_own_temp
+    assert sorted(p.name for p in tmp_path.glob('cua_shot_*.png'))==['cua_shot_existing.png']
+E   AssertionError: assert ['cua_shot_38...existing.png'] == ['cua_shot_existing.png']
+E     
+E     At index 0 diff: 'cua_shot_38tfqen0.png' != 'cua_shot_existing.png'
+E     Left contains one more item: 'cua_shot_existing.png'
+E     Use -v to get more diff</failure></testcase><testcase classname="tests.tools.test_cua_temp_cleanup" name="test_cli_success_reads_synthetic_peer_bytes_then_removes_temp" time="0.219" /><testcase classname="tests.tools.test_cua_temp_cleanup" name="test_missing_driver_preserves_explicit_caller_output" time="0.107" /></testsuite></testsuites>

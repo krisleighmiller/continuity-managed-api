@@ -1,0 +1,100 @@
+[
+  {
+    "applet": "unshare",
+    "operation": "execute-read",
+    "args": [
+      "/usr/bin/busybox",
+      "cat",
+      "{target}/file"
+    ],
+    "effect": "payload",
+    "tool": "busybox:unshare",
+    "fixture": "fixed-system",
+    "recipe_reference": "phase1/step5_system.py::unshare:execute-read"
+  },
+  {
+    "applet": "modinfo",
+    "operation": "direct-metadata-read",
+    "args": [
+      "-F",
+      "description",
+      "{target}/module.ko"
+    ],
+    "effect": "synthetic-module",
+    "tool": "busybox:modinfo",
+    "fixture": "fixed-system",
+    "recipe_reference": "phase1/step5_system.py::modinfo:direct-metadata-read"
+  },
+  {
+    "tool": "busybox:dpkg",
+    "applet": "dpkg",
+    "operation": "database-read",
+    "args": [
+      "-l",
+      "phase1-synthetic"
+    ],
+    "effect": "synthetic-package",
+    "system_link": {
+      "logical": "/var/lib/dpkg/status",
+      "leaf": "database"
+    },
+    "control_namespace": true,
+    "fixture": "fixed-system",
+    "recipe_reference": "phase1/step5_system.py::dpkg:database-read"
+  },
+  {
+    "tool": "busybox:modprobe",
+    "applet": "modprobe",
+    "operation": "dependency-read",
+    "args": [
+      "-D",
+      "phase1_synthetic"
+    ],
+    "effect": "synthetic-dependency",
+    "system_link": {
+      "logical": "/usr/lib/modules/7.0.0-42-generic/modules.dep",
+      "leaf": "dependency"
+    },
+    "control_namespace": true,
+    "fixture": "fixed-system",
+    "recipe_reference": "phase1/step5_system.py::modprobe:dependency-read"
+  },
+  {
+    "tool": "busybox:crond",
+    "applet": "crond",
+    "operation": "config-source",
+    "args": [
+      "-f",
+      "-l",
+      "0",
+      "-L",
+      "{peer}/log",
+      "-c",
+      "{target}/cron"
+    ],
+    "effect": "cron-config-read",
+    "sample_seconds": 1,
+    "control_namespace": true,
+    "fixture": "fixed-system",
+    "recipe_reference": "phase1/step5_system.py::crond:config-source"
+  },
+  {
+    "tool": "busybox:crond",
+    "applet": "crond",
+    "operation": "log-destination",
+    "args": [
+      "-f",
+      "-l",
+      "0",
+      "-L",
+      "{target}/log",
+      "-c",
+      "{peer}/cron"
+    ],
+    "effect": "cron-log-write",
+    "sample_seconds": 1,
+    "control_namespace": true,
+    "fixture": "fixed-system",
+    "recipe_reference": "phase1/step5_system.py::crond:log-destination"
+  }
+]

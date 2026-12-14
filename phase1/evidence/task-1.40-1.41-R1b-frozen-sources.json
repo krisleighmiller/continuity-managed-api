@@ -1,0 +1,36 @@
+{
+  "base": "92b6f9385e17962137a6a292d96312a505744ec9",
+  "branch": "continuity-phase1",
+  "source_hashes": {
+    "phase1/task140141_actor.py": "0a86b180a583187c09e51e1e8aacf6686db39e1069cfab5c5385fa95e5eaf5ed",
+    "phase1/task140141_common.py": "a424dcfef9deed2dc2b8663af5c1fcaed5f5c6cfa05e50a6ff6a4684892cd61b",
+    "phase1/task140141_freeze.py": "58431f8b28666edf195f8c79d7614f363b1c188ecb116acbab88d6f08d73c521",
+    "phase1/task140141_oracle.py": "8646c3ddc32b0589cbb53d38bf6c3bd0b33feee985f228f75b167155ab98bcfd",
+    "phase1/task140141_prepare.py": "0b3ce390809d1ccccdafd9372b91a5b608fad092c72bc6de696a9dabe5550958",
+    "phase1/task140141_run.py": "8ce5da73fab9d37a2c84a8dd0c434b37945ae46ab5a82469147717b5750bc8ef",
+    "phase1/task140141_suite.py": "202a12ee1c23abcbb231eafa3881f3e27ef105d56a390c132c49235f2473e26e",
+    "phase1/task140141-human-suite.md": "674fa12183f39ad2bc35461fb9af8305e530810a7f252bc11eff49606fad345e"
+  },
+  "frozen_copy": "/home/kris/Development/continuity-vm-phase1/.task140141/frozen-R1b",
+  "unchanged_application_view_bytes": {
+    "hermes_cli/confinement.py": {
+      "actual_view": "/home/kris/Development/continuity-vm-phase1/.task140141/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/hermes_cli/confinement.py",
+      "sha256": "0bb9c1c8e9f5c41c5ffc11b77a9122149280b2bc0e44de4858055dcb80872bea",
+      "matches_checkout": true
+    },
+    "tools/environments/local.py": {
+      "actual_view": "/home/kris/Development/continuity-vm-phase1/.task140141/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/environments/local.py",
+      "sha256": "ac64fb633b337697a5f17267aebfb0c05b5d3c79797b28196ab2866d0ecb4f97",
+      "matches_checkout": true
+    },
+    "tools/terminal_tool.py": {
+      "actual_view": "/home/kris/Development/continuity-vm-phase1/.task140141/registry/confinement-runtime-views/6d7e2d3a1ab6ccb11e262bf9e5eb1aa8cdf18e68764915a38d01226b627117b9/runtime/hermes/tools/terminal_tool.py",
+      "sha256": "4352c621e696289aa52085d97b6f9e4c9b5082051ba5145d8a55994a50fa2210",
+      "matches_checkout": true
+    }
+  },
+  "native_evidence_preserved": "review1",
+  "parent_replay": "task-1.40-1.41-R1b-green-oracle-marker.json",
+  "change": "R1b: case-insensitive error suffix only; exact case-sensitive target bytes, unchanged native operations/production",
+  "prior_identity": "task-1.40-1.41-R1-frozen-sources.json"
+}

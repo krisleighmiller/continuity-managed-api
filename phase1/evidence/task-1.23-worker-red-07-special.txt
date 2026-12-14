@@ -1,0 +1,15 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________ test_special_manifest_refused_before_reading _________________
+tests/test_rootless_crond.py:251: in test_special_manifest_refused_before_reading
+    next(c._runtime_sources())
+hermes_cli/confinement.py:375: in _runtime_sources
+    manifest = json.loads((vendor / 'supercronic.json').read_text())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_rootless_crond.py:247: in read
+    assert path != manifest, "must not open a special/symlink manifest before checking its type"
+E   AssertionError: must not open a special/symlink manifest before checking its type
+E   assert PosixPath('/home/kris/Development/continuity-vm-phase1/hermes_cli/_vendor/supercronic.json') != PosixPath('/home/kris/Development/continuity-vm-phase1/hermes_cli/_vendor/supercronic.json')
+=========================== short test summary info ============================
+FAILED tests/test_rootless_crond.py::test_special_manifest_refused_before_reading
+1 failed, 65 deselected in 6.42s

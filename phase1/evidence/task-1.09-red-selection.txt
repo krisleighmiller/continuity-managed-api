@@ -1,0 +1,72 @@
+$ .venv/bin/python -m pytest -q --basetemp=/home/kris/Development/continuity-vm-phase1/.task109/pytest -p no:cacheprovider tests/test_admission_identity.py -k early_admission --tb=short
+FFF.FFF                                                                  [100%]
+=================================== FAILURES ===================================
+_____ test_early_admission_does_not_adopt_passthrough_profile_flags[argv0] _____
+tests/test_admission_identity.py:56: in test_early_admission_does_not_adopt_passthrough_profile_flags
+    c.early_dispatch(argv)
+hermes_cli/confinement.py:620: in early_dispatch
+    result = run_bound(home, ['/runtime/venv/bin/python', '-m', 'hermes_cli.main'] + stripped)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_admission_identity.py:55: in <lambda>
+    monkeypatch.setattr(c,'run_bound',lambda *a,**k:calls.append(a) or pytest.fail('passthrough selected a confined profile'))
+                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: passthrough selected a confined profile
+_____ test_early_admission_does_not_adopt_passthrough_profile_flags[argv1] _____
+tests/test_admission_identity.py:56: in test_early_admission_does_not_adopt_passthrough_profile_flags
+    c.early_dispatch(argv)
+hermes_cli/confinement.py:620: in early_dispatch
+    result = run_bound(home, ['/runtime/venv/bin/python', '-m', 'hermes_cli.main'] + stripped)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_admission_identity.py:55: in <lambda>
+    monkeypatch.setattr(c,'run_bound',lambda *a,**k:calls.append(a) or pytest.fail('passthrough selected a confined profile'))
+                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: passthrough selected a confined profile
+_____ test_early_admission_does_not_adopt_passthrough_profile_flags[argv2] _____
+tests/test_admission_identity.py:56: in test_early_admission_does_not_adopt_passthrough_profile_flags
+    c.early_dispatch(argv)
+hermes_cli/confinement.py:620: in early_dispatch
+    result = run_bound(home, ['/runtime/venv/bin/python', '-m', 'hermes_cli.main'] + stripped)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_admission_identity.py:55: in <lambda>
+    monkeypatch.setattr(c,'run_bound',lambda *a,**k:calls.append(a) or pytest.fail('passthrough selected a confined profile'))
+                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: passthrough selected a confined profile
+_____ test_early_admission_does_not_adopt_passthrough_profile_flags[argv4] _____
+tests/test_admission_identity.py:56: in test_early_admission_does_not_adopt_passthrough_profile_flags
+    c.early_dispatch(argv)
+hermes_cli/confinement.py:612: in early_dispatch
+    home = get_profile_dir(name)
+           ^^^^^^^^^^^^^^^^^^^^^
+hermes_cli/profiles.py:448: in get_profile_dir
+    raise _invalid_profile_name_error(canon)
+E   ValueError: 'no:xdist' is not a valid profile name. Use lowercase letters, numbers, '-' or '_', starting with a letter or number, up to 64 characters (for example: no-xdist). Then run `hermes profile create no-xdist`.
+______ test_early_admission_obeys_native_sticky_exceptions[specific-env] _______
+tests/test_admission_identity.py:66: in test_early_admission_obeys_native_sticky_exceptions
+    c.early_dispatch(['hermes','status'])
+hermes_cli/confinement.py:620: in early_dispatch
+    result = run_bound(home, ['/runtime/venv/bin/python', '-m', 'hermes_cli.main'] + stripped)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_admission_identity.py:65: in <lambda>
+    monkeypatch.setattr(c,'run_bound',lambda *a,**k:pytest.fail('sticky selection overrode pinned native identity'))
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: sticky selection overrode pinned native identity
+_______ test_early_admission_obeys_native_sticky_exceptions[supervisor] ________
+tests/test_admission_identity.py:66: in test_early_admission_obeys_native_sticky_exceptions
+    c.early_dispatch(['hermes','status'])
+hermes_cli/confinement.py:620: in early_dispatch
+    result = run_bound(home, ['/runtime/venv/bin/python', '-m', 'hermes_cli.main'] + stripped)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_admission_identity.py:65: in <lambda>
+    monkeypatch.setattr(c,'run_bound',lambda *a,**k:pytest.fail('sticky selection overrode pinned native identity'))
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: sticky selection overrode pinned native identity
+=========================== short test summary info ============================
+FAILED tests/test_admission_identity.py::test_early_admission_does_not_adopt_passthrough_profile_flags[argv0]
+FAILED tests/test_admission_identity.py::test_early_admission_does_not_adopt_passthrough_profile_flags[argv1]
+FAILED tests/test_admission_identity.py::test_early_admission_does_not_adopt_passthrough_profile_flags[argv2]
+FAILED tests/test_admission_identity.py::test_early_admission_does_not_adopt_passthrough_profile_flags[argv4]
+FAILED tests/test_admission_identity.py::test_early_admission_obeys_native_sticky_exceptions[specific-env]
+FAILED tests/test_admission_identity.py::test_early_admission_obeys_native_sticky_exceptions[supervisor]
+6 failed, 1 passed, 15 deselected in 6.72s
+
+exit=1

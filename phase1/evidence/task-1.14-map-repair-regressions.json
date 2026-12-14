@@ -1,0 +1,10 @@
+{
+  "command": [
+    "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+    "-c",
+    "from phase1.task114_checks import LegacyPlacement;import pytest;raise SystemExit(pytest.main(['-q', '--tb=short', '-p', 'no:cacheprovider', '--basetemp=/home/kris/Development/continuity-vm-phase1/.task114/map-repair-regressions', '--junitxml=/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.14-map-repair-regressions.xml', 'tests/test_native_route_map.py::test_native_route_map_covers_current_sources'],plugins=[LegacyPlacement().plugin]))"
+  ],
+  "exit_code": 0,
+  "mode": "regressions",
+  "output": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.14-map-repair-regressions.txt"
+}

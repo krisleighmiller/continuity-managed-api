@@ -1,0 +1,23 @@
+{
+  "label": "candidate4",
+  "passed": false,
+  "errors": [
+    "contract mismatch: 1b.0405/posture actual='100000 0000000000000000 1 2'"
+  ],
+  "synthetic_cases": 8,
+  "per_row": {
+    "1b.0405": {
+      "unique_cases": 16,
+      "functional": "subuid allocated/persisted, limits applied, fork bomb bounded + operator untouched, W write + mode 2775, posture, egress-with-subuid, key timing, design-record consistency, foreign unchanged",
+      "edge": "fork-bomb ceiling, relaunch readback, no-egress posture, key stability",
+      "nfr": "zero disclosure, no task-owned processes",
+      "errors": [
+        "contract mismatch: 1b.0405/posture actual='100000 0000000000000000 1 2'"
+      ],
+      "passed": false
+    }
+  },
+  "classification": "retained native execution replayed through corrected checker",
+  "independent_review": false,
+  "acceptance": false
+}

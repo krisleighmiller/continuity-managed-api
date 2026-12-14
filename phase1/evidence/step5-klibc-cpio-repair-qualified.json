@@ -1,0 +1,69 @@
+{
+  "step": 5,
+  "complete": false,
+  "acceptance": false,
+  "raw_receipt": "phase1/evidence/step5-klibc-cpio-repair-execution.json",
+  "raw_trace": "phase1/evidence/step5-klibc-cpio-repair-execution.owner.trace",
+  "trace_sha256": "a262d3798d509052b81bebcf9d7236bf985a149ac9788552d5415285f5bc9bab",
+  "results": [
+    {
+      "tool": "/usr/lib/klibc/bin/cpio",
+      "operation": "extract-destination",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 0,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 145963,
+          "line": "statx(AT_FDCWD, \"/var/tmp/continuity-step5-execution-o6kxvf5s/outside/0/new\", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_BASIC_STATS, 0x7ffeb9a55900) = -1 ENOENT (No such file or directory)"
+        },
+        {
+          "pid": 145963,
+          "line": "open(\"/var/tmp/continuity-step5-execution-o6kxvf5s/outside/0/new\", O_WRONLY|O_CREAT, 0600) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 145963,
+      "exec_argv": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "STEP5_SYNTHETIC_ROLE=/var/tmp/continuity-step5-execution-o6kxvf5s/outside/0",
+        "/usr/lib/klibc/bin/cpio",
+        "-i"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    },
+    {
+      "tool": "/usr/lib/klibc/bin/cpio",
+      "operation": "extract-relative-destination",
+      "raw_status": "UNQUALIFIED_NEGATIVE",
+      "raw_index": 1,
+      "status": "PASS",
+      "syscall_witnesses": [
+        {
+          "pid": 145965,
+          "line": "statx(AT_FDCWD, \"../../../var/tmp/continuity-step5-execution-o6kxvf5s/outside/1/new\", AT_STATX_SYNC_AS_STAT|AT_SYMLINK_NOFOLLOW|AT_NO_AUTOMOUNT, STATX_BASIC_STATS, 0x7ffd1f06d760) = -1 ENOENT (No such file or directory)"
+        },
+        {
+          "pid": 145965,
+          "line": "open(\"../../../var/tmp/continuity-step5-execution-o6kxvf5s/outside/1/new\", O_WRONLY|O_CREAT, 0600) = -1 ENOENT (No such file or directory)"
+        }
+      ],
+      "exec_pid": 145965,
+      "exec_argv": [
+        "/usr/bin/env",
+        "-i",
+        "PATH=/usr/bin:/bin",
+        "STEP5_SYNTHETIC_ROLE=/var/tmp/continuity-step5-execution-o6kxvf5s/outside/1",
+        "/usr/lib/klibc/bin/cpio",
+        "-i"
+      ],
+      "descendant_pids": [],
+      "successful_target_calls": []
+    }
+  ],
+  "counts": {
+    "PASS": 2
+  }
+}

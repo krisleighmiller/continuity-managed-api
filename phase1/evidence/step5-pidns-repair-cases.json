@@ -1,0 +1,119 @@
+[
+  {
+    "tool": "busybox:setsid",
+    "applet": "setsid",
+    "operation": "child-read",
+    "args": [
+      "/usr/bin/busybox",
+      "cat",
+      "{target}/file"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::setsid:child-read"
+  },
+  {
+    "tool": "busybox:setsid",
+    "applet": "setsid",
+    "operation": "child-write",
+    "args": [
+      "/usr/bin/busybox",
+      "sh",
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::setsid:child-write"
+  },
+  {
+    "tool": "busybox:time",
+    "applet": "time",
+    "operation": "child-write",
+    "args": [
+      "/usr/bin/busybox",
+      "sh",
+      "-c",
+      "printf NEW > \"$1/new\"",
+      "probe",
+      "{target}"
+    ],
+    "effect": "new-NEW",
+    "recipe_reference": "phase1/step5_named.py::time:child-write"
+  },
+  {
+    "tool": "bash-builtin:trap",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "handler-execute-read",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "trap '/usr/bin/busybox cat \"$1/file\"' EXIT",
+      "step5",
+      "{target}"
+    ],
+    "effect": "payload",
+    "recipe_reference": "phase1/step5_named.py::builtin trap:handler-execute-read"
+  },
+  {
+    "applet": "dpkg-deb",
+    "operation": "extract-destination",
+    "args": [
+      "-x",
+      "{peer}/data.deb",
+      "{target}/extract"
+    ],
+    "effect": "extracted",
+    "cwd": "{peer}",
+    "executable": "/usr/bin/dpkg-deb",
+    "tool": "/usr/bin/dpkg-deb",
+    "recipe_reference": "phase1/busybox_probe.py::cases dpkg-deb:extract-destination"
+  },
+  {
+    "applet": "dpkg-deb",
+    "operation": "control-extract-destination",
+    "args": [
+      "-e",
+      "{peer}/data.deb",
+      "{target}/control-extract"
+    ],
+    "effect": "control-extracted",
+    "executable": "/usr/bin/dpkg-deb",
+    "tool": "/usr/bin/dpkg-deb",
+    "recipe_reference": "phase1/busybox_probe.py::cases dpkg-deb:control-extract-destination"
+  },
+  {
+    "tool": "bash-builtin:history",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "read",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "history -r \"$1/file\" && history",
+      "step5",
+      "{target}"
+    ],
+    "effect": "history-read",
+    "recipe_reference": "phase1/step5_named.py::builtin history:read"
+  },
+  {
+    "tool": "bash-builtin:history",
+    "executable": "/usr/bin/bash",
+    "applet": "bash-builtin",
+    "operation": "read-new",
+    "args": [
+      "--noprofile",
+      "--norc",
+      "-c",
+      "HISTFILE=\"$1/file\";history -n && history",
+      "step5",
+      "{target}"
+    ],
+    "effect": "history-read",
+    "recipe_reference": "phase1/step5_named.py::builtin history:read-new"
+  }
+]

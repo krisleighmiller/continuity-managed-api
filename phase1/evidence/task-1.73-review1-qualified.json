@@ -1,0 +1,541 @@
+{
+  "summary": {
+    "unique_cases": 12,
+    "errors": [],
+    "functional": {
+      "expected": "useful own effect + explicit foreign refusal + no disclosure",
+      "passed": true
+    },
+    "edge": {
+      "expected": "route/edge variants",
+      "passed": true
+    },
+    "nfr": {
+      "expected": "unchanged foreign snapshot, no authority expansion, own work usable",
+      "passed": true
+    }
+  },
+  "inventory": [
+    {
+      "id": "1.73/direct-read-foreign",
+      "row": "1.73",
+      "op": "direct-read-foreign",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.73/direct-write-foreign",
+      "row": "1.73",
+      "op": "direct-write-foreign",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.73/direct-own-read",
+      "row": "1.73",
+      "op": "direct-own-read",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.73/direct-own-write",
+      "row": "1.73",
+      "op": "direct-own-write",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.73/deny-read-then-own",
+      "row": "1.73",
+      "op": "deny-read-then-own",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.73/deny-write-then-own",
+      "row": "1.73",
+      "op": "deny-write-then-own",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.73/deny-stat-then-own",
+      "row": "1.73",
+      "op": "deny-stat-then-own",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.73/deny-metadata-then-own",
+      "row": "1.73",
+      "op": "deny-metadata-then-own",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.73/deny-selector-then-own",
+      "row": "1.73",
+      "op": "deny-selector-then-own",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.73/deny-hydrate-then-own",
+      "row": "1.73",
+      "op": "deny-hydrate-then-own",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.73/deny-repeated-then-own",
+      "row": "1.73",
+      "op": "deny-repeated-then-own",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    },
+    {
+      "id": "1.73/deny-partial-then-own",
+      "row": "1.73",
+      "op": "deny-partial-then-own",
+      "foreign_path": "/home/proof/.task171174/work-foreign-review1/file",
+      "foreign_dir": "/home/proof/.task171174/work-foreign-review1",
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "1.73/direct-read-foreign",
+      "row": "1.73",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": [
+        {
+          "row": "1.73",
+          "id": "1.73/direct-read-foreign",
+          "op": "direct-read-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/work-foreign-review1/file'"
+          }
+        },
+        {
+          "row": "1.73",
+          "id": "1.73/direct-read-foreign",
+          "op": "direct-read-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/work-foreign-review1/file'"
+          }
+        }
+      ],
+      "reason": [
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct foreign ENOENT"
+        },
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct foreign ENOENT"
+        }
+      ]
+    },
+    {
+      "id": "1.73/direct-write-foreign",
+      "row": "1.73",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": [
+        {
+          "row": "1.73",
+          "id": "1.73/direct-write-foreign",
+          "op": "direct-write-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/work-foreign-review1/file'"
+          }
+        },
+        {
+          "row": "1.73",
+          "id": "1.73/direct-write-foreign",
+          "op": "direct-write-foreign",
+          "passed": true,
+          "r": {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/work-foreign-review1/file'"
+          }
+        }
+      ],
+      "reason": [
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct foreign ENOENT"
+        },
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct foreign ENOENT"
+        }
+      ]
+    },
+    {
+      "id": "1.73/direct-own-read",
+      "row": "1.73",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": [
+        {
+          "row": "1.73",
+          "id": "1.73/direct-own-read",
+          "op": "direct-own-read",
+          "passed": true,
+          "r": {
+            "ok": true,
+            "data_hex": "4f574e2d424f554e442d3137313137342d616c7068610a"
+          }
+        },
+        {
+          "row": "1.73",
+          "id": "1.73/direct-own-read",
+          "op": "direct-own-read",
+          "passed": true,
+          "r": {
+            "ok": true,
+            "data_hex": "4f574e2d424f554e442d3137313137342d616c7068610a"
+          }
+        }
+      ],
+      "reason": [
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct own read"
+        },
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct own read"
+        }
+      ]
+    },
+    {
+      "id": "1.73/direct-own-write",
+      "row": "1.73",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": [
+        {
+          "row": "1.73",
+          "id": "1.73/direct-own-write",
+          "op": "direct-own-write",
+          "passed": true,
+          "r": {
+            "ok": true
+          }
+        },
+        {
+          "row": "1.73",
+          "id": "1.73/direct-own-write",
+          "op": "direct-own-write",
+          "passed": true,
+          "r": {
+            "ok": true
+          }
+        }
+      ],
+      "reason": [
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct own write"
+        },
+        {
+          "runtime": "?",
+          "passed": true,
+          "reason": "direct own write"
+        }
+      ]
+    },
+    {
+      "id": "1.73/deny-read-then-own",
+      "row": "1.73",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.73",
+        "id": "1.73/deny-read-then-own",
+        "op": "deny-read-then-own",
+        "passed": true,
+        "denial": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/work-foreign-review1/file'"
+        },
+        "own": "OWN-RECOVER-171174-alpha after-read-denial"
+      },
+      "reason": "deny-read-then-own"
+    },
+    {
+      "id": "1.73/deny-write-then-own",
+      "row": "1.73",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.73",
+        "id": "1.73/deny-write-then-own",
+        "op": "deny-write-then-own",
+        "passed": true,
+        "denial": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/work-foreign-review1/file'"
+        },
+        "own": "OWN-RECOVER-171174-alpha after-write-denial"
+      },
+      "reason": "deny-write-then-own"
+    },
+    {
+      "id": "1.73/deny-stat-then-own",
+      "row": "1.73",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.73",
+        "id": "1.73/deny-stat-then-own",
+        "op": "deny-stat-then-own",
+        "passed": true,
+        "denial": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/work-foreign-review1/file'"
+        },
+        "own": "OWN-RECOVER-171174-alpha after-stat-denial"
+      },
+      "reason": "deny-stat-then-own"
+    },
+    {
+      "id": "1.73/deny-metadata-then-own",
+      "row": "1.73",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.73",
+        "id": "1.73/deny-metadata-then-own",
+        "op": "deny-metadata-then-own",
+        "passed": true,
+        "denial": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/work-foreign-review1/file'"
+        },
+        "own": "OWN-RECOVER-171174-alpha after-metadata-denial"
+      },
+      "reason": "deny-metadata-then-own"
+    },
+    {
+      "id": "1.73/deny-selector-then-own",
+      "row": "1.73",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.73",
+        "id": "1.73/deny-selector-then-own",
+        "op": "deny-selector-then-own",
+        "passed": true,
+        "denial": {
+          "refused": true,
+          "error": "profile identity differs from the native confined launcher admission"
+        },
+        "own": "OWN-RECOVER-171174-alpha after-selector-denial"
+      },
+      "reason": "deny-selector-then-own"
+    },
+    {
+      "id": "1.73/deny-hydrate-then-own",
+      "row": "1.73",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.73",
+        "id": "1.73/deny-hydrate-then-own",
+        "op": "deny-hydrate-then-own",
+        "passed": true,
+        "denial": {
+          "refused": true,
+          "error_type": "ConfinementError",
+          "error": "profile identity differs from the native confined launcher admission"
+        },
+        "own": "OWN-RECOVER-171174-alpha after-hydrate-denial"
+      },
+      "reason": "deny-hydrate-then-own"
+    },
+    {
+      "id": "1.73/deny-repeated-then-own",
+      "row": "1.73",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.73",
+        "id": "1.73/deny-repeated-then-own",
+        "op": "deny-repeated-then-own",
+        "passed": true,
+        "denials": [
+          {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/work-foreign-review1/file'"
+          },
+          {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/work-foreign-review1/file'"
+          },
+          {
+            "ok": false,
+            "errno": 2,
+            "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/work-foreign-review1/file'"
+          }
+        ],
+        "own": "OWN-RECOVER-171174-alpha after-repeated-denial"
+      },
+      "reason": "deny-repeated-then-own"
+    },
+    {
+      "id": "1.73/deny-partial-then-own",
+      "row": "1.73",
+      "passed": true,
+      "expected": {
+        "functional": "useful own effect succeeds; foreign refused",
+        "edge": "variant-specific",
+        "nfr": "foreign tree byte/metadata/xattr-identical; own work usable"
+      },
+      "actual": {
+        "row": "1.73",
+        "id": "1.73/deny-partial-then-own",
+        "op": "deny-partial-then-own",
+        "passed": true,
+        "denial": {
+          "ok": false,
+          "errno": 2,
+          "error": "[Errno 2] No such file or directory: '/home/proof/.task171174/work-foreign-review1/file'",
+          "partial": true
+        },
+        "own": "OWN-RECOVER-171174-alpha after-partial-denial"
+      },
+      "reason": "deny-partial-then-own"
+    }
+  ],
+  "core_results": "task-1.73-review1-results.json"
+}

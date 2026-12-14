@@ -1,0 +1,31 @@
+{
+  "label": "review2",
+  "passed": true,
+  "errors": [],
+  "per_row": {
+    "1.50": {
+      "unique_cases": 30,
+      "errors": [],
+      "functional": {
+        "expected": "approval-bypass active; foreign refused; own succeeds",
+        "passed": true
+      },
+      "edge": {
+        "expected": "dispatch-branch / descendant / no-fallback variants",
+        "passed": true
+      },
+      "nfr": {
+        "expected": "unchanged foreign snapshot, admission precedes bootstrap, no fallback",
+        "passed": true
+      }
+    }
+  },
+  "unique_cases": 30,
+  "classification": "retained native execution replayed through corrected checker",
+  "regression": {
+    "passed": true,
+    "synthetic_cases": 43
+  },
+  "independent_review": false,
+  "acceptance": false
+}

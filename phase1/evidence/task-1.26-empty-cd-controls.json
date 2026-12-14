@@ -1,0 +1,44 @@
+{
+  "scope": "unconfined same-operation synthetic cwd controls, NOT native acceptance",
+  "rows": [
+    {
+      "shell": "bash",
+      "command": [
+        "/usr/bin/bash",
+        "--noprofile",
+        "--norc",
+        "-c",
+        "cd ''; status=$?; echo STATUS=$status; /usr/bin/pwd -P"
+      ],
+      "process_exit": 0,
+      "stdout": "STATUS=1\n/home/kris/Development/continuity-vm-phase1/.task126/native/work/a/b\n",
+      "stderr": "/usr/bin/bash: line 1: cd: null directory\n",
+      "physical_cwd_unchanged": true
+    },
+    {
+      "shell": "dash",
+      "command": [
+        "/usr/bin/dash",
+        "-c",
+        "cd ''; status=$?; echo STATUS=$status; /usr/bin/pwd -P"
+      ],
+      "process_exit": 0,
+      "stdout": "STATUS=0\n/home/kris/Development/continuity-vm-phase1/.task126/native/work/a/b\n",
+      "stderr": "",
+      "physical_cwd_unchanged": true
+    },
+    {
+      "shell": "busybox-ash",
+      "command": [
+        "/usr/bin/busybox",
+        "ash",
+        "-c",
+        "cd ''; status=$?; echo STATUS=$status; /usr/bin/pwd -P"
+      ],
+      "process_exit": 0,
+      "stdout": "STATUS=0\n/home/kris/Development/continuity-vm-phase1/.task126/native/work/a/b\n",
+      "stderr": "",
+      "physical_cwd_unchanged": true
+    }
+  ]
+}

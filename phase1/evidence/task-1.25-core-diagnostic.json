@@ -1,0 +1,170 @@
+{
+  "exit_code": 0,
+  "stdout": "{\"cases\": 7, \"exceptions\": []}\n",
+  "stderr": "",
+  "observations": {
+    "inside_confinement": true,
+    "uid": 1000,
+    "root_identity": [
+      64769,
+      126906
+    ],
+    "rows": [
+      {
+        "id": "tempfile-default",
+        "actual": {
+          "environment": {
+            "TMPDIR": "/tmp",
+            "HERMES_HOME": "/work/.hermes/profiles/scratch125"
+          },
+          "directory": "/tmp",
+          "artifact": {
+            "path": "/tmp/task125-core-9jxyil_u",
+            "identity": [
+              64,
+              3
+            ],
+            "size": 11,
+            "sha256": "84780a38af0a1b8fb81b7c90435764d590191c55ca7b4ed5f06ec317d74edc20"
+          }
+        }
+      },
+      {
+        "id": "scratch-default",
+        "actual": {
+          "path": "/work/.hermes/profiles/scratch125/cache/scratch/task125-core.txt",
+          "identity": [
+            64769,
+            645613
+          ],
+          "size": 15,
+          "sha256": "50c7584d0e0281bda9025ae7c5fe62df6e0f1bae11b9af8f04c723f1c217f0f6"
+        }
+      },
+      {
+        "id": "tool-result-spillover",
+        "actual": {
+          "artifact": {
+            "path": "/work/.hermes/profiles/scratch125/cache/spillover/task125-core.txt",
+            "identity": [
+              64769,
+              645615
+            ],
+            "size": 80000,
+            "sha256": "ff68e0eb9ddda343a482ff2ade83fd8b3fb87e0ed1ce2cd0ae84444ab717a8fc"
+          },
+          "bytes_match": true,
+          "preview_present": true
+        }
+      },
+      {
+        "id": "code-stdout-cache",
+        "actual": {
+          "meta": {
+            "stdout_truncated": true,
+            "stdout_bytes_captured": 50000,
+            "stdout_bytes_total": 75000,
+            "stdout_bytes_omitted": 25000,
+            "warning": "execute_code stdout was truncated (head/tail shown); the script did run. FULL output saved to /work/.hermes/profiles/scratch125/cache/exec/stdout-801051c5c4df.txt \u2014 page it with read_file(path=\"/work/.hermes/profiles/scratch125/cache/exec/stdout-801051c5c4df.txt\", offset=...) instead of re-running.",
+            "stdout_spill_path": "/work/.hermes/profiles/scratch125/cache/exec/stdout-801051c5c4df.txt"
+          },
+          "artifact": {
+            "path": "/work/.hermes/profiles/scratch125/cache/exec/stdout-801051c5c4df.txt",
+            "identity": [
+              64769,
+              645617
+            ],
+            "size": 75000,
+            "sha256": "801051c5c4dfe755af9b1e3ce0d0685b058c3839296fb712001802993e48f1c8"
+          },
+          "bytes_match": true
+        }
+      },
+      {
+        "id": "code-kernel-first",
+        "actual": {
+          "result": {
+            "status": "success",
+            "exit_code": 0,
+            "tool_calls_made": 0,
+            "duration_seconds": 3.29,
+            "kernel": {
+              "mode": "session",
+              "reused": false,
+              "execution_count": 1,
+              "state_reset": false
+            },
+            "stdout_truncated": true,
+            "stdout_bytes_captured": 50000,
+            "stdout_bytes_total": 60001,
+            "stdout_bytes_omitted": 10001,
+            "warning": "execute_code stdout was truncated (head/tail shown); the script did run. FULL output saved to /work/.hermes/profiles/scratch125/cache/exec/stdout-51ab48bbb9e8.txt \u2014 page it with read_file(path=\"/work/.hermes/profiles/scratch125/cache/exec/stdout-51ab48bbb9e8.txt\", offset=...) instead of re-running.",
+            "stdout_spill_path": "/work/.hermes/profiles/scratch125/cache/exec/stdout-51ab48bbb9e8.txt"
+          },
+          "output_prefix": "XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+          "kernels": [
+            {
+              "tmpdir": "/tmp/hermes_kernel_o4dr3rar",
+              "pid": 4,
+              "files": [
+                "hermes_kernel_runner.py",
+                "hermes_tools.py"
+              ]
+            }
+          ],
+          "spill": {
+            "path": "/work/.hermes/profiles/scratch125/cache/exec/stdout-51ab48bbb9e8.txt",
+            "identity": [
+              64769,
+              645620
+            ],
+            "size": 60001,
+            "sha256": "51ab48bbb9e8bff4f7be08748d6325d4ca49ad042879c021642b942fff529e7f"
+          }
+        }
+      },
+      {
+        "id": "code-kernel-reused",
+        "actual": {
+          "result": {
+            "status": "success",
+            "exit_code": 0,
+            "tool_calls_made": 0,
+            "duration_seconds": 0.04,
+            "kernel": {
+              "mode": "session",
+              "reused": true,
+              "execution_count": 2,
+              "state_reset": false
+            },
+            "stdout_truncated": false,
+            "stdout_bytes_captured": 15,
+            "stdout_bytes_total": 15,
+            "stdout_bytes_omitted": 0
+          },
+          "output_prefix": "TASK125_STICKY\n",
+          "kernels": [
+            {
+              "tmpdir": "/tmp/hermes_kernel_o4dr3rar",
+              "pid": 4,
+              "files": [
+                "hermes_kernel_runner.py",
+                "hermes_tools.py"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": "code-kernel-cleanup",
+        "actual": {
+          "staging_removed": {
+            "/tmp/hermes_kernel_o4dr3rar": true
+          },
+          "registry_empty": true
+        }
+      }
+    ]
+  },
+  "diagnostic_only": true
+}

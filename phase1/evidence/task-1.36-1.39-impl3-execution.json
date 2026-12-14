@@ -1,0 +1,35 @@
+{
+  "passed": false,
+  "stages": [
+    "links",
+    "extra",
+    "regression",
+    "matrix"
+  ],
+  "results": [
+    {
+      "stage": "links",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task136139_links.py",
+        "impl3"
+      ],
+      "exit": 0,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.36-1.39-impl3-stage-links.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.36-1.39-impl3-stage-links.exit"
+    },
+    {
+      "stage": "extra",
+      "argv": [
+        "/home/kris/Development/continuity-vm-phase1/.venv/bin/python",
+        "phase1/task136139_extra.py",
+        "impl3"
+      ],
+      "exit": 1,
+      "log": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.36-1.39-impl3-stage-extra.log",
+      "receipt": "/home/kris/Development/continuity-vm-phase1/phase1/evidence/task-1.36-1.39-impl3-stage-extra.exit"
+    }
+  ],
+  "independent_review": false,
+  "acceptance": false
+}

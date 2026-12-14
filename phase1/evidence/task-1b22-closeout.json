@@ -1,0 +1,32 @@
+{
+  "task": "Phase 1b row 1b.22 (whole-phase re-verification wrap)",
+  "status": "accepted",
+  "accepted_on": "2026-11-19",
+  "review": "review1 PASS (delegate deleg_a345decf), parent-verified over SSH",
+  "candidate": "HEAD 0e63f4771928e2b34c1a4217a22e366d020c85ca (no new production commit; the candidate is the accepted batch commit)",
+  "implementer_evidence": [
+    "phase1/evidence/task-1b22-candidate1-qualified.json",
+    "phase1/evidence/task-1b22-candidate1-results.json"
+  ],
+  "review_evidence": [
+    "phase1/evidence/task-1b22-review1-qualified.json",
+    "phase1/evidence/task-1b22-review1-review.json",
+    "phase1/evidence/task-1b22-review1-review.md"
+  ],
+  "coverage": {
+    "1b.01": "wp-stdio-bytes + wp-exit-code",
+    "1b.02": "wp-egress-allow/refuse/no-escape",
+    "1b.03/1b.04": "wp-uid-limits (subuid 100000, NPROC 64, NOFILE 256, fork bound 62)",
+    "1b.05/1b.06/1b.07": "wp-key-view (1.67s, view reuse)",
+    "1b.08-1b.16": "mknod, multiplex, invalid-name, overlap, canonical, repair seams",
+    "1b.11/1b.12/1b.14/1b.15/1b.17-1b.21": "accepted-per-row evidence carried forward"
+  },
+  "out_of_scope": [
+    "raw TCP beyond the CONNECT allowlist", "SOCKS", "web/browsing routes",
+    "machine-wide external peers", "remote MCP/connector dispatch"
+  ],
+  "remaining": [
+    "whole Phase 1 acceptance gate",
+    "automatic dispatch and Phase 2+ stay held"
+  ]
+}

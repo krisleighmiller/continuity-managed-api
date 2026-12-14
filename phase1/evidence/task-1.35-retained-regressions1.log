@@ -1,0 +1,26 @@
+▶ not activated — using HERMES_PYTHON: /home/kris/Development/continuity-vm-phase1/.venv/bin/python
+▶ running per-file parallel test suite via run_tests_parallel.py
+  (TZ=UTC LANG=C.UTF-8 PYTHONHASHSEED=0; clean env)
+▶ pre-compiling bytecode cache
+▶ launching test runner
+Discovered 4 test files (~68 tests) under ['tests/tools/test_patch_parser.py', 'tests/tools/test_patch_parser_path_aliases.py', 'tests/tools/test_file_operations_delete.py', 'tests/test_atomic_replace_symlinks.py']; running with -j 1
+[ 35.3% |    24/~68 | ✓16 | ✗ 0] ✓ tests/test_atomic_replace_symlinks.py (16✓ 11s, 13.7s)
+[ 39.7% |    27/~68 | ✓26 | ✗ 0] ✓ tests/tools/test_file_operations_delete.py (10✓, 85.0s)
+[ 91.2% |    62/~68 | ✓61 | ✗ 0] ✓ tests/tools/test_patch_parser.py (35✓, 35.5s)
+[100.0% |    68/~68 | ✓71 | ✗ 0] ✓ tests/tools/test_patch_parser_path_aliases.py (10✓, 171.1s)
+
+=== Summary: 4 files, 71 tests passed, 0 failed, 11 skipped (100% complete) in 305.6s (1 workers) ===
+
+  note: platforms('windows') tests (in 1 file) were SKIPPED on this host (linux); they run on the Windows Python-tests lane.
+  Durations cached to test_durations.json (4 files)
+
+=== Per-file subprocess time distribution ===
+  Files:   4
+  Total subprocess CPU-wall: 305.3s  (runner wall: 305.6s, parallelism: 1x)
+  P50: 85.01s  P90: 171.14s  P95: 171.14s  P99: 171.14s  Max: 171.14s
+  <1s: 0 files (0%)  <2s: 0 files (0%)
+  Top 10 slowest:
+    171.14s  tests/tools/test_patch_parser_path_aliases.py
+     85.01s  tests/tools/test_file_operations_delete.py
+     35.45s  tests/tools/test_patch_parser.py
+     13.67s  tests/test_atomic_replace_symlinks.py
